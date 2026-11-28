@@ -535,7 +535,7 @@
       bottom: -6px;
       min-width: 14px;
       height: 14px;
-      padding: 1px 2.5px 0 2.5px;
+      padding: 0 3px;
       border-radius: 999px;
       background-color: #f8f9fb;
       border: 1px solid var(--chip-color, #52524f);
@@ -543,6 +543,7 @@
       font-family: var(--font-typewriter);
       font-size: 9.5px;
       font-weight: 700;
+      letter-spacing: 0;
       line-height: 1;
       display: inline-flex;
       align-items: center;
@@ -551,6 +552,15 @@
       pointer-events: none;
       z-index: 2;
       transition: opacity 0.14s ease, transform 0.12s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .lang-count-num {
+      display: block;
+      position: relative;
+      top: 0.16em;
+      left: -0.03em;
+      line-height: 1;
+      letter-spacing: 0;
     }
 
     html[data-theme="dark"] .lang-count-badge,
@@ -2139,6 +2149,10 @@
       countBadge.setAttribute('data-lang-count', code);
       countBadge.setAttribute('aria-hidden', 'true');
 
+      const countNum = document.createElement('span');
+      countNum.className = 'lang-count-num';
+      countBadge.appendChild(countNum);
+
       btn.appendChild(span);
       btn.appendChild(countBadge);
       return btn;
@@ -2565,8 +2579,9 @@
         const code = badge.getAttribute('data-lang-count');
         const count = searchLangCounts.get(code) || 0;
         const chip = badge.closest('.radio-chip');
+        const numEl = badge.querySelector('.lang-count-num') || badge;
         if (count > 0) {
-          badge.textContent = String(count);
+          numEl.textContent = String(count);
           badge.classList.remove('is-zero');
           if (chip) chip.classList.add('has-count');
         } else {
