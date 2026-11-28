@@ -1533,6 +1533,16 @@
       transition: none !important;
     }
 
+    .image-drag-hint.is-all-solved {
+      display: none;
+    }
+
+    @media (min-width: 681px) and (max-width: 760px) {
+      .section-action-hint {
+        font-size: 11.5px;
+      }
+    }
+
     .image-thumb-wrap:not(.is-solved) .image-thumb-title {
       display: none !important;
     }
@@ -1874,50 +1884,48 @@
        BOTTOM ACTIONS BAR & STANDARDIZED FOOTER
        ========================================================= */
     .bottom-actions-bar {
+      margin-top: 36px;
+      padding: 20px 0;
+      border-top: 1px solid var(--ink-rule);
+      border-bottom: 1px solid var(--ink-rule);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 36px;
-      padding-top: 20px;
-      padding-bottom: 20px;
-      border-top: 1px solid var(--ink-rule);
-      border-bottom: 1px solid var(--ink-rule);
+      gap: 16px;
       font-family: var(--font-typewriter);
       font-size: 14px;
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     .reset-container {
-      display: inline-flex;
+      display: flex;
       align-items: center;
     }
 
     .reset-answers-btn {
-      background: none;
-      border: none;
+      background: transparent;
+      border: 1px solid var(--ink-border);
       color: var(--ink-muted);
+      padding: 6px 12px;
       font-family: var(--font-typewriter);
-      font-size: 13px;
+      font-size: 13.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      line-height: 1;
-      border-radius: 3px;
-      transition: color 0.15s, background-color 0.15s;
+      border-radius: 2px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+      touch-action: manipulation;
     }
 
     .reset-answers-btn:hover {
+      background-color: var(--highlight);
       color: var(--ink-main);
-      background-color: var(--paper-bg);
+      border-color: var(--ink-rule);
     }
 
     .reset-icon {
-      width: 14px;
-      height: 14px;
-      stroke-width: 2.2;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
     }
 
@@ -1925,53 +1933,39 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-typewriter);
-      font-size: 13px;
-      background-color: var(--paper-bg);
+      background-color: var(--highlight);
       border: 1px solid var(--ink-rule);
-      padding: 4px 10px;
-      border-radius: 3px;
+      padding: 4px 8px;
+      border-radius: 2px;
+      font-size: 13px;
     }
 
     .reset-confirm-text {
-      color: var(--wrong-red);
       font-weight: 700;
-    }
-
-    .reset-confirm-btn {
-      background: var(--wrong-red);
-      color: #fff;
-      border: 1px solid var(--wrong-red);
-      font-family: var(--font-typewriter);
-      font-size: 12px;
-      padding: 6px 10px 4px 10px;
-      cursor: pointer;
-      border-radius: 2px;
-      font-weight: 700;
-      transition: opacity 0.15s;
-      line-height: 1.2;
-    }
-
-    .reset-confirm-btn:hover {
-      opacity: 0.88;
+      color: var(--ink-main);
     }
 
     .reset-cancel-btn {
       background: var(--paper-sheet);
-      color: var(--ink-muted);
       border: 1px solid var(--ink-border);
+      color: var(--ink-main);
+      padding: 6px 10px 4px 10px;
       font-family: var(--font-typewriter);
       font-size: 12px;
-      padding: 6px 10px 4px 10px;
       cursor: pointer;
       border-radius: 2px;
-      transition: color 0.15s, background-color 0.15s;
-      line-height: 1.2;
     }
 
-    .reset-cancel-btn:hover {
-      color: var(--ink-main);
-      background-color: #fff;
+    .reset-confirm-btn {
+      background: var(--wrong-red);
+      border: 1px solid var(--wrong-red);
+      color: #fff;
+      padding: 6px 10px 4px 10px;
+      font-family: var(--font-typewriter);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 2px;
     }
 
     .question-hint-wrap {
@@ -2139,18 +2133,7 @@
       .bottom-actions-bar {
         flex-direction: column;
         align-items: center;
-        justify-content: center;
         gap: 14px;
-        padding-top: 20px;
-        padding-bottom: 20px;
-      }
-      .bottom-actions-bar .back-link,
-      .bottom-actions-bar .reset-container {
-        justify-content: center;
-        text-align: center;
-      }
-      .bottom-actions-bar .reset-answers-btn {
-        padding: 0 10px;
       }
       .instructions-columns {
         grid-template-columns: 1fr;
@@ -3326,7 +3309,7 @@
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
         <span class="section-num">1</span> Imágenes
       </a>
-      <span class="section-action-hint">clic para ampliar</span>
+      <span class="section-action-hint"><span class="image-drag-hint hide-mobile">arrastrar las etiquetas a las imágenes, </span>clic para ampliar</span>
     </h2>
 
     <section class="images-section" id="images-section">
@@ -3401,6 +3384,8 @@
       </p>
       </article>
     </div>
+
+
 
 
 
@@ -4243,6 +4228,8 @@
 
 
 
+
+
     <!-- Section 1: Vocabulary Drag & Drop -->
     <h2 class="section-title" id="seccion-5">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio"><span class="section-num">5</span> Vocabulario</a>
@@ -4297,18 +4284,17 @@
         <span>Índice de Actividades</span>
       </a>
       <div class="reset-container" id="reset-container">
-        <button class="reset-answers-btn" id="reset-btn" onclick="requestReset()" title="Reiniciar respuestas de esta actividad">
+        <button type="button" class="reset-answers-btn" id="reset-btn" onclick="requestReset()" title="Reiniciar respuestas de esta actividad">
           <svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
           Reiniciar respuestas
         </button>
         <div class="reset-confirm-box" id="reset-confirm-box" style="display: none;">
           <span class="reset-confirm-text">¿Confirmar reinicio?</span>
-          <button class="reset-cancel-btn" onclick="cancelReset()">Cancelar</button>
-          <button class="reset-confirm-btn" onclick="confirmReset()">Sí, reiniciar</button>
+          <button type="button" class="reset-cancel-btn" onclick="cancelReset()">Cancelar</button>
+          <button type="button" class="reset-confirm-btn" onclick="confirmReset()">Sí, reiniciar</button>
         </div>
       </div>
     </div>
-
     <!-- Footer -->
     <footer class="handout-footer">
       <div class="footer-line-top">
@@ -5798,6 +5784,8 @@
     
 
 
+    
+
     // =========================================================
     // IMAGE LIGHTBOX (DESKTOP & MOBILE PINCH-ZOOM)
     // =========================================================
@@ -6340,6 +6328,7 @@
         const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
         if (remainingChips.length === 0) {
           pool.style.display = 'none';
+          document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.add('is-all-solved'));
         }
       }
       openImageLightbox(src, alt, questionsJson, true);
@@ -6420,6 +6409,8 @@
       });
 
       const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
+      const allImagesSolved = validChips.length > 0 && remainingChips.length === 0;
+      document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.toggle('is-all-solved', allImagesSolved));
       pool.style.display = (validChips.length > 0 && remainingChips.length === 0) ? 'none' : 'flex';
     }
 

@@ -1364,63 +1364,87 @@
        ========================================================= */
     .bottom-actions-bar {
       margin-top: 36px;
-      padding-top: 20px;
-      padding-bottom: 20px;
+      padding: 20px 0;
       border-top: 1px solid var(--ink-rule);
       border-bottom: 1px solid var(--ink-rule);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       font-family: var(--font-typewriter);
       font-size: 14px;
     }
 
+    .reset-container {
+      display: flex;
+      align-items: center;
+    }
+
     .reset-answers-btn {
       background: transparent;
-      border: 1px dashed var(--ink-rule);
+      border: 1px solid var(--ink-border);
       color: var(--ink-muted);
+      padding: 6px 12px;
       font-family: var(--font-typewriter);
       font-size: 13.5px;
-      padding: 6px 12px;
       cursor: pointer;
-      border-radius: 2px;
-      transition: background-color 0.12s, color 0.12s, border-color 0.12s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      border-radius: 2px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+      touch-action: manipulation;
     }
 
     .reset-answers-btn:hover {
-      background: var(--paper-bg);
+      background-color: var(--highlight);
       color: var(--ink-main);
-      border-color: var(--ink-muted);
+      border-color: var(--ink-rule);
+    }
+
+    .reset-icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
     }
 
     .reset-confirm-box {
-      display: none;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      background-color: var(--highlight);
+      border: 1px solid var(--ink-rule);
+      padding: 4px 8px;
+      border-radius: 2px;
       font-size: 13px;
-      color: var(--ink-muted);
+    }
+
+    .reset-confirm-text {
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .reset-cancel-btn {
+      background: var(--paper-sheet);
+      border: 1px solid var(--ink-border);
+      color: var(--ink-main);
+      padding: 6px 10px 4px 10px;
+      font-family: var(--font-typewriter);
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 2px;
     }
 
     .reset-confirm-btn {
-      background: var(--paper-sheet);
-      border: 1px solid var(--ink-rule);
-      font-family: var(--font-typewriter);
-      font-size: 12.5px;
+      background: var(--wrong-red);
+      border: 1px solid var(--wrong-red);
+      color: #fff;
       padding: 6px 10px 4px 10px;
-      cursor: pointer;
-      color: var(--ink-main);
-      border-radius: 2px;
-      line-height: 1;
-    }
-
-    .reset-confirm-btn.danger {
-      border-color: #eba8a8;
-      background: #fbe4e4;
-      color: var(--wrong-red);
+      font-family: var(--font-typewriter);
+      font-size: 12px;
       font-weight: 700;
+      cursor: pointer;
+      border-radius: 2px;
     }
 
     .site-footer {
@@ -1543,14 +1567,8 @@
 
       .bottom-actions-bar {
         flex-direction: column;
+        align-items: center;
         gap: 14px;
-        text-align: center;
-        padding-top: 20px;
-        padding-bottom: 20px;
-      }
-
-      .bottom-actions-bar .reset-answers-btn {
-        padding: 0 10px;
       }
 
       .site-footer {
@@ -2041,6 +2059,16 @@
 
     .image-thumb-wrap.is-cached .image-thumb-title {
       transition: none !important;
+    }
+
+    .image-drag-hint.is-all-solved {
+      display: none;
+    }
+
+    @media (min-width: 681px) and (max-width: 760px) {
+      .section-action-hint {
+        font-size: 11.5px;
+      }
     }
 
     .image-thumb-wrap:not(.is-solved) .image-thumb-title {
@@ -3261,7 +3289,7 @@
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
         <span class="section-num">1</span> Imágenes
       </a>
-      <span class="section-action-hint">clic para ampliar</span>
+      <span class="section-action-hint"><span class="image-drag-hint hide-mobile">arrastrar las etiquetas a las imágenes, </span>clic para ampliar</span>
     </h2>
 
     <section class="images-section" id="images-section">
@@ -3407,6 +3435,8 @@
     </div>
 
     <!-- SECTION 3: COMPRENSIÓN -->
+
+
 
 
 
@@ -4247,6 +4277,8 @@
 
 
 
+
+
     <!-- SECTION 1: VOCABULARIO -->
     <h2 class="section-title" id="seccion-5">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
@@ -4315,20 +4347,22 @@
 
     <!-- Bottom Actions Bar -->
     <div class="bottom-actions-bar">
-      <div>
-        <button type="button" class="reset-answers-btn" id="reset-btn" onclick="requestReset()">↺ Reiniciar respuestas</button>
-        <div class="reset-confirm-box" id="reset-confirm-box">
-          <span>¿Confirmar reinicio?</span>
-          <button type="button" class="reset-confirm-btn" onclick="cancelReset()">Cancelar</button>
-          <button type="button" class="reset-confirm-btn danger" onclick="confirmReset()">Sí, reiniciar</button>
-        </div>
-      </div>
       <a href="../../index.html" class="back-link" onclick="handleBackNavigation(event, '../../index.html')">
         <svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
         <span>Índice de Actividades</span>
       </a>
+      <div class="reset-container" id="reset-container">
+        <button type="button" class="reset-answers-btn" id="reset-btn" onclick="requestReset()" title="Reiniciar respuestas de esta actividad">
+          <svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          Reiniciar respuestas
+        </button>
+        <div class="reset-confirm-box" id="reset-confirm-box" style="display: none;">
+          <span class="reset-confirm-text">¿Confirmar reinicio?</span>
+          <button type="button" class="reset-cancel-btn" onclick="cancelReset()">Cancelar</button>
+          <button type="button" class="reset-confirm-btn" onclick="confirmReset()">Sí, reiniciar</button>
+        </div>
+      </div>
     </div>
-
   </main>
 
   <!-- Sticky Floating Section Jump Nav Pill -->
@@ -6272,6 +6306,8 @@
     
 
 
+    
+
     // =========================================================
     // IMAGE LIGHTBOX (DESKTOP & MOBILE PINCH-ZOOM)
     // =========================================================
@@ -6814,6 +6850,7 @@
         const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
         if (remainingChips.length === 0) {
           pool.style.display = 'none';
+          document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.add('is-all-solved'));
         }
       }
       openImageLightbox(src, alt, questionsJson, true);
@@ -6894,6 +6931,8 @@
       });
 
       const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
+      const allImagesSolved = validChips.length > 0 && remainingChips.length === 0;
+      document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.toggle('is-all-solved', allImagesSolved));
       pool.style.display = (validChips.length > 0 && remainingChips.length === 0) ? 'none' : 'flex';
     }
 

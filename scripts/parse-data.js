@@ -83,66 +83,77 @@ const SECTION_QUESTIONS_I18N = {
 const SECTION_IMAGES_I18N = {
   es: {
     sectionTitle: 'Imágenes',
+    dragHint: 'arrastrar las etiquetas a las imágenes, ',
     actionHint: 'clic para ampliar',
     jumpTitle: 'Ir a Sección {N}: Imágenes',
     topTitle: 'Volver al inicio'
   },
   en: {
     sectionTitle: 'Images',
+    dragHint: 'drag labels to images, ',
     actionHint: 'click to enlarge',
     jumpTitle: 'Go to Section {N}: Images',
     topTitle: 'Back to top'
   },
   de: {
     sectionTitle: 'Bilder',
+    dragHint: 'Beschriftungen auf die Bilder ziehen, ',
     actionHint: 'zum Vergrößern klicken',
     jumpTitle: 'Zu Abschnitt {N}: Bilder',
     topTitle: 'Nach oben'
   },
   fr: {
     sectionTitle: 'Images',
+    dragHint: 'glisser les étiquettes sur les images, ',
     actionHint: 'cliquer pour agrandir',
     jumpTitle: 'Aller à la section {N} : Images',
     topTitle: 'Retour en haut'
   },
   it: {
     sectionTitle: 'Immagini',
+    dragHint: 'trascina le etichette sulle immagini, ',
     actionHint: 'clicca per ingrandire',
     jumpTitle: 'Vai alla sezione {N}: Immagini',
     topTitle: 'Torna su'
   },
   nl: {
     sectionTitle: 'Afbeeldingen',
+    dragHint: 'sleep labels naar afbeeldingen, ',
     actionHint: 'klik om te vergroten',
     jumpTitle: 'Ga naar sectie {N}: Afbeeldingen',
     topTitle: 'Terug naar boven'
   },
   pl: {
     sectionTitle: 'Obrazy',
+    dragHint: 'przeciągnij etykiety na obrazy, ',
     actionHint: 'kliknij, aby powiększyć',
     jumpTitle: 'Przejdź do sekcji {N}: Obrazy',
     topTitle: 'Powrót na górę'
   },
   ru: {
     sectionTitle: 'Изображения',
+    dragHint: 'перетащите подписи к изображениям, ',
     actionHint: 'нажмите для увеличения',
     jumpTitle: 'Перейти к разделу {N}: Изображения',
     topTitle: 'Наверх'
   },
   el: {
     sectionTitle: 'Εικόνες',
+    dragHint: 'σύρετε τις ετικέτες στις εικόνες, ',
     actionHint: 'κλικ για μεγέθυνση',
     jumpTitle: 'Μετάβαση στην ενότητα {N}: Εικόνες',
     topTitle: 'Επιστροφή στην κορυφή'
   },
   is: {
     sectionTitle: 'Myndir',
+    dragHint: 'dragðu merkingar á myndir, ',
     actionHint: 'smelltu til að stækka',
     jumpTitle: 'Fara í kafla {N}: Myndir',
     topTitle: 'Fara efst'
   },
   da: {
     sectionTitle: 'Billeder',
+    dragHint: 'træk etiketter til billeder, ',
     actionHint: 'klik for at forstørre',
     jumpTitle: 'Gå til afsnit {N}: Billeder',
     topTitle: 'Tilbage til toppen'
@@ -1222,6 +1233,16 @@ const SECTION_IMAGES_CSS = `
       transition: none !important;
     }
 
+    .image-drag-hint.is-all-solved {
+      display: none;
+    }
+
+    @media (min-width: 681px) and (max-width: 760px) {
+      .section-action-hint {
+        font-size: 11.5px;
+      }
+    }
+
     .image-thumb-wrap:not(.is-solved) .image-thumb-title {
       display: none !important;
     }
@@ -2115,6 +2136,7 @@ const SECTION_LIGHTBOX_JS = `
         const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
         if (remainingChips.length === 0) {
           pool.style.display = 'none';
+          document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.add('is-all-solved'));
         }
       }
       openImageLightbox(src, alt, questionsJson, true);
@@ -2195,6 +2217,8 @@ const SECTION_LIGHTBOX_JS = `
       });
 
       const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
+      const allImagesSolved = validChips.length > 0 && remainingChips.length === 0;
+      document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.toggle('is-all-solved', allImagesSolved));
       pool.style.display = (validChips.length > 0 && remainingChips.length === 0) ? 'none' : 'flex';
     }
 
@@ -2389,7 +2413,7 @@ ${thumbsHtml}
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="${i18n.topTitle}">
         <span class="section-num">${sectionNum}</span> ${i18n.sectionTitle}
       </a>
-      <span class="section-action-hint">${i18n.actionHint}</span>
+      <span class="section-action-hint"><span class="image-drag-hint hide-mobile">${i18n.dragHint || ''}</span>${i18n.actionHint}</span>
     </h2>
 
     <section class="images-section" id="images-section">

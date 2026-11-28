@@ -2003,6 +2003,16 @@
       transition: none !important;
     }
 
+    .image-drag-hint.is-all-solved {
+      display: none;
+    }
+
+    @media (min-width: 681px) and (max-width: 760px) {
+      .section-action-hint {
+        font-size: 11.5px;
+      }
+    }
+
     .image-thumb-wrap:not(.is-solved) .image-thumb-title {
       display: none !important;
     }
@@ -3336,7 +3346,7 @@
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
         <span class="section-num">1</span> Imágenes
       </a>
-      <span class="section-action-hint">clic para ampliar</span>
+      <span class="section-action-hint"><span class="image-drag-hint hide-mobile">arrastrar las etiquetas a las imágenes, </span>clic para ampliar</span>
     </h2>
 
     <section class="images-section" id="images-section">
@@ -6782,6 +6792,7 @@ function loadSavedState() {
         const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
         if (remainingChips.length === 0) {
           pool.style.display = 'none';
+          document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.add('is-all-solved'));
         }
       }
       openImageLightbox(src, alt, questionsJson, true);
@@ -6862,6 +6873,8 @@ function loadSavedState() {
       });
 
       const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
+      const allImagesSolved = validChips.length > 0 && remainingChips.length === 0;
+      document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.toggle('is-all-solved', allImagesSolved));
       pool.style.display = (validChips.length > 0 && remainingChips.length === 0) ? 'none' : 'flex';
     }
 
