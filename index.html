@@ -429,6 +429,7 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      transform: translateY(0);
       transition: opacity 0.14s ease, transform 0.12s ease;
     }
 
@@ -444,6 +445,7 @@
     .radio-chip.is-selected {
       opacity: 1;
       z-index: 3;
+      transform: translateY(-1px);
     }
 
     .radio-chip:focus {
@@ -491,7 +493,7 @@
       color: var(--chip-color);
       -webkit-font-smoothing: antialiased;
       box-shadow: none;
-      transition: background-color 0.14s, color 0.14s, border-color 0.14s, box-shadow 0.14s, transform 0.12s;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
       white-space: nowrap;
     }
 
@@ -506,22 +508,22 @@
       html[data-theme="dark"] .radio-chip:not(.is-selected):hover,
       :host([data-theme="dark"]) .radio-chip:not(.is-selected):hover {
         opacity: 1;
+        transform: translateY(-1px);
       }
       .radio-chip:not(.is-selected):hover .radio-chip-label {
         background-color: var(--chip-hover-bg);
-        transform: translateY(-1px);
         box-shadow: 0 2px 6px rgba(25, 25, 24, 0.14);
       }
       html[data-theme="dark"] .radio-chip:not(.is-selected):hover .radio-chip-label,
       :host([data-theme="dark"]) .radio-chip:not(.is-selected):hover .radio-chip-label {
         box-shadow: 0 2px 7px rgba(0, 0, 0, 0.42);
       }
-      .radio-chip.is-selected:hover .radio-chip-label {
-        transform: translateY(-2.5px);
-        filter: brightness(1.07);
+      .radio-chip.is-selected:hover {
+        transform: translateY(-2px);
       }
-      .radio-chip.is-selected:hover .lang-count-badge:not(.is-zero) {
-        transform: translateY(-2.5px);
+      .radio-chip.is-selected:hover .radio-chip-label {
+        background-color: color-mix(in srgb, var(--chip-fill-bg) 88%, #ffffff);
+        border-color: color-mix(in srgb, var(--chip-fill-bg) 88%, #ffffff);
       }
     }
 
@@ -574,12 +576,14 @@
       transform: scale(0.65);
     }
 
-    .radio-chip:not(.is-selected):active .radio-chip-label {
-      transform: translateY(0.5px);
+    .radio-chip:not(.is-selected):active,
+    html[data-theme="dark"] .radio-chip:not(.is-selected):active,
+    :host([data-theme="dark"]) .radio-chip:not(.is-selected):active {
+      transform: translateY(1px);
     }
 
-    .radio-chip.is-selected:active .radio-chip-label {
-      transform: translateY(-0.5px);
+    .radio-chip.is-selected:active {
+      transform: translateY(0);
     }
 
     /* Active chips (all chips when filter is 'all', or the isolated language chip) render bright and lifted; unselected chips stay dimmed and flat */
@@ -587,7 +591,6 @@
       background-color: var(--chip-fill-bg);
       border-color: var(--chip-fill-bg);
       color: var(--chip-fill-fg);
-      transform: translateY(-1.5px);
       box-shadow:
         0 6px 14px rgba(15, 20, 28, 0.42),
         0 2px 5px rgba(15, 20, 28, 0.30),
@@ -603,14 +606,6 @@
         0 0 12px rgba(255, 253, 249, 0.40),
         0 3px 10px rgba(255, 253, 249, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    }
-
-    .radio-chip.is-selected .lang-count-badge:not(.is-zero) {
-      transform: translateY(-1.5px);
-    }
-
-    .radio-chip.is-selected:active .lang-count-badge:not(.is-zero) {
-      transform: translateY(-0.5px);
     }
 
     .radio-chip.is-selected .lang-count-badge {
