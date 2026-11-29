@@ -966,7 +966,7 @@ const TOPIC_HEADER_ICON_CSS = `
       .header-top {
         display: flex;
         flex-direction: row;
-        align-items: center;
+        align-items: flex-start;
         justify-content: flex-start;
         flex-wrap: wrap;
         gap: 12px;
