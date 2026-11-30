@@ -67,7 +67,7 @@
   <meta name="twitter:image" content="https://language-learning-activities.vercel.app/topics/quedaryquedarse/icon-quedaryquedarse.jpg?v=6328816e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     /* =========================================================
        1970s SCHOOL HANDOUT DESIGN SYSTEM
@@ -89,6 +89,7 @@
       --highlight: #f2e9cb;
       --font-typewriter: "Courier Prime", "Courier New", Courier, monospace;
       --font-body: "Lora", Georgia, "Times New Roman", serif;
+      --font-ui: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     * {
@@ -780,10 +781,10 @@
     }
 
     .dict-pos {
-      font-family: var(--font-body);
       font-style: italic;
-      font-size: 13px;
       color: var(--ink-muted);
+      font-size: 15px;
+      font-family: var(--font-ui);
     }
 
     .lookup-btn {
@@ -815,21 +816,23 @@
     }
 
     .dict-def {
-      font-family: var(--font-body);
-      font-size: 14.5px;
-      line-height: 1.45;
+      font-family: var(--font-ui);
+      font-size: 17px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
       color: var(--ink-main);
     }
 
     .dict-sentence {
-      font-family: var(--font-body);
+      font-family: var(--font-ui);
+      font-size: 16px;
       font-style: italic;
-      font-size: 14px;
-      line-height: 1.45;
       color: var(--ink-muted);
-      border-top: 1px dashed var(--ink-border);
-      padding-top: 6px;
-      margin-top: 6px;
+      border-left: 3px solid var(--stamp-blue);
+      padding-left: 12px;
+      margin-top: 8px;
+      line-height: 1.55;
     }
 
     .dict-sentence mark {
@@ -855,10 +858,11 @@
     }
 
     .wrong-def-text {
-      font-family: var(--font-body);
-      font-size: 14px;
-      line-height: 1.4;
+      font-family: var(--font-ui);
       color: var(--ink-main);
+      font-size: 16.5px;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
     }
 
     .hint-row {
@@ -869,10 +873,12 @@
     }
 
     .hint-text {
-      font-family: var(--font-body);
-      font-size: 13.5px;
-      line-height: 1.45;
+      font-family: var(--font-ui);
       color: var(--ink-main);
+      font-size: 17.5px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      flex: 1;
     }
 
     /* Word Hint Modal (Single-click on top chip) */
