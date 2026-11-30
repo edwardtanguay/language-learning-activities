@@ -1337,7 +1337,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -1350,6 +1350,7 @@
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
       display: inline-flex;
+      flex-direction: column;
       max-width: 100%;
       position: relative;
       overflow: hidden;
@@ -1438,11 +1439,10 @@
     }
 
     .image-thumb-title {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
+      position: relative;
       z-index: 2;
+      width: 0;
+      min-width: 100%;
       background: rgba(244, 239, 228, 0.92);
       border-top: 1px solid rgba(138, 128, 112, 0.3);
       color: var(--ink-main);
@@ -1450,14 +1450,13 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      line-height: 1.2;
+      padding: 5px 6px;
+      line-height: 1.25;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
       box-sizing: border-box;
-      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -3202,25 +3201,25 @@
 
     <section class="images-section" id="images-section">
       <div class="images-grid">
-        <div class="image-thumb-wrap" data-image-id="amarcomervivir" data-image-title="amar comer vivir" onclick="openImageLightbox('images/es-subjuntivo-amarcomervivir.jpg', 'amar comer vivir', '[]')">
-          <img src="images/es-subjuntivo-amarcomervivir.jpg" alt="amar comer vivir" width="1005" height="630" style="--img-ratio: 1.5952;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">amar comer vivir</div>
+        <div class="image-thumb-wrap" data-image-id="amarcomervivir" data-image-title="Indicativo frente a subjuntivo: «amar», «comer» y «vivir»" onclick="openImageLightbox('images/es-subjuntivo-amarcomervivir.jpg', 'Indicativo frente a subjuntivo: «amar», «comer» y «vivir»', '[]')">
+          <img src="images/es-subjuntivo-amarcomervivir.jpg" alt="Indicativo frente a subjuntivo: «amar», «comer» y «vivir»" width="1005" height="630" style="--img-ratio: 1.5952;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Indicativo frente a subjuntivo: «amar», «comer» y «vivir»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="diezfrasescomunes" data-image-title="diez frases comunes" onclick="openImageLightbox('images/es-subjuntivo-diezfrasescomunes.jpg', 'diez frases comunes', '[]')">
-          <img src="images/es-subjuntivo-diezfrasescomunes.jpg" alt="diez frases comunes" width="694" height="815" style="--img-ratio: 0.8515;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">diez frases comunes</div>
+        <div class="image-thumb-wrap" data-image-id="diezfrasescomunes" data-image-title="Diez frases comunes con subjuntivo" onclick="openImageLightbox('images/es-subjuntivo-diezfrasescomunes.jpg', 'Diez frases comunes con subjuntivo', '[]')">
+          <img src="images/es-subjuntivo-diezfrasescomunes.jpg" alt="Diez frases comunes con subjuntivo" width="694" height="815" style="--img-ratio: 0.8515;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Diez frases comunes con subjuntivo</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="dishes" data-image-title="dishes" onclick="openImageLightbox('images/es-subjuntivo-dishes.jpg', 'dishes', '[]')">
-          <img src="images/es-subjuntivo-dishes.jpg" alt="dishes" width="784" height="553" style="--img-ratio: 1.4177;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">dishes</div>
+        <div class="image-thumb-wrap" data-image-id="dishes" data-image-title="Irregulares del presente de subjuntivo: acrónimo DISHES" onclick="openImageLightbox('images/es-subjuntivo-dishes.jpg', 'Irregulares del presente de subjuntivo: acrónimo DISHES', '[]')">
+          <img src="images/es-subjuntivo-dishes.jpg" alt="Irregulares del presente de subjuntivo: acrónimo DISHES" width="784" height="553" style="--img-ratio: 1.4177;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Irregulares del presente de subjuntivo: acrónimo DISHES</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="frasesdesencadenantes" data-image-title="frases desencadenantes" onclick="openImageLightbox('images/es-subjuntivo-frasesdesencadenantes.jpg', 'frases desencadenantes', '[]')">
-          <img src="images/es-subjuntivo-frasesdesencadenantes.jpg" alt="frases desencadenantes" width="707" height="491" style="--img-ratio: 1.4399;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">frases desencadenantes</div>
+        <div class="image-thumb-wrap" data-image-id="frasesdesencadenantes" data-image-title="Expresiones desencadenantes del subjuntivo" onclick="openImageLightbox('images/es-subjuntivo-frasesdesencadenantes.jpg', 'Expresiones desencadenantes del subjuntivo', '[]')">
+          <img src="images/es-subjuntivo-frasesdesencadenantes.jpg" alt="Expresiones desencadenantes del subjuntivo" width="707" height="491" style="--img-ratio: 1.4399;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Expresiones desencadenantes del subjuntivo</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="weirdo" data-image-title="weirdo" onclick="openImageLightbox('images/es-subjuntivo-weirdo.jpg', 'weirdo', '[]')">
-          <img src="images/es-subjuntivo-weirdo.jpg" alt="weirdo" width="1111" height="601" style="--img-ratio: 1.8486;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">weirdo</div>
+        <div class="image-thumb-wrap" data-image-id="weirdo" data-image-title="Usos del subjuntivo: acrónimo WEIRDO" onclick="openImageLightbox('images/es-subjuntivo-weirdo.jpg', 'Usos del subjuntivo: acrónimo WEIRDO', '[]')">
+          <img src="images/es-subjuntivo-weirdo.jpg" alt="Usos del subjuntivo: acrónimo WEIRDO" width="1111" height="601" style="--img-ratio: 1.8486;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Usos del subjuntivo: acrónimo WEIRDO</div>
         </div>
       </div>
       <script>(function(){document.querySelectorAll('.topic-header-icon,.image-thumb').forEach(function(i){if(i.complete){if(i.naturalWidth>0)window.__markImgLoaded&&window.__markImgLoaded(i,true);else if(i.getAttribute('src'))window.__markImgError&&window.__markImgError(i);}});})();</script>

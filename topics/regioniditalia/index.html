@@ -1336,7 +1336,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -1349,6 +1349,7 @@
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
       display: inline-flex;
+      flex-direction: column;
       max-width: 100%;
       position: relative;
       overflow: hidden;
@@ -1437,11 +1438,10 @@
     }
 
     .image-thumb-title {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
+      position: relative;
       z-index: 2;
+      width: 0;
+      min-width: 100%;
       background: rgba(244, 239, 228, 0.92);
       border-top: 1px solid rgba(138, 128, 112, 0.3);
       color: var(--ink-main);
@@ -1449,14 +1449,13 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      line-height: 1.2;
+      padding: 5px 6px;
+      line-height: 1.25;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
       box-sizing: border-box;
-      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -3200,34 +3199,34 @@
 
     <section class="images-section" id="images-section">
       <div class="images-grid">
-        <div class="image-thumb-wrap" data-image-id="mappa-centro" data-image-title="mappa-centro" onclick="openImageLightbox('images/it-regioniditalia-mappa-centro.png', 'mappa-centro', '[]')">
-          <img src="images/it-regioniditalia-mappa-centro.png" alt="mappa-centro" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">mappa-centro</div>
+        <div class="image-thumb-wrap" data-image-id="mappa-centro" data-image-title="Mappa del Centro Italia" onclick="openImageLightbox('images/it-regioniditalia-mappa-centro.png', 'Mappa del Centro Italia', '[]')">
+          <img src="images/it-regioniditalia-mappa-centro.png" alt="Mappa del Centro Italia" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mappa del Centro Italia</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="mappa-isole" data-image-title="mappa-isole" onclick="openImageLightbox('images/it-regioniditalia-mappa-isole.png', 'mappa-isole', '[]')">
-          <img src="images/it-regioniditalia-mappa-isole.png" alt="mappa-isole" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">mappa-isole</div>
+        <div class="image-thumb-wrap" data-image-id="mappa-isole" data-image-title="Mappa delle Isole" onclick="openImageLightbox('images/it-regioniditalia-mappa-isole.png', 'Mappa delle Isole', '[]')">
+          <img src="images/it-regioniditalia-mappa-isole.png" alt="Mappa delle Isole" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mappa delle Isole</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="mappa-nord-est" data-image-title="mappa-nord-est" onclick="openImageLightbox('images/it-regioniditalia-mappa-nord-est.png', 'mappa-nord-est', '[]')">
-          <img src="images/it-regioniditalia-mappa-nord-est.png" alt="mappa-nord-est" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">mappa-nord-est</div>
+        <div class="image-thumb-wrap" data-image-id="mappa-nord-est" data-image-title="Mappa del Nord-Est" onclick="openImageLightbox('images/it-regioniditalia-mappa-nord-est.png', 'Mappa del Nord-Est', '[]')">
+          <img src="images/it-regioniditalia-mappa-nord-est.png" alt="Mappa del Nord-Est" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mappa del Nord-Est</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="mappa-nord-ovest" data-image-title="mappa-nord-ovest" onclick="openImageLightbox('images/it-regioniditalia-mappa-nord-ovest.png', 'mappa-nord-ovest', '[&quot;È vero che a Milano si parla l\'italiano standard?&quot;]')">
-          <img src="images/it-regioniditalia-mappa-nord-ovest.png" alt="mappa-nord-ovest" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">mappa-nord-ovest</div>
+        <div class="image-thumb-wrap" data-image-id="mappa-nord-ovest" data-image-title="Mappa del Nord-Ovest" onclick="openImageLightbox('images/it-regioniditalia-mappa-nord-ovest.png', 'Mappa del Nord-Ovest', '[&quot;È vero che a Milano si parla l\'italiano standard?&quot;]')">
+          <img src="images/it-regioniditalia-mappa-nord-ovest.png" alt="Mappa del Nord-Ovest" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mappa del Nord-Ovest</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="mappa-regioni-italia" data-image-title="mappa-regioni-italia" onclick="openImageLightbox('images/it-regioniditalia-mappa-regioni-italia.png', 'mappa-regioni-italia', '[]')">
-          <img src="images/it-regioniditalia-mappa-regioni-italia.png" alt="mappa-regioni-italia" width="2000" height="2400" style="--img-ratio: 0.8333;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">mappa-regioni-italia</div>
+        <div class="image-thumb-wrap" data-image-id="mappa-regioni-italia" data-image-title="Mappa delle venti regioni d&#39;Italia" onclick="openImageLightbox('images/it-regioniditalia-mappa-regioni-italia.png', 'Mappa delle venti regioni d\'Italia', '[]')">
+          <img src="images/it-regioniditalia-mappa-regioni-italia.png" alt="Mappa delle venti regioni d&#39;Italia" width="2000" height="2400" style="--img-ratio: 0.8333;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mappa delle venti regioni d&#39;Italia</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="mappa-sud" data-image-title="mappa-sud" onclick="openImageLightbox('images/it-regioniditalia-mappa-sud.png', 'mappa-sud', '[]')">
-          <img src="images/it-regioniditalia-mappa-sud.png" alt="mappa-sud" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">mappa-sud</div>
+        <div class="image-thumb-wrap" data-image-id="mappa-sud" data-image-title="Mappa del Sud Italia" onclick="openImageLightbox('images/it-regioniditalia-mappa-sud.png', 'Mappa del Sud Italia', '[]')">
+          <img src="images/it-regioniditalia-mappa-sud.png" alt="Mappa del Sud Italia" width="2000" height="1740" style="--img-ratio: 1.1494;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mappa del Sud Italia</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="mappatopografica" data-image-title="mappa topografica" onclick="openImageLightbox('images/it-regioniditalia-mappatopografica.jpg', 'mappa topografica', '[]')">
-          <img src="images/it-regioniditalia-mappatopografica.jpg" alt="mappa topografica" width="626" height="753" style="--img-ratio: 0.8313;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">mappa topografica</div>
+        <div class="image-thumb-wrap" data-image-id="mappatopografica" data-image-title="Mappa topografica d&#39;Italia" onclick="openImageLightbox('images/it-regioniditalia-mappatopografica.jpg', 'Mappa topografica d\'Italia', '[]')">
+          <img src="images/it-regioniditalia-mappatopografica.jpg" alt="Mappa topografica d&#39;Italia" width="626" height="753" style="--img-ratio: 0.8313;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mappa topografica d&#39;Italia</div>
         </div>
       </div>
       <script>(function(){document.querySelectorAll('.topic-header-icon,.image-thumb').forEach(function(i){if(i.complete){if(i.naturalWidth>0)window.__markImgLoaded&&window.__markImgLoaded(i,true);else if(i.getAttribute('src'))window.__markImgError&&window.__markImgError(i);}});})();</script>

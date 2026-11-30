@@ -1887,7 +1887,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -1900,6 +1900,7 @@
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
       display: inline-flex;
+      flex-direction: column;
       max-width: 100%;
       position: relative;
       overflow: hidden;
@@ -1988,11 +1989,10 @@
     }
 
     .image-thumb-title {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
+      position: relative;
       z-index: 2;
+      width: 0;
+      min-width: 100%;
       background: rgba(244, 239, 228, 0.92);
       border-top: 1px solid rgba(138, 128, 112, 0.3);
       color: var(--ink-main);
@@ -2000,14 +2000,13 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      line-height: 1.2;
+      padding: 5px 6px;
+      line-height: 1.25;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
       box-sizing: border-box;
-      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -3212,6 +3211,11 @@
 
     <section class="images-section" id="images-section">
       <div class="images-grid">
+        <div class="image-thumb-wrap" data-image-id="provinciasdeecuador" data-image-title="Mapa de las provincias de Ecuador" onclick="openImageLightbox('images/es-amigosecuador-provinciasdeecuador.jpg', 'Mapa de las provincias de Ecuador', '[&quot;¿Es Imbabura una provincia a la que otros ecuatorianos van de vacaciones?&quot;,&quot;¿Qué provincias conoces mejor?&quot;]')">
+          <img src="images/es-amigosecuador-provinciasdeecuador.jpg" alt="Mapa de las provincias de Ecuador" width="760" height="824" style="--img-ratio: 0.9223;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Mapa de las provincias de Ecuador</div>
+          <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
+        </div>
         <div class="image-thumb-wrap" data-image-id="caminoalrodeoalestilomontubio" data-image-title="Camino al rodeo al estilo montubio" onclick="openImageLightbox('images/es-amigosecuador-caminoalrodeoalestilomontubio.jpg', 'Camino al rodeo al estilo montubio', '[&quot;¿Has estado alguna vez en uno de estos rodeos? ¿Cómo son?&quot;]')">
           <img src="images/es-amigosecuador-caminoalrodeoalestilomontubio.jpg" alt="Camino al rodeo al estilo montubio" width="637" height="403" style="--img-ratio: 1.5806;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Camino al rodeo al estilo montubio</div>
@@ -3222,9 +3226,9 @@
           <div class="image-thumb-title">Chicharrón</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="laciudaddeibarra" data-image-title="La Ciudad de Ibarra" onclick="openImageLightbox('images/es-amigosecuador-laciudaddeibarra.jpg', 'La Ciudad de Ibarra', '[&quot;Este parece un paisaje hermoso, ¿has estado alguna vez aquí?&quot;]')">
-          <img src="images/es-amigosecuador-laciudaddeibarra.jpg" alt="La Ciudad de Ibarra" width="990" height="585" style="--img-ratio: 1.6923;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">La Ciudad de Ibarra</div>
+        <div class="image-thumb-wrap" data-image-id="laciudaddeibarra" data-image-title="La ciudad de Ibarra" onclick="openImageLightbox('images/es-amigosecuador-laciudaddeibarra.jpg', 'La ciudad de Ibarra', '[&quot;Este parece un paisaje hermoso, ¿has estado alguna vez aquí?&quot;]')">
+          <img src="images/es-amigosecuador-laciudaddeibarra.jpg" alt="La ciudad de Ibarra" width="990" height="585" style="--img-ratio: 1.6923;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">La ciudad de Ibarra</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
         <div class="image-thumb-wrap" data-image-id="lafiestadelyamor" data-image-title="La Fiesta del Yamor" onclick="openImageLightbox('images/es-amigosecuador-lafiestadelyamor.jpg', 'La Fiesta del Yamor', '[&quot;¿Qué otra festividad celebran en Ecuador?&quot;]')">
@@ -3237,19 +3241,13 @@
           <div class="image-thumb-title">Laguna de Yahuarcocha</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="laprovinciadeimbabura" data-image-title="La Provincia de Imbabura" onclick="openImageLightbox('images/es-amigosecuador-laprovinciadeimbabura.jpg', 'La Provincia de Imbabura', '[&quot;¿Es Imbabura una provincia a la que otros ecuatorianos van de vacaciones?&quot;]')">
-          <img src="images/es-amigosecuador-laprovinciadeimbabura.jpg" alt="La Provincia de Imbabura" width="1097" height="812" style="--img-ratio: 1.3510;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">La Provincia de Imbabura</div>
-          <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
+        <div class="image-thumb-wrap" data-image-id="laprovinciadeimbabura" data-image-title="La provincia de Imbabura" onclick="openImageLightbox('images/es-amigosecuador-laprovinciadeimbabura.jpg', 'La provincia de Imbabura', '[]')">
+          <img src="images/es-amigosecuador-laprovinciadeimbabura.jpg" alt="La provincia de Imbabura" width="1097" height="812" style="--img-ratio: 1.3510;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">La provincia de Imbabura</div>
         </div>
         <div class="image-thumb-wrap" data-image-id="losmontubiosdelecuador" data-image-title="Los montubios de Ecuador" onclick="openImageLightbox('images/es-amigosecuador-losmontubiosdelecuador.jpg', 'Los montubios de Ecuador', '[&quot;¿Qué sabes sobre Montuvio? Resultó difícil encontrar información sobre qué es esto exactamente.&quot;]')">
           <img src="images/es-amigosecuador-losmontubiosdelecuador.jpg" alt="Los montubios de Ecuador" width="647" height="599" style="--img-ratio: 1.0801;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Los montubios de Ecuador</div>
-          <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
-        </div>
-        <div class="image-thumb-wrap" data-image-id="provinciasdeecuador" data-image-title="Provincias de Ecuador" onclick="openImageLightbox('images/es-amigosecuador-provinciasdeecuador.jpg', 'Provincias de Ecuador', '[&quot;¿Qué provincias conoces mejor?&quot;]')">
-          <img src="images/es-amigosecuador-provinciasdeecuador.jpg" alt="Provincias de Ecuador" width="760" height="824" style="--img-ratio: 0.9223;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Provincias de Ecuador</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
         <div class="image-thumb-wrap" data-image-id="puyo" data-image-title="Puyo" onclick="openImageLightbox('images/es-amigosecuador-puyo.jpg', 'Puyo', '[&quot;¿Es Puyo el punto de entrada a la Amazonía? ¿Qué otros puntos de entrada existen?&quot;]')">

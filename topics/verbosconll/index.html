@@ -1336,7 +1336,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -1349,6 +1349,7 @@
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
       display: inline-flex;
+      flex-direction: column;
       max-width: 100%;
       position: relative;
       overflow: hidden;
@@ -1437,11 +1438,10 @@
     }
 
     .image-thumb-title {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
+      position: relative;
       z-index: 2;
+      width: 0;
+      min-width: 100%;
       background: rgba(244, 239, 228, 0.92);
       border-top: 1px solid rgba(138, 128, 112, 0.3);
       color: var(--ink-main);
@@ -1449,14 +1449,13 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      line-height: 1.2;
+      padding: 5px 6px;
+      line-height: 1.25;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
       box-sizing: border-box;
-      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -3201,41 +3200,41 @@
 
     <section class="images-section" id="images-section">
       <div class="images-grid">
-        <div class="image-thumb-wrap" data-image-id="llamarvsllamarse" data-image-title="llamar vs llamarse" onclick="openImageLightbox('images/es-verbosconll-llamarvsllamarse.jpg', 'llamar vs llamarse', '[]')">
-          <img src="images/es-verbosconll-llamarvsllamarse.jpg" alt="llamar vs llamarse" width="551" height="412" style="--img-ratio: 1.3374;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">llamar vs llamarse</div>
+        <div class="image-thumb-wrap" data-image-id="llamarvsllamarse" data-image-title="«Llamar» frente a «llamarse»" onclick="openImageLightbox('images/es-verbosconll-llamarvsllamarse.jpg', '«Llamar» frente a «llamarse»', '[]')">
+          <img src="images/es-verbosconll-llamarvsllamarse.jpg" alt="«Llamar» frente a «llamarse»" width="551" height="412" style="--img-ratio: 1.3374;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">«Llamar» frente a «llamarse»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="llegarse" data-image-title="llegarse" onclick="openImageLightbox('images/es-verbosconll-llegarse.jpg', 'llegarse', '[]')">
-          <img src="images/es-verbosconll-llegarse.jpg" alt="llegarse" width="765" height="543" style="--img-ratio: 1.4088;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">llegarse</div>
+        <div class="image-thumb-wrap" data-image-id="llegarse" data-image-title="Usos de «llegarse»" onclick="openImageLightbox('images/es-verbosconll-llegarse.jpg', 'Usos de «llegarse»', '[]')">
+          <img src="images/es-verbosconll-llegarse.jpg" alt="Usos de «llegarse»" width="765" height="543" style="--img-ratio: 1.4088;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Usos de «llegarse»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="llenarvscolmar" data-image-title="llenar vs colmar" onclick="openImageLightbox('images/es-verbosconll-llenarvscolmar.jpg', 'llenar vs colmar', '[]')">
-          <img src="images/es-verbosconll-llenarvscolmar.jpg" alt="llenar vs colmar" width="771" height="648" style="--img-ratio: 1.1898;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">llenar vs colmar</div>
+        <div class="image-thumb-wrap" data-image-id="llenarvscolmar" data-image-title="«Llenar» frente a «colmar»" onclick="openImageLightbox('images/es-verbosconll-llenarvscolmar.jpg', '«Llenar» frente a «colmar»', '[]')">
+          <img src="images/es-verbosconll-llenarvscolmar.jpg" alt="«Llenar» frente a «colmar»" width="771" height="648" style="--img-ratio: 1.1898;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">«Llenar» frente a «colmar»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="llevar5significados" data-image-title="llevar 5 significados" onclick="openImageLightbox('images/es-verbosconll-llevar5significados.jpg', 'llevar 5 significados', '[]')">
-          <img src="images/es-verbosconll-llevar5significados.jpg" alt="llevar 5 significados" width="510" height="434" style="--img-ratio: 1.1751;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">llevar 5 significados</div>
+        <div class="image-thumb-wrap" data-image-id="llevar5significados" data-image-title="Cinco significados de «llevar»" onclick="openImageLightbox('images/es-verbosconll-llevar5significados.jpg', 'Cinco significados de «llevar»', '[]')">
+          <img src="images/es-verbosconll-llevar5significados.jpg" alt="Cinco significados de «llevar»" width="510" height="434" style="--img-ratio: 1.1751;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Cinco significados de «llevar»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="llevarvstraer" data-image-title="llevar vs traer" onclick="openImageLightbox('images/es-verbosconll-llevarvstraer.jpg', 'llevar vs traer', '[]')">
-          <img src="images/es-verbosconll-llevarvstraer.jpg" alt="llevar vs traer" width="539" height="599" style="--img-ratio: 0.8998;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">llevar vs traer</div>
+        <div class="image-thumb-wrap" data-image-id="llevarvstraer" data-image-title="«Llevar» frente a «traer»" onclick="openImageLightbox('images/es-verbosconll-llevarvstraer.jpg', '«Llevar» frente a «traer»', '[]')">
+          <img src="images/es-verbosconll-llevarvstraer.jpg" alt="«Llevar» frente a «traer»" width="539" height="599" style="--img-ratio: 0.8998;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">«Llevar» frente a «traer»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="llovervslluvia" data-image-title="llover vs lluvia" onclick="openImageLightbox('images/es-verbosconll-llovervslluvia.jpg', 'llover vs lluvia', '[]')">
-          <img src="images/es-verbosconll-llovervslluvia.jpg" alt="llover vs lluvia" width="655" height="511" style="--img-ratio: 1.2818;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">llover vs lluvia</div>
+        <div class="image-thumb-wrap" data-image-id="llovervslluvia" data-image-title="«Llover» frente a «lluvia»" onclick="openImageLightbox('images/es-verbosconll-llovervslluvia.jpg', '«Llover» frente a «lluvia»', '[]')">
+          <img src="images/es-verbosconll-llovervslluvia.jpg" alt="«Llover» frente a «lluvia»" width="655" height="511" style="--img-ratio: 1.2818;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">«Llover» frente a «lluvia»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="seisdefiniciones" data-image-title="seis definiciones" onclick="openImageLightbox('images/es-verbosconll-seisdefiniciones.jpg', 'seis definiciones', '[]')">
-          <img src="images/es-verbosconll-seisdefiniciones.jpg" alt="seis definiciones" width="778" height="329" style="--img-ratio: 2.3647;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">seis definiciones</div>
+        <div class="image-thumb-wrap" data-image-id="seisdefiniciones" data-image-title="Seis verbos con «ll»: definiciones" onclick="openImageLightbox('images/es-verbosconll-seisdefiniciones.jpg', 'Seis verbos con «ll»: definiciones', '[]')">
+          <img src="images/es-verbosconll-seisdefiniciones.jpg" alt="Seis verbos con «ll»: definiciones" width="778" height="329" style="--img-ratio: 2.3647;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Seis verbos con «ll»: definiciones</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="trespalabras" data-image-title="tres palabras" onclick="openImageLightbox('images/es-verbosconll-trespalabras.jpg', 'tres palabras', '[]')">
-          <img src="images/es-verbosconll-trespalabras.jpg" alt="tres palabras" width="609" height="534" style="--img-ratio: 1.1404;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">tres palabras</div>
+        <div class="image-thumb-wrap" data-image-id="trespalabras" data-image-title="«Llegando», «llevando» y «llenando»" onclick="openImageLightbox('images/es-verbosconll-trespalabras.jpg', '«Llegando», «llevando» y «llenando»', '[]')">
+          <img src="images/es-verbosconll-trespalabras.jpg" alt="«Llegando», «llevando» y «llenando»" width="609" height="534" style="--img-ratio: 1.1404;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">«Llegando», «llevando» y «llenando»</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="usosdelverbollevar" data-image-title="usos del verbo llevar" onclick="openImageLightbox('images/es-verbosconll-usosdelverbollevar.jpg', 'usos del verbo llevar', '[]')">
-          <img src="images/es-verbosconll-usosdelverbollevar.jpg" alt="usos del verbo llevar" width="480" height="624" style="--img-ratio: 0.7692;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">usos del verbo llevar</div>
+        <div class="image-thumb-wrap" data-image-id="usosdelverbollevar" data-image-title="Usos del verbo «llevar»" onclick="openImageLightbox('images/es-verbosconll-usosdelverbollevar.jpg', 'Usos del verbo «llevar»', '[]')">
+          <img src="images/es-verbosconll-usosdelverbollevar.jpg" alt="Usos del verbo «llevar»" width="480" height="624" style="--img-ratio: 0.7692;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Usos del verbo «llevar»</div>
         </div>
       </div>
       <script>(function(){document.querySelectorAll('.topic-header-icon,.image-thumb').forEach(function(i){if(i.complete){if(i.naturalWidth>0)window.__markImgLoaded&&window.__markImgLoaded(i,true);else if(i.getAttribute('src'))window.__markImgError&&window.__markImgError(i);}});})();</script>

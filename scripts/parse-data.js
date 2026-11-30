@@ -1016,7 +1016,7 @@ const SECTION_IMAGES_CSS = `
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -1029,6 +1029,7 @@ const SECTION_IMAGES_CSS = `
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
       display: inline-flex;
+      flex-direction: column;
       max-width: 100%;
       position: relative;
       overflow: hidden;
@@ -1117,11 +1118,10 @@ const SECTION_IMAGES_CSS = `
     }
 
     .image-thumb-title {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
+      position: relative;
       z-index: 2;
+      width: 0;
+      min-width: 100%;
       background: rgba(244, 239, 228, 0.92);
       border-top: 1px solid rgba(138, 128, 112, 0.3);
       color: var(--ink-main);
@@ -1129,14 +1129,13 @@ const SECTION_IMAGES_CSS = `
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      line-height: 1.2;
+      padding: 5px 6px;
+      line-height: 1.25;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
       box-sizing: border-box;
-      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2778,6 +2777,28 @@ function updateCatalogHtmlForIcons(activities) {
   }
 }
 
+function isMapImage(file, activity) {
+  const ext = path.extname(file);
+  const base = file.slice(0, file.length - ext.length);
+  const prefix = `${activity.lang}-${activity.folderName}-`;
+  const rawSlug = base.startsWith(prefix) ? base.slice(prefix.length) : base;
+  const title = (activity.recordedTitles && activity.recordedTitles[file]) || formatImageTitle(rawSlug);
+
+  const normTitle = normalize(title);
+  const normSlug = normalize(rawSlug);
+
+  const titleMapRegex = /\b(mapa|mapas|mappa|mappe|map|maps|topomap|carte|cartes|karte|karten|kaart|kaarten|cartina|mappamondo|mapamundi|atlas|karta|kort)\b/i;
+  if (titleMapRegex.test(normTitle)) return true;
+
+  if (/(mapa|mappa|topomap|mapwith|cartina|mappamondo|mapamundi|carte|karte|kaart)/i.test(normSlug)) {
+    return true;
+  }
+  if (/(^|[-_])map($|[-_])/i.test(normSlug)) {
+    return true;
+  }
+  return false;
+}
+
 function getTopicImageFiles(activity) {
   const imagesDir = path.join(activity.folderPath, 'images');
   if (!fs.existsSync(imagesDir)) return [];
@@ -2814,7 +2835,12 @@ function getTopicImageFiles(activity) {
     imageFiles.push(file);
   }
 
-  imageFiles.sort((a, b) => a.localeCompare(b));
+  imageFiles.sort((a, b) => {
+    const aIsMap = isMapImage(a, activity) ? 0 : 1;
+    const bIsMap = isMapImage(b, activity) ? 0 : 1;
+    if (aIsMap !== bIsMap) return aIsMap - bIsMap;
+    return a.localeCompare(b);
+  });
   return imageFiles;
 }
 

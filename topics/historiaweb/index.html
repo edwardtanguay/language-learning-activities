@@ -1862,7 +1862,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -1875,6 +1875,7 @@
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
       display: inline-flex;
+      flex-direction: column;
       max-width: 100%;
       position: relative;
       overflow: hidden;
@@ -1963,11 +1964,10 @@
     }
 
     .image-thumb-title {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
+      position: relative;
       z-index: 2;
+      width: 0;
+      min-width: 100%;
       background: rgba(244, 239, 228, 0.92);
       border-top: 1px solid rgba(138, 128, 112, 0.3);
       color: var(--ink-main);
@@ -1975,14 +1975,13 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      line-height: 1.2;
+      padding: 5px 6px;
+      line-height: 1.25;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
       box-sizing: border-box;
-      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -3183,24 +3182,24 @@
           <div class="image-thumb-title">AJAX</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="angularreactvue" data-image-title="Angular React Vue" onclick="openImageLightbox('images/es-historiaweb-angularreactvue.jpg', 'Angular React Vue', '[&quot;Con qué frameworks has creado sitios web?&quot;]')">
-          <img src="images/es-historiaweb-angularreactvue.jpg" alt="Angular React Vue" width="727" height="505" style="--img-ratio: 1.4396;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Angular React Vue</div>
+        <div class="image-thumb-wrap" data-image-id="angularreactvue" data-image-title="Angular, React y Vue" onclick="openImageLightbox('images/es-historiaweb-angularreactvue.jpg', 'Angular, React y Vue', '[&quot;Con qué frameworks has creado sitios web?&quot;]')">
+          <img src="images/es-historiaweb-angularreactvue.jpg" alt="Angular, React y Vue" width="727" height="505" style="--img-ratio: 1.4396;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Angular, React y Vue</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="gitgithub" data-image-title="Git GitHub" onclick="openImageLightbox('images/es-historiaweb-gitgithub.jpg', 'Git GitHub', '[&quot;Antes de Git y GitHub, utilizábamos CVS y SVN, ambos con una estructura centralizada, frágiles y difíciles de usar.&quot;]')">
-          <img src="images/es-historiaweb-gitgithub.jpg" alt="Git GitHub" width="736" height="555" style="--img-ratio: 1.3261;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Git GitHub</div>
+        <div class="image-thumb-wrap" data-image-id="gitgithub" data-image-title="Git y GitHub" onclick="openImageLightbox('images/es-historiaweb-gitgithub.jpg', 'Git y GitHub', '[&quot;Antes de Git y GitHub, utilizábamos CVS y SVN, ambos con una estructura centralizada, frágiles y difíciles de usar.&quot;]')">
+          <img src="images/es-historiaweb-gitgithub.jpg" alt="Git y GitHub" width="736" height="555" style="--img-ratio: 1.3261;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Git y GitHub</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="htmlcssjavascript" data-image-title="HTML CSS JavaScript" onclick="openImageLightbox('images/es-historiaweb-htmlcssjavascript.jpg', 'HTML CSS JavaScript', '[&quot;Recuerdo haber utilizado un software de hipervínculos en 1994 que no era muy bueno. Luego vi el HTML y la etiqueta `<a>`, y me quedé maravillado.&quot;,&quot;¿Dónde aprendiste HTML, CSS y JavaScript?&quot;]')">
-          <img src="images/es-historiaweb-htmlcssjavascript.jpg" alt="HTML CSS JavaScript" width="506" height="444" style="--img-ratio: 1.1396;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">HTML CSS JavaScript</div>
+        <div class="image-thumb-wrap" data-image-id="htmlcssjavascript" data-image-title="HTML, CSS y JavaScript" onclick="openImageLightbox('images/es-historiaweb-htmlcssjavascript.jpg', 'HTML, CSS y JavaScript', '[&quot;Recuerdo haber utilizado un software de hipervínculos en 1994 que no era muy bueno. Luego vi el HTML y la etiqueta `<a>`, y me quedé maravillado.&quot;,&quot;¿Dónde aprendiste HTML, CSS y JavaScript?&quot;]')">
+          <img src="images/es-historiaweb-htmlcssjavascript.jpg" alt="HTML, CSS y JavaScript" width="506" height="444" style="--img-ratio: 1.1396;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">HTML, CSS y JavaScript</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="inteligenciaartificial" data-image-title="Inteligencia Artificial" onclick="openImageLightbox('images/es-historiaweb-inteligenciaartificial.jpg', 'Inteligencia Artificial', '[&quot;La IA ha transformado por completo el desarrollo de software; el trabajo de un desarrollador es ahora totalmente distinto.&quot;]')">
-          <img src="images/es-historiaweb-inteligenciaartificial.jpg" alt="Inteligencia Artificial" width="1106" height="687" style="--img-ratio: 1.6099;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Inteligencia Artificial</div>
+        <div class="image-thumb-wrap" data-image-id="inteligenciaartificial" data-image-title="Inteligencia artificial" onclick="openImageLightbox('images/es-historiaweb-inteligenciaartificial.jpg', 'Inteligencia artificial', '[&quot;La IA ha transformado por completo el desarrollo de software; el trabajo de un desarrollador es ahora totalmente distinto.&quot;]')">
+          <img src="images/es-historiaweb-inteligenciaartificial.jpg" alt="Inteligencia artificial" width="1106" height="687" style="--img-ratio: 1.6099;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Inteligencia artificial</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
         <div class="image-thumb-wrap" data-image-id="jquery" data-image-title="jQuery" onclick="openImageLightbox('images/es-historiaweb-jquery.jpg', 'jQuery', '[&quot;jQuery simplificó enormemente la sintaxis de JavaScript, lo que hace que sea mucho más fácil de leer y escribir.&quot;,&quot;Hizo que AJAX, CSS y las animaciones fueran sencillos.&quot;,&quot;Convertía los elementos HTML en objetos con propiedades y permitía encadenarlos (chaining).&quot;]')">
@@ -3218,9 +3217,9 @@
           <div class="image-thumb-title">PHP</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="responsivedesign" data-image-title="Responsive Design" onclick="openImageLightbox('images/es-historiaweb-responsivedesign.jpg', 'Responsive Design', '[&quot;Algo que la gente olvida es que, hasta alrededor de 2008, solo creábamos sitios web para pantallas de computadora.&quot;]')">
-          <img src="images/es-historiaweb-responsivedesign.jpg" alt="Responsive Design" width="939" height="690" style="--img-ratio: 1.3609;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Responsive Design</div>
+        <div class="image-thumb-wrap" data-image-id="responsivedesign" data-image-title="Diseño web adaptable (responsive)" onclick="openImageLightbox('images/es-historiaweb-responsivedesign.jpg', 'Diseño web adaptable (responsive)', '[&quot;Algo que la gente olvida es que, hasta alrededor de 2008, solo creábamos sitios web para pantallas de computadora.&quot;]')">
+          <img src="images/es-historiaweb-responsivedesign.jpg" alt="Diseño web adaptable (responsive)" width="939" height="690" style="--img-ratio: 1.3609;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Diseño web adaptable (responsive)</div>
           <div class="image-thumb-questions"><span class="image-thumb-q-badge"><svg viewBox="0 0 20 20" width="20" height="20" fill="rgba(20, 18, 16, 0.88)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c-4.418 0-8 3.134-8 7 0 1.434.493 2.767 1.338 3.877L2 16.5l3.917-.98A8.841 8.841 0 0010 16.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z"/></svg></span></div>
         </div>
         <div class="image-thumb-wrap" data-image-id="typescript" data-image-title="TypeScript" onclick="openImageLightbox('images/es-historiaweb-typescript.jpg', 'TypeScript', '[&quot;TypeScript convirtió a JavaScript en un lenguaje profesional y de nivel empresarial.&quot;]')">

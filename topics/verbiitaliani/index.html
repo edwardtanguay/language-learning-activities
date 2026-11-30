@@ -1333,7 +1333,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -1346,6 +1346,7 @@
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
       display: inline-flex;
+      flex-direction: column;
       max-width: 100%;
       position: relative;
       overflow: hidden;
@@ -1434,11 +1435,10 @@
     }
 
     .image-thumb-title {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
+      position: relative;
       z-index: 2;
+      width: 0;
+      min-width: 100%;
       background: rgba(244, 239, 228, 0.92);
       border-top: 1px solid rgba(138, 128, 112, 0.3);
       color: var(--ink-main);
@@ -1446,14 +1446,13 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      line-height: 1.2;
+      padding: 5px 6px;
+      line-height: 1.25;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
       box-sizing: border-box;
-      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -3263,17 +3262,17 @@
           <img src="images/it-verbiitaliani-mappatoscana.jpg" alt="Mappa della Toscana" width="1200" height="896" style="--img-ratio: 1.3393;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Mappa della Toscana</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="verbiare" data-image-title="Coniugazione di -are (parlare)" onclick="openImageLightbox('images/it-verbiitaliani-verbiare.png', 'Coniugazione di -are (parlare)', '[]')">
-          <img src="images/it-verbiitaliani-verbiare.png" alt="Coniugazione di -are (parlare)" width="2400" height="1500" style="--img-ratio: 1.6000;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Coniugazione di -are (parlare)</div>
+        <div class="image-thumb-wrap" data-image-id="verbiare" data-image-title="Coniugazione in «-are» (parlare)" onclick="openImageLightbox('images/it-verbiitaliani-verbiare.png', 'Coniugazione in «-are» (parlare)', '[]')">
+          <img src="images/it-verbiitaliani-verbiare.png" alt="Coniugazione in «-are» (parlare)" width="2400" height="1500" style="--img-ratio: 1.6000;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Coniugazione in «-are» (parlare)</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="verbiere" data-image-title="Coniugazione di -ere (ricevere)" onclick="openImageLightbox('images/it-verbiitaliani-verbiere.png', 'Coniugazione di -ere (ricevere)', '[]')">
-          <img src="images/it-verbiitaliani-verbiere.png" alt="Coniugazione di -ere (ricevere)" width="2400" height="1500" style="--img-ratio: 1.6000;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Coniugazione di -ere (ricevere)</div>
+        <div class="image-thumb-wrap" data-image-id="verbiere" data-image-title="Coniugazione in «-ere» (ricevere)" onclick="openImageLightbox('images/it-verbiitaliani-verbiere.png', 'Coniugazione in «-ere» (ricevere)', '[]')">
+          <img src="images/it-verbiitaliani-verbiere.png" alt="Coniugazione in «-ere» (ricevere)" width="2400" height="1500" style="--img-ratio: 1.6000;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Coniugazione in «-ere» (ricevere)</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="verbiire" data-image-title="Coniugazione di -ire (dormire)" onclick="openImageLightbox('images/it-verbiitaliani-verbiire.png', 'Coniugazione di -ire (dormire)', '[]')">
-          <img src="images/it-verbiitaliani-verbiire.png" alt="Coniugazione di -ire (dormire)" width="2400" height="1500" style="--img-ratio: 1.6000;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <div class="image-thumb-title">Coniugazione di -ire (dormire)</div>
+        <div class="image-thumb-wrap" data-image-id="verbiire" data-image-title="Coniugazione in «-ire» (dormire)" onclick="openImageLightbox('images/it-verbiitaliani-verbiire.png', 'Coniugazione in «-ire» (dormire)', '[]')">
+          <img src="images/it-verbiitaliani-verbiire.png" alt="Coniugazione in «-ire» (dormire)" width="2400" height="1500" style="--img-ratio: 1.6000;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Coniugazione in «-ire» (dormire)</div>
         </div>
       </div>
       <script>(function(){document.querySelectorAll('.topic-header-icon,.image-thumb').forEach(function(i){if(i.complete){if(i.naturalWidth>0)window.__markImgLoaded&&window.__markImgLoaded(i,true);else if(i.getAttribute('src'))window.__markImgError&&window.__markImgError(i);}});})();</script>
