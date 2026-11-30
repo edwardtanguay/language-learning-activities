@@ -1333,73 +1333,6 @@
       margin-bottom: 24px;
     }
 
-    .image-labels-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      align-items: center;
-      margin: 4px 0 16px 0;
-      padding: 10px;
-      background: rgba(230, 224, 210, 0.4);
-      border: 1px dashed var(--ink-rule);
-      box-sizing: border-box;
-      min-height: 44px;
-    }
-
-    .image-label-chip {
-      background: var(--paper-sheet);
-      border: 1px solid var(--ink-rule);
-      color: var(--ink-main);
-      font-family: var(--font-typewriter);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 10px 3px 10px;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
-      box-shadow: 0 1px 3px rgba(45, 40, 35, 0.08);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 0;
-      line-height: 1.15;
-      -webkit-tap-highlight-color: transparent;
-      outline: none;
-      touch-action: manipulation;
-    }
-
-    .image-label-chip:focus {
-      outline: none;
-    }
-
-    .image-label-chip:focus-visible {
-      outline: 1px dashed var(--ink-rule);
-      outline-offset: 1px;
-    }
-
-    .image-label-chip:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 3px 6px rgba(45, 40, 35, 0.12);
-      border-color: var(--stamp-blue, #1d4ed8);
-    }
-
-    .image-label-chip.is-dragging {
-      cursor: grabbing;
-      opacity: 0.4;
-    }
-
-    .image-label-chip.is-selected {
-      background-color: var(--highlight);
-      border-color: var(--stamp-blue, #1d4ed8);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
-    }
-
-    .image-label-chip.is-hidden {
-      display: none !important;
-    }
-
     .images-grid {
       display: flex;
       flex-wrap: wrap;
@@ -1476,12 +1409,6 @@
       border-color: var(--stamp-blue);
     }
 
-    .image-thumb-wrap.image-drop-hover {
-      background-color: #e4dfd5 !important;
-      border-color: var(--stamp-blue, #1d4ed8) !important;
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.3) !important;
-    }
-
     .image-thumb {
       height: 150px;
       width: calc(150px * var(--img-ratio, 1.3333));
@@ -1543,22 +1470,10 @@
       transition: none !important;
     }
 
-    .image-drag-hint.is-all-solved {
-      display: none;
-    }
-
     @media (min-width: 681px) and (max-width: 760px) {
       .section-action-hint {
         font-size: 11.5px;
       }
-    }
-
-    .image-thumb-wrap:not(.is-solved) .image-thumb-title {
-      display: none !important;
-    }
-
-    .image-thumb-wrap.is-solved .image-thumb-title {
-      display: block !important;
     }
 
     /* Thumbnail Question/Statement Badges */
@@ -1818,27 +1733,6 @@
       color: var(--ink-main);
     }
 
-    @keyframes label-sparkle {
-      0% {
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-        transform: scale(1);
-      }
-      35% {
-        box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 6px rgba(234, 179, 8, 0.9);
-        border-color: rgba(250, 204, 21, 0.85);
-        background: rgba(254, 249, 215, 0.98);
-        transform: scale(1.03);
-      }
-      100% {
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-        transform: scale(1);
-      }
-    }
-
-    .image-lightbox-caption.sparkle {
-      animation: label-sparkle 0.85s ease-out;
-    }
-
     .image-lightbox-overlay.is-zoomed .image-lightbox-caption {
       opacity: 0;
       pointer-events: none;
@@ -1874,12 +1768,6 @@
       }
       .mobile-only-inline {
         display: inline !important;
-      }
-      .image-labels-pool {
-        display: none !important;
-      }
-      .image-thumb-wrap .image-thumb-title {
-        display: block !important;
       }
       .images-grid .image-thumb {
         height: 130px;
@@ -3080,17 +2968,6 @@
       border-color: #7d363a;
     }
 
-    html[data-theme="dark"] .image-labels-pool,
-    :host([data-theme="dark"]) .image-labels-pool {
-      background: rgba(45, 41, 37, 0.6);
-      border-color: var(--ink-rule);
-    }
-
-    html[data-theme="dark"] .image-thumb-wrap.image-drop-hover,
-    :host([data-theme="dark"]) .image-thumb-wrap.image-drop-hover {
-      background-color: #2e2a26 !important;
-    }
-
     html[data-theme="dark"] .image-thumb-title,
     :host([data-theme="dark"]) .image-thumb-title {
       background: rgba(34, 31, 28, 0.92);
@@ -3324,80 +3201,64 @@
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
         <span class="section-num">1</span> Imágenes
       </a>
-      <span class="section-action-hint"><span class="image-drag-hint hide-mobile">arrastrar las etiquetas a las imágenes, </span>clic para ampliar</span>
+      <span class="section-action-hint">clic para ampliar</span>
     </h2>
 
     <section class="images-section" id="images-section">
-      <div class="image-labels-pool" id="image-labels-pool">
-        <button type="button" class="image-label-chip" data-image-id="cabosanjuanenelparquetayrona" draggable="true">Cabo San Juan en el Parque Tayrona</button>
-        <button type="button" class="image-label-chip" data-image-id="cafetero" draggable="true">Cafetero</button>
-        <button type="button" class="image-label-chip" data-image-id="cartagenaciudadamurallada" draggable="true">Cartagena Ciudad Amurallada</button>
-        <button type="button" class="image-label-chip" data-image-id="guatape" draggable="true">Guatapé</button>
-        <button type="button" class="image-label-chip" data-image-id="laamazoniacolombiana" draggable="true">La Amazonía Colombiana</button>
-        <button type="button" class="image-label-chip" data-image-id="losbalconesfloridosdecartagena" draggable="true">Los Balcones Floridos De Cartagena</button>
-        <button type="button" class="image-label-chip" data-image-id="losllanos" draggable="true">Los Llanos</button>
-        <button type="button" class="image-label-chip" data-image-id="mapwithnatureareas" draggable="true">Map With Nature Areas</button>
-        <button type="button" class="image-label-chip" data-image-id="parquetayrona" draggable="true">Parque Tayrona</button>
-        <button type="button" class="image-label-chip" data-image-id="regionesdecolumbia" draggable="true">Regiones de Columbia</button>
-        <button type="button" class="image-label-chip" data-image-id="tatacoadesert" draggable="true">Tatacoadesert</button>
-        <button type="button" class="image-label-chip" data-image-id="topomap" draggable="true">Topomap</button>
-        <button type="button" class="image-label-chip" data-image-id="topomapclear" draggable="true">Topomapclear</button>
-        <button type="button" class="image-label-chip" data-image-id="valledecocora" draggable="true">Valle de Cocora</button>
-      </div>
       <div class="images-grid">
-        <div class="image-thumb-wrap" data-image-id="cabosanjuanenelparquetayrona" data-image-title="Cabo San Juan en el Parque Tayrona" onclick="handleImageCardClick(this, 'images/es-colombia-cabosanjuanenelparquetayrona.jpg', 'Cabo San Juan en el Parque Tayrona', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-cabosanjuanenelparquetayrona.jpg', 'Cabo San Juan en el Parque Tayrona', '[]')">
+        <div class="image-thumb-wrap" data-image-id="cabosanjuanenelparquetayrona" data-image-title="Cabo San Juan en el Parque Tayrona" onclick="openImageLightbox('images/es-colombia-cabosanjuanenelparquetayrona.jpg', 'Cabo San Juan en el Parque Tayrona', '[]')">
           <img src="images/es-colombia-cabosanjuanenelparquetayrona.jpg" alt="Cabo San Juan en el Parque Tayrona" width="703" height="462" style="--img-ratio: 1.5216;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Cabo San Juan en el Parque Tayrona</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="cafetero" data-image-title="Cafetero" onclick="handleImageCardClick(this, 'images/es-colombia-cafetero.jpg', 'Cafetero', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-cafetero.jpg', 'Cafetero', '[]')">
+        <div class="image-thumb-wrap" data-image-id="cafetero" data-image-title="Cafetero" onclick="openImageLightbox('images/es-colombia-cafetero.jpg', 'Cafetero', '[]')">
           <img src="images/es-colombia-cafetero.jpg" alt="Cafetero" width="774" height="499" style="--img-ratio: 1.5511;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Cafetero</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="cartagenaciudadamurallada" data-image-title="Cartagena Ciudad Amurallada" onclick="handleImageCardClick(this, 'images/es-colombia-cartagenaciudadamurallada.jpg', 'Cartagena Ciudad Amurallada', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-cartagenaciudadamurallada.jpg', 'Cartagena Ciudad Amurallada', '[]')">
+        <div class="image-thumb-wrap" data-image-id="cartagenaciudadamurallada" data-image-title="Cartagena Ciudad Amurallada" onclick="openImageLightbox('images/es-colombia-cartagenaciudadamurallada.jpg', 'Cartagena Ciudad Amurallada', '[]')">
           <img src="images/es-colombia-cartagenaciudadamurallada.jpg" alt="Cartagena Ciudad Amurallada" width="1580" height="879" style="--img-ratio: 1.7975;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Cartagena Ciudad Amurallada</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="guatape" data-image-title="Guatapé" onclick="handleImageCardClick(this, 'images/es-colombia-guatape.jpg', 'Guatapé', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-guatape.jpg', 'Guatapé', '[]')">
+        <div class="image-thumb-wrap" data-image-id="guatape" data-image-title="Guatapé" onclick="openImageLightbox('images/es-colombia-guatape.jpg', 'Guatapé', '[]')">
           <img src="images/es-colombia-guatape.jpg" alt="Guatapé" width="954" height="653" style="--img-ratio: 1.4609;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Guatapé</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="laamazoniacolombiana" data-image-title="La Amazonía Colombiana" onclick="handleImageCardClick(this, 'images/es-colombia-laamazoniacolombiana.jpg', 'La Amazonía Colombiana', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-laamazoniacolombiana.jpg', 'La Amazonía Colombiana', '[]')">
+        <div class="image-thumb-wrap" data-image-id="laamazoniacolombiana" data-image-title="La Amazonía Colombiana" onclick="openImageLightbox('images/es-colombia-laamazoniacolombiana.jpg', 'La Amazonía Colombiana', '[]')">
           <img src="images/es-colombia-laamazoniacolombiana.jpg" alt="La Amazonía Colombiana" width="711" height="488" style="--img-ratio: 1.4570;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">La Amazonía Colombiana</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="losbalconesfloridosdecartagena" data-image-title="Los Balcones Floridos De Cartagena" onclick="handleImageCardClick(this, 'images/es-colombia-losbalconesfloridosdecartagena.jpg', 'Los Balcones Floridos De Cartagena', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-losbalconesfloridosdecartagena.jpg', 'Los Balcones Floridos De Cartagena', '[]')">
+        <div class="image-thumb-wrap" data-image-id="losbalconesfloridosdecartagena" data-image-title="Los Balcones Floridos De Cartagena" onclick="openImageLightbox('images/es-colombia-losbalconesfloridosdecartagena.jpg', 'Los Balcones Floridos De Cartagena', '[]')">
           <img src="images/es-colombia-losbalconesfloridosdecartagena.jpg" alt="Los Balcones Floridos De Cartagena" width="958" height="619" style="--img-ratio: 1.5477;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Los Balcones Floridos De Cartagena</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="losllanos" data-image-title="Los Llanos" onclick="handleImageCardClick(this, 'images/es-colombia-losllanos.jpg', 'Los Llanos', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-losllanos.jpg', 'Los Llanos', '[]')">
+        <div class="image-thumb-wrap" data-image-id="losllanos" data-image-title="Los Llanos" onclick="openImageLightbox('images/es-colombia-losllanos.jpg', 'Los Llanos', '[]')">
           <img src="images/es-colombia-losllanos.jpg" alt="Los Llanos" width="549" height="763" style="--img-ratio: 0.7195;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Los Llanos</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="mapwithnatureareas" data-image-title="Map With Nature Areas" onclick="handleImageCardClick(this, 'images/es-colombia-mapwithnatureareas.jpg', 'Map With Nature Areas', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-mapwithnatureareas.jpg', 'Map With Nature Areas', '[]')">
+        <div class="image-thumb-wrap" data-image-id="mapwithnatureareas" data-image-title="Map With Nature Areas" onclick="openImageLightbox('images/es-colombia-mapwithnatureareas.jpg', 'Map With Nature Areas', '[]')">
           <img src="images/es-colombia-mapwithnatureareas.jpg" alt="Map With Nature Areas" width="571" height="569" style="--img-ratio: 1.0035;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Map With Nature Areas</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="parquetayrona" data-image-title="Parque Tayrona" onclick="handleImageCardClick(this, 'images/es-colombia-parquetayrona.jpg', 'Parque Tayrona', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-parquetayrona.jpg', 'Parque Tayrona', '[]')">
+        <div class="image-thumb-wrap" data-image-id="parquetayrona" data-image-title="Parque Tayrona" onclick="openImageLightbox('images/es-colombia-parquetayrona.jpg', 'Parque Tayrona', '[]')">
           <img src="images/es-colombia-parquetayrona.jpg" alt="Parque Tayrona" width="824" height="422" style="--img-ratio: 1.9526;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Parque Tayrona</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="regionesdecolumbia" data-image-title="Regiones de Columbia" onclick="handleImageCardClick(this, 'images/es-colombia-regionesdecolumbia.jpg', 'Regiones de Columbia', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-regionesdecolumbia.jpg', 'Regiones de Columbia', '[]')">
+        <div class="image-thumb-wrap" data-image-id="regionesdecolumbia" data-image-title="Regiones de Columbia" onclick="openImageLightbox('images/es-colombia-regionesdecolumbia.jpg', 'Regiones de Columbia', '[]')">
           <img src="images/es-colombia-regionesdecolumbia.jpg" alt="Regiones de Columbia" width="451" height="601" style="--img-ratio: 0.7504;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Regiones de Columbia</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="tatacoadesert" data-image-title="Tatacoadesert" onclick="handleImageCardClick(this, 'images/es-colombia-tatacoadesert.jpg', 'Tatacoadesert', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-tatacoadesert.jpg', 'Tatacoadesert', '[]')">
+        <div class="image-thumb-wrap" data-image-id="tatacoadesert" data-image-title="Tatacoadesert" onclick="openImageLightbox('images/es-colombia-tatacoadesert.jpg', 'Tatacoadesert', '[]')">
           <img src="images/es-colombia-tatacoadesert.jpg" alt="Tatacoadesert" width="789" height="587" style="--img-ratio: 1.3441;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Tatacoadesert</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="topomap" data-image-title="Topomap" onclick="handleImageCardClick(this, 'images/es-colombia-topomap.jpg', 'Topomap', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-topomap.jpg', 'Topomap', '[]')">
+        <div class="image-thumb-wrap" data-image-id="topomap" data-image-title="Topomap" onclick="openImageLightbox('images/es-colombia-topomap.jpg', 'Topomap', '[]')">
           <img src="images/es-colombia-topomap.jpg" alt="Topomap" width="1072" height="1500" style="--img-ratio: 0.7147;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Topomap</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="topomapclear" data-image-title="Topomapclear" onclick="handleImageCardClick(this, 'images/es-colombia-topomapclear.jpg', 'Topomapclear', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-topomapclear.jpg', 'Topomapclear', '[]')">
+        <div class="image-thumb-wrap" data-image-id="topomapclear" data-image-title="Topomapclear" onclick="openImageLightbox('images/es-colombia-topomapclear.jpg', 'Topomapclear', '[]')">
           <img src="images/es-colombia-topomapclear.jpg" alt="Topomapclear" width="1039" height="1514" style="--img-ratio: 0.6863;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Topomapclear</div>
         </div>
-        <div class="image-thumb-wrap" data-image-id="valledecocora" data-image-title="Valle de Cocora" onclick="handleImageCardClick(this, 'images/es-colombia-valledecocora.jpg', 'Valle de Cocora', '[]')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/es-colombia-valledecocora.jpg', 'Valle de Cocora', '[]')">
+        <div class="image-thumb-wrap" data-image-id="valledecocora" data-image-title="Valle de Cocora" onclick="openImageLightbox('images/es-colombia-valledecocora.jpg', 'Valle de Cocora', '[]')">
           <img src="images/es-colombia-valledecocora.jpg" alt="Valle de Cocora" width="627" height="438" style="--img-ratio: 1.4315;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Valle de Cocora</div>
         </div>
@@ -3450,6 +3311,7 @@
       </div>
     </article>
     </div>
+
 
 
 
@@ -4302,6 +4164,7 @@
 
 
 
+
     <!-- Section 3: Vocabulary Drag & Drop -->
     <h2 class="section-title" id="seccion-5">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio"><span class="section-num">5</span> Vocabulario</a>
@@ -4624,12 +4487,10 @@
               readingBookmarks = Array.isArray(parsed.bookmarks)
                 ? parsed.bookmarks.filter(idx => Number.isInteger(idx) && idx >= 0)
                 : [];
-              solvedImageIds = Array.isArray(parsed.images) ? parsed.images : [];
             } else {
               userAnswers = parsed;
               completedVocab = [];
               readingBookmarks = [];
-              solvedImageIds = [];
             }
           }
         }
@@ -4651,7 +4512,6 @@
       // Render Vocabulary & Reading Bookmarks
       renderVocabulary();
       renderReadingBookmarks();
-      if (typeof initImageLabelsGame === 'function') initImageLabelsGame();
     }
 
     function saveState() {
@@ -4660,8 +4520,7 @@
           mc: userAnswers,
           quickMc: quickUserAnswers,
           vocab: completedVocab,
-          bookmarks: readingBookmarks,
-          images: (typeof solvedImageIds !== 'undefined' ? solvedImageIds : [])
+          bookmarks: readingBookmarks
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -5878,6 +5737,7 @@
 
     
 
+
     // =========================================================
     // IMAGE LIGHTBOX (DESKTOP & MOBILE PINCH-ZOOM)
     // =========================================================
@@ -5926,7 +5786,7 @@
       }
     }
 
-    function openImageLightbox(src, alt, questionsJson, isSparkle) {
+    function openImageLightbox(src, alt, questionsJson) {
       const overlay = document.getElementById('image-lightbox');
       const img = document.getElementById('image-lightbox-img');
       const imgWrap = document.getElementById('image-lightbox-img-wrap');
@@ -5980,11 +5840,6 @@
 
       if (caption) {
         caption.textContent = alt || '';
-        caption.classList.remove('sparkle');
-        if (isSparkle) {
-          void caption.offsetWidth;
-          caption.classList.add('sparkle');
-        }
       }
       if (questionsContainer) {
         questionsContainer.innerHTML = '';
@@ -6056,7 +5911,6 @@
       }
       if (caption) {
         caption.textContent = '';
-        caption.classList.remove('sparkle');
       }
       if (questionsContainer) {
         questionsContainer.innerHTML = '';
@@ -6247,268 +6101,8 @@
       });
     })();
 
-    // =========================================================
-    // IMAGE LABELS DRAG & DROP GAME (DESKTOP & MOBILE)
-    // =========================================================
-    let solvedImageIds = [];
-    let draggedImageId = null;
-    let selectedImageLabelChip = null;
-
-    function handleImageLabelDragStart(e, chip) {
-      draggedImageId = chip.getAttribute('data-image-id');
-      try {
-        e.dataTransfer.setData('text/plain', draggedImageId);
-        e.dataTransfer.effectAllowed = 'move';
-      } catch (err) {}
-      chip.classList.add('is-dragging');
-      if (selectedImageLabelChip && selectedImageLabelChip !== chip) {
-        selectedImageLabelChip.classList.remove('is-selected');
-        selectedImageLabelChip = null;
-      }
-    }
-
-    function handleImageLabelDragEnd(e, chip) {
-      chip.classList.remove('is-dragging');
-      draggedImageId = null;
-      document.querySelectorAll('.image-thumb-wrap.image-drop-hover').forEach(card => card.classList.remove('image-drop-hover'));
-    }
-
-    function handleImageLabelClick(chip) {
-      if (selectedImageLabelChip === chip) {
-        chip.classList.remove('is-selected');
-        selectedImageLabelChip = null;
-      } else {
-        if (selectedImageLabelChip) selectedImageLabelChip.classList.remove('is-selected');
-        chip.classList.add('is-selected');
-        selectedImageLabelChip = chip;
-      }
-    }
-
-    function setupImageTouchDrag(chip) {
-      let touchMoved = false;
-      let ghost = null;
-      let startX = 0;
-      let startY = 0;
-
-      chip.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        const touch = e.touches[0];
-        startX = touch.clientX;
-        startY = touch.clientY;
-        touchMoved = false;
-        draggedImageId = chip.getAttribute('data-image-id');
-      }, { passive: true });
-
-      chip.addEventListener('touchmove', (e) => {
-        if (e.touches.length !== 1 || !draggedImageId) return;
-        const touch = e.touches[0];
-        const dist = Math.hypot(touch.clientX - startX, touch.clientY - startY);
-        if (dist > 8) {
-          touchMoved = true;
-          if (!ghost) {
-            ghost = chip.cloneNode(true);
-            ghost.style.position = 'fixed';
-            ghost.style.zIndex = '9999';
-            ghost.style.pointerEvents = 'none';
-            ghost.style.opacity = '0.85';
-            ghost.style.transform = 'translate(-50%, -50%)';
-            document.body.appendChild(ghost);
-            chip.classList.add('is-dragging');
-          }
-          ghost.style.left = touch.clientX + 'px';
-          ghost.style.top = touch.clientY + 'px';
-
-          const elem = document.elementFromPoint(touch.clientX, touch.clientY);
-          const card = elem ? elem.closest('.image-thumb-wrap') : null;
-          document.querySelectorAll('.image-thumb-wrap.image-drop-hover').forEach(c => {
-            if (c !== card) c.classList.remove('image-drop-hover');
-          });
-          if (card && !card.classList.contains('is-solved')) {
-            card.classList.add('image-drop-hover');
-          }
-        }
-      }, { passive: true });
-
-      chip.addEventListener('touchend', (e) => {
-        if (ghost) {
-          ghost.remove();
-          ghost = null;
-        }
-        chip.classList.remove('is-dragging');
-        document.querySelectorAll('.image-thumb-wrap.image-drop-hover').forEach(c => c.classList.remove('image-drop-hover'));
-
-        if (touchMoved && draggedImageId) {
-          const changedTouch = e.changedTouches[0];
-          const elem = document.elementFromPoint(changedTouch.clientX, changedTouch.clientY);
-          const card = elem ? elem.closest('.image-thumb-wrap') : null;
-          if (card && !card.classList.contains('is-solved')) {
-            const cardId = card.getAttribute('data-image-id');
-            if (cardId === draggedImageId) {
-              const img = card.querySelector('img');
-              const src = img ? img.getAttribute('src') : '';
-              const alt = card.getAttribute('data-image-title') || '';
-              solveImage(card, chip, src, alt);
-            }
-          }
-          draggedImageId = null;
-        }
-      });
-    }
-
-    function handleImageCardDragOver(e, card) {
-      if (card.classList.contains('is-solved')) return;
-      e.preventDefault();
-      try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
-      card.classList.add('image-drop-hover');
-    }
-
-    function handleImageCardDragLeave(e, card) {
-      if (!card.contains(e.relatedTarget)) {
-        card.classList.remove('image-drop-hover');
-      }
-    }
-
-    function handleImageCardDrop(e, card, src, alt, questionsJson) {
-      e.preventDefault();
-      card.classList.remove('image-drop-hover');
-      if (card.classList.contains('is-solved')) return;
-      let droppedId = '';
-      try { droppedId = e.dataTransfer.getData('text/plain'); } catch (err) {}
-      if (!droppedId) droppedId = draggedImageId;
-      const cardId = card.getAttribute('data-image-id');
-      if (droppedId && droppedId === cardId) {
-        const pool = document.getElementById('image-labels-pool');
-        const chip = pool ? pool.querySelector(`.image-label-chip[data-image-id="${droppedId}"]`) : null;
-        solveImage(card, chip, src, alt, questionsJson);
-      }
-    }
-
-    function handleImageCardClick(card, src, alt, questionsJson) {
-      if (selectedImageLabelChip && !card.classList.contains('is-solved')) {
-        const selectedId = selectedImageLabelChip.getAttribute('data-image-id');
-        const cardId = card.getAttribute('data-image-id');
-        if (selectedId === cardId) {
-          solveImage(card, selectedImageLabelChip, src, alt, questionsJson);
-          return;
-        } else {
-          selectedImageLabelChip.classList.remove('is-selected');
-          selectedImageLabelChip = null;
-        }
-      }
-      openImageLightbox(src, alt, questionsJson);
-    }
-
-    function solveImage(card, chip, src, alt, questionsJson) {
-      if (!card) return;
-      const imageId = card.getAttribute('data-image-id');
-      card.classList.add('is-solved');
-      if (chip) {
-        chip.classList.remove('is-selected', 'is-dragging');
-        chip.classList.add('is-hidden');
-      }
-      if (selectedImageLabelChip === chip) {
-        selectedImageLabelChip = null;
-      }
-      if (imageId && !solvedImageIds.includes(imageId)) {
-        solvedImageIds.push(imageId);
-        if (typeof saveState === 'function') {
-          saveState();
-        }
-      }
-      const pool = document.getElementById('image-labels-pool');
-      if (pool) {
-        const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
-        if (remainingChips.length === 0) {
-          pool.style.display = 'none';
-          document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.add('is-all-solved'));
-        }
-      }
-      openImageLightbox(src, alt, questionsJson, true);
-    }
-
-    function initImageLabelsGame() {
-      const pool = document.getElementById('image-labels-pool');
-      const cards = document.querySelectorAll('.images-grid .image-thumb-wrap');
-      if (!pool || cards.length === 0) return;
-
-      // 1. Gather existing chips in pool and deduplicate
-      let chips = Array.from(pool.querySelectorAll('.image-label-chip'));
-      const seenIds = new Set();
-      const validChips = [];
-
-      chips.forEach(chip => {
-        const id = chip.getAttribute('data-image-id');
-        if (id && !seenIds.has(id)) {
-          seenIds.add(id);
-          validChips.push(chip);
-        } else {
-          chip.remove();
-        }
-      });
-
-      // 2. If pool was empty, generate from cards
-      if (validChips.length === 0) {
-        cards.forEach(card => {
-          const id = card.getAttribute('data-image-id');
-          const title = card.getAttribute('data-image-title');
-          if (id && title && !seenIds.has(id)) {
-            seenIds.add(id);
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'image-label-chip';
-            chip.setAttribute('data-image-id', id);
-            chip.setAttribute('draggable', 'true');
-            chip.textContent = title;
-            pool.appendChild(chip);
-            validChips.push(chip);
-          }
-        });
-      }
-
-      // 3. Fisher-Yates shuffle order in pool
-      for (let i = validChips.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temp = validChips[i];
-        validChips[i] = validChips[j];
-        validChips[j] = temp;
-      }
-      validChips.forEach(chip => pool.appendChild(chip));
-
-      // 4. Attach event listeners and sync solved state
-      validChips.forEach(chip => {
-        const id = chip.getAttribute('data-image-id');
-        const isSolved = solvedImageIds.includes(id);
-        chip.classList.toggle('is-hidden', isSolved);
-        chip.classList.remove('is-selected', 'is-dragging');
-
-        if (!chip.dataset.bound) {
-          chip.dataset.bound = 'true';
-          chip.addEventListener('dragstart', (e) => handleImageLabelDragStart(e, chip));
-          chip.addEventListener('dragend', (e) => handleImageLabelDragEnd(e, chip));
-          chip.addEventListener('click', () => handleImageLabelClick(chip));
-          setupImageTouchDrag(chip);
-        }
-      });
-
-      // 5. Update cards solved state and pool visibility
-      cards.forEach(card => {
-        const id = card.getAttribute('data-image-id');
-        if (id && solvedImageIds.includes(id)) {
-          card.classList.add('is-solved');
-        } else {
-          card.classList.remove('is-solved');
-        }
-      });
-
-      const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
-      const allImagesSolved = validChips.length > 0 && remainingChips.length === 0;
-      document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.toggle('is-all-solved', allImagesSolved));
-      pool.style.display = (validChips.length > 0 && remainingChips.length === 0) ? 'none' : 'flex';
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       syncWorksheetImages(false);
-      initImageLabelsGame();
     });
     window.addEventListener('pageshow', () => {
       syncWorksheetImages(true);

@@ -83,77 +83,66 @@ const SECTION_QUESTIONS_I18N = {
 const SECTION_IMAGES_I18N = {
   es: {
     sectionTitle: 'Imágenes',
-    dragHint: 'arrastrar las etiquetas a las imágenes, ',
     actionHint: 'clic para ampliar',
     jumpTitle: 'Ir a Sección {N}: Imágenes',
     topTitle: 'Volver al inicio'
   },
   en: {
     sectionTitle: 'Images',
-    dragHint: 'drag labels to images, ',
     actionHint: 'click to enlarge',
     jumpTitle: 'Go to Section {N}: Images',
     topTitle: 'Back to top'
   },
   de: {
     sectionTitle: 'Bilder',
-    dragHint: 'Beschriftungen auf die Bilder ziehen, ',
     actionHint: 'zum Vergrößern klicken',
     jumpTitle: 'Zu Abschnitt {N}: Bilder',
     topTitle: 'Nach oben'
   },
   fr: {
     sectionTitle: 'Images',
-    dragHint: 'glisser les étiquettes sur les images, ',
     actionHint: 'cliquer pour agrandir',
     jumpTitle: 'Aller à la section {N} : Images',
     topTitle: 'Retour en haut'
   },
   it: {
     sectionTitle: 'Immagini',
-    dragHint: 'trascina le etichette sulle immagini, ',
     actionHint: 'clicca per ingrandire',
     jumpTitle: 'Vai alla sezione {N}: Immagini',
     topTitle: 'Torna su'
   },
   nl: {
     sectionTitle: 'Afbeeldingen',
-    dragHint: 'sleep labels naar afbeeldingen, ',
     actionHint: 'klik om te vergroten',
     jumpTitle: 'Ga naar sectie {N}: Afbeeldingen',
     topTitle: 'Terug naar boven'
   },
   pl: {
     sectionTitle: 'Obrazy',
-    dragHint: 'przeciągnij etykiety na obrazy, ',
     actionHint: 'kliknij, aby powiększyć',
     jumpTitle: 'Przejdź do sekcji {N}: Obrazy',
     topTitle: 'Powrót na górę'
   },
   ru: {
     sectionTitle: 'Изображения',
-    dragHint: 'перетащите подписи к изображениям, ',
     actionHint: 'нажмите для увеличения',
     jumpTitle: 'Перейти к разделу {N}: Изображения',
     topTitle: 'Наверх'
   },
   el: {
     sectionTitle: 'Εικόνες',
-    dragHint: 'σύρετε τις ετικέτες στις εικόνες, ',
     actionHint: 'κλικ για μεγέθυνση',
     jumpTitle: 'Μετάβαση στην ενότητα {N}: Εικόνες',
     topTitle: 'Επιστροφή στην κορυφή'
   },
   is: {
     sectionTitle: 'Myndir',
-    dragHint: 'dragðu merkingar á myndir, ',
     actionHint: 'smelltu til að stækka',
     jumpTitle: 'Fara í kafla {N}: Myndir',
     topTitle: 'Fara efst'
   },
   da: {
     sectionTitle: 'Billeder',
-    dragHint: 'træk etiketter til billeder, ',
     actionHint: 'klik for at forstørre',
     jumpTitle: 'Gå til afsnit {N}: Billeder',
     topTitle: 'Tilbage til toppen'
@@ -1023,73 +1012,6 @@ const SECTION_IMAGES_CSS = `
       margin-bottom: 24px;
     }
 
-    .image-labels-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      align-items: center;
-      margin: 4px 0 16px 0;
-      padding: 10px;
-      background: rgba(230, 224, 210, 0.4);
-      border: 1px dashed var(--ink-rule);
-      box-sizing: border-box;
-      min-height: 44px;
-    }
-
-    .image-label-chip {
-      background: var(--paper-sheet);
-      border: 1px solid var(--ink-rule);
-      color: var(--ink-main);
-      font-family: var(--font-typewriter);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 10px 3px 10px;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
-      box-shadow: 0 1px 3px rgba(45, 40, 35, 0.08);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 0;
-      line-height: 1.15;
-      -webkit-tap-highlight-color: transparent;
-      outline: none;
-      touch-action: manipulation;
-    }
-
-    .image-label-chip:focus {
-      outline: none;
-    }
-
-    .image-label-chip:focus-visible {
-      outline: 1px dashed var(--ink-rule);
-      outline-offset: 1px;
-    }
-
-    .image-label-chip:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 3px 6px rgba(45, 40, 35, 0.12);
-      border-color: var(--stamp-blue, #1d4ed8);
-    }
-
-    .image-label-chip.is-dragging {
-      cursor: grabbing;
-      opacity: 0.4;
-    }
-
-    .image-label-chip.is-selected {
-      background-color: var(--highlight);
-      border-color: var(--stamp-blue, #1d4ed8);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
-    }
-
-    .image-label-chip.is-hidden {
-      display: none !important;
-    }
-
     .images-grid {
       display: flex;
       flex-wrap: wrap;
@@ -1166,12 +1088,6 @@ const SECTION_IMAGES_CSS = `
       border-color: var(--stamp-blue);
     }
 
-    .image-thumb-wrap.image-drop-hover {
-      background-color: #e4dfd5 !important;
-      border-color: var(--stamp-blue, #1d4ed8) !important;
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.3) !important;
-    }
-
     .image-thumb {
       height: 150px;
       width: calc(150px * var(--img-ratio, 1.3333));
@@ -1233,22 +1149,10 @@ const SECTION_IMAGES_CSS = `
       transition: none !important;
     }
 
-    .image-drag-hint.is-all-solved {
-      display: none;
-    }
-
     @media (min-width: 681px) and (max-width: 760px) {
       .section-action-hint {
         font-size: 11.5px;
       }
-    }
-
-    .image-thumb-wrap:not(.is-solved) .image-thumb-title {
-      display: none !important;
-    }
-
-    .image-thumb-wrap.is-solved .image-thumb-title {
-      display: block !important;
     }
 
     /* Thumbnail Question/Statement Badges */
@@ -1508,27 +1412,6 @@ const SECTION_IMAGES_CSS = `
       color: var(--ink-main);
     }
 
-    @keyframes label-sparkle {
-      0% {
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-        transform: scale(1);
-      }
-      35% {
-        box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 6px rgba(234, 179, 8, 0.9);
-        border-color: rgba(250, 204, 21, 0.85);
-        background: rgba(254, 249, 215, 0.98);
-        transform: scale(1.03);
-      }
-      100% {
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-        transform: scale(1);
-      }
-    }
-
-    .image-lightbox-caption.sparkle {
-      animation: label-sparkle 0.85s ease-out;
-    }
-
     .image-lightbox-overlay.is-zoomed .image-lightbox-caption {
       opacity: 0;
       pointer-events: none;
@@ -1564,12 +1447,6 @@ const SECTION_IMAGES_CSS = `
       }
       .mobile-only-inline {
         display: inline !important;
-      }
-      .image-labels-pool {
-        display: none !important;
-      }
-      .image-thumb-wrap .image-thumb-title {
-        display: block !important;
       }
       .images-grid .image-thumb {
         height: 130px;
@@ -1642,7 +1519,7 @@ const SECTION_LIGHTBOX_JS = `
       }
     }
 
-    function openImageLightbox(src, alt, questionsJson, isSparkle) {
+    function openImageLightbox(src, alt, questionsJson) {
       const overlay = document.getElementById('image-lightbox');
       const img = document.getElementById('image-lightbox-img');
       const imgWrap = document.getElementById('image-lightbox-img-wrap');
@@ -1696,11 +1573,6 @@ const SECTION_LIGHTBOX_JS = `
 
       if (caption) {
         caption.textContent = alt || '';
-        caption.classList.remove('sparkle');
-        if (isSparkle) {
-          void caption.offsetWidth;
-          caption.classList.add('sparkle');
-        }
       }
       if (questionsContainer) {
         questionsContainer.innerHTML = '';
@@ -1772,7 +1644,6 @@ const SECTION_LIGHTBOX_JS = `
       }
       if (caption) {
         caption.textContent = '';
-        caption.classList.remove('sparkle');
       }
       if (questionsContainer) {
         questionsContainer.innerHTML = '';
@@ -1963,268 +1834,8 @@ const SECTION_LIGHTBOX_JS = `
       });
     })();
 
-    // =========================================================
-    // IMAGE LABELS DRAG & DROP GAME (DESKTOP & MOBILE)
-    // =========================================================
-    let solvedImageIds = [];
-    let draggedImageId = null;
-    let selectedImageLabelChip = null;
-
-    function handleImageLabelDragStart(e, chip) {
-      draggedImageId = chip.getAttribute('data-image-id');
-      try {
-        e.dataTransfer.setData('text/plain', draggedImageId);
-        e.dataTransfer.effectAllowed = 'move';
-      } catch (err) {}
-      chip.classList.add('is-dragging');
-      if (selectedImageLabelChip && selectedImageLabelChip !== chip) {
-        selectedImageLabelChip.classList.remove('is-selected');
-        selectedImageLabelChip = null;
-      }
-    }
-
-    function handleImageLabelDragEnd(e, chip) {
-      chip.classList.remove('is-dragging');
-      draggedImageId = null;
-      document.querySelectorAll('.image-thumb-wrap.image-drop-hover').forEach(card => card.classList.remove('image-drop-hover'));
-    }
-
-    function handleImageLabelClick(chip) {
-      if (selectedImageLabelChip === chip) {
-        chip.classList.remove('is-selected');
-        selectedImageLabelChip = null;
-      } else {
-        if (selectedImageLabelChip) selectedImageLabelChip.classList.remove('is-selected');
-        chip.classList.add('is-selected');
-        selectedImageLabelChip = chip;
-      }
-    }
-
-    function setupImageTouchDrag(chip) {
-      let touchMoved = false;
-      let ghost = null;
-      let startX = 0;
-      let startY = 0;
-
-      chip.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        const touch = e.touches[0];
-        startX = touch.clientX;
-        startY = touch.clientY;
-        touchMoved = false;
-        draggedImageId = chip.getAttribute('data-image-id');
-      }, { passive: true });
-
-      chip.addEventListener('touchmove', (e) => {
-        if (e.touches.length !== 1 || !draggedImageId) return;
-        const touch = e.touches[0];
-        const dist = Math.hypot(touch.clientX - startX, touch.clientY - startY);
-        if (dist > 8) {
-          touchMoved = true;
-          if (!ghost) {
-            ghost = chip.cloneNode(true);
-            ghost.style.position = 'fixed';
-            ghost.style.zIndex = '9999';
-            ghost.style.pointerEvents = 'none';
-            ghost.style.opacity = '0.85';
-            ghost.style.transform = 'translate(-50%, -50%)';
-            document.body.appendChild(ghost);
-            chip.classList.add('is-dragging');
-          }
-          ghost.style.left = touch.clientX + 'px';
-          ghost.style.top = touch.clientY + 'px';
-
-          const elem = document.elementFromPoint(touch.clientX, touch.clientY);
-          const card = elem ? elem.closest('.image-thumb-wrap') : null;
-          document.querySelectorAll('.image-thumb-wrap.image-drop-hover').forEach(c => {
-            if (c !== card) c.classList.remove('image-drop-hover');
-          });
-          if (card && !card.classList.contains('is-solved')) {
-            card.classList.add('image-drop-hover');
-          }
-        }
-      }, { passive: true });
-
-      chip.addEventListener('touchend', (e) => {
-        if (ghost) {
-          ghost.remove();
-          ghost = null;
-        }
-        chip.classList.remove('is-dragging');
-        document.querySelectorAll('.image-thumb-wrap.image-drop-hover').forEach(c => c.classList.remove('image-drop-hover'));
-
-        if (touchMoved && draggedImageId) {
-          const changedTouch = e.changedTouches[0];
-          const elem = document.elementFromPoint(changedTouch.clientX, changedTouch.clientY);
-          const card = elem ? elem.closest('.image-thumb-wrap') : null;
-          if (card && !card.classList.contains('is-solved')) {
-            const cardId = card.getAttribute('data-image-id');
-            if (cardId === draggedImageId) {
-              const img = card.querySelector('img');
-              const src = img ? img.getAttribute('src') : '';
-              const alt = card.getAttribute('data-image-title') || '';
-              solveImage(card, chip, src, alt);
-            }
-          }
-          draggedImageId = null;
-        }
-      });
-    }
-
-    function handleImageCardDragOver(e, card) {
-      if (card.classList.contains('is-solved')) return;
-      e.preventDefault();
-      try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
-      card.classList.add('image-drop-hover');
-    }
-
-    function handleImageCardDragLeave(e, card) {
-      if (!card.contains(e.relatedTarget)) {
-        card.classList.remove('image-drop-hover');
-      }
-    }
-
-    function handleImageCardDrop(e, card, src, alt, questionsJson) {
-      e.preventDefault();
-      card.classList.remove('image-drop-hover');
-      if (card.classList.contains('is-solved')) return;
-      let droppedId = '';
-      try { droppedId = e.dataTransfer.getData('text/plain'); } catch (err) {}
-      if (!droppedId) droppedId = draggedImageId;
-      const cardId = card.getAttribute('data-image-id');
-      if (droppedId && droppedId === cardId) {
-        const pool = document.getElementById('image-labels-pool');
-        const chip = pool ? pool.querySelector(\`.image-label-chip[data-image-id="\${droppedId}"]\`) : null;
-        solveImage(card, chip, src, alt, questionsJson);
-      }
-    }
-
-    function handleImageCardClick(card, src, alt, questionsJson) {
-      if (selectedImageLabelChip && !card.classList.contains('is-solved')) {
-        const selectedId = selectedImageLabelChip.getAttribute('data-image-id');
-        const cardId = card.getAttribute('data-image-id');
-        if (selectedId === cardId) {
-          solveImage(card, selectedImageLabelChip, src, alt, questionsJson);
-          return;
-        } else {
-          selectedImageLabelChip.classList.remove('is-selected');
-          selectedImageLabelChip = null;
-        }
-      }
-      openImageLightbox(src, alt, questionsJson);
-    }
-
-    function solveImage(card, chip, src, alt, questionsJson) {
-      if (!card) return;
-      const imageId = card.getAttribute('data-image-id');
-      card.classList.add('is-solved');
-      if (chip) {
-        chip.classList.remove('is-selected', 'is-dragging');
-        chip.classList.add('is-hidden');
-      }
-      if (selectedImageLabelChip === chip) {
-        selectedImageLabelChip = null;
-      }
-      if (imageId && !solvedImageIds.includes(imageId)) {
-        solvedImageIds.push(imageId);
-        if (typeof saveState === 'function') {
-          saveState();
-        }
-      }
-      const pool = document.getElementById('image-labels-pool');
-      if (pool) {
-        const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
-        if (remainingChips.length === 0) {
-          pool.style.display = 'none';
-          document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.add('is-all-solved'));
-        }
-      }
-      openImageLightbox(src, alt, questionsJson, true);
-    }
-
-    function initImageLabelsGame() {
-      const pool = document.getElementById('image-labels-pool');
-      const cards = document.querySelectorAll('.images-grid .image-thumb-wrap');
-      if (!pool || cards.length === 0) return;
-
-      // 1. Gather existing chips in pool and deduplicate
-      let chips = Array.from(pool.querySelectorAll('.image-label-chip'));
-      const seenIds = new Set();
-      const validChips = [];
-
-      chips.forEach(chip => {
-        const id = chip.getAttribute('data-image-id');
-        if (id && !seenIds.has(id)) {
-          seenIds.add(id);
-          validChips.push(chip);
-        } else {
-          chip.remove();
-        }
-      });
-
-      // 2. If pool was empty, generate from cards
-      if (validChips.length === 0) {
-        cards.forEach(card => {
-          const id = card.getAttribute('data-image-id');
-          const title = card.getAttribute('data-image-title');
-          if (id && title && !seenIds.has(id)) {
-            seenIds.add(id);
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'image-label-chip';
-            chip.setAttribute('data-image-id', id);
-            chip.setAttribute('draggable', 'true');
-            chip.textContent = title;
-            pool.appendChild(chip);
-            validChips.push(chip);
-          }
-        });
-      }
-
-      // 3. Fisher-Yates shuffle order in pool
-      for (let i = validChips.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temp = validChips[i];
-        validChips[i] = validChips[j];
-        validChips[j] = temp;
-      }
-      validChips.forEach(chip => pool.appendChild(chip));
-
-      // 4. Attach event listeners and sync solved state
-      validChips.forEach(chip => {
-        const id = chip.getAttribute('data-image-id');
-        const isSolved = solvedImageIds.includes(id);
-        chip.classList.toggle('is-hidden', isSolved);
-        chip.classList.remove('is-selected', 'is-dragging');
-
-        if (!chip.dataset.bound) {
-          chip.dataset.bound = 'true';
-          chip.addEventListener('dragstart', (e) => handleImageLabelDragStart(e, chip));
-          chip.addEventListener('dragend', (e) => handleImageLabelDragEnd(e, chip));
-          chip.addEventListener('click', () => handleImageLabelClick(chip));
-          setupImageTouchDrag(chip);
-        }
-      });
-
-      // 5. Update cards solved state and pool visibility
-      cards.forEach(card => {
-        const id = card.getAttribute('data-image-id');
-        if (id && solvedImageIds.includes(id)) {
-          card.classList.add('is-solved');
-        } else {
-          card.classList.remove('is-solved');
-        }
-      });
-
-      const remainingChips = pool.querySelectorAll('.image-label-chip:not(.is-hidden)');
-      const allImagesSolved = validChips.length > 0 && remainingChips.length === 0;
-      document.querySelectorAll('.image-drag-hint').forEach(el => el.classList.toggle('is-all-solved', allImagesSolved));
-      pool.style.display = (validChips.length > 0 && remainingChips.length === 0) ? 'none' : 'flex';
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       syncWorksheetImages(false);
-      initImageLabelsGame();
     });
     window.addEventListener('pageshow', () => {
       syncWorksheetImages(true);
@@ -2346,9 +1957,6 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
       <p class="images-empty-note" style="font-style: italic; color: var(--ink-muted); margin: 4px 0 24px 0;">${emptyText}</p>${inlineImgSyncScript}
     </section>`;
   }
-  const labelChips = [];
-  const seenSlugs = new Set();
-
   const thumbsHtml = imageFiles
     .map(file => {
       const ext = path.extname(file);
@@ -2360,11 +1968,6 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
         formatImageTitle(rawSlug);
       const safeAlt = recordedTitle.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const safeAltJs = recordedTitle.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-
-      if (!seenSlugs.has(rawSlug)) {
-        seenSlugs.add(rawSlug);
-        labelChips.push({ slug: rawSlug, title: safeAlt });
-      }
 
       const dims = getImageDimensions(path.join(activity.folderPath, 'images', file));
       const ratio = (dims.width / dims.height).toFixed(4);
@@ -2380,16 +1983,11 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
         qBadgesHtml = `\n          <div class="image-thumb-questions">${badges}</div>`;
       }
 
-      if (activity.folderName === 'porypara' || activity.folderName === 'subjuntivo') {
-        return `        <div class="image-thumb-wrap is-solved" data-image-id="${rawSlug}" data-image-title="${safeAlt}" onclick="openImageLightbox('images/${file}', '${safeAltJs}')">\n          <img ${imgAttrs}>\n          <div class="image-thumb-title">${safeAlt}</div>${qBadgesHtml}\n        </div>`;
-      }
-
-      return `        <div class="image-thumb-wrap" data-image-id="${rawSlug}" data-image-title="${safeAlt}" onclick="handleImageCardClick(this, 'images/${file}', '${safeAltJs}', '${safeQuestionsJson}')" ondragover="handleImageCardDragOver(event, this)" ondragleave="handleImageCardDragLeave(event, this)" ondrop="handleImageCardDrop(event, this, 'images/${file}', '${safeAltJs}', '${safeQuestionsJson}')">\n          <img ${imgAttrs}>\n          <div class="image-thumb-title">${safeAlt}</div>${qBadgesHtml}\n        </div>`;
+      return `        <div class="image-thumb-wrap" data-image-id="${rawSlug}" data-image-title="${safeAlt}" onclick="openImageLightbox('images/${file}', '${safeAltJs}', '${safeQuestionsJson}')">\n          <img ${imgAttrs}>\n          <div class="image-thumb-title">${safeAlt}</div>${qBadgesHtml}\n        </div>`;
     })
     .join('\n');
 
-  if (activity.folderName === 'porypara' || activity.folderName === 'subjuntivo') {
-    return `    <!-- SECTION ${sectionNum}: IMAGES -->
+  return `    <!-- SECTION ${sectionNum}: IMAGES -->
     <h2 class="section-title" id="seccion-${sectionNum}">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="${i18n.topTitle}">
         <span class="section-num">${sectionNum}</span> ${i18n.sectionTitle}
@@ -2398,28 +1996,6 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
     </h2>
 
     <section class="images-section" id="images-section">
-      <div class="images-grid">
-${thumbsHtml}
-      </div>${inlineImgSyncScript}
-    </section>`;
-  }
-
-  const chipsHtml = labelChips
-    .map(c => `        <button type="button" class="image-label-chip" data-image-id="${c.slug}" draggable="true">${c.title}</button>`)
-    .join('\n');
-
-  return `    <!-- SECTION ${sectionNum}: IMAGES -->
-    <h2 class="section-title" id="seccion-${sectionNum}">
-      <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="${i18n.topTitle}">
-        <span class="section-num">${sectionNum}</span> ${i18n.sectionTitle}
-      </a>
-      <span class="section-action-hint"><span class="image-drag-hint hide-mobile">${i18n.dragHint || ''}</span>${i18n.actionHint}</span>
-    </h2>
-
-    <section class="images-section" id="images-section">
-      <div class="image-labels-pool" id="image-labels-pool">
-${chipsHtml}
-      </div>
       <div class="images-grid">
 ${thumbsHtml}
       </div>${inlineImgSyncScript}
@@ -2512,13 +2088,18 @@ function ensureLightboxAssets(html) {
     );
   }
 
-  // 4. Clean out any previous/duplicate copies of SECTION_LIGHTBOX_JS and drag & drop game
+  // 4. Clean out any previous/duplicate copies of SECTION_LIGHTBOX_JS and legacy drag & drop game
   out = out.replace(/[ \t]*\/\/ Fullscreen Lightbox logic\s*function openImageLightbox\(src,\s*caption\)\s*\{[\s\S]*?function closeImageLightbox\(e\)\s*\{[\s\S]*?\n    \}\s*/g, '');
-  const anyLightboxJsRegex = /\/\/\s*=========================================================\s*\r?\n\s*\/\/\s*(?:SECTION \d+:\s*)?IMAGE LIGHTBOX[\s\S]*?(?:initImageLabelsGame\(\);\s*\}\);(?:\s*window\.addEventListener\('pageshow',\s*\(\)\s*=>\s*\{\s*syncWorksheetImages\(true\);\s*\}\);)?|setupLightboxTouchZoom\(\);\s*\}\)\(\);?)/gi;
+  const anyLightboxJsRegex = /\/\/\s*=========================================================\s*\r?\n\s*\/\/\s*(?:SECTION \d+:\s*)?IMAGE LIGHTBOX[\s\S]*?(?:(?:initImageLabelsGame\(\);|syncWorksheetImages\(false\);)\s*\}\);(?:\s*window\.addEventListener\('pageshow',\s*\(\)\s*=>\s*\{\s*syncWorksheetImages\(true\);\s*\}\);)?|setupLightboxTouchZoom\(\);\s*\}\)\(\);?)/gi;
   out = out.replace(anyLightboxJsRegex, '');
 
   const anyDragDropJsRegex = /\/\/\s*=========================================================\s*\r?\n\s*\/\/\s*IMAGE LABELS DRAG & DROP GAME[\s\S]*?pool\.style\.display\s*=\s*\(validChips\.length\s*>\s*0\s*&&\s*remainingChips\.length\s*===\s*0\)\s*\?\s*'none'\s*:\s*'flex';\s*\}(?:\s*document\.addEventListener\('DOMContentLoaded',\s*\(\)\s*=>\s*\{\s*initImageLabelsGame\(\);\s*\}\);?)?/gi;
   out = out.replace(anyDragDropJsRegex, '');
+
+  // Strip any leftover legacy .image-labels-pool / .image-drop-hover CSS blocks (e.g. dark theme or mobile overrides)
+  out = out.replace(/\s*html\[data-theme="dark"\]\s*\.image-labels-pool,\s*:host\(\[data-theme="dark"\]\)\s*\.image-labels-pool\s*\{[^}]*\}/g, '');
+  out = out.replace(/\s*html\[data-theme="dark"\]\s*\.image-thumb-wrap\.image-drop-hover,\s*:host\(\[data-theme="dark"\]\)\s*\.image-thumb-wrap\.image-drop-hover\s*\{[^}]*\}/g, '');
+  out = out.replace(/\s*\.image-labels-pool\s*\{[^}]*\}/g, '');
 
   // Strip duplicate declarations of solvedImageIds or lbScale
   out = out.replace(/(?:[ \t]*let solvedImageIds\s*=\s*\[\];\s*)+/g, '');
@@ -3097,32 +2678,13 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
     ''
   );
 
-  // 13. Ensure saveState saves images
-  if (!html.includes('images: (typeof solvedImageIds')) {
-    html = html.replace(
-      /(const state = \{\s*mc: userAnswers,\s*vocab: completedVocab,\s*bookmarks: readingBookmarks)(\s*\};)/,
-      `$1,\n          images: (typeof solvedImageIds !== 'undefined' ? solvedImageIds : [])$2`
-    );
-  }
-
-  // 14. Ensure loadSavedState restores images
-  if (!html.includes('solvedImageIds = Array.isArray(parsed.images)')) {
-    html = html.replace(
-      /(readingBookmarks = Array\.isArray\(parsed\.bookmarks\)[\s\S]*?: \[\];)/,
-      `$1\n              solvedImageIds = Array.isArray(parsed.images) ? parsed.images : [];`
-    );
-    html = html.replace(
-      /(readingBookmarks = \[\];)(?=\s*\})/,
-      `$1\n              solvedImageIds = [];`
-    );
-  }
-  if (!html.includes('renderReadingBookmarks();\n      if (typeof initImageLabelsGame === \'function\') initImageLabelsGame();')) {
-    html = html.replace(
-      /(renderReadingBookmarks\(\);)/,
-      `$1\n      if (typeof initImageLabelsGame === 'function') initImageLabelsGame();`
-    );
-  }
-  html = html.replace(/(?:[ \t]*if \(typeof initImageLabelsGame === 'function'\) initImageLabelsGame\(\);[\r\n]*){2,}/g, "      if (typeof initImageLabelsGame === 'function') initImageLabelsGame();\n");
+  // 13. Clean up any legacy image drag-and-drop state hooks from saveState / loadSavedState / init
+  html = html.replace(/,\s*\r?\n[ \t]*images:\s*\(typeof solvedImageIds !== 'undefined' \? solvedImageIds : \[\]\)/g, '');
+  html = html.replace(/[ \t]*if\s*\(Array\.isArray\(state\.images\)\)\s*\{\s*solvedImageIds\s*=\s*state\.images;\s*\}\r?\n?/g, '');
+  html = html.replace(/[ \t]*solvedImageIds\s*=\s*Array\.isArray\(parsed\.images\)\s*\?\s*parsed\.images\s*:\s*\[\];\r?\n?/g, '');
+  html = html.replace(/[ \t]*solvedImageIds\s*=\s*\[\];\r?\n?/g, '');
+  html = html.replace(/[ \t]*if\s*\(typeof initImageLabelsGame === 'function'\)\s*initImageLabelsGame\(\);\r?\n?/g, '');
+  html = html.replace(/[ \t]*initImageLabelsGame\(\);\r?\n?/g, '');
 
   html = syncActivitySeoAndFavicon(html, activity);
   html = normalizePunctuationSpacesInHtml(html);
