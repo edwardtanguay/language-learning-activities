@@ -288,12 +288,21 @@ function stripTags(html) {
   return String(html || '').replace(/<[^>]*>/g, '').trim();
 }
 
+function capitalizeFirstWord(title) {
+  const str = String(title || '').normalize('NFC').trim();
+  if (!str) return '';
+  // Preserve intentional lower-camelCase brand names like "jQuery"
+  if (/^\p{Ll}\p{Lu}/u.test(str)) return str;
+  return str.replace(/^([^\p{L}]*)(\p{L})/u, (_, prefix, firstChar) => prefix + firstChar.toLocaleUpperCase());
+}
+
 function formatImageTitle(rawName) {
-  return String(rawName || '')
+  const formatted = String(rawName || '')
     .normalize('NFC')
     .split(/[_\s]+/)
     .filter(Boolean)
     .join(' ');
+  return capitalizeFirstWord(formatted);
 }
 
 function cleanImageSlug(rawName) {
@@ -499,7 +508,7 @@ function loadActivities() {
         .normalize('NFC')
         .trim();
       if (existingAlt) {
-        recordedTitles[imgFile] = existingAlt;
+        recordedTitles[imgFile] = capitalizeFirstWord(existingAlt);
       }
     }
 
@@ -1962,9 +1971,10 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
       const base = file.slice(0, file.length - ext.length);
       const prefix = `${activity.lang}-${activity.folderName}-`;
       const rawSlug = base.startsWith(prefix) ? base.slice(prefix.length) : base;
-      const recordedTitle =
+      const recordedTitle = capitalizeFirstWord(
         (activity.recordedTitles && activity.recordedTitles[file]) ||
-        formatImageTitle(rawSlug);
+        formatImageTitle(rawSlug)
+      );
       const safeAlt = recordedTitle.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const safeAltJs = recordedTitle.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
