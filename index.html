@@ -565,6 +565,12 @@
       letter-spacing: 0;
     }
 
+    @supports (-moz-appearance: none) {
+      .lang-count-num {
+        top: 0.09em;
+      }
+    }
+
     html[data-theme="dark"] .lang-count-badge,
     :host([data-theme="dark"]) .lang-count-badge {
       background-color: #1e1f22;
