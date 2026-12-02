@@ -80,6 +80,75 @@ const SECTION_QUESTIONS_I18N = {
   }
 };
 
+const SECTION_RELATED_LINKS_I18N = {
+  es: {
+    sectionTitle: 'Enlaces relacionados',
+    actionHint: 'abrir en nueva pestaña',
+    jumpTitle: 'Ir a Sección {N}: Enlaces relacionados',
+    topTitle: 'Volver al inicio'
+  },
+  en: {
+    sectionTitle: 'Related Links',
+    actionHint: 'open in new tab',
+    jumpTitle: 'Go to Section {N}: Related Links',
+    topTitle: 'Back to top'
+  },
+  de: {
+    sectionTitle: 'Weiterführende Links',
+    actionHint: 'in neuem Tab öffnen',
+    jumpTitle: 'Zu Abschnitt {N}: Weiterführende Links',
+    topTitle: 'Nach oben'
+  },
+  fr: {
+    sectionTitle: 'Liens associés',
+    actionHint: 'ouvrir dans un nouvel onglet',
+    jumpTitle: 'Aller à la section {N} : Liens associés',
+    topTitle: 'Retour en haut'
+  },
+  it: {
+    sectionTitle: 'Link correlati',
+    actionHint: 'apri in nuova scheda',
+    jumpTitle: 'Vai alla sezione {N}: Link correlati',
+    topTitle: 'Torna su'
+  },
+  nl: {
+    sectionTitle: 'Gerelateerde links',
+    actionHint: 'openen in nieuw tabblad',
+    jumpTitle: 'Ga naar sectie {N}: Gerelateerde links',
+    topTitle: 'Terug naar boven'
+  },
+  pl: {
+    sectionTitle: 'Powiązane linki',
+    actionHint: 'otwórz w nowej karcie',
+    jumpTitle: 'Przejdź do sekcji {N}: Powiązane linki',
+    topTitle: 'Powrót na górę'
+  },
+  ru: {
+    sectionTitle: 'Полезные ссылки',
+    actionHint: 'открыть в новой вкладке',
+    jumpTitle: 'Перейти к разделу {N}: Полезные ссылки',
+    topTitle: 'Наверх'
+  },
+  el: {
+    sectionTitle: 'Σχετικοί σύνδεσμοι',
+    actionHint: 'άνοιγμα σε νέα καρτέλα',
+    jumpTitle: 'Μετάβαση στην ενότητα {N}: Σχετικοί σύνδεσμοι',
+    topTitle: 'Επιστροφή στην κορυφή'
+  },
+  is: {
+    sectionTitle: 'Tengdir hlekkir',
+    actionHint: 'opna í nýjum flipa',
+    jumpTitle: 'Fara í kafla {N}: Tengdir hlekkir',
+    topTitle: 'Fara efst'
+  },
+  da: {
+    sectionTitle: 'Relaterede links',
+    actionHint: 'åbn i ny fane',
+    jumpTitle: 'Gå til afsnit {N}: Relaterede links',
+    topTitle: 'Tilbage til toppen'
+  }
+};
+
 const SECTION_IMAGES_I18N = {
   es: {
     sectionTitle: 'Imágenes',
@@ -799,6 +868,43 @@ const SECTION_QUESTIONS_CSS = `
       font-size: 16.5px;
       line-height: 1.6;
       color: var(--ink-main);
+    }
+`;
+
+const SECTION_RELATED_LINKS_CSS = `
+    /* =========================================================
+       RELATED LINKS
+       ========================================================= */
+    .related-links-section {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin-top: 18px;
+    }
+
+    .related-links-list {
+      list-style-type: disc;
+      padding-left: 22px;
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--ink-main);
+    }
+
+    .related-links-list li {
+      padding-left: 4px;
+      line-height: 1.55;
+    }
+
+    .related-link-anchor {
+      color: var(--ink-main);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
     }
 `;
 
@@ -1931,6 +2037,66 @@ ${listItems}
     </section>`;
 }
 
+const RELATED_LINK_LINE_REGEX = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\s+-\s+(.+)$/;
+
+function escapeHtmlText(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function extractRelatedLinks(rawLines) {
+  const relatedLinks = [];
+  const remainingLines = [];
+
+  for (const rawLine of rawLines || []) {
+    const trimmed = String(rawLine || '').trim();
+    const match = trimmed.match(RELATED_LINK_LINE_REGEX);
+    if (match) {
+      const title = match[1].trim();
+      const url = match[2].trim();
+      const description = match[3].trim();
+      if (title && url && description) {
+        relatedLinks.push({ title, url, description });
+        continue;
+      }
+    }
+    remainingLines.push(rawLine);
+  }
+
+  return { relatedLinks, remainingLines };
+}
+
+function buildSectionRelatedLinksHtml(activity, relatedLinks, sectionNum) {
+  const i18n = SECTION_RELATED_LINKS_I18N[activity.lang] || SECTION_RELATED_LINKS_I18N.es;
+  const num = sectionNum || 7;
+  const listItems = relatedLinks
+    .map(link => {
+      const safeTitle = escapeHtmlText(link.title);
+      const safeUrl = escapeHtmlText(link.url);
+      const safeDesc = escapeHtmlText(link.description);
+      return `        <li><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="related-link-anchor">${safeTitle}</a> — ${safeDesc}</li>`;
+    })
+    .join('\n');
+
+  return `    <!-- SECTION ${num}: RELATED LINKS -->
+    <h2 class="section-title" id="seccion-${num}" data-section-type="related-links">
+      <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="${i18n.topTitle}">
+        <span class="section-num">${num}</span> ${i18n.sectionTitle}
+      </a>
+      <span class="section-action-hint">${i18n.actionHint}</span>
+    </h2>
+
+    <section class="related-links-section" id="related-links-section">
+      <ul class="related-links-list">
+${listItems}
+      </ul>
+    </section>`;
+}
+
 function matchQuestionsToImages(rawQuestions, imageFiles, activity) {
   const teacherQuestions = [];
   const imageQuestions = {}; // file -> array of questions
@@ -2244,6 +2410,13 @@ function updateAllSectionHeadings(html, nums) {
       return updated;
     }
 
+    // 7. Related Links (when present)
+    if (nums.relatedLinksNum && headingHtml.includes('data-section-type="related-links"')) {
+      return headingHtml
+        .replace(/id="seccion-\d+"/, `id="seccion-${nums.relatedLinksNum}"`)
+        .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.relatedLinksNum}</span>`);
+    }
+
     return headingHtml;
   });
 }
@@ -2388,12 +2561,16 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   const originalHtml = fs.readFileSync(activity.indexPath, 'utf8');
   let html = originalHtml;
 
-  // Split raw questions between matched image questions and general teacher questions
-  const { teacherQuestions, imageQuestions } = matchQuestionsToImages(rawQuestions, imageFiles, activity);
+  // Extract strict Markdown link lines before matching questions to images/teacher
+  const { relatedLinks, remainingLines } = extractRelatedLinks(rawQuestions);
+
+  // Split remaining lines between matched image questions and general teacher questions
+  const { teacherQuestions, imageQuestions } = matchQuestionsToImages(remainingLines, imageFiles, activity);
   const questions = teacherQuestions;
 
   const hasQuestions = questions && questions.length > 0;
   const hasImages = imageFiles && imageFiles.length > 0;
+  const hasRelatedLinks = relatedLinks && relatedLinks.length > 0;
 
   // 1. Topic Header Icon synchronization & Clickable Header Navigation
   if (activity.iconFile) {
@@ -2436,17 +2613,29 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   if (hasQuestions && !html.includes('.teacher-questions-card')) {
     html = html.replace('</style>', `${SECTION_QUESTIONS_CSS}  </style>`);
   }
+  const relatedLinksCssRegex = /\s*\/\* =========================================================\s*RELATED LINKS\s*=========================================================\s*\*\/[\s\S]*?\.related-link-anchor\s*\{[^}]*\}(?:\s*\.related-link-anchor:hover\s*\{[^}]*\})?/;
+  if (hasRelatedLinks) {
+    if (relatedLinksCssRegex.test(html)) {
+      html = html.replace(relatedLinksCssRegex, `\n    ${SECTION_RELATED_LINKS_CSS.trim()}`);
+    } else if (!html.includes('.related-links-section')) {
+      html = html.replace('</style>', `${SECTION_RELATED_LINKS_CSS}  </style>`);
+    }
+  } else if (relatedLinksCssRegex.test(html)) {
+    html = html.replace(relatedLinksCssRegex, '');
+  }
   html = ensureLightboxAssets(html);
 
-  // 3. Strip any existing Questions and Images sections so core sections can be cleanly placed
-  html = html.replace(/[ \t]*<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:IMAGES|QUESTIONS FOR TEACHER|Questions)[^\r\n]*-->\s*/gi, '');
+  // 3. Strip any existing Questions, Images, and Related Links sections so core sections can be cleanly placed
+  html = html.replace(/[ \t]*<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:IMAGES|QUESTIONS FOR TEACHER|Questions|RELATED LINKS)[^\r\n]*-->\s*/gi, '');
   html = html.replace(/<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Preguntas para el profesor|Questions for the Teacher|revisar en clase)[\s\S]*?<\/h2>\s*/gi, '');
   html = html.replace(/<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Imágenes|Immagini|Images|Bilder|clic para ampliar|clicca per ingrandire|cliquer pour agrandir|click to enlarge)[\s\S]*?<\/h2>\s*/gi, '');
+  html = html.replace(/<h2 class="section-title"[^>]*data-section-type="related-links"[^>]*>[\s\S]*?<\/h2>\s*/gi, '');
   html = html.replace(/<div class="section-instructions-box[^>]*>[\s\S]*?(?:images-instructions|cosas y conceptos|places and things|Orten und Dingen|lugares, cosas y conceptos|usos y contrastes|fotos correctas|correct photos|passenden Fotos)[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*/gi, '');
   html = html.replace(/<div class="section-instructions-box[^>]*>[\s\S]*?(?:preguntas generales sobre el texto|general questions about the text|allgemeine Fragen zum Text)[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*/gi, '');
   html = html.replace(/[ \t]*<!-- Section 5: Images -->[\s\S]*?<\/section>\s*/gi, '');
   html = html.replace(/<section class="images-section"[^>]*>[\s\S]*?<\/section>\s*/gi, '');
   html = html.replace(/<section class="teacher-questions-section"[^>]*>[\s\S]*?<\/section>\s*/gi, '');
+  html = html.replace(/<section class="related-links-section"[^>]*>[\s\S]*?<\/section>\s*/gi, '');
 
   // Strip any orphan section-instructions-box sitting before the first section heading
   const firstH2Match = html.match(/<h2 class="section-title"/i);
@@ -2518,12 +2707,14 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   const quizNum = currentNum++;
   const vocabNum = currentNum++;
   const discussNum = currentNum++;
-  const totalSections = discussNum;
+  const relatedLinksNum = hasRelatedLinks ? currentNum++ : null;
+  const totalSections = hasRelatedLinks ? relatedLinksNum : discussNum;
 
   // 5. Update Jump Navigation
   const jumpLinks = [];
   const qI18n = SECTION_QUESTIONS_I18N[activity.lang] || SECTION_QUESTIONS_I18N.es;
   const imgI18n = SECTION_IMAGES_I18N[activity.lang] || SECTION_IMAGES_I18N.es;
+  const rlI18n = SECTION_RELATED_LINKS_I18N[activity.lang] || SECTION_RELATED_LINKS_I18N.es;
   const readingTitle = SECTION_READING_I18N[activity.lang] || SECTION_READING_I18N.es;
   const vocabTitle = SECTION_VOCAB_I18N[activity.lang] || SECTION_VOCAB_I18N.es;
   const quizTitle = SECTION_QUIZ_I18N[activity.lang] || SECTION_QUIZ_I18N.es;
@@ -2541,6 +2732,9 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   jumpLinks.push(`<a href="#seccion-${quizNum}" class="jump-num" title="Ir a Sección ${quizNum}: ${quizTitle}">${quizNum}</a>`);
   jumpLinks.push(`<a href="#seccion-${vocabNum}" class="jump-num" title="Ir a Sección ${vocabNum}: ${vocabTitle}">${vocabNum}</a>`);
   jumpLinks.push(`<a href="#seccion-${discussNum}" class="jump-num" title="Ir a Sección ${discussNum}: ${discussTitle}">${discussNum}</a>`);
+  if (hasRelatedLinks) {
+    jumpLinks.push(`<a href="#seccion-${relatedLinksNum}" class="jump-num" title="${rlI18n.jumpTitle.replace('{N}', relatedLinksNum)}">${relatedLinksNum}</a>`);
+  }
 
   const jumpNavHtml = `<nav class="jump-nav" aria-label="Navegación de secciones">\n        ${jumpLinks.join('\n        ')}\n      </nav>`;
   html = html.replace(/<nav class="jump-nav"[^>]*>[\s\S]*?<\/nav>/i, jumpNavHtml);
@@ -2584,6 +2778,18 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
     }
   }
 
+  // Inject Related Links at the end of the activity (right before Bottom Actions / Footer)
+  if (hasRelatedLinks) {
+    const relatedLinksBlock = buildSectionRelatedLinksHtml(activity, relatedLinks, relatedLinksNum);
+    const bottomActionsRegex = /(?:[ \t]*<!--\s*Bottom Actions[^>]*-->\s*)?<div class="bottom-actions-bar"/i;
+    const footerRegex = /(?:[ \t]*<!--\s*Footer\s*-->\s*)?<footer\s+class=["'](?:handout-footer|site-footer)["']/i;
+    const bottomMatch = html.match(bottomActionsRegex) || html.match(footerRegex);
+    if (bottomMatch) {
+      const idx = bottomMatch.index;
+      html = html.slice(0, idx) + relatedLinksBlock + '\n\n' + html.slice(idx);
+    }
+  }
+
   // Collapse excessive consecutive blank lines
   html = html.replace(/\n([ \t]*\n){2,}/g, '\n\n');
 
@@ -2596,6 +2802,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
     quickQuizNum,
     quizNum,
     discussNum,
+    relatedLinksNum,
     discussHeadingHtml: SECTION_DISCUSS_HEADING_I18N[activity.lang] || SECTION_DISCUSS_HEADING_I18N.es
   });
 
@@ -2817,7 +3024,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   if (html !== originalHtml) {
     fs.writeFileSync(activity.indexPath, html, 'utf8');
     console.log(
-      `Updated topics/${activity.folderName}/index.html (Sections: ${totalSections}, Questions: ${hasQuestions ? questions.length : 0}, Images: ${hasImages ? imageFiles.length : 0}, Icon: ${activity.iconFile ? 'yes' : 'no'}).`
+      `Updated topics/${activity.folderName}/index.html (Sections: ${totalSections}, Questions: ${hasQuestions ? questions.length : 0}, Images: ${hasImages ? imageFiles.length : 0}, Links: ${hasRelatedLinks ? relatedLinks.length : 0}, Icon: ${activity.iconFile ? 'yes' : 'no'}).`
     );
   }
 }
