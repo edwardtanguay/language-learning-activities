@@ -60,7 +60,7 @@ Whenever this skill runs, **always start with a `/grill-me` style interactive in
          } catch (e) {}
        </script>
        ```
-    3. `npm run pd` (`scripts/parse-data.js`) automatically syncs each activity's `<link rel="icon">`, `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height`, and `twitter:image` (`twitter:card="summary"`) to `icon-<foldername>.<ext>?v=<hash>` (falling back to `og-main.jpg?v=<hash>` / `og-main.svg` until an icon is added).
+    3. `npm run pd` (`scripts/parse-data.js`) automatically syncs each activity's `<link rel="icon">`, `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height`, and `twitter:image` (`twitter:card="summary"`) to `icon-<foldername>.<ext>?v=<hash>` (falling back to `og-main.jpg?v=<hash>` / `og-main.svg` until an icon is added), and automatically assigns/syncs `<meta name="activity-created" content="YYYY-MM-DD">` (using next-day streak fill when catching up, or today's date when caught up) to both the activity footer (`.activity-created-date`) and the root catalog card (`data-created` + `.activity-card-date`).
 
 ---
 

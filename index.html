@@ -245,11 +245,38 @@
 
     /* Worksheet Header */
     .catalog-header {
+      position: relative;
       border: none;
       padding: 0;
       margin-bottom: 28px;
       background-color: transparent;
       font-family: var(--font-typewriter);
+    }
+
+    .catchup-dots {
+      position: absolute;
+      top: -24px;
+      left: -30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .catchup-dot {
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background-color: var(--ink-muted);
+      opacity: 0.28;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .catchup-dot.group-start {
+      margin-left: 5px;
     }
 
     .header-top {
@@ -839,6 +866,17 @@
       line-height: 1.55;
     }
 
+    .activity-card-date {
+      margin-top: 6px;
+      text-align: right;
+      font-family: var(--font-typewriter);
+      font-size: 10.5px;
+      letter-spacing: 0.4px;
+      line-height: 1;
+      color: var(--ink-muted);
+      opacity: 0.38;
+    }
+
     /* Activity Cards with Topic Icon */
     .activity-card.has-icon {
       display: grid;
@@ -1307,6 +1345,18 @@
         align-items: center;
         justify-content: center;
       }
+      .catchup-dots {
+        top: -11px;
+        left: -6px;
+        gap: 3.5px;
+      }
+      .catchup-dot {
+        width: 3px;
+        height: 3px;
+      }
+      .catchup-dot.group-start {
+        margin-left: 4px;
+      }
       .catalog-title-group {
         text-align: center;
         width: 100%;
@@ -1458,6 +1508,10 @@
         font-size: 14px;
         line-height: 1.5;
       }
+      .activity-card-date {
+        margin-top: 5px;
+        font-size: 10px;
+      }
       .activity-card.has-icon {
         grid-template-columns: 70px 1fr;
         gap: 14px;
@@ -1504,6 +1558,7 @@
 
     <!-- Catalog Header -->
     <header class="catalog-header">
+      <div class="catchup-dots" id="catchup-dots" aria-hidden="true"></div>
       <div class="header-top">
         <div class="catalog-title-group">
           <h1>Language Learning Activities</h1>
@@ -1543,7 +1598,7 @@
     <!-- Activities Catalog List -->
     <section class="activities-list" id="activities-list">
       <!-- Topic: Dieci italiani influenti dell'Ottocento e del Novecento -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="storia italia ottocento novecento personaggi influenti leopardi recanati verdi milano garibaldi marsala matilde serao napoli marconi bologna maria montessori roma grazia deledda nuoro rita levi montalcini torino gino bartali firenze margherita hack trieste nobel mappa passato remoto imperfetto" onclick="openCard('topics/italianiinfluenti', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="storia italia ottocento novecento personaggi influenti leopardi recanati verdi milano garibaldi marsala matilde serao napoli marconi bologna maria montessori roma grazia deledda nuoro rita levi montalcini torino gino bartali firenze margherita hack trieste nobel mappa passato remoto imperfetto" data-created="2026-12-01" onclick="openCard('topics/italianiinfluenti', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/italianiinfluenti/icon-italianiinfluenti.jpg" alt="Dieci italiani influenti dell'Ottocento e del Novecento" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/italianiinfluenti/icon-italianiinfluenti.jpg', 'Dieci italiani influenti dell\'Ottocento e del Novecento');" title="Enlarge image" aria-label="Enlarge image">
@@ -1563,11 +1618,12 @@
         <p class="activity-desc">
           Da Recanati a Trieste, un viaggio nella storia italiana tra il 1819 e il 1964 attraverso dieci donne e uomini che hanno cambiato la letteratura, la musica, la scienza, la scuola e la società.
         </p>
+          <div class="activity-card-date">2026-12-01</div>
         </div>
       </article>
 
       <!-- Topic: Da Torino a Trieste: i segreti di «ci», «ne» e «lo» -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="ci ne lo pronomi particelle grammatica trucchi mnemonici professoresse docenti viaggio nord italia torino bergamo sirmione lago di garda verona padova caffe pedrocchi udine trieste convegno elena graziella" onclick="openCard('topics/cinelo', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="ci ne lo pronomi particelle grammatica trucchi mnemonici professoresse docenti viaggio nord italia torino bergamo sirmione lago di garda verona padova caffe pedrocchi udine trieste convegno elena graziella" data-created="2026-11-30" onclick="openCard('topics/cinelo', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/cinelo/icon-cinelo.jpg" alt="Da Torino a Trieste: i segreti di «ci», «ne» e «lo»" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/cinelo/icon-cinelo.jpg', 'Da Torino a Trieste: i segreti di «ci», «ne» e «lo»');" title="Enlarge image" aria-label="Enlarge image">
@@ -1587,11 +1643,12 @@
         <p class="activity-desc">
           Due professoresse di italiano attraversano il Nord Italia da Torino a Trieste verso un convegno, condividendo metodi e trucchi mnemonici per insegnare «ci», «ne» e «lo» tra cinque soste lungo il percorso.
         </p>
+          <div class="activity-card-date">2026-11-30</div>
         </div>
       </article>
 
       <!-- Topic: In viaggio per la Sardegna: «di» e «da» con mamma Grazia -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="sardegna viaggio auto marco grazia madre figlio germania monaco preposizioni di da grammatica cagliari castello villasimius costa smeralda porto cervo orgosolo barbagia murales gennargentu fonni desulo pecorino famiglia ironia" onclick="openCard('topics/sardegnadieda', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="sardegna viaggio auto marco grazia madre figlio germania monaco preposizioni di da grammatica cagliari castello villasimius costa smeralda porto cervo orgosolo barbagia murales gennargentu fonni desulo pecorino famiglia ironia" data-created="2026-11-29" onclick="openCard('topics/sardegnadieda', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/sardegnadieda/icon-sardegnadieda.jpg" alt="In viaggio per la Sardegna: «di» e «da» con mamma Grazia" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/sardegnadieda/icon-sardegnadieda.jpg', 'In viaggio per la Sardegna: «di» e «da» con mamma Grazia');" title="Enlarge image" aria-label="Enlarge image">
@@ -1611,11 +1668,12 @@
         <p class="activity-desc">
           Dopo quindici anni in Germania, Marco torna in Sardegna per un viaggio in auto di due settimane con sua madre Grazia, maestra elementare in pensione. Tra mare, montagne e battute affettuose, la differenza tra «di» e «da» diventa il filo comico del loro ritrovarsi.
         </p>
+          <div class="activity-card-date">2026-11-29</div>
         </div>
       </article>
 
       <!-- Topic: Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="diario biologo marino genova viaggio giro del mondo animali acquatici delfino rosa rio delle amazzoni axolotl xochimilco drago marino fogliato kangaroo island polpo mimo lembeh nerpa lago bajkal imperfetto passato prossimo" onclick="openCard('topics/diariobiologomarino', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="diario biologo marino genova viaggio giro del mondo animali acquatici delfino rosa rio delle amazzoni axolotl xochimilco drago marino fogliato kangaroo island polpo mimo lembeh nerpa lago bajkal imperfetto passato prossimo" data-created="2026-11-28" onclick="openCard('topics/diariobiologomarino', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/diariobiologomarino/icon-diariobiologomarino.jpg" alt="Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi" width="246" height="246" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/diariobiologomarino/icon-diariobiologomarino.jpg', 'Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi');" title="Enlarge image" aria-label="Enlarge image">
@@ -1635,11 +1693,12 @@
         <p class="activity-desc">
           Un biologo marino di Genova parte per un giro del mondo e annota nel suo diario cinque animali sorprendenti tra fiumi, laghi e oceani, dal delfino rosa dell'Amazzonia alla foca d'acqua dolce del Bajkal.
         </p>
+          <div class="activity-card-date">2026-11-28</div>
         </div>
       </article>
 
       <!-- Topic: La scatola di latta sui Navigli: Un racconto al passato remoto -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="racconto scuola tema milano navigli naviglio grande via vigevano ripa di porta ticinese solaio scatola di latta lucchetto lettera 1946 orologio casa di ringhiera passato remoto imperfetto passato prossimo trapassato prossimo coniugazione verbi irregolari regola 1-3-3" onclick="openCard('topics/scatoladilatta', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="racconto scuola tema milano navigli naviglio grande via vigevano ripa di porta ticinese solaio scatola di latta lucchetto lettera 1946 orologio casa di ringhiera passato remoto imperfetto passato prossimo trapassato prossimo coniugazione verbi irregolari regola 1-3-3" data-created="2026-11-27" onclick="openCard('topics/scatoladilatta', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/scatoladilatta/icon-scatoladilatta.jpg" alt="La scatola di latta sui Navigli: Un racconto al passato remoto" width="353" height="353" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/scatoladilatta/icon-scatoladilatta.jpg', 'La scatola di latta sui Navigli: Un racconto al passato remoto');" title="Enlarge image" aria-label="Enlarge image">
@@ -1659,11 +1718,12 @@
         <p class="activity-desc">
           Un racconto scolastico ambientato a Milano sui Navigli che alterna con naturalezza imperfetto, passato remoto e passato prossimo parlato, seguito da quattro regole pratiche per coniugare il passato remoto.
         </p>
+          <div class="activity-card-date">2026-11-27</div>
         </div>
       </article>
 
       <!-- Topic: Da Bergamo alle isole: Come e dove si usa il passato remoto -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="passato remoto passato prossimo verbi italiani grammatica parlato scritto nord sud isole bergamo lombardia alpi pianura padana volterra toscana tirreno matera basilicata sassi appennini ragusa ibla sicilia etna stretto di messina alghero sardegna capo caccia dialogo coppia vacanza escursione ristorante" onclick="openCard('topics/passatoremoto', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="passato remoto passato prossimo verbi italiani grammatica parlato scritto nord sud isole bergamo lombardia alpi pianura padana volterra toscana tirreno matera basilicata sassi appennini ragusa ibla sicilia etna stretto di messina alghero sardegna capo caccia dialogo coppia vacanza escursione ristorante" data-created="2026-11-26" onclick="openCard('topics/passatoremoto', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/passatoremoto/icon-passatoremoto.jpg" alt="Da Bergamo alle isole: Come e dove si usa il passato remoto" width="291" height="291" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/passatoremoto/icon-passatoremoto.jpg', 'Da Bergamo alle isole: Come e dove si usa il passato remoto');" title="Enlarge image" aria-label="Enlarge image">
@@ -1683,11 +1743,12 @@
         <p class="activity-desc">
           Durante una vacanza tra sentieri e ristoranti da Bergamo a Volterra, Matera, Ragusa e Alghero, marito e moglie — lei cresciuta al Nord, lui in Sicilia — scoprono dove e come vive davvero il passato remoto nell'italiano parlato.
         </p>
+          <div class="activity-card-date">2026-11-26</div>
         </div>
       </article>
 
       <!-- Topic: Una passeggiata ad Ancona: Le frasi per imparare parlando -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="ancona marche mappa simon aurora berlino liceo rinaldini passetto grotte scogliera piazza cavour chiosco corso garibaldi forno edicola piazza del plebiscito piazza del papa porto antico mole vanvitelliana arco di traiano colle guasco duomo san ciriaco gomito tramonto frasi chiarire dubbi imparare conversazione" onclick="openCard('topics/passeggiataancona', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="ancona marche mappa simon aurora berlino liceo rinaldini passetto grotte scogliera piazza cavour chiosco corso garibaldi forno edicola piazza del plebiscito piazza del papa porto antico mole vanvitelliana arco di traiano colle guasco duomo san ciriaco gomito tramonto frasi chiarire dubbi imparare conversazione" data-created="2026-11-25" onclick="openCard('topics/passeggiataancona', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/passeggiataancona/icon-passeggiataancona.jpg" alt="Una passeggiata ad Ancona: Le frasi per imparare parlando" width="934" height="934" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/passeggiataancona/icon-passeggiataancona.jpg', 'Una passeggiata ad Ancona: Le frasi per imparare parlando');" title="Enlarge image" aria-label="Enlarge image">
@@ -1707,11 +1768,12 @@
         <p class="activity-desc">
           Simon, appena arrivato da un liceo di Berlino senza quasi parlare italiano, cammina per Ancona con la compagna di classe Aurora usando le frasi chiave per chiarire i dubbi e imparare parole nuove.
         </p>
+          <div class="activity-card-date">2026-11-25</div>
         </div>
       </article>
 
       <!-- Topic: Cinque dubbi di italiano sotto i portici di Bologna -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="bologna emilia romagna mappa universita alma mater portici unesco due torri archiginnasio sala borsa via zamboni ma pero sapere conoscere perche siccome da per ci ne discorso indiretto grammatica dubbi studente tedesco" onclick="openCard('topics/dubbiabologna', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="bologna emilia romagna mappa universita alma mater portici unesco due torri archiginnasio sala borsa via zamboni ma pero sapere conoscere perche siccome da per ci ne discorso indiretto grammatica dubbi studente tedesco" data-created="2026-11-24" onclick="openCard('topics/dubbiabologna', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/dubbiabologna/icon-dubbiabologna.jpg" alt="Cinque dubbi di italiano sotto i portici di Bologna" width="488" height="488" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/dubbiabologna/icon-dubbiabologna.jpg', 'Cinque dubbi di italiano sotto i portici di Bologna');" title="Enlarge image" aria-label="Enlarge image">
@@ -1731,11 +1793,12 @@
           <p class="activity-desc">
             Due amici all'Università di Bologna — un'italiana e uno studente tedesco — chiariscono cinque dubbi essenziali della lingua quotidiana tra storia, portici e vita universitaria.
           </p>
+          <div class="activity-card-date">2026-11-24</div>
         </div>
       </article>
 
       <!-- Topic: Una mattina a Lucca: Come coniugare i verbi italiani -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="verbi italiani coniugazione regolare are ere ire lucca toscana mura torre guinigi via fillungo piazza anfiteatro scuola lingua insegnante presente imperfetto passato prossimo passato remoto futuro semplice condizionale congiuntivo imperativo gerundio radice desinenza" onclick="openCard('topics/verbiitaliani', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="verbi italiani coniugazione regolare are ere ire lucca toscana mura torre guinigi via fillungo piazza anfiteatro scuola lingua insegnante presente imperfetto passato prossimo passato remoto futuro semplice condizionale congiuntivo imperativo gerundio radice desinenza" data-created="2026-11-23" onclick="openCard('topics/verbiitaliani', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/verbiitaliani/icon-verbiitaliani.jpg" alt="Una mattina a Lucca: Come coniugare i verbi italiani" width="519" height="519" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/verbiitaliani/icon-verbiitaliani.jpg', 'Una mattina a Lucca: Come coniugare i verbi italiani');" title="Enlarge image" aria-label="Enlarge image">
@@ -1755,11 +1818,12 @@
           <p class="activity-desc">
             Una docente di italiano a Lucca racconta la sua giornata in classe, accompagnando i suoi studenti stranieri attraverso le tre coniugazioni regolari e i dieci tempi fondamentali della lingua.
           </p>
+          <div class="activity-card-date">2026-11-23</div>
         </div>
       </article>
 
       <!-- Topic: Le venti regioni d'Italia -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="regioni italia geografia storia dialetti cultura nord centro sud isole milano roma firenze napoli venezia palermo torino bologna stereotipi carattere" onclick="openCard('topics/regioniditalia', event)">
+      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="regioni italia geografia storia dialetti cultura nord centro sud isole milano roma firenze napoli venezia palermo torino bologna stereotipi carattere" data-created="2026-11-22" onclick="openCard('topics/regioniditalia', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/regioniditalia/icon-regioniditalia.jpg" alt="Le venti regioni d'Italia: Storia, dialetti e carattere" width="400" height="400" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/regioniditalia/icon-regioniditalia.jpg', 'Le venti regioni d\'Italia: Storia, dialetti e carattere');" title="Enlarge image" aria-label="Enlarge image">
@@ -1779,11 +1843,12 @@
           <p class="activity-desc">
             Un viaggio da nord a sud attraverso tutte le venti regioni italiane per scoprirne le città principali, la storia, le sfumature linguistiche e il carattere delle persone.
           </p>
+          <div class="activity-card-date">2026-11-22</div>
         </div>
       </article>
 
       <!-- Topic: El imperativo en español -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="imperativo verbos conjugacion gramatica profesor universidad clase afirmativo negativo pronombres tu usted nosotros vosotros ustedes irregulares trucos consejos instrucciones" onclick="openCard('topics/imperativo', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="imperativo verbos conjugacion gramatica profesor universidad clase afirmativo negativo pronombres tu usted nosotros vosotros ustedes irregulares trucos consejos instrucciones" data-created="2026-11-21" onclick="openCard('topics/imperativo', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/imperativo/icon-imperativo.jpg" alt="El imperativo en español: Formación, usos y trucos de conjugación" width="300" height="300" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/imperativo/icon-imperativo.jpg', 'El imperativo en español: Formación, usos y trucos de conjugación');" title="Enlarge image" aria-label="Enlarge image">
@@ -1803,11 +1868,12 @@
           <p class="activity-desc">
             Una clase universitaria sobre cómo formar el imperativo afirmativo y negativo en todas las personas, cuándo emplearlo con naturalidad y qué estrategias ayudan a conjugarlo sin dudas.
           </p>
+          <div class="activity-card-date">2026-11-21</div>
         </div>
       </article>
 
       <!-- Topic: Presente e imperfecto de subjuntivo -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="presente imperfecto subjuntivo gramatica profesor universidad clase correlacion tiempos condicionales si hipotetico cortesia quisiera pudiera como si conversacion" onclick="openCard('topics/presenteeimperfecto', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="presente imperfecto subjuntivo gramatica profesor universidad clase correlacion tiempos condicionales si hipotetico cortesia quisiera pudiera como si conversacion" data-created="2026-11-20" onclick="openCard('topics/presenteeimperfecto', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/presenteeimperfecto/icon-presenteeimperfecto.jpg" alt="Presente e imperfecto de subjuntivo: Diferencias y usos cotidianos" width="300" height="300" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/presenteeimperfecto/icon-presenteeimperfecto.jpg', 'Presente e imperfecto de subjuntivo: Diferencias y usos cotidianos');" title="Enlarge image" aria-label="Enlarge image">
@@ -1827,11 +1893,12 @@
         <p class="activity-desc">
           Clase universitaria sobre la estructura gramatical y el uso práctico del presente y el imperfecto de subjuntivo en conversaciones diarias.
         </p>
+          <div class="activity-card-date">2026-11-20</div>
         </div>
       </article>
 
       <!-- Topic: Comprendre « Notre Salut » d'Emmanuel Marre -->
-      <article class="activity-card has-icon" data-lang="fr french francés" data-level="B2" data-topic="notre salut emmanuel marre cinema film vichy swann arlaud collaboration bureaucratie analyse universite professeur" onclick="openCard('topics/notresalut', event)">
+      <article class="activity-card has-icon" data-lang="fr french francés" data-level="B2" data-topic="notre salut emmanuel marre cinema film vichy swann arlaud collaboration bureaucratie analyse universite professeur" data-created="2026-11-19" onclick="openCard('topics/notresalut', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/notresalut/icon-notresalut.jpg" alt="Comprendre «&nbsp;Notre Salut&nbsp;» d'Emmanuel Marre" width="247" height="247" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/notresalut/icon-notresalut.jpg', 'Comprendre «&nbsp;Notre Salut&nbsp;» d\'Emmanuel Marre');" title="Enlarge image" aria-label="Enlarge image">
@@ -1851,11 +1918,12 @@
           <p class="activity-desc">
             Guide d'analyse thématique et formelle rédigé par un professeur de cinéma pour aider les étudiants à saisir les enjeux historiques, intimes et esthétiques du film.
           </p>
+          <div class="activity-card-date">2026-11-19</div>
         </div>
       </article>
 
       <!-- Topic: Seis verbos con ll -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="verbos ll llegar llevar llamar llenar llorar llover clase profesor universidad vocabulario gramatica" onclick="openCard('topics/verbosconll', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="verbos ll llegar llevar llamar llenar llorar llover clase profesor universidad vocabulario gramatica" data-created="2026-11-18" onclick="openCard('topics/verbosconll', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/verbosconll/icon-verbosconll.jpg" alt="Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover" width="366" height="366" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/verbosconll/icon-verbosconll.jpg', 'Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover');" title="Enlarge image" aria-label="Enlarge image">
@@ -1875,11 +1943,12 @@
         <p class="activity-desc">
           Explicación de un profesor universitario en clase sobre las diferencias de significado y uso cotidiano de seis verbos frecuentes que empiezan por «ll».
         </p>
+          <div class="activity-card-date">2026-11-18</div>
         </div>
       </article>
 
       <!-- Topic: Ser y estar -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="ser estar verbos gramatica diferencias reglas profesor estudiante contrastes espana latinoamerica adjetivos ubicacion identidad estado" onclick="openCard('topics/seryestar', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="ser estar verbos gramatica diferencias reglas profesor estudiante contrastes espana latinoamerica adjetivos ubicacion identidad estado" data-created="2026-11-17" onclick="openCard('topics/seryestar', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/seryestar/icon-seryestar.jpg" alt="Ser y estar: Guía práctica y contrastes esenciales" width="406" height="406" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/seryestar/icon-seryestar.jpg', 'Ser y estar: Guía práctica y contrastes esenciales');" title="Enlarge image" aria-label="Enlarge image">
@@ -1898,11 +1967,12 @@
         <p class="activity-desc">
           Un profesor de lengua revela las claves prácticas y los contrastes regionales entre España e Hispanoamérica para dominar «ser» y «estar» sin tropezar en el intento.
         </p>
+          <div class="activity-card-date">2026-11-17</div>
         </div>
       </article>
 
       <!-- Topic: Cinco Aeropuertos de Sudamérica -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="aeropuertos martin bogota lima santiago buenos aires quito tech software vuelos conexiones aduana pasaporte equipaje" onclick="openCard('topics/aeropuertos', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="aeropuertos martin bogota lima santiago buenos aires quito tech software vuelos conexiones aduana pasaporte equipaje" data-created="2026-11-16" onclick="openCard('topics/aeropuertos', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/aeropuertos/icon-aeropuertos.jpg" alt="Cinco Aeropuertos de Sudamérica: La Gira de Martín" width="401" height="401" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/aeropuertos/icon-aeropuertos.jpg', 'Cinco Aeropuertos de Sudamérica: La Gira de Martín');" title="Enlarge image" aria-label="Enlarge image">
@@ -1921,11 +1991,12 @@
           <p class="activity-desc">
             Acompaña a Martín, un gestor de proyectos alemán, en su gira técnica por los aeropuertos más transitados de Bogotá, Lima, Santiago, Buenos Aires y Quito. Una práctica dinámica con vocabulario auténtico de aviación, trámites y tecnología.
           </p>
+          <div class="activity-card-date">2026-11-16</div>
         </div>
       </article>
 
       <!-- Topic: Quedar y quedarse -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="quedar quedarse verbos diferencias gramatica trucos ancla citas encuentros acordar tiempo ropa angloparlantes explicacion reglas matices" onclick="openCard('topics/quedaryquedarse', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="quedar quedarse verbos diferencias gramatica trucos ancla citas encuentros acordar tiempo ropa angloparlantes explicacion reglas matices" data-created="2026-11-15" onclick="openCard('topics/quedaryquedarse', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/quedaryquedarse/icon-quedaryquedarse.jpg" alt="Quedar y quedarse: Guía esencial de uso y matices" width="512" height="512" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/quedaryquedarse/icon-quedaryquedarse.jpg', 'Quedar y quedarse: Guía esencial de uso y matices');" title="Enlarge image" aria-label="Enlarge image">
@@ -1945,11 +2016,12 @@
         <p class="activity-desc">
           Una explicación exhaustiva y amena para hispanohablantes en formación que aclara todas las diferencias, trucos y trampas entre ambos verbos con ejemplos de la vida diaria.
         </p>
+          <div class="activity-card-date">2026-11-15</div>
         </div>
       </article>
 
       <!-- Topic: La historia del desarrollo web -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="historia desarrollo web programacion programador tecnologia internet html css javascript php ajax jquery git github node react vue angular typescript ia inteligencia artificial computadoras" onclick="openCard('topics/historiaweb', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="historia desarrollo web programacion programador tecnologia internet html css javascript php ajax jquery git github node react vue angular typescript ia inteligencia artificial computadoras" data-created="2026-11-14" onclick="openCard('topics/historiaweb', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/historiaweb/icon-historiaweb.jpg" alt="La historia del desarrollo web: 1996-2026" width="609" height="609" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/historiaweb/icon-historiaweb.jpg', 'La historia del desarrollo web: 1996-2026');" title="Enlarge image" aria-label="Enlarge image">
@@ -1969,11 +2041,12 @@
           <p class="activity-desc">
             Un veterano programador repasa los diez hitos técnicos más trascendentales que transformaron la web: desde el nacimiento del HTML y las tablas hasta la revolución de Node.js, los frameworks modernos y la Inteligencia Artificial.
           </p>
+          <div class="activity-card-date">2026-11-14</div>
         </div>
       </article>
 
       <!-- Topic: Guía esencial del subjuntivo -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="subjuntivo modo subjuntivo gramatica guia profesor explicacion deseos dudas emociones reglas ejemplos contrastes" onclick="openCard('topics/subjuntivo', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="subjuntivo modo subjuntivo gramatica guia profesor explicacion deseos dudas emociones reglas ejemplos contrastes" data-created="2026-11-13" onclick="openCard('topics/subjuntivo', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/subjuntivo/icon-subjuntivo.jpg" alt="Cuándo y cómo usar el subjuntivo: Guía esencial" width="512" height="512" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/subjuntivo/icon-subjuntivo.jpg', 'Cuándo y cómo usar el subjuntivo: Guía esencial');" title="Enlarge image" aria-label="Enlarge image">
@@ -1993,11 +2066,12 @@
           <p class="activity-desc">
             Una explicación clara y estructurada del profesor para dominar el subjuntivo en nivel B1: regla de oro, cambio de sujeto con «que», disparadores clave y contrastes con el indicativo.
           </p>
+          <div class="activity-card-date">2026-11-13</div>
         </div>
       </article>
 
       <!-- Topic 5: Un Café Entre Amigos en Ecuador -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="amigos ecuador zaruma ibarra puyo tigrillo tonga manabita ceviche chochos yamor rodeo montuvio bomba del chota cafeteria universidad" onclick="openCard('topics/amigosecuador', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="amigos ecuador zaruma ibarra puyo tigrillo tonga manabita ceviche chochos yamor rodeo montuvio bomba del chota cafeteria universidad" data-created="2026-11-12" onclick="openCard('topics/amigosecuador', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/amigosecuador/icon-amigosecuador.jpg" alt="Un Café Entre Amigos: Sabores y Tradiciones de Ecuador" width="512" height="512" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/amigosecuador/icon-amigosecuador.jpg', 'Un Café Entre Amigos: Sabores y Tradiciones de Ecuador');" title="Enlarge image" aria-label="Enlarge image">
@@ -2017,11 +2091,12 @@
           <p class="activity-desc">
             Dos amigos se reencuentran para tomar un café y conversar sobre sus vidas, compartiendo anécdotas, sabores tradicionales y la riqueza cultural de Ecuador.
           </p>
+          <div class="activity-card-date">2026-11-12</div>
         </div>
       </article>
 
       <!-- Topic 4: Volcanes de Ecuador -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="volcanes ecuador andes cotopaxi chimborazo pichincha senderismo hiking montana jerga colombia jerga ecuador tungurahua quilotoa banos pastaza riobamba" onclick="openCard('topics/volcanesecuador', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="volcanes ecuador andes cotopaxi chimborazo pichincha senderismo hiking montana jerga colombia jerga ecuador tungurahua quilotoa banos pastaza riobamba" data-created="2026-11-11" onclick="openCard('topics/volcanesecuador', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/volcanesecuador/icon-volcanesecuador.jpg" alt="Volcanes de Ecuador: Rutas, Cumbres y Jerga Andina" width="780" height="780" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/volcanesecuador/icon-volcanesecuador.jpg', 'Volcanes de Ecuador: Rutas, Cumbres y Jerga Andina');" title="Enlarge image" aria-label="Enlarge image">
@@ -2041,11 +2116,12 @@
         <p class="activity-desc">
           Dos amigos montañistas, uno ecuatoriano y otro colombiano, recorren la mítica Avenida de los Volcanes desde Pichincha y Cotopaxi hasta Baños, Quilotoa y Chimborazo mientras comparten consejos y jerga andina.
         </p>
+          <div class="activity-card-date">2026-11-11</div>
         </div>
       </article>
 
       <!-- Topic 3: Por y Para en Colombia -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="por y para gramatica cafe dudas reglas conversacion preposiciones" onclick="openCard('topics/porypara', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="por y para gramatica cafe dudas reglas conversacion preposiciones" data-created="2026-11-10" onclick="openCard('topics/porypara', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/porypara/icon-porypara.jpg" alt="¿Por o para? El café de las dudas" width="743" height="743" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/porypara/icon-porypara.jpg', '¿Por o para? El café de las dudas');" title="Enlarge image" aria-label="Enlarge image">
@@ -2065,11 +2141,12 @@
         <p class="activity-desc">
           Una animada conversación en un café universitario donde dos compañeros aclaran sus dudas y desentrañan las diferencias esenciales entre «por» y «para».
         </p>
+          <div class="activity-card-date">2026-11-10</div>
         </div>
       </article>
 
       <!-- Topic 2: Colombia -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="colombia columbia eje cafetero cartagena medellin bogota cumbia vallenato" onclick="openCard('topics/colombia', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="colombia columbia eje cafetero cartagena medellin bogota cumbia vallenato" data-created="2026-11-09" onclick="openCard('topics/colombia', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/colombia/icon-colombia.jpg" alt="Colombia: Tierra de Café, Ritmos y Contrastes" width="473" height="473" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/colombia/icon-colombia.jpg', 'Colombia: Tierra de Café, Ritmos y Contrastes');" title="Enlarge image" aria-label="Enlarge image">
@@ -2089,11 +2166,12 @@
         <p class="activity-desc">
           Un recorrido por la geografía diversa de Colombia: las tres cordilleras andinas, la tradición artesanal del Eje Cafetero, la historia amurallada de Cartagena de Indias en el Caribe y la hospitalidad de su gente.
         </p>
+          <div class="activity-card-date">2026-11-09</div>
         </div>
       </article>
 
       <!-- Topic 1: Regions of Ecuador -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="regions of ecuador cuatro regiones costa sierra oriente galapagos" onclick="openCard('topics/regionsofecuador', event)">
+      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="regions of ecuador cuatro regiones costa sierra oriente galapagos" data-created="2026-11-08" onclick="openCard('topics/regionsofecuador', event)">
         <div class="activity-card-icon-wrap">
           <img src="topics/regionsofecuador/icon-regionsofecuador.jpg" alt="Las Cuatro Regiones de Ecuador" width="576" height="576" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/regionsofecuador/icon-regionsofecuador.jpg', 'Las Cuatro Regiones de Ecuador');" title="Enlarge image" aria-label="Enlarge image">
@@ -2113,6 +2191,7 @@
         <p class="activity-desc">
           Explora la asombrosa diversidad geográfica y cultural de Ecuador a través de sus cuatro regiones naturales: la Costa tropical, los volcanes de la Sierra andina, la selva del Oriente amazónico y la fauna endémica de las Islas Galápagos.
         </p>
+          <div class="activity-card-date">2026-11-08</div>
         </div>
       </article>
 
@@ -2338,8 +2417,35 @@
       });
     }
 
+    function renderCatchupDots() {
+      const el = document.getElementById('catchup-dots');
+      if (!el) return;
+      const cards = Array.from(document.querySelectorAll('.activity-card[data-created]'));
+      let latest = '';
+      for (const card of cards) {
+        const d = (card.getAttribute('data-created') || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > latest) {
+          latest = d;
+        }
+      }
+      if (!latest) return;
+      const parts = latest.split('-').map(Number);
+      const latestUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const behind = Math.floor((todayUtc - latestUtc) / 86400000);
+      el.innerHTML = '';
+      if (behind <= 0) return;
+      for (let i = 0; i < behind; i++) {
+        const dot = document.createElement('span');
+        dot.className = (i > 0 && i % 5 === 0) ? 'catchup-dot group-start' : 'catchup-dot';
+        el.appendChild(dot);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       syncCatalogIcons(false);
+      renderCatchupDots();
       buildFilterRadios();
       restoreSavedFilters();
       getPageStyles();

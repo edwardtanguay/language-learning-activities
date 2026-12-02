@@ -284,6 +284,59 @@ function normalize(str) {
     .toLowerCase();
 }
 
+function getLocalTodayIso() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function addDaysIso(isoDate, days) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  const yy = dt.getUTCFullYear();
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(dt.getUTCDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+function extractCreatedDateFromHtml(html) {
+  const metaMatch = html.match(/<meta\s+name=["']activity-created["']\s+content=["'](\d{4}-\d{2}-\d{2})["'][^>]*>/i)
+    || html.match(/<meta\s+content=["'](\d{4}-\d{2}-\d{2})["']\s+name=["']activity-created["'][^>]*>/i);
+  return metaMatch ? metaMatch[1] : null;
+}
+
+function assignMissingActivityDates(activities) {
+  let latestDate = null;
+  for (const act of activities) {
+    if (act.createdDate && (!latestDate || act.createdDate > latestDate)) {
+      latestDate = act.createdDate;
+    }
+  }
+
+  const missing = activities.filter(act => !act.createdDate);
+  if (missing.length === 0) return;
+
+  // Assign oldest missing activity first so streak continuity preserves creation order
+  const orderedMissing = [...missing].reverse();
+  const today = getLocalTodayIso();
+
+  for (const act of orderedMissing) {
+    let assigned;
+    if (latestDate && latestDate < today) {
+      assigned = addDaysIso(latestDate, 1);
+    } else {
+      assigned = today;
+    }
+    act.createdDate = assigned;
+    if (!latestDate || assigned > latestDate) {
+      latestDate = assigned;
+    }
+    console.log(`Assigned creation date ${assigned} to topics/${act.folderName}.`);
+  }
+}
+
 function stripTags(html) {
   return String(html || '').replace(/<[^>]*>/g, '').trim();
 }
@@ -483,6 +536,7 @@ function loadActivities() {
 
     const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
     const title = h1Match ? stripTags(h1Match[1]) : folderName;
+    const createdDate = extractCreatedDateFromHtml(html);
 
     const folderStat = fs.statSync(folderPath);
     const indexStat = fs.statSync(indexPath);
@@ -523,7 +577,8 @@ function loadActivities() {
       timestamp,
       mtimeMs: folderStat.mtimeMs,
       iconFile,
-      recordedTitles
+      recordedTitles,
+      createdDate
     });
   }
 
@@ -2193,6 +2248,66 @@ function updateAllSectionHeadings(html, nums) {
   });
 }
 
+function syncActivityCreatedDate(html, activity) {
+  if (!activity.createdDate) return html;
+  let out = html;
+  const dateStr = activity.createdDate;
+  const metaTag = `<meta name="activity-created" content="${dateStr}">`;
+
+  if (/<meta\s+(?:name=["']activity-created["'][^>]*|content=["'][^"']*["']\s+name=["']activity-created["'][^>]*)>/i.test(out)) {
+    out = out.replace(
+      /<meta\s+(?:name=["']activity-created["'][^>]*|content=["'][^"']*["']\s+name=["']activity-created["'][^>]*)>/i,
+      metaTag
+    );
+  } else if (/<meta\s+name=["']description["'][^>]*>/i.test(out)) {
+    out = out.replace(/(<meta\s+name=["']description["'][^>]*>)/i, `$1\n  ${metaTag}`);
+  } else if (/<\/title>/i.test(out)) {
+    out = out.replace(/(<\/title>)/i, `$1\n  ${metaTag}`);
+  }
+
+  // Ensure subtle footer date CSS exists in <style>
+  if (!/\.activity-created-date\s*\{/.test(out)) {
+    const dateCss = `
+    /* Activity Created Date (Subtle) */
+    .handout-footer,
+    .site-footer {
+      flex-wrap: wrap;
+    }
+    .activity-created-date {
+      flex-basis: 100%;
+      width: 100%;
+      text-align: center;
+      margin-top: 8px;
+      font-family: var(--font-typewriter);
+      font-size: 10.5px;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+      color: var(--ink-muted);
+      opacity: 0.38;
+    }
+  `;
+    out = out.replace(/<\/style>/i, `${dateCss}</style>`);
+  }
+
+  // Ensure subtle date element exists inside <footer class="handout-footer"> or <footer class="site-footer">
+  const dateEl = `<div class="activity-created-date">${dateStr}</div>`;
+  if (/<div class=["']activity-created-date["'][^>]*>[\s\S]*?<\/div>/i.test(out)) {
+    out = out.replace(/<div class=["']activity-created-date["'][^>]*>[\s\S]*?<\/div>/i, dateEl);
+  } else {
+    out = out.replace(
+      /(<footer\s+class=["'](?:handout-footer|site-footer)["'][^>]*>[\s\S]*?)([ \t]*<\/footer>)/i,
+      (m, before, closing) => {
+        const trimmedBefore = before.replace(/[ \t]*$/, '');
+        const indentMatch = closing.match(/^([ \t]*)/);
+        const baseIndent = indentMatch ? indentMatch[1] : '    ';
+        return `${trimmedBefore}\n${baseIndent}  ${dateEl}\n${closing}`;
+      }
+    );
+  }
+
+  return out;
+}
+
 function syncActivitySeoAndFavicon(html, activity) {
   let out = html;
   const canonicalUrl = `${SITE_ORIGIN}/topics/${activity.folderName}`;
@@ -2695,6 +2810,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   html = html.replace(/[ \t]*if\s*\(typeof initImageLabelsGame === 'function'\)\s*initImageLabelsGame\(\);\r?\n?/g, '');
   html = html.replace(/[ \t]*initImageLabelsGame\(\);\r?\n?/g, '');
 
+  html = syncActivityCreatedDate(html, activity);
   html = syncActivitySeoAndFavicon(html, activity);
   html = normalizePunctuationSpacesInHtml(html);
 
@@ -2748,6 +2864,14 @@ function updateCatalogHtmlForIcons(activities) {
       `openCard('topics/${activity.folderName}'`
     );
 
+    if (activity.createdDate) {
+      if (/\bdata-created=["'][^"']*["']/i.test(openingTag)) {
+        openingTag = openingTag.replace(/\bdata-created=["'][^"']*["']/i, `data-created="${activity.createdDate}"`);
+      } else {
+        openingTag = openingTag.replace(/\s+onclick=/i, ` data-created="${activity.createdDate}" onclick=`);
+      }
+    }
+
     let cleanBody = innerContent.replace(/\s*<div class="activity-card-icon-wrap"[^>]*>[\s\S]*?<\/div>/g, '').trim();
 
     // If wrapped in <div class="activity-card-body"> ... </div>, unwrap it cleanly
@@ -2755,10 +2879,17 @@ function updateCatalogHtmlForIcons(activities) {
       cleanBody = cleanBody.slice('<div class="activity-card-body">'.length, -'</div>'.length).trim();
     }
 
+    // Strip any existing subtle date line before re-appending
+    cleanBody = cleanBody.replace(/\s*<div class=["']activity-card-date["'][^>]*>[\s\S]*?<\/div>/gi, '').trim();
+
     cleanBody = cleanBody.replace(
       new RegExp(`href="topics\\/${activity.folderName}(?:\\/index\\.html|\\/)?"`, 'gi'),
       `href="topics/${activity.folderName}"`
     );
+
+    if (activity.createdDate) {
+      cleanBody = `${cleanBody}\n          <div class="activity-card-date">${activity.createdDate}</div>`;
+    }
 
     if (activity.iconFile) {
       if (!openingTag.includes('has-icon')) {
@@ -2859,6 +2990,7 @@ function main() {
   ensureImportImagesDir();
 
   const activities = loadActivities();
+  assignMissingActivityDates(activities);
   processImportImagesFolder(activities);
 
   const topicQuestions = parseAndSyncImportTextDpod(activities);
