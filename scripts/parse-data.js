@@ -392,12 +392,7 @@ function assignMissingActivityDates(activities) {
   const today = getLocalTodayIso();
 
   for (const act of orderedMissing) {
-    let assigned;
-    if (latestDate && latestDate < today) {
-      assigned = addDaysIso(latestDate, 1);
-    } else {
-      assigned = today;
-    }
+    const assigned = latestDate ? addDaysIso(latestDate, 1) : today;
     act.createdDate = assigned;
     if (!latestDate || assigned > latestDate) {
       latestDate = assigned;

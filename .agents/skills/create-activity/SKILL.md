@@ -60,7 +60,7 @@ Whenever this skill runs, **always start with a `/grill-me` style interactive in
          } catch (e) {}
        </script>
        ```
-    3. `npm run pd` (`scripts/parse-data.js`) automatically syncs each activity's `<link rel="icon">`, `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height`, and `twitter:image` (`twitter:card="summary"`) to `icon-<foldername>.<ext>?v=<hash>` (falling back to `og-main.jpg?v=<hash>` / `og-main.svg` until an icon is added), and automatically assigns/syncs `<meta name="activity-created" content="YYYY-MM-DD">` (using next-day streak fill when catching up, or today's date when caught up) to both the activity footer (`.activity-created-date`) and the root catalog card (`data-created` + `.activity-card-date`).
+    3. `npm run pd` (`scripts/parse-data.js`) automatically syncs each activity's `<link rel="icon">`, `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height`, and `twitter:image` (`twitter:card="summary"`) to `icon-<foldername>.<ext>?v=<hash>` (falling back to `og-main.jpg?v=<hash>` / `og-main.svg` until an icon is added), and automatically assigns/syncs `<meta name="activity-created" content="YYYY-MM-DD">` (always advancing `latestExistingDate + 1 day`, so catching up fills missed days and going ahead of the 1/day goal assigns tomorrow, etc., falling back to today's local date only if no dated activities exist) to both the activity footer (`.activity-created-date`) and the root catalog card (`data-created` + `.activity-card-date`).
 
 ---
 
@@ -305,7 +305,21 @@ After creating `topics/<topic-slug>/index.html`:
 
 ---
 
-## 6. Run `npm run pd` to Sync Parser & Topics List
+## 6. Add 3 Related Links to `import-text/import.dpod.txt` & Run `npm run pd`
 
 Immediately after creating the activity directory and updating the catalog:
-- Run `npm run pd` in your terminal. This parses any matching images or icons in `import-images/`, updates the activity HTML, and creates an entry for the new topic in `import-text/import.dpod.txt` so questions for the teacher can be easily added.
+1. **Add 3 Related Links to `import-text/import.dpod.txt`**:
+   - Add a `## <foldername>` section (at the top of `import-text/import.dpod.txt` or under the existing `## <foldername>` heading if present) with **3 relevant links** in the exact format parsed by `npm run pd`:
+     ```markdown
+     ## <foldername>
+
+     [Title](https://example.org/...) - short description in the target language
+     [Title](https://example.org/...) - short description in the target language
+     [Title](https://example.org/...) - short description in the target language
+     ```
+   - **Target Language Exclusivity**: All 3 linked pages, titles, and short descriptions must be in the **target language** of the activity.
+   - **Low- or No-Advertising Sources Only**: Choose clean, trustworthy, low- or no-ad sites (such as Wikipedia, Treccani, RAE, official cultural/institutional/academic sites, or clean grammar references) where the learner can read further about topics mentioned in the activity text. Best of all, include the actual sources used to research or generate the reading text.
+   - **Topic & Grammar Balance**: When the activity practices a specific grammar topic alongside a cultural/subject theme, aim for **2 topic/cultural links + 1 grammar link**; when there is no dedicated grammar focus, provide **3 topic links**.
+   - **Verify Every URL**: Always verify each URL via web search before writing it into `import-text/import.dpod.txt` — never invent or guess URLs.
+2. **Run `npm run pd`** in your terminal:
+   - This parses any matching images or icons in `import-images/`, injects the localized Related Links section (e.g., *Link correlati* / *Enlaces relacionados* / *Liens associés* / *Related Links*) from `import-text/import.dpod.txt`, updates section numbering and jump nav, assigns/syncs the creation date, and syncs all current topics in `import-text/import.dpod.txt`.
