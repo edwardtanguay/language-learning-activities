@@ -384,20 +384,30 @@ function assignMissingActivityDates(activities) {
     }
   }
 
-  const missing = activities.filter(act => !act.createdDate);
-  if (missing.length === 0) return;
-
-  // Assign oldest missing activity first so streak continuity preserves creation order
-  const orderedMissing = [...missing].reverse();
+  // Walk oldest to newest (reverse catalog order) so older activities keep their dates
+  // and any missing or duplicate dates advance strictly to latestDate + 1 day.
+  const ordered = [...activities].reverse();
+  const seenDates = new Set();
   const today = getLocalTodayIso();
 
-  for (const act of orderedMissing) {
+  for (const act of ordered) {
+    if (act.createdDate && !seenDates.has(act.createdDate)) {
+      seenDates.add(act.createdDate);
+      continue;
+    }
+
+    const prevDate = act.createdDate;
     const assigned = latestDate ? addDaysIso(latestDate, 1) : today;
     act.createdDate = assigned;
     if (!latestDate || assigned > latestDate) {
       latestDate = assigned;
     }
-    console.log(`Assigned creation date ${assigned} to topics/${act.folderName}.`);
+    seenDates.add(assigned);
+    if (prevDate) {
+      console.log(`Reassigned duplicate creation date ${prevDate} -> ${assigned} for topics/${act.folderName}.`);
+    } else {
+      console.log(`Assigned creation date ${assigned} to topics/${act.folderName}.`);
+    }
   }
 }
 
