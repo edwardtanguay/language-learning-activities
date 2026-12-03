@@ -2042,7 +2042,7 @@ ${listItems}
     </section>`;
 }
 
-const RELATED_LINK_LINE_REGEX = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\s+-\s+(.+)$/;
+const RELATED_LINK_LINE_REGEX = /^\[([^\]]+)\]\((https?:\/\/\S+)\)\s+-\s+(.+)$/;
 
 function escapeHtmlText(str) {
   return String(str || '')
@@ -2358,7 +2358,7 @@ function ensureLightboxAssets(html) {
 function updateAllSectionHeadings(html, nums) {
   return html.replace(/<h2 class="section-title"[^>]*>[\s\S]*?<\/h2>/g, (headingHtml) => {
     // 1. Questions for teacher
-    if (headingHtml.includes('Preguntas para el profesor') || headingHtml.includes('Questions for the Teacher') || headingHtml.includes('Questions pour le professeur') || headingHtml.includes('revisar en clase') || headingHtml.includes('réviser en cours')) {
+    if (headingHtml.includes('Preguntas para el profesor') || headingHtml.includes('Questions for the Teacher') || headingHtml.includes('Questions pour le professeur') || headingHtml.includes('Vragen voor de docent') || headingHtml.includes('Fragen an die Lehrkraft') || headingHtml.includes("Domande per l'insegnante") || headingHtml.includes('revisar en clase') || headingHtml.includes('réviser en cours') || headingHtml.includes('bespreken in de les')) {
       if (!nums.questionsNum) return headingHtml;
       return headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.questionsNum}"`)
@@ -2366,7 +2366,7 @@ function updateAllSectionHeadings(html, nums) {
     }
 
     // 2. Images
-    if (headingHtml.includes('Imágenes') || headingHtml.includes('Images') || headingHtml.includes('clic para ampliar') || headingHtml.includes('click to enlarge') || headingHtml.includes('cliquer pour agrandir')) {
+    if (headingHtml.includes('Imágenes') || headingHtml.includes('Immagini') || headingHtml.includes('Images') || headingHtml.includes('Bilder') || headingHtml.includes('Afbeeldingen') || headingHtml.includes('clic para ampliar') || headingHtml.includes('click to enlarge') || headingHtml.includes('cliquer pour agrandir') || headingHtml.includes('clicca per ingrandire') || headingHtml.includes('klik om te vergroten')) {
       if (!nums.imagesNum) return headingHtml;
       return headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.imagesNum}"`)
@@ -2374,35 +2374,35 @@ function updateAllSectionHeadings(html, nums) {
     }
 
     // 3. Reading
-    if (headingHtml.includes('leer en voz alta') || headingHtml.includes('read aloud') || headingHtml.includes('lire à haute voix') || headingHtml.includes('leggi ad alta voce') || headingHtml.includes('Lectura') || headingHtml.includes('Reading') || headingHtml.includes('Lecture') || headingHtml.includes('Lettura')) {
+    if (headingHtml.includes('leer en voz alta') || headingHtml.includes('read aloud') || headingHtml.includes('lire à haute voix') || headingHtml.includes('leggi ad alta voce') || headingHtml.includes('lees hardop') || headingHtml.includes('Lectura') || headingHtml.includes('Reading') || headingHtml.includes('Lecture') || headingHtml.includes('Lettura') || headingHtml.includes('Lezing') || headingHtml.includes('Lesetext')) {
       return headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.readingNum}"`)
         .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.readingNum}</span>`);
     }
 
     // 4. Vocabulary
-    if (headingHtml.includes('arrastrar y soltar') || headingHtml.includes('drag and drop') || headingHtml.includes('glisser-déposer') || headingHtml.includes('trascina e rilascia') || headingHtml.includes('Vocabulario') || headingHtml.includes('Vocabulary') || headingHtml.includes('Vocabulaire') || headingHtml.includes('Vocabolario')) {
+    if (headingHtml.includes('arrastrar y soltar') || headingHtml.includes('drag and drop') || headingHtml.includes('glisser-déposer') || headingHtml.includes('trascina e rilascia') || headingHtml.includes('sleep en zet neer') || headingHtml.includes('Vocabulario') || headingHtml.includes('Vocabulary') || headingHtml.includes('Vocabulaire') || headingHtml.includes('Vocabolario') || headingHtml.includes('Woordenschat') || headingHtml.includes('Wortschatz')) {
       return headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.vocabNum}"`)
         .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.vocabNum}</span>`);
     }
 
     // 5a. Quick Comprehension (when present)
-    if (nums.quickQuizNum && (headingHtml.includes('Comprensione rapida') || headingHtml.includes('Comprensión rápida') || headingHtml.includes('Compréhension rapide') || headingHtml.includes('Quick Comprehension') || headingHtml.includes('Schnellverständnis'))) {
+    if (nums.quickQuizNum && (headingHtml.includes('Comprensione rapida') || headingHtml.includes('Comprensión rápida') || headingHtml.includes('Compréhension rapide') || headingHtml.includes('Quick Comprehension') || headingHtml.includes('Schnellverständnis') || headingHtml.includes('Snel begrip'))) {
       return headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.quickQuizNum}"`)
         .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.quickQuizNum}</span>`);
     }
 
     // 5b. Quiz / Comprehension
-    if (headingHtml.includes('opción múltiple') || headingHtml.includes('multiple choice') || headingHtml.includes('choix multiple') || headingHtml.includes('scelta multipla') || headingHtml.includes('Comprensión') || headingHtml.includes('Comprehension') || headingHtml.includes('Compréhension') || headingHtml.includes('Comprensione')) {
+    if (headingHtml.includes('opción múltiple') || headingHtml.includes('multiple choice') || headingHtml.includes('choix multiple') || headingHtml.includes('scelta multipla') || headingHtml.includes('meerkeuze') || headingHtml.includes('Comprensión') || headingHtml.includes('Comprehension') || headingHtml.includes('Compréhension') || headingHtml.includes('Comprensione') || headingHtml.includes('Diepgaand begrip') || headingHtml.includes('Begrip')) {
       return headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.quizNum}"`)
         .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.quizNum}</span>`);
     }
 
     // 6. Discussion Questions (also normalize old "Open Questions" headings to "Discussion Questions")
-    if (headingHtml.includes('responder y debatir') || headingHtml.includes('answer and discuss') || headingHtml.includes('répondre et débattre') || headingHtml.includes('rispondi e discuti') || headingHtml.includes('abiertas') || headingHtml.includes('ouvertes') || headingHtml.includes('aperte') || headingHtml.includes('de debate') || headingHtml.includes('di discussione') || headingHtml.includes('de discussion') || headingHtml.includes('Discussion')) {
+    if (headingHtml.includes('responder y debatir') || headingHtml.includes('answer and discuss') || headingHtml.includes('répondre et débattre') || headingHtml.includes('rispondi e discuti') || headingHtml.includes('beantwoord en bespreek') || headingHtml.includes('abiertas') || headingHtml.includes('ouvertes') || headingHtml.includes('aperte') || headingHtml.includes('de debate') || headingHtml.includes('di discussione') || headingHtml.includes('de discussion') || headingHtml.includes('Discussion') || headingHtml.includes('Discussie')) {
       let updated = headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.discussNum}"`)
         .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.discussNum}</span>`);
@@ -2632,8 +2632,8 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
 
   // 3. Strip any existing Questions, Images, and Related Links sections so core sections can be cleanly placed
   html = html.replace(/[ \t]*<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:IMAGES|QUESTIONS FOR TEACHER|Questions|RELATED LINKS)[^\r\n]*-->\s*/gi, '');
-  html = html.replace(/<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Preguntas para el profesor|Questions for the Teacher|revisar en clase)[\s\S]*?<\/h2>\s*/gi, '');
-  html = html.replace(/<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Imágenes|Immagini|Images|Bilder|clic para ampliar|clicca per ingrandire|cliquer pour agrandir|click to enlarge)[\s\S]*?<\/h2>\s*/gi, '');
+  html = html.replace(/<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Preguntas para el profesor|Questions for the Teacher|Questions pour le professeur|Fragen an die Lehrkraft|Domande per l'insegnante|Vragen voor de docent|revisar en clase|bespreken in de les)[\s\S]*?<\/h2>\s*/gi, '');
+  html = html.replace(/<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Imágenes|Immagini|Images|Bilder|Afbeeldingen|clic para ampliar|clicca per ingrandire|cliquer pour agrandir|click to enlarge|klik om te vergroten)[\s\S]*?<\/h2>\s*/gi, '');
   html = html.replace(/<h2 class="section-title"[^>]*data-section-type="related-links"[^>]*>[\s\S]*?<\/h2>\s*/gi, '');
   html = html.replace(/<div class="section-instructions-box[^>]*>[\s\S]*?(?:images-instructions|cosas y conceptos|places and things|Orten und Dingen|lugares, cosas y conceptos|usos y contrastes|fotos correctas|correct photos|passenden Fotos)[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*/gi, '');
   html = html.replace(/<div class="section-instructions-box[^>]*>[\s\S]*?(?:preguntas generales sobre el texto|general questions about the text|allgemeine Fragen zum Text)[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*/gi, '');
@@ -2653,7 +2653,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
 
   // Extract vocab section cleanly regardless of its current position
   let vocabBlock = '';
-  const vocabRegex = /(?:[ \t]*<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*Vocab[^\r\n]*-->\s*)?(?:<section class="vocab-section">[\s\S]*?<\/section>|<section>\s*<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Vocabulario|Vocabolario|Vocabulaire|Vocabulary|Wortschatz)[\s\S]*?<\/section>|<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Vocabulario|Vocabolario|Vocabulaire|Vocabulary|Wortschatz)[\s\S]*?<\/h2>\s*<section class="vocab-container"[^>]*>[\s\S]*?<\/section>)/i;
+  const vocabRegex = /(?:[ \t]*<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*Vocab[^\r\n]*-->\s*)?(?:<section class="vocab-section">[\s\S]*?<\/section>|<section>\s*<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Vocabulario|Vocabolario|Vocabulaire|Vocabulary|Wortschatz|Woordenschat)[\s\S]*?<\/section>|<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Vocabulario|Vocabolario|Vocabulaire|Vocabulary|Wortschatz|Woordenschat)[\s\S]*?<\/h2>\s*<section class="vocab-container"[^>]*>[\s\S]*?<\/section>)/i;
 
   const vocabMatch = html.match(vocabRegex);
   if (vocabMatch) {
@@ -2663,7 +2663,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
 
   // Extract quick-quiz section cleanly regardless of its current position
   let quickQuizBlock = '';
-  const quickQuizStartRegex = /(?:[ \t]*<!--[ \t]*(?:Section \d+:\s*)?Quick Comprehension[^\r\n]*-->\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Comprensión rápida|Comprensione rapida|Compréhension rapide|Quick Comprehension|Schnellverständnis)[\s\S]*?<\/h2>\s*<div class="quick-quiz-container" id="quick-quiz-container">/i;
+  const quickQuizStartRegex = /(?:[ \t]*<!--[ \t]*(?:Section \d+:\s*)?Quick Comprehension[^\r\n]*-->\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Comprensión rápida|Comprensione rapida|Compréhension rapide|Quick Comprehension|Schnellverständnis|Snel begrip)[\s\S]*?<\/h2>\s*<div class="quick-quiz-container" id="quick-quiz-container">/i;
   const qqStartMatch = html.match(quickQuizStartRegex);
   if (qqStartMatch) {
     const startIdx = qqStartMatch.index;
@@ -2752,7 +2752,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   }
 
   // Find the start of Reading section
-  const readingMarkerRegex = /(?:<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:READING|Reading)[^\r\n]*-->\s*)?(?:<section[^>]*>\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Lectura|Lettura|Lecture|Reading|Lesetext)[\s\S]*?<\/h2>/i;
+  const readingMarkerRegex = /(?:<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:READING|Reading)[^\r\n]*-->\s*)?(?:<section[^>]*>\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Lectura|Lettura|Lecture|Reading|Lesetext|Lezing)[\s\S]*?<\/h2>/i;
   if (prefixBlocks) {
     const match = html.match(readingMarkerRegex);
     if (match) {
@@ -2765,7 +2765,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
 
   // Inject Quick Comprehension right before Deep Comprehension
   if (quickQuizBlock) {
-    const deepCompMarkerRegex = /(?:<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:Interactive\s+)?(?:COMPREHENSION|Comprehension)[^\r\n]*-->\s*)?(?:<section[^>]*>\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Comprensión profunda|Comprensione approfondita|Compréhension approfondie|Deep Comprehension|Comprensión|Comprensione|Compréhension|Comprehension)[\s\S]*?<\/h2>/i;
+    const deepCompMarkerRegex = /(?:<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:Interactive\s+)?(?:COMPREHENSION|Comprehension)[^\r\n]*-->\s*)?(?:<section[^>]*>\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:Comprensión profunda|Comprensione approfondita|Compréhension approfondie|Deep Comprehension|Diepgaand begrip|Comprensión|Comprensione|Compréhension|Comprehension|Begrip)[\s\S]*?<\/h2>/i;
     const dcMatch = html.match(deepCompMarkerRegex);
     if (dcMatch) {
       const idx = dcMatch.index;
@@ -2775,7 +2775,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
 
   // Inject Vocabulary right before Discussion Questions
   if (vocabBlock) {
-    const discussMarkerRegex = /(?:<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:OPEN|Open|DISCUSSION|Discussion)[^\r\n]*-->\s*)?(?:<section[^>]*>\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:responder y debatir|rispondi e discuti|répondre et débattre|answer and discuss|abiertas|aperte|ouvertes|de debate|di discussione|de discussion|Discussion)[\s\S]*?<\/h2>/i;
+    const discussMarkerRegex = /(?:<!--[ \t]*(?:SECTION|Section)[ \t]*\d+:[ \t]*(?:OPEN|Open|DISCUSSION|Discussion)[^\r\n]*-->\s*)?(?:<section[^>]*>\s*)?<h2 class="section-title"[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:responder y debatir|rispondi e discuti|répondre et débattre|answer and discuss|beantwoord en bespreek|abiertas|aperte|ouvertes|de debate|di discussione|de discussion|Discussion|Discussie)[\s\S]*?<\/h2>/i;
     const dMatch = html.match(discussMarkerRegex);
     if (dMatch) {
       const idx = dMatch.index;
