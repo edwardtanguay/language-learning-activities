@@ -1,3 +1,9 @@
+## cinemavalledaosta
+
+[Valle d'Aosta](https://it.wikipedia.org/wiki/Valle_d%27Aosta) - Panoramica sulla geografia alpina, la storia e il bilinguismo italiano-francese della Valle d'Aosta
+[Forte di Bard](https://it.wikipedia.org/wiki/Forte_di_Bard) - La fortezza ottocentesca all'ingresso della Valle d'Aosta, oggi polo culturale e sede del Museo delle Alpi
+[Cinema francese](https://it.wikipedia.org/wiki/Cinema_francese) - Storia, movimenti, generi e autori del cinema d'oltralpe dalle origini fino ai film contemporanei
+
 ## denhaag
 
 [Den Haag](https://nl.wikipedia.org/wiki/Den_Haag) - Overzicht van de geschiedenis, het bestuur, de internationale organisaties en de kust van Den Haag
