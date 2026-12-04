@@ -627,9 +627,14 @@ function loadActivities() {
     }
 
     const recordedTitles = {};
+    const recordedImageOrder = [];
+    const hasCustomImageOrder = /<div\b[^>]*\bclass="images-grid"[^>]*\bdata-custom-order="true"/i.test(html);
     const existingImgAltMatches = html.matchAll(/<img\b[^>]*\bsrc="images\/([^"]+)"[^>]*\balt="([^"]+)"/g);
     for (const m of existingImgAltMatches) {
       const imgFile = m[1];
+      if (!recordedImageOrder.includes(imgFile)) {
+        recordedImageOrder.push(imgFile);
+      }
       const existingAlt = m[2]
         .replace(/&quot;/g, '"')
         .replace(/&#39;/g, "'")
@@ -652,6 +657,8 @@ function loadActivities() {
       mtimeMs: folderStat.mtimeMs,
       iconFile,
       recordedTitles,
+      recordedImageOrder,
+      hasCustomImageOrder,
       createdDate
     });
   }
@@ -2222,6 +2229,7 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
     })
     .join('\n');
 
+  const gridCustomOrderAttr = activity.hasCustomImageOrder ? ' data-custom-order="true"' : '';
   return `    <!-- SECTION ${sectionNum}: IMAGES -->
     <h2 class="section-title" id="seccion-${sectionNum}">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="${i18n.topTitle}">
@@ -2231,7 +2239,7 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
     </h2>
 
     <section class="images-section" id="images-section">
-      <div class="images-grid">
+      <div class="images-grid"${gridCustomOrderAttr}>
 ${thumbsHtml}
       </div>${inlineImgSyncScript}
     </section>`;
@@ -3189,6 +3197,13 @@ function getTopicImageFiles(activity) {
   }
 
   imageFiles.sort((a, b) => {
+    if (activity.hasCustomImageOrder && activity.recordedImageOrder && activity.recordedImageOrder.length > 0) {
+      const idxA = activity.recordedImageOrder.indexOf(a);
+      const idxB = activity.recordedImageOrder.indexOf(b);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+    }
     const aIsMap = isMapImage(a, activity) ? 0 : 1;
     const bIsMap = isMapImage(b, activity) ? 0 : 1;
     if (aIsMap !== bIsMap) return aIsMap - bIsMap;
