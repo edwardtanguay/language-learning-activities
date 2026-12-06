@@ -1,3 +1,9 @@
+## newyorktodenver
+
+[Statue of Liberty National Monument](https://www.nps.gov/stli/index.htm) - Official National Park Service guide to the Statue of Liberty, Liberty Island ferries, and New York Harbor history
+[Red Rocks Amphitheatre](https://en.wikipedia.org/wiki/Red_Rocks_Amphitheatre) - History, geology, and open-air concert stage framed by giant red sandstone formations near Denver
+[Rocky Mountain National Park](https://www.nps.gov/romo/index.htm) - Official National Park Service overview of alpine trails, Bear Lake, Emerald Lake, and high-altitude hiking in Colorado
+
 ## misteromilano
 
 [Codici di stato HTTP](https://it.wikipedia.org/wiki/Codici_di_stato_HTTP) - Elenco completo dei codici di risposta HTTP, dal 200 OK al 404, 418 e 503 Service Unavailable
