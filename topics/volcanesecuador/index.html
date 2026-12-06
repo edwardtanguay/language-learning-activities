@@ -2354,6 +2354,272 @@
         text-align: center;
       }
     }
+    /* Simple Audio Player in Lectura */
+    .lectura-section-body {
+      position: relative;
+    }
+    .lectura-audio-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 18px 0;
+      padding: 8px 12px;
+      background-color: rgba(249, 246, 239, 0.96);
+      border: 1px solid var(--ink-rule);
+      border-radius: 10px;
+      font-family: var(--font-typewriter);
+      color: var(--ink-main);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .lectura-audio-player.is-active-sticky {
+      position: sticky;
+      top: 58px;
+      z-index: 870;
+      backdrop-filter: blur(4px);
+    }
+    .lectura-audio-player.is-active-sticky.is-stuck {
+      box-shadow: 0 4px 14px rgba(45, 40, 35, 0.12);
+      border-color: var(--ink-muted);
+    }
+    .lectura-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      background-color: var(--paper-sheet);
+      border: 1px solid var(--ink-muted);
+      border-radius: 50%;
+      color: var(--ink-main);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lectura-audio-btn:hover {
+      background-color: var(--highlight);
+    }
+    .lectura-audio-btn.is-playing {
+      background-color: var(--ink-muted);
+      border-color: var(--ink-main);
+      color: #ffffff;
+    }
+    .lectura-audio-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+      display: block;
+    }
+    .lectura-audio-range {
+      flex: 1 1 0;
+      min-width: 0;
+      margin: 0;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--ink-rule);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    .lectura-audio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      border: 1.5px solid var(--ink-main);
+      cursor: pointer;
+    }
+    .lectura-audio-range::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      border: 1.5px solid var(--ink-main);
+      cursor: pointer;
+    }
+    .lectura-audio-time {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+    .lectura-audio-speed,
+    .lectura-audio-seek {
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      line-height: 1;
+      padding: 5px 8px 4px 8px;
+      background-color: var(--paper-sheet);
+      border: 1px solid var(--ink-rule);
+      border-radius: 6px;
+      color: var(--ink-main);
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+    .lectura-audio-seek-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .lectura-audio-seek {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+    }
+    .lectura-audio-seek svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .lectura-audio-speed:hover,
+      .lectura-audio-seek:hover {
+        background-color: var(--highlight);
+      }
+    }
+    /* Mobile Full-Width Section Jump Navigation */
+    @media (max-width: 680px) {
+      .jump-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 6px;
+        margin: 14px auto 18px auto;
+      }
+      .sticky-jump-nav {
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        transform: translate3d(0, -110%, 0);
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid var(--ink-border);
+        padding: 6px 8px;
+        gap: 6px;
+        display: flex;
+        justify-content: space-between;
+        box-shadow: 0 3px 12px rgba(45, 40, 35, 0.12);
+      }
+      .sticky-jump-nav.visible {
+        transform: translate3d(0, 0, 0);
+      }
+      .jump-nav .jump-num,
+      .jump-nav .jump-bookmark-btn,
+      .sticky-jump-nav .jump-num,
+      .sticky-jump-nav .jump-bookmark-btn {
+        position: relative;
+        isolation: isolate;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        height: 44px;
+        border-radius: 6px;
+        background-color: #f8f5ee;
+        border: none;
+        box-shadow: none;
+        outline: none;
+      }
+      .jump-nav .jump-num::before,
+      .jump-nav .jump-bookmark-btn::before,
+      .sticky-jump-nav .jump-num::before,
+      .sticky-jump-nav .jump-bookmark-btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: #efeae0;
+        z-index: -1;
+      }
+      .jump-nav .jump-num:hover,
+      .jump-nav .jump-bookmark-btn:hover,
+      .sticky-jump-nav .jump-num:hover,
+      .sticky-jump-nav .jump-bookmark-btn:hover {
+        background-color: #f3efe6;
+        border: none;
+        transform: none;
+        box-shadow: none;
+      }
+      .jump-nav .jump-num.active,
+      .sticky-jump-nav .jump-num.active {
+        background-color: #f1ede3;
+        border: none;
+        box-shadow: none;
+        outline: none;
+      }
+      .jump-nav .jump-num.active::before,
+      .sticky-jump-nav .jump-num.active::before {
+        background-color: #dcd4c2;
+      }
+      .jump-nav .jump-num,
+      .sticky-jump-nav .jump-num {
+        font-size: 16px;
+      }
+      .jump-nav .jump-bookmark-btn svg,
+      .sticky-jump-nav .jump-bookmark-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+      .section-title {
+        scroll-margin-top: 66px;
+      }
+      .lectura-audio-player {
+        gap: 6px;
+        padding: 8px 10px;
+      }
+      .lectura-audio-player.is-active-sticky {
+        top: 62px;
+      }
+      .lectura-audio-btn {
+        width: 28px;
+        height: 28px;
+      }
+      .lectura-audio-time {
+        font-size: 11px;
+        letter-spacing: -0.3px;
+      }
+      .lectura-audio-speed {
+        font-size: 11px;
+        padding: 4px 6px 3px 6px;
+      }
+      .lectura-audio-seek-group {
+        gap: 3px;
+      }
+      .lectura-audio-seek {
+        padding: 4px 15px;
+        touch-action: manipulation;
+        outline: none;
+      }
+      .lectura-audio-seek:hover,
+      .lectura-audio-seek:active,
+      .lectura-audio-seek:focus {
+        background-color: var(--paper-sheet);
+        border-color: var(--ink-rule);
+        color: var(--ink-main);
+        outline: none;
+        box-shadow: none;
+      }
+    }
+    @media (max-width: 350px) {
+      .lectura-audio-player {
+        gap: 4px;
+      }
+      .lectura-audio-seek {
+        padding: 4px 9px;
+      }
+    }
 
     /* =========================================================
        SITE-WIDE DARK MODE & THEME TOGGLE
@@ -2856,9 +3122,6 @@
       <!-- Roll-out / Roll-up Instructions Callout -->
       </header>
 
-<!-- SECTION 3: VOCABULARY -->
-    <section class="vocab-section">
-
     <!-- SECTION 1: IMAGES -->
     <h2 class="section-title" id="seccion-1">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
@@ -2950,37 +3213,56 @@
       </div>
     </section>
 
-<!-- SECTION 2: READING PASSAGE -->
+<!-- SECTION 3: READING PASSAGE -->
     <section>
       <h2 class="section-title" id="seccion-3">
         <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
           <span class="section-num">3</span> Lectura
         </a>
-        </h2>
+        <span class="section-action-hint">leer en voz alta</span>
+      </h2>
+      <div class="lectura-section-body">
+        <div class="lectura-audio-player" id="lectura-audio-player" role="region" aria-label="Reproductor de audio de la lectura">
+          <audio id="lectura-audio" preload="metadata" src="audio/lectura-volcanesecuador.mp3"></audio>
+          <button type="button" class="lectura-audio-btn" id="lectura-play-btn" aria-label="Reproducir lectura" title="Reproducir lectura">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 14,8 4,14"></polygon></svg>
+          </button>
+          <input type="range" class="lectura-audio-range" id="lectura-audio-range" min="0" max="100" value="0" step="0.1" aria-label="Progreso del audio" />
+          <span class="lectura-audio-time" id="lectura-audio-time">0:00 / 0:00</span>
+          <button type="button" class="lectura-audio-speed" id="lectura-speed-btn" aria-label="Velocidad de reproducción" title="Velocidad de reproducción">1×</button>
+          <div class="lectura-audio-seek-group">
+            <button type="button" class="lectura-audio-seek" id="lectura-rewind-btn" aria-label="Retroceder 5 segundos" title="Retroceder 5 segundos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 3.5 3 8 7.5 12.5"></polyline><polyline points="13 3.5 8.5 8 13 12.5"></polyline></svg></button>
+            <button type="button" class="lectura-audio-seek" id="lectura-forward-btn" aria-label="Avanzar 5 segundos" title="Avanzar 5 segundos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 3.5 7.5 8 3 12.5"></polyline><polyline points="8.5 3.5 13 8 8.5 12.5"></polyline></svg></button>
+          </div>
+        </div>
+        <article class="reading-content" id="reading-passage">
+          <div class="story-card">
+            <h3>Cumbres y valles del norte</h3>
+            <p>
+              Antes de coronar los techos andinos, Mateo, un experimentado guía de la ciudad colonial de Quito, y Camilo, su entrañable parce de Colombia, realizaron una ruta previa en el volcán Rucu Pichincha. A más de cuatro mil metros de altitud, a Camilo le faltaba el <span class="vocab-in-text" data-key="aliento">aliento</span> debido a la menor presión de oxígeno, pero Mateo le recomendó subir con paso firme y regular para no sufrir soroche. Tras recuperar fuerzas con comida casera en el pintoresco pueblo de Machachi, ambos viajaron hacia el majestuoso Cotopaxi. Desde la <span class="vocab-in-text" data-key="falda">falda</span> arenosa del volcán contemplaron la inmensidad del páramo andino antes de iniciar la aproximación. Su empinado <span class="vocab-in-text" data-key="sendero">sendero</span> asciende entre cenizas y rocas volcánicas hacia un albergue <span class="vocab-in-text" data-key="acogedor">acogedor</span> donde los excursionistas descansan y beben infusiones calientes. Para alcanzar el cono blanco resulta indispensable <span class="vocab-in-text" data-key="madrugar">madrugar</span> a medianoche, asegurarse a la cuerda y sortear con cautela cualquier <span class="vocab-in-text" data-key="grieta">grieta</span> profunda que corte el glaciar.
+            </p>
+          </div>
+
+          <div class="story-card">
+            <h3>El callejón central y aguas termales</h3>
+            <p>
+              La travesía continuó hacia el suroeste para bordear el espectacular cráter de la Laguna de Quilotoa, cuyas aguas de color verde esmeralda deslumbraron por completo a los dos viajeros. Desde allí descendieron por el valle rumbo a Baños de Agua Santa, una animada localidad conocida en toda la región por sus cascadas y piscinas de aguas termales. En este enclave subtropical, las corrientes turbulentas del Río Pastaza serpentean con fuerza junto a la escarpada <span class="vocab-in-text" data-key="ladera">ladera</span> del volcán Tungurahua, un coloso activo que suele despedir columnas de ceniza y vapor sobre las colinas boscosas. Al internarse por los cañones del río, una densa <span class="vocab-in-text" data-key="niebla">niebla</span> vespertina cubrió los miradores de piedra, recordando a los montañistas lo rápido que puede transformarse el clima en los Andes.
+            </p>
+          </div>
+
+          <div class="story-card">
+            <h3>Gigantes del sur y camaradería andina</h3>
+            <p>
+              Finalmente, los dos amigos hicieron una parada estratégica en la histórica ciudad andina de Riobamba para alistar provisiones y organizar el ascenso al coloso definitivo: el Chimborazo. Con sus amplios glaciares de nieve perpetua, su mítica <span class="vocab-in-text" data-key="cumbre">cumbre</span> representa el punto más distante del centro de la Tierra y el más cercano al sol. Las ráfagas de viento polar borraban con implacable rapidez cada <span class="vocab-in-text" data-key="huella">huella</span> fresca sobre los campos de nieve virgen, exigiendo máxima concentración. «¡Achachay con este ventarrón helado!», exclamó Mateo ajustando su poncho mientras contemplaban a lo lejos las afiladas agujas rocosas de El Altar. Para aligerar el esfuerzo de la marcha, Mateo se ofreció a acolitar con el peso de la carpa, a lo que Camilo respondió sonriendo que escalar semejantes moles requería una berraquera de admirar. Entre bromas, anécdotas compartidas y un mate humeante, ambos celebraron una aventura bacana que selló su hermandad en las alturas.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <!-- SECTION 5: DEEP COMPREHENSION QUIZ -->
     <!-- Quick Comprehension (20 Rapid-Fire Fact Questions) -->
     <h2 class="section-title" id="seccion-4">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio"><span class="section-num">4</span> Comprensión rápida</a>
@@ -3588,20 +3870,261 @@
       </div>
     </div>
 
-    <!-- SECTION 4: COMPREHENSION QUIZ -->
     <section>
       <h2 class="section-title" id="seccion-5">
         <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
           <span class="section-num">5</span> Comprensión profunda
         </a>
-        </h2>
-      <!-- SECTION 5: OPEN DISCUSSION QUESTIONS -->
+        <span class="section-action-hint">opción múltiple</span>
+      </h2>
+      <div class="quiz-container" id="quiz-container">
+        <!-- Question 1 -->
+        <article class="question-card" data-q="1" data-correct="A">
+          <div class="question-prompt">
+            <span class="q-number">1.</span>
+            <span>¿Por qué Mateo y Camilo decidieron caminar en el Rucu Pichincha y hacer una pausa en Machachi antes de subir al Cotopaxi?</span>
+          </div>
+          <ul class="options-list">
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(1, 'A')">
+                <span class="opt-letter">A.</span>
+                <span class="opt-text">Para aclimatarse gradualmente a la altitud, prevenir el soroche y recuperar energía antes de encarar el glaciar.</span>
+              </button>
+              <div class="feedback-box" id="feedback-1-A"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(1, 'B')">
+                <span class="opt-letter">B.</span>
+                <span class="opt-text">Para tramitar permisos de pesca deportiva en los páramos del norte ecuatoriano.</span>
+              </button>
+              <div class="feedback-box" id="feedback-1-B"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(1, 'C')">
+                <span class="opt-letter">C.</span>
+                <span class="opt-text">Porque las carreteras entre Quito y Cotopaxi solo se pueden cruzar a pie.</span>
+              </button>
+              <div class="feedback-box" id="feedback-1-C"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(1, 'D')">
+                <span class="opt-letter">D.</span>
+                <span class="opt-text">Para comprar artesanías de madera y ropa de verano en el mercado de Machachi.</span>
+              </button>
+              <div class="feedback-box" id="feedback-1-D"></div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Question 2 -->
+        <article class="question-card" data-q="2" data-correct="A">
+          <div class="question-prompt">
+            <span class="q-number">2.</span>
+            <span>¿Qué contraste geográfico y natural encuentran los protagonistas al visitar Baños de Agua Santa y el Río Pastaza tras ver la Laguna de Quilotoa?</span>
+          </div>
+          <ul class="options-list">
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(2, 'A')">
+                <span class="opt-letter">A.</span>
+                <span class="opt-text">Pasan de una laguna volcánica de altura a un entorno subtropical con ríos caudalosos, aguas termales y la presencia activa del Tungurahua.</span>
+              </button>
+              <div class="feedback-box" id="feedback-2-A"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(2, 'B')">
+                <span class="opt-letter">B.</span>
+                <span class="opt-text">Descubren un desierto seco y frío sin vegetación ni fuentes de agua dulce.</span>
+              </button>
+              <div class="feedback-box" id="feedback-2-B"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(2, 'C')">
+                <span class="opt-letter">C.</span>
+                <span class="opt-text">Encuentran que el río Pastaza está completamente congelado debido a la nieve del Tungurahua.</span>
+              </button>
+              <div class="feedback-box" id="feedback-2-C"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(2, 'D')">
+                <span class="opt-letter">D.</span>
+                <span class="opt-text">Comprueban que en Baños no llueve nunca ni se forman bancos de niebla.</span>
+              </button>
+              <div class="feedback-box" id="feedback-2-D"></div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Question 3 -->
+        <article class="question-card" data-q="3" data-correct="A">
+          <div class="question-prompt">
+            <span class="q-number">3.</span>
+            <span>¿Por qué la cumbre del volcán Chimborazo, avistada desde la zona de Riobamba, es considerada un lugar geográficamente extraordinario?</span>
+          </div>
+          <ul class="options-list">
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(3, 'A')">
+                <span class="opt-letter">A.</span>
+                <span class="opt-text">Porque debido al abultamiento ecuatorial de la Tierra, su cima nevada es el punto más cercano al sol y más alejado del centro del planeta.</span>
+              </button>
+              <div class="feedback-box" id="feedback-3-A"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(3, 'B')">
+                <span class="opt-letter">B.</span>
+                <span class="opt-text">Porque es el único volcán de los Andes que carece de nieve durante todo el año.</span>
+              </button>
+              <div class="feedback-box" id="feedback-3-B"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(3, 'C')">
+                <span class="opt-letter">C.</span>
+                <span class="opt-text">Porque alberga en su interior una ciudad subterránea construida por antiguos exploradores.</span>
+              </button>
+              <div class="feedback-box" id="feedback-3-C"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(3, 'D')">
+                <span class="opt-letter">D.</span>
+                <span class="opt-text">Porque sus paredes rocosas son exactamente iguales a las agujas colapsadas de El Altar.</span>
+              </button>
+              <div class="feedback-box" id="feedback-3-D"></div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Question 4 -->
+        <article class="question-card" data-q="4" data-correct="A">
+          <div class="question-prompt">
+            <span class="q-number">4.</span>
+            <span>En el diálogo entre los montañistas, ¿qué significa el término coloquial ecuatoriano «acolitar»?</span>
+          </div>
+          <ul class="options-list">
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(4, 'A')">
+                <span class="opt-letter">A.</span>
+                <span class="opt-text">Brindar ayuda solidaria, acompañar o apoyar a un compañero en una tarea o esfuerzo.</span>
+              </button>
+              <div class="feedback-box" id="feedback-4-A"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(4, 'B')">
+                <span class="opt-letter">B.</span>
+                <span class="opt-text">Exigir dinero a cambio de guiar una expedición a la cumbre.</span>
+              </button>
+              <div class="feedback-box" id="feedback-4-B"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(4, 'C')">
+                <span class="opt-letter">C.</span>
+                <span class="opt-text">Descender de la montaña de manera apresurada por miedo al frío.</span>
+              </button>
+              <div class="feedback-box" id="feedback-4-C"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(4, 'D')">
+                <span class="opt-letter">D.</span>
+                <span class="opt-text">Preparar una sopa caliente con ingredientes típicos de la sierra.</span>
+              </button>
+              <div class="feedback-box" id="feedback-4-D"></div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Question 5 -->
+        <article class="question-card" data-q="5" data-correct="A">
+          <div class="question-prompt">
+            <span class="q-number">5.</span>
+            <span>¿Qué cualidad resalta el colombiano Camilo cuando afirma que subir esas paredes exige una auténtica «berraquera»?</span>
+          </div>
+          <ul class="options-list">
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(5, 'A')">
+                <span class="opt-letter">A.</span>
+                <span class="opt-text">Fuerza interior, coraje, tenacidad y determinación para enfrentar un reto difícil.</span>
+              </button>
+              <div class="feedback-box" id="feedback-5-A"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(5, 'B')">
+                <span class="opt-letter">B.</span>
+                <span class="opt-text">Miedo excesivo a las alturas y a los vientos polares.</span>
+              </button>
+              <div class="feedback-box" id="feedback-5-B"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(5, 'C')">
+                <span class="opt-letter">C.</span>
+                <span class="opt-text">Prisa por regresar a la ciudad antes de que anochezca.</span>
+              </button>
+              <div class="feedback-box" id="feedback-5-C"></div>
+            </li>
+            <li class="option-wrapper">
+              <button type="button" class="option-item" onclick="selectOption(5, 'D')">
+                <span class="opt-letter">D.</span>
+                <span class="opt-text">Falta de experiencia técnica en el manejo de cuerdas y crampones.</span>
+              </button>
+              <div class="feedback-box" id="feedback-5-D"></div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+
+
+    <!-- SECTION 6: VOCABULARY -->
+    <section class="vocab-section">
+      <h2 class="section-title" id="seccion-6">
+        <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
+          <span class="section-num">6</span> Vocabulario
+        </a>
+        <span class="section-action-hint">arrastrar y soltar</span>
+      </h2>
+      <div class="vocab-container" id="vocab-container">
+        <!-- Top Waiting Words Pool -->
+        <div class="vocab-pool" id="vocab-pool" aria-label="Palabras disponibles para emparejar"></div>
+
+        <!-- Middle Target Definition Cards (Shuffled Order) -->
+        <div class="vocab-targets" id="vocab-targets" aria-label="Definiciones"></div>
+
+        <!-- Detail Preview Area for Completed Words -->
+        <div class="vocab-completed-detail-area" id="vocab-completed-detail"></div>
+
+        <!-- Bottom Completed Words Pool -->
+        <div class="vocab-completed-section">
+          <div class="vocab-completed-pool" id="vocab-completed-pool" aria-label="Palabras emparejadas con éxito"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: OPEN DISCUSSION QUESTIONS -->
     <section>
       <h2 class="section-title" id="seccion-7">
         <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
           <span class="section-num">7</span> <span>Preguntas<span class="hide-mobile"> de debate</span></span>
         </a>
-        </h2>
+        <span class="section-action-hint">responder y debatir</span>
+      </h2>
+      <div class="discussion-container">
+        <ol class="discussion-questions">
+          <li>
+            ¿Qué precauciones físicas y de equipo considerarías necesarias antes de intentar subir una montaña de más de cuatro mil metros de <span class="question-hint-wrap">altura?&nbsp;<a href="https://www.google.com/search?q=answer+this+question+in+three+sentences+in+Spanish%2C+assume+you+are+from+Germany%3A+%22%C2%BFQu%C3%A9+precauciones+f%C3%ADsicas+y+de+equipo+considerar%C3%ADas+necesarias+antes+de+intentar+subir+una+monta%C3%B1a+de+m%C3%A1s+de+cuatro+mil+metros+de+altura%3F%22" target="_blank" rel="noopener noreferrer" class="lookup-btn" title="Buscar respuesta de ejemplo en Google" aria-label="Buscar respuesta de ejemplo en Google"><svg class="hint-lightbulb-icon" viewBox="0 0 24 24" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px; vertical-align: -2px;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg></a></span>
+          </li>
+          <li>
+            En tu país o región, ¿existen montañas, colinas o parques naturales populares para el senderismo? ¿Cómo se comparan con los <span class="question-hint-wrap">Andes?&nbsp;<a href="https://www.google.com/search?q=answer+this+question+in+three+sentences+in+Spanish%2C+assume+you+are+from+Germany%3A+%22En+tu+pa%C3%ADs+o+regi%C3%B3n%2C+%C2%BFexisten+monta%C3%B1as%2C+colinas+o+parques+naturales+populares+para+el+senderismo%3F+%C2%BFC%C3%B3mo+se+comparan+con+los+Andes%3F%22" target="_blank" rel="noopener noreferrer" class="lookup-btn" title="Buscar respuesta de ejemplo en Google" aria-label="Buscar respuesta de ejemplo en Google"><svg class="hint-lightbulb-icon" viewBox="0 0 24 24" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px; vertical-align: -2px;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg></a></span>
+          </li>
+          <li>
+            El texto muestra la mezcla de expresiones coloquiales de Ecuador y Colombia. ¿Qué palabras o modismos locales de tu idioma natal suelen sorprender a los <span class="question-hint-wrap">extranjeros?&nbsp;<a href="https://www.google.com/search?q=answer+this+question+in+three+sentences+in+Spanish%2C+assume+you+are+from+Germany%3A+%22El+texto+muestra+la+mezcla+de+expresiones+coloquiales+de+Ecuador+y+Colombia.+%C2%BFQu%C3%A9+palabras+o+modismos+locales+de+tu+idioma+natal+suelen+sorprender+a+los+extranjeros%3F%22" target="_blank" rel="noopener noreferrer" class="lookup-btn" title="Buscar respuesta de ejemplo en Google" aria-label="Buscar respuesta de ejemplo en Google"><svg class="hint-lightbulb-icon" viewBox="0 0 24 24" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px; vertical-align: -2px;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg></a></span>
+          </li>
+          <li>
+            ¿Qué tipo de paisaje te atrae más para una aventura: cañones con aguas termales y ríos como Baños y el Pastaza, cráteres con lagunas como el Quilotoa, o gigantes de nieve como el <span class="question-hint-wrap">Chimborazo?&nbsp;<a href="https://www.google.com/search?q=answer+this+question+in+three+sentences+in+Spanish%2C+assume+you+are+from+Germany%3A+%22%C2%BFQu%C3%A9+tipo+de+paisaje+te+atrae+m%C3%A1s+para+una+aventura%3A+ca%C3%B1ones+con+aguas+termales+y+r%C3%ADos+como+Ba%C3%B1os+y+el+Pastaza%2C+cr%C3%A1teres+con+lagunas+como+el+Quilotoa%2C+o+gigantes+de+nieve+como+el+Chimborazo%3F%22" target="_blank" rel="noopener noreferrer" class="lookup-btn" title="Buscar respuesta de ejemplo en Google" aria-label="Buscar respuesta de ejemplo en Google"><svg class="hint-lightbulb-icon" viewBox="0 0 24 24" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px; vertical-align: -2px;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg></a></span>
+          </li>
+          <li>
+            ¿Qué importancia tiene para ti el compañerismo y el trabajo en equipo cuando practicas deportes al aire libre o actividades que exigen gran <span class="question-hint-wrap">esfuerzo?&nbsp;<a href="https://www.google.com/search?q=answer+this+question+in+three+sentences+in+Spanish%2C+assume+you+are+from+Germany%3A+%22%C2%BFQu%C3%A9+importancia+tiene+para+ti+el+compa%C3%B1erismo+y+el+trabajo+en+equipo+cuando+practicas+deportes+al+aire+libre+o+actividades+que+exigen+gran+esfuerzo%3F%22" target="_blank" rel="noopener noreferrer" class="lookup-btn" title="Buscar respuesta de ejemplo en Google" aria-label="Buscar respuesta de ejemplo en Google"><svg class="hint-lightbulb-icon" viewBox="0 0 24 24" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px; vertical-align: -2px;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg></a></span>
+          </li>
+        </ol>
+      </div>
+    </section>
     <!-- Bottom Actions Bar -->
     <div class="bottom-actions-bar">
       <a href="../../index.html" class="back-link" onclick="return handleBackNavigation(event, '../../index.html')">
@@ -3890,6 +4413,8 @@
 
     
 
+
+    
 
     // =========================================================
     // IMAGE LIGHTBOX (DESKTOP & MOBILE PINCH-ZOOM)
@@ -5733,6 +6258,144 @@
         if (util) util.classList.remove('page-slide-out-right', 'page-slide-in-right');
       }
     });
+
+    (function initLecturaAudioPlayer() {
+      const player = document.getElementById('lectura-audio-player');
+      const audio = document.getElementById('lectura-audio');
+      const playBtn = document.getElementById('lectura-play-btn');
+      const range = document.getElementById('lectura-audio-range');
+      const timeEl = document.getElementById('lectura-audio-time');
+      const speedBtn = document.getElementById('lectura-speed-btn');
+      if (!player || !audio || !playBtn || !range || !timeEl || !speedBtn) return;
+
+      const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 14,8 4,14"></polygon></svg>';
+      const pauseIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"></rect><rect x="9.5" y="2" width="3.5" height="12"></rect></svg>';
+      const speeds = [1, 0.85, 0.75, 1.15];
+      let speedIndex = 0;
+      let isSeeking = false;
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function updateTimeDisplay() {
+        const cur = formatTime(audio.currentTime);
+        const dur = formatTime(audio.duration);
+        timeEl.textContent = cur + ' / ' + dur;
+        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+          range.value = String((audio.currentTime / audio.duration) * 100);
+        }
+      }
+
+      function updateStuckState() {
+        if (!player.classList.contains('is-active-sticky')) {
+          player.classList.remove('is-stuck');
+          return;
+        }
+        const rect = player.getBoundingClientRect();
+        player.classList.toggle('is-stuck', rect.top <= 59);
+      }
+
+      function setPlayingState(playing) {
+        playBtn.classList.toggle('is-playing', playing);
+        playBtn.innerHTML = playing ? pauseIcon : playIcon;
+        const label = playing ? 'Pausar lectura' : 'Reproducir lectura';
+        playBtn.setAttribute('aria-label', label);
+        playBtn.setAttribute('title', label);
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener('play', () => {
+        player.classList.add('is-active-sticky');
+        setPlayingState(true);
+        updateStuckState();
+      });
+      audio.addEventListener('pause', () => setPlayingState(false));
+      audio.addEventListener('ended', () => {
+        player.classList.remove('is-active-sticky', 'is-stuck');
+        setPlayingState(false);
+        range.value = '0';
+        audio.currentTime = 0;
+        updateTimeDisplay();
+      });
+      audio.addEventListener('loadedmetadata', updateTimeDisplay);
+      audio.addEventListener('timeupdate', updateTimeDisplay);
+
+      window.addEventListener('scroll', updateStuckState, { passive: true });
+
+      range.addEventListener('input', () => {
+        isSeeking = true;
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          const previewTime = (parseFloat(range.value) / 100) * audio.duration;
+          timeEl.textContent = formatTime(previewTime) + ' / ' + formatTime(audio.duration);
+        }
+      });
+
+      range.addEventListener('change', () => {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (parseFloat(range.value) / 100) * audio.duration;
+        }
+        isSeeking = false;
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIndex = (speedIndex + 1) % speeds.length;
+        const rate = speeds[speedIndex];
+        audio.playbackRate = rate;
+        speedBtn.textContent = rate + '×';
+      });
+
+      const rewindBtn = document.getElementById('lectura-rewind-btn');
+      if (rewindBtn) {
+        rewindBtn.addEventListener('click', () => {
+          audio.currentTime = Math.max(0, audio.currentTime - 5);
+          updateTimeDisplay();
+          audio.play().catch(() => {});
+        });
+      }
+
+      const forwardBtn = document.getElementById('lectura-forward-btn');
+      if (forwardBtn) {
+        forwardBtn.addEventListener('click', () => {
+          const maxTime = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : audio.currentTime + 5;
+          audio.currentTime = Math.min(maxTime, audio.currentTime + 5);
+          updateTimeDisplay();
+          audio.play().catch(() => {});
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+        const activeEl = document.activeElement;
+        if (activeEl) {
+          const tag = activeEl.tagName;
+          if (tag === 'TEXTAREA' || tag === 'SELECT' || activeEl.isContentEditable || (tag === 'INPUT' && activeEl.id !== 'lectura-audio-range')) return;
+        }
+
+        const lightbox = document.getElementById('image-lightbox');
+        if (lightbox && lightbox.classList.contains('active')) return;
+        if (document.getElementById('active-hint-modal') || document.querySelector('.vocab-modal-overlay')) return;
+
+        const targetBtn = e.key === 'ArrowLeft' ? rewindBtn : forwardBtn;
+        if (!targetBtn) return;
+
+        e.preventDefault();
+        targetBtn.click();
+      });
+    })();
+
       // =========================================================
     // ACTIVITY PERMALINK & DESKTOP LIGHTBOX ZOOM
     // =========================================================
