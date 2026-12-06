@@ -18,6 +18,16 @@
 itiner: Sei mai stato qui in vacanza?
 itiner: Come vengono viste le regioni a statuto speciale in Italia, ad esempio dal punto di vista della Sicilia?
 topogr: Gli italiani tendono in genere a rimanere dove vivono, oppure si può dire che la maggior parte di loro abbia visitato ogni regione d'Italia?
+breu: Non avevo idea che il Cervino si trovasse al confine con l'Italia.
+courmay: Sono cresciuto in Colorado e molte di queste immagini della Valle d'Aosta mi ricordano le Rocky Mountains.
+cogne: A mia moglie e a me piace fare escursioni, ma credo che a Cogne si tratterebbe solo di salite.
+fenis: Questo sembra un castello perfetto. Ci sei mai stato?
+aosta: Una bella idea per un viaggio potrebbe essere quella di soggiornare ad Aosta per una settimana e fare escursioni in giornata verso varie località della Valle d'Aosta.
+quasi: Abbiamo visto questo film circa 10 anni fa; credo che sia più accessibile al grande pubblico rispetto agli altri film presenti qui.
+ritratto: Mi piace l'idea che nel film non ci sia una colonna sonora, ma solo suoni naturali.
+zucch: Mi piace come i cartoni animati di questo tipo riescano a dare vita a mondi irreali.
+ernest: Apprezzo il modo in cui i film d'animazione comunicano con il pubblico su due livelli: rivolgendosi ad adulti e bambini in modi differenti.
+caduta: L'aspetto linguistico in questo film appare affascinante: a quanto pare la donna è tedesca e deve difendere la propria innocenza in tribunale in inglese e in francese.
 
 ## denhaag
 
