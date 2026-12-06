@@ -1,3 +1,9 @@
+## misteromilano
+
+[Codici di stato HTTP](https://it.wikipedia.org/wiki/Codici_di_stato_HTTP) - Elenco completo dei codici di risposta HTTP, dal 200 OK al 404, 418 e 503 Service Unavailable
+[ASCII](https://it.wikipedia.org/wiki/ASCII) - La codifica standard a 7 bit usata in informatica per rappresentare lettere, cifre e simboli come numeri decimali
+[Darsena (Milano)](https://it.wikipedia.org/wiki/Darsena_(Milano)) - Storia e trasformazione del bacino artificiale di Porta Ticinese, punto di incontro tra Naviglio Grande e Naviglio Pavese
+
 ## cinemavalledaosta
 
 [Valle d'Aosta](https://it.wikipedia.org/wiki/Valle_d%27Aosta) - Panoramica sulla geografia alpina, la storia e il bilinguismo italiano-francese della Valle d'Aosta
