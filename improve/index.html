@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      if (window.location.protocol.startsWith('http')) {
+        var p = window.location.pathname;
+        var cleanP = p.replace(/\/index\.html$/i, '') || '/';
+        if (cleanP.length > 1) cleanP = cleanP.replace(/\/+$/, '') || '/';
+        if (p !== cleanP) {
+          try {
+            window.history.replaceState(null, '', cleanP + window.location.search + window.location.hash);
+          } catch (e) {}
+        }
+      }
+      try {
+        if (localStorage.getItem('site_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Improvements</title>
+  <meta name="description" content="Notes taken during language tandems and classes to capture errors and mistakes so learners can review and learn from them here.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://language-learning-activities.vercel.app/improve">
+  <link rel="icon" type="image/svg+xml" href="../images/og-main.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       1970s SCHOOL HANDOUT DESIGN SYSTEM - LANGUAGE IMPROVEMENTS
+       ========================================================= */
+    :root {
+      --paper-bg: #f9f6ef;
+      --paper-sheet: #fffdf9;
+      --ink-main: #22201e;
+      --ink-muted: #5e5953;
+      --ink-border: #d5cebf;
+      --ink-rule: #d5cebf;
+      --stamp-blue: #1d4373;
+      --correct-green: #235c34;
+      --correct-bg: #eef7ee;
+      --wrong-red: #8f2a24;
+      --wrong-bg: #faeef0;
+      --highlight: #f2e9cb;
+      --card-bg: #fbf8f1;
+      --card-hover: #f5f0e4;
+      --pill-bg: #f3efe6;
+      --pill-active-bg: #e6e0d2;
+      --font-typewriter: "Courier Prime", "Courier New", Courier, monospace;
+      --font-body: "Lora", Georgia, "Times New Roman", serif;
+      --font-ui: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --paper-bg: #161514;
+      --paper-sheet: #211f1d;
+      --ink-main: #eae4d9;
+      --ink-muted: #a69f94;
+      --ink-border: #3a3632;
+      --ink-rule: #383430;
+      --stamp-blue: #7aa7e0;
+      --correct-green: #69c77f;
+      --correct-bg: #1c2e22;
+      --wrong-red: #e87a72;
+      --wrong-bg: #332020;
+      --highlight: #363022;
+      --card-bg: #272421;
+      --card-hover: #2f2b27;
+      --pill-bg: #2a2724;
+      --pill-active-bg: #3b3630;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      touch-action: manipulation;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.6;
+      padding: 24px 16px 48px 16px;
+      background-image: radial-gradient(var(--ink-rule) 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    /* Top utility bar */
+    .utility-bar {
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      padding-top: 14px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      font-family: var(--font-typewriter);
+      font-size: 14px;
+    }
+
+    .back-link {
+      color: var(--stamp-blue);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1;
+      transition: opacity 0.12s ease;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .back-arrow {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.6;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Main Handout Container */
+    .handout-sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--paper-sheet);
+      border: 1px solid var(--ink-border);
+      box-shadow: 0 12px 38px rgba(45, 40, 35, 0.08), 0 3px 10px rgba(45, 40, 35, 0.04);
+      border-radius: 3px;
+      padding: 38px 46px 42px 46px;
+      position: static;
+    }
+
+    html[data-theme="dark"] .handout-sheet {
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 3px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle-btn {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-border);
+      background-color: var(--paper-sheet);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      z-index: 50;
+    }
+
+    .theme-toggle-btn:hover {
+      background-color: var(--pill-active-bg);
+      color: var(--ink-main);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .theme-toggle-btn .icon-sun {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle-btn .icon-moon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle-btn .icon-sun {
+      display: block;
+    }
+
+    /* Header */
+    .worksheet-header {
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink-rule);
+    }
+
+    .worksheet-header h1 {
+      font-family: var(--font-typewriter);
+      font-size: 27px;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .worksheet-subtitle {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      max-width: 720px;
+    }
+
+    /* User Tabs */
+    .user-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .user-bar-label {
+      font-family: var(--font-typewriter);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .user-pill {
+      font-family: var(--font-typewriter);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--ink-border);
+      background-color: var(--pill-bg);
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .user-pill:hover {
+      background-color: var(--pill-active-bg);
+      color: var(--ink-main);
+    }
+
+    .user-pill.active {
+      background-color: var(--stamp-blue);
+      border-color: var(--stamp-blue);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .user-pill.active {
+      color: #161514;
+    }
+
+    .user-pill-count {
+      font-size: 11.5px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--ink-border);
+      border-radius: 3px;
+      font-family: var(--font-typewriter);
+      font-size: 13px;
+    }
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-summary {
+      color: var(--ink-muted);
+    }
+
+    .progress-summary strong {
+      color: var(--ink-main);
+    }
+
+    .hide-learned-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: var(--ink-main);
+      user-select: none;
+    }
+
+    .hide-learned-label input {
+      accent-color: var(--stamp-blue);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      font-family: var(--font-typewriter);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--ink-border);
+      background-color: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--wrong-red);
+      color: var(--wrong-red);
+      background-color: var(--wrong-bg);
+    }
+
+    .reset-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: var(--ink-border);
+      color: var(--ink-muted);
+      background-color: transparent;
+    }
+
+    /* Date Sections */
+    .dates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .date-section {
+      border: 1px solid var(--ink-border);
+      border-radius: 3px;
+      background-color: var(--paper-sheet);
+      overflow: hidden;
+    }
+
+    .date-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background-color: var(--card-bg);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .date-header:hover {
+      background-color: var(--card-hover);
+    }
+
+    .date-section.is-open .date-header {
+      border-bottom: 1px solid var(--ink-border);
+    }
+
+    .date-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .date-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .date-section.is-open .date-chevron {
+      transform: rotate(90deg);
+    }
+
+    .date-title {
+      font-family: var(--font-typewriter);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--ink-main);
+    }
+
+    .date-badge {
+      font-family: var(--font-typewriter);
+      font-size: 12px;
+      color: var(--ink-muted);
+      background-color: var(--pill-bg);
+      border: 1px solid var(--ink-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .date-badge.is-complete {
+      color: var(--correct-green);
+      background-color: var(--correct-bg);
+      border-color: var(--correct-green);
+    }
+
+    .date-toggle-all-btn {
+      font-family: var(--font-typewriter);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--ink-border);
+      background-color: var(--paper-sheet);
+      color: var(--stamp-blue);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .date-toggle-all-btn:hover {
+      background-color: var(--pill-active-bg);
+      border-color: var(--stamp-blue);
+    }
+
+    .date-body {
+      display: none;
+      padding: 18px 20px 22px 20px;
+    }
+
+    .date-section.is-open .date-body {
+      display: block;
+    }
+
+    /* Categories */
+    .category-block {
+      margin-bottom: 22px;
+    }
+
+    .category-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-heading {
+      font-family: var(--font-typewriter);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--stamp-blue);
+      border-bottom: 1px dashed var(--ink-rule);
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-count {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Flashcard / Note Item */
+    .note-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 13px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--ink-border);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.18s ease;
+    }
+
+    .note-card:hover {
+      background-color: var(--card-hover);
+      border-color: var(--ink-muted);
+    }
+
+    .note-card.is-revealed {
+      background-color: var(--paper-sheet);
+      border-color: var(--stamp-blue);
+    }
+
+    .note-card.is-learned {
+      opacity: 0.56;
+    }
+
+    .note-card.is-learned:hover {
+      opacity: 0.85;
+    }
+
+    .note-card.is-hidden-learned {
+      display: none;
+    }
+
+    /* Learned Checkbox Button */
+    .learned-btn {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 3px;
+      border: 1.5px solid var(--ink-muted);
+      background-color: var(--paper-sheet);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .learned-btn:hover {
+      border-color: var(--correct-green);
+    }
+
+    .note-card.is-learned .learned-btn {
+      background-color: var(--correct-green);
+      border-color: var(--correct-green);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .note-card.is-learned .learned-btn {
+      color: #161514;
+    }
+
+    .learned-btn svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    /* Card Content */
+    .note-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .note-front-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .note-front {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.48;
+      color: var(--ink-main);
+      word-break: break-word;
+    }
+
+    .note-card.is-learned .note-front {
+      text-decoration: line-through;
+      text-decoration-color: var(--ink-muted);
+    }
+
+    .note-reveal-hint {
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      opacity: 0.65;
+      white-space: nowrap;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .note-card.is-revealed .note-reveal-hint {
+      display: none;
+    }
+
+    .note-back {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--ink-rule);
+      font-family: var(--font-ui);
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--correct-green);
+      word-break: break-word;
+    }
+
+    .note-card.is-revealed .note-back {
+      display: block;
+    }
+
+    .category-pronunciation .note-back-main {
+      font-family: var(--font-typewriter);
+      font-size: 14.5px;
+    }
+
+    .note-back-extra {
+      margin-top: 5px;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .note-tag {
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background-color: var(--highlight);
+      color: var(--ink-main);
+      margin-right: 5px;
+    }
+
+    .empty-state {
+      font-family: var(--font-typewriter);
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-style: italic;
+      padding: 18px 4px;
+      text-align: center;
+    }
+
+    .session-all-learned {
+      font-family: var(--font-typewriter);
+      font-size: 13.5px;
+      color: var(--correct-green);
+      background-color: var(--correct-bg);
+      padding: 10px 14px;
+      border-radius: 2px;
+      text-align: center;
+    }
+
+    .handout-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--ink-rule);
+      font-family: var(--font-typewriter);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 680px) {
+      body {
+        padding: 0 8px 24px 8px;
+      }
+
+      .utility-bar {
+        justify-content: center;
+        padding: 20px 0 12px 0;
+        margin-bottom: 0;
+      }
+
+      .handout-sheet {
+        position: relative;
+        padding: 22px 16px 26px 16px;
+      }
+
+      .theme-toggle-btn {
+        top: 17px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+      }
+
+      .theme-toggle-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .worksheet-header h1 {
+        font-size: 21px;
+        padding-right: 36px;
+      }
+
+      .worksheet-subtitle {
+        font-size: 14.5px;
+      }
+
+      .controls-bar {
+        padding: 10px 12px;
+        font-size: 12.5px;
+      }
+
+      .date-header {
+        padding: 11px 12px;
+        flex-wrap: wrap;
+      }
+
+      .date-title {
+        font-size: 15.5px;
+      }
+
+      .date-body {
+        padding: 14px 12px 16px 12px;
+      }
+
+      .note-card {
+        padding: 10px 10px;
+      }
+
+      .note-front {
+        font-size: 15px;
+      }
+
+      .note-back {
+        font-size: 14.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="utility-bar" aria-label="Back navigation">
+    <a href="../" id="back-link" class="back-link">
+      <svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="M12 19l-7-7 7-7"></path>
+      </svg>
+      <span>Back to Activities</span>
+    </a>
+  </nav>
+
+  <main class="handout-sheet">
+    <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch to dark mode" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+
+    <header class="worksheet-header">
+      <h1>Language Improvements</h1>
+      <p class="worksheet-subtitle">Notes taken during language tandems and classes to capture corrections, vocabulary, and pronunciation mistakes so you can review and learn from them here.</p>
+    </header>
+
+    <div class="user-bar" id="user-bar" role="tablist" aria-label="Learners"></div>
+
+    <div class="controls-bar" id="controls-bar" style="display: none;">
+      <div class="controls-left">
+        <span class="progress-summary" id="progress-summary"></span>
+        <label class="hide-learned-label">
+          <input type="checkbox" id="hide-learned-checkbox">
+          <span>Hide learned</span>
+        </label>
+      </div>
+      <button type="button" class="reset-btn" id="reset-btn">Reset learned</button>
+    </div>
+
+    <div class="dates-list" id="dates-list"></div>
+
+    <footer class="handout-footer">
+      Click any item to reveal the correction or note. Check the box once you have learned it.
+    </footer>
+  </main>
+
+  <script>
+    // BEGIN IMPROVEMENTS_DATA
+    const IMPROVEMENTS_DATA = [
+  {
+    "user": "khe",
+    "dates": [
+      {
+        "date": "2026-12-02",
+        "corrections": [
+          {
+            "front": "they received a little bit money",
+            "back": "they received a little bit of money"
+          },
+          {
+            "front": "the twenty of July",
+            "back": "the twentieth of July"
+          },
+          {
+            "front": "the opponents of the Nazi regime",
+            "back": "the opposition of the Nazi regime"
+          },
+          {
+            "front": "it's a problem of finance",
+            "back": "it's a financial problem"
+          },
+          {
+            "front": "there's a piece of channel",
+            "back": "there's an area of the canal"
+          },
+          {
+            "front": "if you make larger the plan",
+            "back": "if you enlarge the map"
+          }
+        ],
+        "vocabulary": [
+          {
+            "front": "der Kanal, der Kanal",
+            "back": "canal, channel"
+          },
+          {
+            "front": "Feuerwehr",
+            "back": "fire department"
+          },
+          {
+            "front": "die Pfütze",
+            "back": "the puddle"
+          },
+          {
+            "front": "Bahnstrecke",
+            "back": "railway line"
+          }
+        ],
+        "pronunciation": [
+          {
+            "front": "swamp",
+            "back": "[swahmp] rhymes with \"romp\", not [swamp] rhymes with \"camp\""
+          },
+          {
+            "front": "bombers",
+            "back": "[BAHM-ers] not [BAHM-bers]"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-18",
+        "corrections": [
+          {
+            "front": "this PDF is for the impression",
+            "back": "this PDF is for the printing"
+          },
+          {
+            "front": "we can watch this version",
+            "back": "we can look at this version"
+          },
+          {
+            "front": "3 of 1000 babies who dies before their first birthday",
+            "back": "3 of 1000 babies die before their first birthday"
+          },
+          {
+            "front": "500 euro for teachers",
+            "back": "500 euros for teachers"
+          },
+          {
+            "front": "we will finish all Saturday",
+            "back": "we will finish everything Saturday"
+          },
+          {
+            "front": "we will have to actualize the pamphlet",
+            "back": "we will have to update the pamphlet"
+          },
+          {
+            "front": "the work is more than you see",
+            "back": "BETTER: the work is more than you realize"
+          }
+        ],
+        "vocabulary": [
+          {
+            "front": "mittellos",
+            "back": "needy"
+          },
+          {
+            "front": "sie sind ausgebildet",
+            "back": "they are trained"
+          },
+          {
+            "front": "Bildung rettet Leben - dauerhaft",
+            "back": "Education saves lives – permanently"
+          },
+          {
+            "front": "Praktikum",
+            "back": "internship"
+          },
+          {
+            "front": "Vorlage",
+            "back": "Template"
+          }
+        ],
+        "pronunciation": [
+          {
+            "front": "recognized",
+            "back": "[REH-kog-nized] not [REE-kog-nized]"
+          },
+          {
+            "front": "necessary",
+            "back": "[NEH-seh-sair-ee] not [neh-SEH-sair-ee]"
+          },
+          {
+            "front": "they are very cooperative",
+            "back": "[coh-AH-prah-tiv] not [coh-ah-per-AY-tiv]"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-11",
+        "corrections": [
+          {
+            "front": "many persons",
+            "back": "many people"
+          },
+          {
+            "front": "the 9th November",
+            "back": "\"the 9th of November\" or \"November 9th\""
+          },
+          {
+            "front": "he was afraid to lose the rule over Germany",
+            "back": "he was afraid to lose control over Germany"
+          },
+          {
+            "front": "he was arrested until 1929",
+            "back": "he was arrested in 1923 and imprisoned until 1929"
+          },
+          {
+            "front": "the night where Jewish synagogues were destroyed",
+            "back": "the night on which Jewish synogogues were destroyed"
+          },
+          {
+            "front": "the forms that you have fulfill",
+            "back": "the forms that you have to fill out"
+          },
+          {
+            "front": "the financial department controls if we are abiding by the laws",
+            "back": "the financial department checks if we are abiding by the laws"
+          },
+          {
+            "front": "one hundred euros is not so few",
+            "back": "one hundred euros is not so little"
+          },
+          {
+            "front": "we'll place it otherwhere",
+            "back": "we'll place it elsewhere"
+          },
+          {
+            "front": "it's the same like here",
+            "back": "it's the same as here"
+          }
+        ],
+        "vocabulary": [
+          {
+            "front": "der Schatzmeister",
+            "back": "the treasurer"
+          },
+          {
+            "front": "eine Überprüfung",
+            "back": "a review"
+          },
+          {
+            "front": "we need not to pay taxes",
+            "back": "we don't have to pay taxes"
+          },
+          {
+            "front": "Praktikum",
+            "back": "internship"
+          },
+          {
+            "front": "Zulassungsarbeit",
+            "back": "qualifying thesis"
+          },
+          {
+            "front": "ein Dankesbrief",
+            "back": "a thank-you letter"
+          },
+          {
+            "front": "Spendenaufruf",
+            "back": "call for donations"
+          }
+        ],
+        "pronunciation": [
+          {
+            "front": "synogogue",
+            "back": "[SIN-ah-gog]"
+          },
+          {
+            "front": "emperor",
+            "back": "[EM-per-or]"
+          },
+          {
+            "front": "riot / right",
+            "back": "[RIGH-uht] / [RIGHT]"
+          },
+          {
+            "front": "assembly",
+            "back": "[ah-SEM-blee]"
+          },
+          {
+            "front": "research",
+            "back": "[REE-seerch] (not [REE-zerch])"
+          },
+          {
+            "front": "mandatory",
+            "back": "[MAN-da-tor-ee]"
+          },
+          {
+            "front": "agenda",
+            "back": "[ah-JEN-dah]"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "corrections": [
+          {
+            "front": "here is it",
+            "back": "here it is"
+          },
+          {
+            "front": "something what I didn't like very much",
+            "back": "something that I didn't like very much"
+          },
+          {
+            "front": "there were some children in the representation",
+            "back": "there were some children in the play"
+          },
+          {
+            "front": "and she said us: yes, it's possible",
+            "back": "and she told us: yes, it's possible"
+          },
+          {
+            "front": "you have 50 meters or more",
+            "back": "it's at least 50 meters long"
+          },
+          {
+            "front": "and you can see all",
+            "back": "and you can see everything"
+          },
+          {
+            "front": "you can see all what you want to see",
+            "back": "you can see everything that you want to see"
+          },
+          {
+            "front": "departures and arrivings",
+            "back": "departures and arrivals"
+          },
+          {
+            "front": "the departure hall",
+            "back": "the departure terminal"
+          },
+          {
+            "front": "there are controls so you can't go there",
+            "back": "there are identification checkpoints so you can't go there"
+          },
+          {
+            "front": "there were too less passengers",
+            "back": "there were too few passengers"
+          },
+          {
+            "front": "we participate on this program",
+            "back": "we participate in this program"
+          },
+          {
+            "front": "I've been there for several times",
+            "back": "I've been there several times"
+          }
+        ],
+        "vocabulary": [
+          {
+            "front": "Schlagzeug",
+            "back": "drums"
+          },
+          {
+            "front": "Kostüme / Bräuche",
+            "back": "costumes / customs"
+          },
+          {
+            "front": "die Rutsch",
+            "back": "the slide"
+          },
+          {
+            "front": "Dieb / Diebstahl",
+            "back": "thief / theft"
+          },
+          {
+            "front": "er entkommt ihm",
+            "back": "he escapes him"
+          },
+          {
+            "front": "zwei Start- und Landebahnen",
+            "back": "two runways"
+          }
+        ],
+        "pronunciation": [
+          {
+            "front": "controversial",
+            "back": "not [con-troh-ver-sal] but [con-troh-ver-shul]"
+          }
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "corrections": [
+          {
+            "front": "after the change of time",
+            "back": "after daylight savings time"
+          },
+          {
+            "front": "you don't see many progress",
+            "back": "you don't see much progress"
+          },
+          {
+            "front": "there are about three women who dies",
+            "back": "there are about three women who die"
+          },
+          {
+            "front": "there are problems with how the blood floods",
+            "back": "there are problems with how the blood flows"
+          },
+          {
+            "front": "the baby is in a position that is not good for the birth",
+            "back": "HIGHER REGISTER: the baby is in an unfavorable position for delivery"
+          },
+          {
+            "front": "it's not layouted, there are only facts",
+            "back": "BETTER: \"it's not formatted\" or \"it has no layout and design\""
+          },
+          {
+            "front": "the property of the rooms",
+            "back": "the cleanliness of the rooms"
+          },
+          {
+            "front": "the rate of baby deaths",
+            "back": "HIGHER REGISTER: the infant mortality rate"
+          },
+          {
+            "front": "we make what we can",
+            "back": "we do what we can"
+          },
+          {
+            "front": "100 women can study nurse",
+            "back": "100 women can study nursing"
+          },
+          {
+            "front": "I don't know how to make",
+            "back": "I don't know how to do it"
+          }
+        ],
+        "vocabulary": [
+          {
+            "front": "Sauberkeit",
+            "back": "cleanliness"
+          },
+          {
+            "front": "Sterblichkeitsrate",
+            "back": "mortality rate"
+          },
+          {
+            "front": "entmutigend",
+            "back": "daunting, discouraging, disheartening"
+          },
+          {
+            "front": "it's hard to find someone to take the laptops away",
+            "back": "it's hard to find someone to transport the laptops"
+          },
+          {
+            "front": "Zoll",
+            "back": "Customs"
+          },
+          {
+            "front": "Krankenpflege",
+            "back": "nursing"
+          },
+          {
+            "front": "Pflegeheim",
+            "back": "Nursing home"
+          }
+        ],
+        "pronunciation": [
+          {
+            "front": "cleanliness, clean",
+            "back": "[KLENN-lee-ness] but [KLEEN]"
+          },
+          {
+            "front": "woman, women",
+            "back": "[WUH-man] but [WEH-men]"
+          }
+        ]
+      },
+      {
+        "date": "2026-10-21",
+        "corrections": [
+          {
+            "front": "we have been there for two weeks",
+            "back": "we were there for two weeks\nNOTE: \"we have been here for two weeks\" means \"we are still here\""
+          },
+          {
+            "front": "it should be the largest vacation center all over Germany",
+            "back": "it's supposed to be the largest vacation center in Germany"
+          },
+          {
+            "front": "this is an ancient bunker",
+            "back": "this is a former bunker"
+          },
+          {
+            "front": "there is not so much place as in Rügen",
+            "back": "there is not so much space as in Rügen"
+          },
+          {
+            "front": "the water of the Baltic Sea takes away much rocks",
+            "back": "the water of the Baltic Sea washes away many rocks"
+          },
+          {
+            "front": "all the year there are waves which change the rocks",
+            "back": "throughout the year there are waves which erode the rocks"
+          },
+          {
+            "front": "all is in the underground in the cellar at the visitor center",
+            "back": "everything is on an underground floor at the visitor center"
+          },
+          {
+            "front": "all the phenomonens",
+            "back": "all the phenomena"
+          },
+          {
+            "front": "we drive in a bus",
+            "back": "we drove with the bus, BETTER: we took the bus"
+          },
+          {
+            "front": "it's not so difficult to not have a car",
+            "back": "getting by without a car isn't so difficult"
+          },
+          {
+            "front": "you have to constantly watch the clock",
+            "back": "you have to constantly be aware of the time"
+          },
+          {
+            "front": "sometimes it was very small on the shore",
+            "back": "sometimes there wasn't much space (to move around) on the shore"
+          },
+          {
+            "front": "he is pastor",
+            "back": "he is a pastor"
+          },
+          {
+            "front": "and we have been here in this house",
+            "back": "and we were here in this house\nNOTE: \"we have been here in this house for three days\" means you are still there"
+          },
+          {
+            "front": "we had a sleeping room and a kitchen",
+            "back": "we had a bedroom and a kitchen"
+          },
+          {
+            "front": "in former times it was occupied by Swedish troops",
+            "back": "it was formerly occupied by Swedish troops"
+          }
+        ],
+        "vocabulary": [
+          {
+            "front": "Kreidefelsen",
+            "back": "chalk cliffs"
+          },
+          {
+            "front": "mit der Strömung",
+            "back": "with the current"
+          },
+          {
+            "front": "es ist sehr beeindruckend",
+            "back": "it is very impressive"
+          },
+          {
+            "front": "Wanderstöcke",
+            "back": "hiking poles"
+          },
+          {
+            "front": "Kirchengemeinde",
+            "back": "church congregation"
+          },
+          {
+            "front": "Heimatmuseum",
+            "back": "heritage museum"
+          }
+        ],
+        "pronunciation": [
+          {
+            "front": "when we were there",
+            "back": "not [WHAIR, rhymes with \"air\"], but [WUR, rhymes with \"fur\"]\nNOTE: \"were\" = [WUR], \"where\" =  [WHAIR, rhymes with \"air\"]"
+          },
+          {
+            "front": "there was no wind",
+            "back": "not [WIGHND, rhymes with \"mind\"], but [WIHHND, rhymes with \"in\"]\nNOTE: \"there was no wind\" [WIHHND, rhymes with \"in\"] is correct, but also \"I have to wind up the toy before it will move\" [WIGHND, rhymes with \"mind\"]"
+          }
+        ]
+      }
+    ]
+  }
+];
+    // END IMPROVEMENTS_DATA
+
+    (function() {
+      const STORAGE_KEY = 'language_improvements_learned_v1';
+      const HIDE_LEARNED_KEY = 'language_improvements_hide_learned_v1';
+      const CATEGORIES = [
+        { key: 'corrections', label: 'Corrections' },
+        { key: 'vocabulary', label: 'Vocabulary' },
+        { key: 'pronunciation', label: 'Pronunciation' }
+      ];
+
+      // Fix back link for local file:/// viewing
+      const backLink = document.getElementById('back-link');
+      if (backLink && window.location.protocol === 'file:') {
+        backLink.setAttribute('href', '../index.html');
+      }
+
+      // Theme toggle (persisted in site_theme)
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      function updateThemeBtnLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeBtn.setAttribute('title', label);
+        themeBtn.setAttribute('aria-label', label);
+      }
+      updateThemeBtnLabel();
+      themeBtn.addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('site_theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('site_theme', 'dark'); } catch (e) {}
+        }
+        updateThemeBtnLabel();
+      });
+
+      function loadLearnedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveLearnedState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadHideLearned() {
+        try {
+          return localStorage.getItem(HIDE_LEARNED_KEY) === 'true';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function saveHideLearned(val) {
+        try {
+          localStorage.setItem(HIDE_LEARNED_KEY, val ? 'true' : 'false');
+        } catch (e) {}
+      }
+
+      function makeItemKey(date, category, front) {
+        return date + '|' + category + '|' + front;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatTaggedLine(line) {
+        const prefixMatch = line.match(/^(NOTE|BETTER|HIGHER REGISTER):\s*(.*)$/i);
+        if (prefixMatch) {
+          return '<span class="note-tag">' + escapeHtml(prefixMatch[1].toUpperCase()) + '</span>' + escapeHtml(prefixMatch[2]);
+        }
+        return escapeHtml(line);
+      }
+
+      function formatBackHtml(backText) {
+        const lines = String(backText || '').split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+        if (lines.length === 0) return '';
+        let html = '<div class="note-back-main">' + formatTaggedLine(lines[0]) + '</div>';
+        for (let i = 1; i < lines.length; i++) {
+          html += '<div class="note-back-extra">' + formatTaggedLine(lines[i]) + '</div>';
+        }
+        return html;
+      }
+
+      let learnedState = loadLearnedState();
+      let hideLearned = loadHideLearned();
+      let activeUser = null;
+
+      const userBarEl = document.getElementById('user-bar');
+      const controlsBarEl = document.getElementById('controls-bar');
+      const progressSummaryEl = document.getElementById('progress-summary');
+      const hideLearnedCheckbox = document.getElementById('hide-learned-checkbox');
+      const resetBtn = document.getElementById('reset-btn');
+      const datesListEl = document.getElementById('dates-list');
+
+      hideLearnedCheckbox.checked = hideLearned;
+
+      function getInitialUser() {
+        if (!Array.isArray(IMPROVEMENTS_DATA) || IMPROVEMENTS_DATA.length === 0) return null;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const requested = (params.get('user') || '').trim().toLowerCase();
+          if (requested) {
+            const match = IMPROVEMENTS_DATA.find(function(u) { return u.user.toLowerCase() === requested; });
+            if (match) return match.user;
+          }
+        } catch (e) {}
+        return IMPROVEMENTS_DATA[0].user;
+      }
+
+      function updateUrlUser(user) {
+        if (!window.location.protocol.startsWith('http')) return;
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('user', user);
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        } catch (e) {}
+      }
+
+      function getUserData(user) {
+        return IMPROVEMENTS_DATA.find(function(u) { return u.user === user; }) || null;
+      }
+
+      function isLearned(user, itemKey) {
+        return !!(learnedState[user] && learnedState[user][itemKey]);
+      }
+
+      function setLearned(user, itemKey, value) {
+        if (!learnedState[user]) learnedState[user] = {};
+        if (value) {
+          learnedState[user][itemKey] = true;
+        } else {
+          delete learnedState[user][itemKey];
+        }
+        saveLearnedState(learnedState);
+      }
+
+      function renderUserTabs() {
+        userBarEl.innerHTML = '';
+        if (!IMPROVEMENTS_DATA.length) return;
+
+        const label = document.createElement('span');
+        label.className = 'user-bar-label';
+        label.textContent = 'Learner:';
+        userBarEl.appendChild(label);
+
+        IMPROVEMENTS_DATA.forEach(function(userObj) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'user-pill' + (userObj.user === activeUser ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', userObj.user === activeUser ? 'true' : 'false');
+          btn.innerHTML = '<span>' + escapeHtml(userObj.user) + '</span><span class="user-pill-count">(' + userObj.dates.length + ')</span>';
+          btn.addEventListener('click', function() {
+            if (activeUser === userObj.user) return;
+            activeUser = userObj.user;
+            updateUrlUser(activeUser);
+            renderUserTabs();
+            renderActiveUser();
+          });
+          userBarEl.appendChild(btn);
+        });
+      }
+
+      function updateCountersAndVisibility() {
+        const userObj = getUserData(activeUser);
+        if (!userObj) return;
+
+        let totalItems = 0;
+        let totalLearned = 0;
+
+        const dateSections = datesListEl.querySelectorAll('.date-section');
+        dateSections.forEach(function(section) {
+          const cards = section.querySelectorAll('.note-card');
+          let sessionTotal = cards.length;
+          let sessionLearned = 0;
+          let sessionVisible = 0;
+
+          cards.forEach(function(card) {
+            const key = card.getAttribute('data-item-key');
+            const learned = isLearned(activeUser, key);
+            card.classList.toggle('is-learned', learned);
+            card.classList.toggle('is-hidden-learned', hideLearned && learned);
+            const btn = card.querySelector('.learned-btn');
+            if (btn) {
+              btn.setAttribute('aria-pressed', learned ? 'true' : 'false');
+              btn.setAttribute('title', learned ? 'Marked as learned (click to unmark)' : 'Mark as learned');
+            }
+            if (learned) sessionLearned++;
+            if (!(hideLearned && learned)) sessionVisible++;
+          });
+
+          // Hide empty category blocks when Hide learned hides all their cards
+          section.querySelectorAll('.category-block').forEach(function(catBlock) {
+            const visibleInCat = catBlock.querySelectorAll('.note-card:not(.is-hidden-learned)').length;
+            catBlock.style.display = visibleInCat === 0 ? 'none' : '';
+          });
+
+          const allLearnedNote = section.querySelector('.session-all-learned');
+          if (allLearnedNote) {
+            allLearnedNote.style.display = (hideLearned && sessionTotal > 0 && sessionVisible === 0) ? 'block' : 'none';
+          }
+
+          const badge = section.querySelector('.date-badge');
+          if (badge) {
+            badge.textContent = sessionLearned + ' / ' + sessionTotal + ' learned';
+            badge.classList.toggle('is-complete', sessionTotal > 0 && sessionLearned === sessionTotal);
+          }
+
+          updateDateToggleAllButton(section);
+
+          totalItems += sessionTotal;
+          totalLearned += sessionLearned;
+        });
+
+        progressSummaryEl.innerHTML = '<strong>' + totalLearned + '</strong> / ' + totalItems + ' learned';
+        resetBtn.disabled = totalLearned === 0;
+      }
+
+      function updateDateToggleAllButton(section) {
+        const btn = section.querySelector('.date-toggle-all-btn');
+        if (!btn) return;
+        const visibleCards = Array.from(section.querySelectorAll('.note-card:not(.is-hidden-learned)'));
+        if (visibleCards.length === 0) {
+          btn.textContent = 'Show all';
+          btn.disabled = true;
+          return;
+        }
+        btn.disabled = false;
+        const allRevealed = visibleCards.every(function(c) { return c.classList.contains('is-revealed'); });
+        btn.textContent = allRevealed ? 'Hide all' : 'Show all';
+      }
+
+      function renderActiveUser() {
+        datesListEl.innerHTML = '';
+        const userObj = getUserData(activeUser);
+        if (!userObj || !userObj.dates || userObj.dates.length === 0) {
+          controlsBarEl.style.display = 'none';
+          datesListEl.innerHTML = '<div class="empty-state">No improvement notes found yet.</div>';
+          return;
+        }
+
+        controlsBarEl.style.display = 'flex';
+
+        userObj.dates.forEach(function(dateObj, idx) {
+          const section = document.createElement('section');
+          section.className = 'date-section' + (idx === 0 ? ' is-open' : '');
+
+          const header = document.createElement('div');
+          header.className = 'date-header';
+          header.setAttribute('role', 'button');
+          header.setAttribute('tabindex', '0');
+          header.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+
+          header.innerHTML =
+            '<div class="date-header-left">' +
+              '<svg class="date-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+              '<span class="date-title">' + escapeHtml(dateObj.date) + '</span>' +
+              '<span class="date-badge"></span>' +
+            '</div>' +
+            '<button type="button" class="date-toggle-all-btn">Show all</button>';
+
+          const toggleAllBtn = header.querySelector('.date-toggle-all-btn');
+          toggleAllBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (!section.classList.contains('is-open')) {
+              section.classList.add('is-open');
+              header.setAttribute('aria-expanded', 'true');
+            }
+            const visibleCards = Array.from(section.querySelectorAll('.note-card:not(.is-hidden-learned)'));
+            const allRevealed = visibleCards.every(function(c) { return c.classList.contains('is-revealed'); });
+            visibleCards.forEach(function(c) {
+              c.classList.toggle('is-revealed', !allRevealed);
+            });
+            updateDateToggleAllButton(section);
+          });
+
+          function toggleDateSection() {
+            const isOpen = section.classList.toggle('is-open');
+            header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          }
+
+          header.addEventListener('click', toggleDateSection);
+          header.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleDateSection();
+            }
+          });
+
+          const body = document.createElement('div');
+          body.className = 'date-body';
+
+          const allLearnedMsg = document.createElement('div');
+          allLearnedMsg.className = 'session-all-learned';
+          allLearnedMsg.style.display = 'none';
+          allLearnedMsg.textContent = 'All items from this session are marked as learned.';
+          body.appendChild(allLearnedMsg);
+
+          CATEGORIES.forEach(function(cat) {
+            const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
+            if (items.length === 0) return;
+
+            const catBlock = document.createElement('div');
+            catBlock.className = 'category-block category-' + cat.key;
+
+            const heading = document.createElement('h2');
+            heading.className = 'category-heading';
+            heading.innerHTML = '<span>' + escapeHtml(cat.label) + '</span><span class="category-count">' + items.length + '</span>';
+            catBlock.appendChild(heading);
+
+            const list = document.createElement('div');
+            list.className = 'items-list';
+
+            items.forEach(function(item) {
+              const itemKey = makeItemKey(dateObj.date, cat.key, item.front);
+              const card = document.createElement('div');
+              card.className = 'note-card';
+              card.setAttribute('data-item-key', itemKey);
+
+              card.innerHTML =
+                '<button type="button" class="learned-btn" aria-pressed="false" aria-label="Mark as learned">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+                '</button>' +
+                '<div class="note-content">' +
+                  '<div class="note-front-row">' +
+                    '<div class="note-front">' + escapeHtml(item.front) + '</div>' +
+                    '<span class="note-reveal-hint">show</span>' +
+                  '</div>' +
+                  '<div class="note-back">' + formatBackHtml(item.back) + '</div>' +
+                '</div>';
+
+              const learnedBtn = card.querySelector('.learned-btn');
+              learnedBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const next = !isLearned(activeUser, itemKey);
+                setLearned(activeUser, itemKey, next);
+                updateCountersAndVisibility();
+              });
+
+              card.addEventListener('click', function() {
+                const selection = window.getSelection && window.getSelection().toString();
+                if (selection && selection.length > 0) return;
+                card.classList.toggle('is-revealed');
+                updateDateToggleAllButton(section);
+              });
+
+              list.appendChild(card);
+            });
+
+            catBlock.appendChild(list);
+            body.appendChild(catBlock);
+          });
+
+          section.appendChild(header);
+          section.appendChild(body);
+          datesListEl.appendChild(section);
+        });
+
+        updateCountersAndVisibility();
+      }
+
+      hideLearnedCheckbox.addEventListener('change', function() {
+        hideLearned = hideLearnedCheckbox.checked;
+        saveHideLearned(hideLearned);
+        updateCountersAndVisibility();
+      });
+
+      resetBtn.addEventListener('click', function() {
+        if (!activeUser) return;
+        const ok = window.confirm('Reset all learned items for "' + activeUser + '"?');
+        if (!ok) return;
+        delete learnedState[activeUser];
+        saveLearnedState(learnedState);
+        updateCountersAndVisibility();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      activeUser = getInitialUser();
+      renderUserTabs();
+      renderActiveUser();
+    })();
+  </script>
+</body>
+</html>

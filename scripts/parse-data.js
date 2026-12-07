@@ -9,6 +9,8 @@ const IMPORT_IMAGES_DIR = path.join(ROOT_DIR, 'import-images');
 const LEGACY_IMAGEPARSE_DIR = path.join(ROOT_DIR, 'imageparse');
 const IMPORT_TEXT_DIR = path.join(ROOT_DIR, 'import-text');
 const IMPORT_DPOD_PATH = path.join(IMPORT_TEXT_DIR, 'import.dpod.txt');
+const IMPROVEMENTS_DIR = path.join(ROOT_DIR, 'data', 'improvements');
+const IMPROVE_HTML_PATH = path.join(ROOT_DIR, 'improve', 'index.html');
 const SUPPORTED_EXTS = new Set(['.jpg', '.png', '.gif']);
 
 const SECTION_QUESTIONS_I18N = {
@@ -2123,8 +2125,9 @@ function matchQuestionsToImages(rawQuestions, imageFiles, activity) {
       const questionText = rawLine.slice(colonIdx + 1).trim();
       const normPrefix = normalize(prefix);
 
-      // Find matching image file
-      let matchedFile = null;
+      // Find matching image file (prefer exact match over partial match)
+      let exactMatchFile = null;
+      let partialMatchFile = null;
       for (const file of imageFiles) {
         const ext = path.extname(file);
         const base = file.slice(0, file.length - ext.length);
@@ -2133,13 +2136,18 @@ function matchQuestionsToImages(rawQuestions, imageFiles, activity) {
         const title = (activity.recordedTitles && activity.recordedTitles[file]) || formatImageTitle(rawSlug);
 
         const normTitle = normalize(title);
+        const normSlug = normalize(rawSlug);
         const normFile = normalize(file);
 
-        if (normTitle.includes(normPrefix) || normFile.includes(normPrefix)) {
-          matchedFile = file;
+        if (normTitle === normPrefix || normSlug === normPrefix) {
+          exactMatchFile = file;
           break;
         }
+        if (!partialMatchFile && (normTitle.includes(normPrefix) || normFile.includes(normPrefix))) {
+          partialMatchFile = file;
+        }
       }
+      const matchedFile = exactMatchFile || partialMatchFile;
 
       if (matchedFile) {
         imageQuestions[matchedFile].push(questionText);
@@ -3212,6 +3220,123 @@ function getTopicImageFiles(activity) {
   return imageFiles;
 }
 
+function parseImprovementsFile(filePath) {
+  const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const lines = raw.split('\n');
+  const sections = {
+    corrections: [],
+    vocabulary: [],
+    pronunciation: []
+  };
+
+  let currentSection = null;
+  let currentBlock = [];
+
+  const flushBlock = () => {
+    if (!currentSection || currentBlock.length === 0) {
+      currentBlock = [];
+      return;
+    }
+    const front = currentBlock[0];
+    const back = currentBlock.slice(1).join('\n');
+    sections[currentSection].push({ front, back });
+    currentBlock = [];
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.replace(/\u00A0/g, ' ').trim();
+    const headerMatch = line.match(/^==\s*(.+?)\s*$/);
+    if (headerMatch) {
+      flushBlock();
+      const key = headerMatch[1].toLowerCase();
+      if (key === 'corrections' || key === 'vocabulary' || key === 'pronunciation') {
+        currentSection = key;
+      } else {
+        currentSection = null;
+      }
+      continue;
+    }
+
+    if (!currentSection) continue;
+
+    if (!line) {
+      flushBlock();
+    } else {
+      currentBlock.push(line);
+    }
+  }
+  flushBlock();
+
+  return sections;
+}
+
+function parseImprovementsData() {
+  if (!fs.existsSync(IMPROVEMENTS_DIR)) return [];
+
+  const files = fs.readdirSync(IMPROVEMENTS_DIR)
+    .filter(f => /\.dpod\.spc\.txt$/i.test(f));
+
+  const usersMap = new Map();
+
+  for (const file of files) {
+    const match = file.match(/^(.+)-(\d{4}-\d{2}-\d{2})\.dpod\.spc\.txt$/i);
+    if (!match) {
+      console.warn(`Skipping unrecognized improvements filename: ${file}`);
+      continue;
+    }
+    const user = match[1].trim().toLowerCase();
+    const date = match[2];
+    const parsed = parseImprovementsFile(path.join(IMPROVEMENTS_DIR, file));
+
+    if (!usersMap.has(user)) {
+      usersMap.set(user, new Map());
+    }
+    const datesMap = usersMap.get(user);
+    if (!datesMap.has(date)) {
+      datesMap.set(date, {
+        date,
+        corrections: [],
+        vocabulary: [],
+        pronunciation: []
+      });
+    }
+    const dateEntry = datesMap.get(date);
+    dateEntry.corrections.push(...parsed.corrections);
+    dateEntry.vocabulary.push(...parsed.vocabulary);
+    dateEntry.pronunciation.push(...parsed.pronunciation);
+  }
+
+  return Array.from(usersMap.entries())
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([user, datesMap]) => ({
+      user,
+      dates: Array.from(datesMap.values()).sort((a, b) => b.date.localeCompare(a.date))
+    }));
+}
+
+function syncImprovementsPage() {
+  if (!fs.existsSync(IMPROVE_HTML_PATH)) return;
+
+  const data = parseImprovementsData();
+  const html = fs.readFileSync(IMPROVE_HTML_PATH, 'utf8');
+  const markerRegex = /(\/\/\s*BEGIN IMPROVEMENTS_DATA[^\r\n]*\r?\n)([\s\S]*?)(\r?\n[ \t]*\/\/\s*END IMPROVEMENTS_DATA)/;
+
+  if (!markerRegex.test(html)) {
+    console.warn('Could not find IMPROVEMENTS_DATA markers in improve/index.html.');
+    return;
+  }
+
+  const serialized = JSON.stringify(data, null, 2).replace(/<\/script>/gi, '<\\/script>');
+  const replacement = `$1    const IMPROVEMENTS_DATA = ${serialized};$3`;
+  const updatedHtml = html.replace(markerRegex, replacement);
+
+  if (updatedHtml !== html) {
+    fs.writeFileSync(IMPROVE_HTML_PATH, updatedHtml, 'utf8');
+  }
+  const sessionCount = data.reduce((sum, u) => sum + u.dates.length, 0);
+  console.log(`Synced improve/index.html with ${data.length} user(s) and ${sessionCount} session(s).`);
+}
+
 function main() {
   ensureNoHyphenTopicDirs();
   ensureImportImagesDir();
@@ -3229,6 +3354,7 @@ function main() {
   }
 
   updateCatalogHtmlForIcons(activities);
+  syncImprovementsPage();
 }
 
 main();

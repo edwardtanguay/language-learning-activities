@@ -1,7 +1,3 @@
-== INFO
-karlheinz
-2026-11-04 21:15:00
-
 == CORRECTIONS
 
 here is it
