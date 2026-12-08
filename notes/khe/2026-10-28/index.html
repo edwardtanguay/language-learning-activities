@@ -1032,14 +1032,90 @@
 
     /* Flashcard / Note Item */
     .note-card-row {
-      display: block;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
     }
 
     .note-flip-btn {
-      display: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 46px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 2px;
+      border: 1px solid var(--ink-border);
+      background-color: var(--card-bg);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .note-flip-btn:hover,
+    .note-flip-btn:active {
+      background-color: var(--card-hover);
+      color: var(--ink-main);
+    }
+
+    .note-flip-btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .note-flip-btn:focus-visible {
+      outline: 1px solid var(--card-focus-ring);
+      outline-offset: 0;
+    }
+
+    .note-flip-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .note-card-row.is-flipped .note-flip-btn {
+      background-color: var(--paper-sheet);
+      border-color: var(--card-open-border);
+      color: var(--ink-main);
+    }
+
+    .note-card-row.is-flipped .note-flip-btn:hover {
+      background-color: #faf7f0;
+    }
+
+    html[data-theme="dark"] .note-card-row.is-flipped .note-flip-btn:hover {
+      background-color: #25221f;
+    }
+
+    .note-card-row.is-flipped .note-flip-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .note-card-row.is-learned .note-flip-btn {
+      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 11%, #f5f2ea);
+      border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 26%, var(--ink-border));
+    }
+
+    .note-card-row.is-learned .note-flip-btn:hover {
+      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 14%, #efeae0);
+    }
+
+    html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn {
+      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 18%, #24211e);
+      border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 34%, var(--ink-border));
+    }
+
+    html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn:hover {
+      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 22%, #2b2723);
     }
 
     .note-card {
+      flex: 1;
+      min-width: 0;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: start;
@@ -1139,7 +1215,7 @@
 
     .note-card.is-revealed .note-back {
       display: block;
-      grid-column: 1;
+      grid-column: 1 / -1;
       grid-row: 2;
     }
 
@@ -1169,7 +1245,7 @@
     }
 
     .note-card.is-learned.is-peeking .note-back {
-      grid-column: 1;
+      grid-column: 1 / -1;
       grid-row: 2;
       margin-top: 6px;
       padding-top: 0;
@@ -1192,17 +1268,26 @@
 
     .note-card.is-revealed .note-actions,
     .note-card.is-learned.is-peeking .note-actions {
-      grid-column: 2;
-      grid-row: 2;
-      align-self: end;
-      margin-top: 6px;
+      grid-column: 1 / -1;
+      grid-row: 3;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin-top: 9px;
     }
 
     .note-action-btn {
-      flex-shrink: 0;
-      width: 28px;
+      flex: 1 1 0;
+      width: auto;
       height: 28px;
-      padding: 0;
+      padding: 0 8px;
+      gap: 5px;
+      white-space: nowrap;
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
       border-radius: 5px;
       border: 1px solid var(--ink-border);
       background-color: var(--card-bg);
@@ -1241,14 +1326,16 @@
     }
 
     .note-action-btn svg {
-      width: 15px;
-      height: 15px;
+      width: 13px;
+      height: 13px;
       display: block;
       flex-shrink: 0;
     }
 
     .note-action-label {
-      display: none;
+      display: inline;
+      line-height: 1;
+      padding-top: 1px;
     }
 
     /* Large Learned Checkbox on Far Right */
@@ -1268,6 +1355,22 @@
       transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+    }
+
+    .note-card.is-revealed .note-learned-btn,
+    .note-card.is-learned.is-peeking .note-learned-btn {
+      position: relative;
+      margin: 0 17px;
+    }
+
+    .note-card.is-revealed .note-learned-btn::after,
+    .note-card.is-learned.is-peeking .note-learned-btn::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      left: -19px;
+      right: -19px;
     }
 
     .note-learned-btn:hover {
@@ -1695,15 +1798,7 @@
         font-size: 11.5px;
       }
 
-      .note-card-row {
-        display: flex;
-        align-items: stretch;
-        gap: 6px;
-      }
-
       .note-card {
-        flex: 1;
-        min-width: 0;
         padding: 10px 11px;
         column-gap: 10px;
       }
@@ -1717,128 +1812,13 @@
         padding-top: 0;
       }
 
-      .note-flip-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        width: 46px;
-        min-height: 44px;
-        padding: 0;
-        border-radius: 2px;
-        border: 1px solid var(--ink-border);
-        background-color: var(--card-bg);
-        color: var(--ink-muted);
-        cursor: pointer;
-        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
-      }
-
-      .note-flip-btn:active {
-        background-color: var(--card-hover);
-      }
-
-      .note-flip-btn:focus:not(:focus-visible) {
-        outline: none;
-      }
-
-      .note-flip-btn:focus-visible {
-        outline: 1px solid var(--card-focus-ring);
-        outline-offset: 0;
-      }
-
-      .note-flip-btn svg {
-        width: 22px;
-        height: 22px;
-        display: block;
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .note-card-row.is-flipped .note-flip-btn {
-        background-color: var(--paper-sheet);
-        border-color: var(--card-open-border);
-        color: var(--ink-main);
-      }
-
-      .note-card-row.is-flipped .note-flip-btn svg {
-        transform: rotate(180deg);
-      }
-
-      .note-card-row.is-learned .note-flip-btn {
-        background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 11%, #f5f2ea);
-        border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 26%, var(--ink-border));
-      }
-
-      html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn {
-        background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 18%, #24211e);
-        border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 34%, var(--ink-border));
-      }
-
-      .note-card.is-revealed .note-back,
-      .note-card.is-learned.is-peeking .note-back {
-        grid-column: 1 / -1;
-        grid-row: 2;
-      }
-
-      .note-actions {
-        gap: 6px;
-      }
-
-      .note-card.is-revealed .note-actions,
-      .note-card.is-learned.is-peeking .note-actions {
-        grid-column: 1 / -1;
-        grid-row: 3;
-        align-self: stretch;
-        display: flex;
-        align-items: center;
-        width: 100%;
-        margin-top: 9px;
-      }
-
       .note-action-btn {
-        flex: 1 1 0;
-        width: auto;
-        height: 28px;
         padding: 0 6px;
-        gap: 5px;
-        white-space: nowrap;
-        font-family: var(--font-typewriter);
-        font-size: 11.5px;
-        font-weight: 700;
-        letter-spacing: 0.2px;
-      }
-
-      .note-action-btn svg {
-        width: 13px;
-        height: 13px;
-      }
-
-      .note-action-label {
-        display: inline;
-        line-height: 1;
-        padding-top: 1px;
       }
 
       .note-learned-btn {
         width: 26px;
         height: 26px;
-      }
-
-      .note-card.is-revealed .note-learned-btn,
-      .note-card.is-learned.is-peeking .note-learned-btn {
-        position: relative;
-        margin: 0 17px;
-      }
-
-      .note-card.is-revealed .note-learned-btn::after,
-      .note-card.is-learned.is-peeking .note-learned-btn::after {
-        content: '';
-        position: absolute;
-        top: -8px;
-        bottom: -8px;
-        left: -19px;
-        right: -19px;
       }
 
       .note-learned-btn svg {
