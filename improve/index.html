@@ -250,14 +250,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       z-index: 50;
     }
 
     .theme-toggle-btn:hover {
       background-color: var(--pill-active-bg);
       color: var(--ink-main);
-      transform: translateY(-1px);
     }
 
     .theme-toggle-btn svg {
@@ -315,10 +314,12 @@
     .breadcrumb {
       --crumb-arrow: 11px;
       --crumb-gap: 4px;
-      display: inline-flex;
-      flex-wrap: wrap;
+      display: flex;
+      flex-wrap: nowrap;
       align-items: center;
-      row-gap: 6px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 4px;
       font-family: var(--font-typewriter);
       font-size: 13.5px;
       line-height: 1;
@@ -328,6 +329,7 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      flex-shrink: 0;
       height: 32px;
       padding: 2px 14px 0 calc(14px + var(--crumb-arrow) + var(--crumb-gap));
       margin-left: 0;
@@ -429,28 +431,11 @@
       opacity: 1;
     }
 
-    .breadcrumb-date {
-      padding-right: 14px;
-      border-top-right-radius: 4px;
-      border-bottom-right-radius: 4px;
-    }
-
-    .breadcrumb-date::before,
-    .breadcrumb-date::after {
-      display: none;
-    }
-
-    .breadcrumb.is-users-root {
-      display: flex;
-      flex-wrap: nowrap;
-      width: 100%;
-    }
-
     .breadcrumb-track {
       position: relative;
       z-index: 1;
-      flex: 1 1 auto;
-      min-width: 24px;
+      flex: 1 1 0;
+      min-width: 0;
       height: 32px;
       margin-left: 0;
       background-color: var(--crumb-track-bg);
@@ -482,13 +467,12 @@
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
-      transition: background-color 0.14s ease, color 0.14s ease, filter 0.14s ease, transform 0.12s ease;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
     }
 
     .nav-pill:hover {
       background-color: var(--crumb-neutral-hover);
       color: var(--ink-main);
-      transform: translateY(-1px);
     }
 
     .nav-pill:focus-visible {
@@ -505,7 +489,96 @@
       background-color: var(--item-lang-color);
       color: var(--item-lang-text, #ffffff);
       filter: brightness(1.1);
-      transform: translateY(-1px);
+    }
+
+    .nav-pill-date {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--paper-sheet);
+      border: 1px solid var(--ink-border);
+      color: var(--ink-main);
+    }
+
+    .nav-pill-date:hover {
+      background-color: var(--card-hover);
+      border-color: var(--ink-muted);
+      color: var(--ink-main);
+    }
+
+    .nav-pill-date.is-complete {
+      border-color: rgba(35, 92, 52, 0.45);
+      color: var(--correct-green);
+    }
+
+    .nav-pill-date.is-complete:hover {
+      border-color: rgba(35, 92, 52, 0.65);
+      color: var(--correct-green);
+    }
+
+    .nav-pill-progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background-color: #c8e3cb;
+      pointer-events: none;
+      transition: width 0.22s ease, background-color 0.14s ease;
+    }
+
+    .nav-pill-date:hover .nav-pill-progress-fill {
+      background-color: #bcdbbf;
+    }
+
+    .nav-pill-date.is-complete .nav-pill-progress-fill {
+      background-color: #b4dbb9;
+    }
+
+    .nav-pill-date.is-complete:hover .nav-pill-progress-fill {
+      background-color: #a6d3ac;
+    }
+
+    html[data-theme="dark"] .nav-pill-date {
+      background-color: #1c1a18;
+      border-color: #45403a;
+      color: var(--ink-main);
+    }
+
+    html[data-theme="dark"] .nav-pill-date:hover {
+      background-color: #272421;
+      border-color: #635c54;
+      color: var(--ink-main);
+    }
+
+    html[data-theme="dark"] .nav-pill-date.is-complete {
+      border-color: rgba(105, 199, 127, 0.5);
+      color: var(--correct-green);
+    }
+
+    html[data-theme="dark"] .nav-pill-date.is-complete:hover {
+      border-color: rgba(105, 199, 127, 0.7);
+      color: var(--correct-green);
+    }
+
+    html[data-theme="dark"] .nav-pill-progress-fill {
+      background-color: #274a32;
+    }
+
+    html[data-theme="dark"] .nav-pill-date:hover .nav-pill-progress-fill {
+      background-color: #2e563b;
+    }
+
+    html[data-theme="dark"] .nav-pill-date.is-complete .nav-pill-progress-fill {
+      background-color: #2f5c3d;
+    }
+
+    html[data-theme="dark"] .nav-pill-date.is-complete:hover .nav-pill-progress-fill {
+      background-color: #366946;
+    }
+
+    .nav-pill-label {
+      position: relative;
+      z-index: 1;
     }
 
     /* User Language Columns */
@@ -757,7 +830,7 @@
       padding-top: 8px;
       border-top: 1px dashed var(--ink-rule);
       font-family: var(--font-ui);
-      font-size: 15.5px;
+      font-size: 16px;
       line-height: 1.5;
       color: var(--correct-green);
       word-break: break-word;
@@ -881,7 +954,13 @@
       display: flex;
       align-items: flex-start;
       gap: 7px;
+      font-style: italic;
       color: var(--correction-wrong-text);
+      transition: opacity 0.14s ease;
+    }
+
+    .category-corrections .note-card.is-revealed .note-front {
+      opacity: 0.72;
     }
 
     .category-corrections .note-card.is-learned .note-front {
@@ -891,7 +970,7 @@
     .category-corrections .note-card.is-learned.is-peeking .note-front {
       display: flex;
       color: var(--correction-wrong-text);
-      opacity: 0.78;
+      opacity: 0.72;
     }
 
     .category-corrections .note-back {
@@ -1056,10 +1135,6 @@
         padding-left: 11px;
       }
 
-      .breadcrumb-date {
-        padding-right: 11px;
-      }
-
       .breadcrumb-track {
         height: 28px;
       }
@@ -1118,7 +1193,7 @@
       }
 
       .note-back {
-        font-size: 14.5px;
+        font-size: 15px;
       }
 
       .category-corrections .note-back-extra {
@@ -2169,28 +2244,30 @@
         return span;
       }
 
+      function makeBreadcrumbTrack() {
+        const track = document.createElement('span');
+        track.className = 'breadcrumb-track';
+        track.setAttribute('aria-hidden', 'true');
+        return track;
+      }
+
       function renderBreadcrumb(userObj, date) {
         breadcrumbEl.innerHTML = '';
         breadcrumbBarEl.style.display = '';
         if (!userObj) {
-          breadcrumbEl.classList.add('is-users-root');
           breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users', null));
-          const track = document.createElement('span');
-          track.className = 'breadcrumb-track';
-          track.setAttribute('aria-hidden', 'true');
-          breadcrumbEl.appendChild(track);
+          breadcrumbEl.appendChild(makeBreadcrumbTrack());
           return;
         }
-        breadcrumbEl.classList.remove('is-users-root');
         breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, userObj.targetLang));
         if (!date) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
+          breadcrumbEl.appendChild(makeBreadcrumbTrack());
           return;
         }
         breadcrumbEl.appendChild(makeBreadcrumbLink(userObj.user, userObj.user, null, userObj.targetLang));
-        const dateCrumb = makeBreadcrumbCurrent(date, userObj.targetLang);
-        dateCrumb.classList.add('breadcrumb-date');
-        breadcrumbEl.appendChild(dateCrumb);
+        breadcrumbEl.appendChild(makeBreadcrumbCurrent(date, userObj.targetLang));
+        breadcrumbEl.appendChild(makeBreadcrumbTrack());
       }
 
       function renderUsersView() {
@@ -2253,6 +2330,25 @@
         viewContainerEl.appendChild(columns);
       }
 
+      function getDateProgress(user, dateObj) {
+        const learnedSet = loadLearnedSet(user, dateObj.date);
+        let total = 0;
+        let learned = 0;
+        CATEGORIES.forEach(function(cat) {
+          const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
+          const seenFrontCounts = Object.create(null);
+          items.forEach(function(item) {
+            const frontKey = String(item.front || '');
+            const dupIndex = seenFrontCounts[frontKey] || 0;
+            seenFrontCounts[frontKey] = dupIndex + 1;
+            const itemId = cat.key + '::' + frontKey + '::' + dupIndex;
+            total++;
+            if (learnedSet.has(itemId)) learned++;
+          });
+        });
+        return { learned: learned, total: total };
+      }
+
       function renderDatesView(userObj) {
         document.title = userObj.user + ' — ' + PAGE_BASE_TITLE;
         footerEl.style.display = 'none';
@@ -2267,10 +2363,31 @@
         list.className = 'nav-pill-list';
 
         userObj.dates.forEach(function(dateObj) {
+          const progress = getDateProgress(userObj.user, dateObj);
+          const pct = progress.total > 0 ? Math.round((progress.learned / progress.total) * 100) : 0;
+          const isComplete = progress.total > 0 && progress.learned === progress.total;
+
           const link = document.createElement('a');
-          link.className = 'nav-pill';
+          link.className = 'nav-pill nav-pill-date' + (isComplete ? ' is-complete' : '');
           link.href = buildHref(userObj.user, dateObj.date);
-          link.textContent = dateObj.date;
+          if (progress.total > 0) {
+            const summary = progress.learned + ' of ' + progress.total + ' learned';
+            link.title = summary;
+            link.setAttribute('aria-label', dateObj.date + ' — ' + summary);
+          }
+
+          const fill = document.createElement('span');
+          fill.className = 'nav-pill-progress-fill';
+          fill.setAttribute('aria-hidden', 'true');
+          fill.style.width = pct + '%';
+
+          const label = document.createElement('span');
+          label.className = 'nav-pill-label';
+          label.textContent = dateObj.date;
+
+          link.appendChild(fill);
+          link.appendChild(label);
+
           link.addEventListener('click', function(e) {
             if (!shouldHandleSpaClick(e)) return;
             e.preventDefault();
