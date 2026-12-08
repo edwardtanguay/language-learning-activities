@@ -1081,12 +1081,24 @@
     }
 
     .note-flip-count {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 22px;
       line-height: 1;
       padding-top: 2px;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
       will-change: transform;
+    }
+
+    .note-flip-count.is-icon {
+      padding-top: 0;
+    }
+
+    .note-flip-count svg {
+      width: 22px;
+      height: 22px;
+      display: block;
     }
 
     .note-flip-count.is-multi-digit {
@@ -1111,13 +1123,30 @@
       background-color: #25221f;
     }
 
-    .note-card-row.is-flipped .note-flip-count {
-      transform: rotate(360deg);
+    @keyframes noteFlipSpinOpen {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes noteFlipSpinClose {
+      0% { transform: rotate(360deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .note-flip-count.is-spinning-open {
+      animation: noteFlipSpinOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .note-flip-count.is-spinning-close {
+      animation: noteFlipSpinClose 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .note-flip-count {
-        transition: none;
+      .note-flip-count.is-spinning-open,
+      .note-flip-count.is-spinning-close {
+        animation: none;
       }
     }
 
@@ -2799,6 +2828,7 @@
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
       const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>';
+      const FLIP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M21 21v-5h-5"></path></svg>';
 
       const EXAMPLE_PROMPT_BUILDERS = [
         function(phrase, langName) { return 'give me 3 examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
@@ -3634,14 +3664,29 @@
 
             function syncCardCountUi() {
               const count = testCounts[itemId] || 0;
-              flipCountEl.textContent = String(count);
-              flipCountEl.classList.toggle('is-multi-digit', count >= 10);
+              if (count === 0) {
+                flipCountEl.innerHTML = FLIP_SVG;
+                flipCountEl.classList.add('is-icon');
+                flipCountEl.classList.remove('is-multi-digit');
+              } else {
+                flipCountEl.textContent = String(count);
+                flipCountEl.classList.remove('is-icon');
+                flipCountEl.classList.toggle('is-multi-digit', count >= 10);
+              }
               cardRow.classList.toggle('has-count', count > 0);
-              const label = 'Flip flashcard (tested ' + count + (count === 1 ? ' time)' : ' times)');
+              const label = count === 0
+                ? 'Flip flashcard'
+                : 'Flip flashcard (tested ' + count + (count === 1 ? ' time)' : ' times)');
               flipBtn.setAttribute('aria-label', label);
               flipBtn.setAttribute('title', label);
             }
             syncCardCountUi();
+
+            function triggerFlipSpin(isOpening) {
+              flipCountEl.classList.remove('is-spinning-open', 'is-spinning-close');
+              void flipCountEl.offsetWidth;
+              flipCountEl.classList.add(isOpening ? 'is-spinning-open' : 'is-spinning-close');
+            }
 
             const examplesBtn = card.querySelector('.note-examples-btn');
             const googleBtn = card.querySelector('.note-google-btn');
@@ -3676,6 +3721,7 @@
               card.classList.toggle('is-learned', isLearned);
               cardRow.classList.toggle('is-learned', isLearned);
               cardRow.classList.remove('is-flipped');
+              flipCountEl.classList.remove('is-spinning-open', 'is-spinning-close');
               learnedBtn.setAttribute('aria-checked', isLearned ? 'true' : 'false');
               learnedBtn.setAttribute('aria-label', isLearned ? 'Marked as learned' : 'Mark as learned');
               learnedBtn.setAttribute('title', isLearned ? 'Marked as learned' : 'Mark as learned');
@@ -3698,6 +3744,7 @@
                 const peeking = card.classList.toggle('is-peeking');
                 cardRow.classList.toggle('is-flipped', peeking);
                 card.setAttribute('aria-expanded', peeking ? 'true' : 'false');
+                triggerFlipSpin(peeking);
                 return;
               }
               const revealed = card.classList.toggle('is-revealed');
@@ -3716,6 +3763,7 @@
                 lockedCardIds.clear();
                 if (keepSelf) lockedCardIds.add(itemId);
               }
+              triggerFlipSpin(revealed);
             }
 
             flipBtn.addEventListener('click', function(e) {
