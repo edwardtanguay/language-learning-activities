@@ -9,7 +9,7 @@ const IMPORT_IMAGES_DIR = path.join(ROOT_DIR, 'import-images');
 const LEGACY_IMAGEPARSE_DIR = path.join(ROOT_DIR, 'imageparse');
 const IMPORT_TEXT_DIR = path.join(ROOT_DIR, 'import-text');
 const IMPORT_DPOD_PATH = path.join(IMPORT_TEXT_DIR, 'import.dpod.txt');
-const IMPROVEMENTS_DIR = path.join(ROOT_DIR, 'data', 'improvements');
+const IMPROVEMENTS_DIR = path.join(ROOT_DIR, 'data', 'improve');
 const IMPROVE_HTML_PATH = path.join(ROOT_DIR, 'improve', 'index.html');
 const SUPPORTED_EXTS = new Set(['.jpg', '.png', '.gif']);
 
@@ -3270,9 +3270,32 @@ function parseImprovementsFile(filePath) {
   return sections;
 }
 
+function parseImprovementsConfig() {
+  const configPath = path.join(IMPROVEMENTS_DIR, '_config.txt');
+  const configMap = new Map();
+  if (!fs.existsSync(configPath)) return configMap;
+
+  const raw = fs.readFileSync(configPath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const lines = raw.split('\n');
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const match = line.match(/^([^:]+):\s*([a-z]{2})\s*->\s*([a-z]{2})\s*$/i);
+    if (!match) continue;
+    const user = match[1].trim().toLowerCase();
+    const nativeLang = match[2].trim().toLowerCase();
+    const targetLang = match[3].trim().toLowerCase();
+    configMap.set(user, { nativeLang, targetLang });
+  }
+
+  return configMap;
+}
+
 function parseImprovementsData() {
   if (!fs.existsSync(IMPROVEMENTS_DIR)) return [];
 
+  const userConfigMap = parseImprovementsConfig();
   const files = fs.readdirSync(IMPROVEMENTS_DIR)
     .filter(f => /\.dpod\.spc\.txt$/i.test(f));
 
@@ -3308,10 +3331,15 @@ function parseImprovementsData() {
 
   return Array.from(usersMap.entries())
     .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([user, datesMap]) => ({
-      user,
-      dates: Array.from(datesMap.values()).sort((a, b) => b.date.localeCompare(a.date))
-    }));
+    .map(([user, datesMap]) => {
+      const langCfg = userConfigMap.get(user) || { nativeLang: null, targetLang: null };
+      return {
+        user,
+        nativeLang: langCfg.nativeLang,
+        targetLang: langCfg.targetLang,
+        dates: Array.from(datesMap.values()).sort((a, b) => b.date.localeCompare(a.date))
+      };
+    });
 }
 
 function syncImprovementsPage() {

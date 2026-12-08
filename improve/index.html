@@ -51,6 +51,21 @@
       --card-hover: #f5f0e4;
       --pill-bg: #f3efe6;
       --pill-active-bg: #e6e0d2;
+      --crumb-neutral-bg: #e6e0d2;
+      --crumb-neutral-hover: #dbd3c2;
+      --crumb-neutral-current: #dcd4c2;
+      --crumb-neutral-text: #22201e;
+      --lang-en: #9333ea;
+      --lang-de: #7e4402;
+      --lang-fr: #333388;
+      --lang-es: #be185d;
+      --lang-it: #194d19;
+      --lang-nl: #d97706;
+      --lang-pl: #b8b8b8;
+      --lang-ru: #3f3f46;
+      --lang-el: #0d9488;
+      --lang-is: #06b6d4;
+      --lang-da: #ff1493;
       --font-typewriter: "Courier Prime", "Courier New", Courier, monospace;
       --font-body: "Lora", Georgia, "Times New Roman", serif;
       --font-ui: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -74,6 +89,21 @@
       --card-hover: #2f2b27;
       --pill-bg: #2a2724;
       --pill-active-bg: #3b3630;
+      --crumb-neutral-bg: #36322e;
+      --crumb-neutral-hover: #45403b;
+      --crumb-neutral-current: #3f3a35;
+      --crumb-neutral-text: #eae4d9;
+      --lang-en: #8b33dc;
+      --lang-de: #9a5609;
+      --lang-fr: #4145a8;
+      --lang-es: #c42267;
+      --lang-it: #236b23;
+      --lang-nl: #d97706;
+      --lang-pl: #9ca3af;
+      --lang-ru: #52525b;
+      --lang-el: #0f9d90;
+      --lang-is: #0891b2;
+      --lang-da: #db2777;
     }
 
     * {
@@ -269,65 +299,103 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       margin-bottom: 22px;
     }
 
     .breadcrumb {
-      display: flex;
+      --crumb-arrow: 11px;
+      --crumb-gap: 4px;
+      display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      row-gap: 6px;
       font-family: var(--font-typewriter);
-      font-size: 14px;
-      line-height: 1.4;
-      color: var(--ink-muted);
+      font-size: 13.5px;
+      line-height: 1;
+    }
+
+    .breadcrumb-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 2px calc(14px + var(--crumb-arrow)) 0 calc(13px + var(--crumb-arrow));
+      margin-left: calc(var(--crumb-gap) - var(--crumb-arrow));
+      color: var(--crumb-neutral-text);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1;
+      white-space: nowrap;
+      clip-path: polygon(
+        0 0,
+        calc(100% - var(--crumb-arrow)) 0,
+        100% 50%,
+        calc(100% - var(--crumb-arrow)) 100%,
+        0 100%,
+        var(--crumb-arrow) 50%
+      );
+      transition: background-color 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+    }
+
+    .breadcrumb-item:first-child {
+      margin-left: 0;
+      padding-left: 14px;
+      clip-path: polygon(
+        0 0,
+        calc(100% - var(--crumb-arrow)) 0,
+        100% 50%,
+        calc(100% - var(--crumb-arrow)) 100%,
+        0 100%
+      );
     }
 
     .breadcrumb-link {
-      color: var(--stamp-blue);
-      text-decoration: none;
-      font-weight: 700;
-      transition: opacity 0.12s ease;
+      background-color: var(--crumb-neutral-bg);
+      color: var(--crumb-neutral-text);
+      cursor: pointer;
     }
 
     .breadcrumb-link:hover {
-      text-decoration: underline;
+      background-color: var(--crumb-neutral-hover);
+      color: var(--ink-main);
+      text-decoration: none;
     }
 
-    .breadcrumb-sep {
-      color: var(--ink-muted);
-      opacity: 0.6;
-      user-select: none;
+    .breadcrumb-link:focus-visible {
+      outline: none;
+      filter: brightness(1.12);
     }
 
     .breadcrumb-current {
-      color: var(--ink-main);
-      font-weight: 700;
+      background-color: var(--crumb-neutral-current);
+      color: var(--crumb-neutral-text);
+      cursor: default;
     }
 
-    .toggle-all-btn {
-      font-family: var(--font-typewriter);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 2px;
-      border: 1px solid var(--ink-border);
-      background-color: var(--paper-sheet);
-      color: var(--stamp-blue);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+    .breadcrumb-lang {
+      background-color: var(--item-lang-color, var(--crumb-neutral-bg));
+      color: var(--item-lang-text, #ffffff);
     }
 
-    .toggle-all-btn:hover {
-      background-color: var(--pill-active-bg);
-      border-color: var(--stamp-blue);
+    .breadcrumb-link.breadcrumb-lang {
+      opacity: 0.80;
     }
 
-    /* User & Date Button Grids */
+    .breadcrumb-link.breadcrumb-lang:hover {
+      background-color: var(--item-lang-color, var(--crumb-neutral-hover));
+      color: var(--item-lang-text, #ffffff);
+      opacity: 1;
+      filter: brightness(1.06);
+    }
+
+    .breadcrumb-current.breadcrumb-lang {
+      opacity: 1;
+    }
+
+    /* User & Date Chevron Grids */
     .nav-pill-list {
+      --crumb-arrow: 11px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -336,24 +404,49 @@
 
     .nav-pill {
       font-family: var(--font-typewriter);
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--ink-border);
-      background-color: var(--pill-bg);
-      color: var(--ink-main);
+      letter-spacing: 0.2px;
+      line-height: 1;
+      height: 32px;
+      padding: 2px calc(14px + var(--crumb-arrow)) 0 14px;
+      background-color: var(--crumb-neutral-bg);
+      color: var(--crumb-neutral-text);
       text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+      clip-path: polygon(
+        0 0,
+        calc(100% - var(--crumb-arrow)) 0,
+        100% 50%,
+        calc(100% - var(--crumb-arrow)) 100%,
+        0 100%
+      );
+      transition: background-color 0.14s ease, color 0.14s ease, filter 0.14s ease, transform 0.12s ease;
     }
 
     .nav-pill:hover {
-      background-color: var(--pill-active-bg);
-      border-color: var(--stamp-blue);
-      color: var(--stamp-blue);
+      background-color: var(--crumb-neutral-hover);
+      color: var(--ink-main);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill:focus-visible {
+      outline: none;
+      filter: brightness(1.12);
+    }
+
+    .nav-pill-lang {
+      background-color: var(--item-lang-color);
+      color: var(--item-lang-text, #ffffff);
+    }
+
+    .nav-pill-lang:hover {
+      background-color: var(--item-lang-color);
+      color: var(--item-lang-text, #ffffff);
+      filter: brightness(1.1);
       transform: translateY(-1px);
     }
 
@@ -361,38 +454,96 @@
     .sections-stack {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 10px;
     }
 
     .category-block {
       margin: 0;
     }
 
-    .category-heading {
+    .category-bar {
+      width: 100%;
       font-family: var(--font-typewriter);
       font-size: 13.5px;
       font-weight: 700;
+      line-height: 1;
       text-transform: uppercase;
       letter-spacing: 0.7px;
-      color: var(--stamp-blue);
-      border-bottom: 1px dashed var(--ink-rule);
-      padding-bottom: 5px;
-      margin-bottom: 10px;
+      color: var(--ink-main);
+      background-color: #f1ede4;
+      border: 1px solid var(--ink-border);
+      border-radius: 3px;
+      padding: 12px 14px 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .category-bar:hover {
+      background-color: #e9e3d6;
+      border-color: var(--ink-muted);
+    }
+
+    .category-bar:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
+    }
+
+    html[data-theme="dark"] .category-bar {
+      background-color: #2a2724;
+      border-color: var(--ink-border);
+      color: var(--ink-main);
+    }
+
+    html[data-theme="dark"] .category-bar:hover {
+      background-color: #322e2a;
+      border-color: #4f4943;
+    }
+
+    .category-bar-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
     }
 
     .category-count {
       font-size: 12px;
       font-weight: 400;
+      line-height: 1;
       color: var(--ink-muted);
     }
 
+    .category-chevron {
+      width: 14px;
+      height: 14px;
+      display: block;
+      margin-top: -2px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.14s ease;
+    }
+
+    .category-block.is-open .category-chevron {
+      transform: rotate(90deg);
+      color: var(--ink-main);
+    }
+
     .items-list {
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 7px;
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    .category-block.is-open .items-list {
+      display: flex;
     }
 
     /* Flashcard / Note Item */
@@ -426,33 +577,12 @@
       min-width: 0;
     }
 
-    .note-front-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
     .note-front {
       font-family: var(--font-body);
       font-size: 16px;
       line-height: 1.48;
       color: var(--ink-main);
       word-break: break-word;
-    }
-
-    .note-reveal-hint {
-      font-family: var(--font-typewriter);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      opacity: 0.65;
-      white-space: nowrap;
-      margin-top: 4px;
-      flex-shrink: 0;
-    }
-
-    .note-card.is-revealed .note-reveal-hint {
-      display: none;
     }
 
     .note-back {
@@ -575,12 +705,33 @@
       }
 
       .breadcrumb {
-        font-size: 13.5px;
+        --crumb-arrow: 9px;
+        --crumb-gap: 3px;
+        font-size: 12.5px;
+      }
+
+      .breadcrumb-item {
+        height: 28px;
+        padding: 2px calc(10px + var(--crumb-arrow)) 0 calc(9px + var(--crumb-arrow));
+      }
+
+      .breadcrumb-item:first-child {
+        padding-left: 11px;
+      }
+
+      .category-bar {
+        padding: 11px 12px 9px 12px;
+        font-size: 13px;
+      }
+
+      .nav-pill-list {
+        --crumb-arrow: 9px;
       }
 
       .nav-pill {
-        font-size: 14.5px;
-        padding: 7px 14px;
+        height: 28px;
+        font-size: 12.5px;
+        padding: 2px calc(10px + var(--crumb-arrow)) 0 11px;
       }
 
       .note-card {
@@ -636,7 +787,6 @@
 
     <div class="breadcrumb-bar" id="breadcrumb-bar">
       <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
-      <button type="button" class="toggle-all-btn" id="toggle-all-btn" style="display: none;">Show all</button>
     </div>
 
     <div id="view-container"></div>
@@ -651,6 +801,8 @@
     const IMPROVEMENTS_DATA = [
   {
     "user": "edwardit",
+    "nativeLang": "en",
+    "targetLang": "it",
     "dates": [
       {
         "date": "2026-12-07",
@@ -814,6 +966,8 @@
   },
   {
     "user": "khe",
+    "nativeLang": "de",
+    "targetLang": "en",
     "dates": [
       {
         "date": "2026-12-02",
@@ -1400,7 +1554,6 @@
       }
 
       const breadcrumbEl = document.getElementById('breadcrumb');
-      const toggleAllBtn = document.getElementById('toggle-all-btn');
       const viewContainerEl = document.getElementById('view-container');
       const footerEl = document.getElementById('handout-footer');
       const permalinkBtn = document.getElementById('activity-permalink-btn');
@@ -1528,11 +1681,24 @@
         permalinkBtn.addEventListener('click', copyCurrentPermalink);
       }
 
-      function makeBreadcrumbLink(label, user, date) {
+      const VALID_LANG_CODES = new Set(['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'ru', 'el', 'is', 'da']);
+
+      function applyLangStyle(el, targetLang, className) {
+        const code = targetLang ? String(targetLang).trim().toLowerCase() : '';
+        if (!VALID_LANG_CODES.has(code)) return;
+        if (className) el.classList.add(className);
+        el.style.setProperty('--item-lang-color', 'var(--lang-' + code + ')');
+        if (code === 'pl') {
+          el.style.setProperty('--item-lang-text', '#22201e');
+        }
+      }
+
+      function makeBreadcrumbLink(label, user, date, targetLang) {
         const a = document.createElement('a');
-        a.className = 'breadcrumb-link';
+        a.className = 'breadcrumb-item breadcrumb-link';
         a.href = buildHref(user, date);
         a.textContent = label;
+        applyLangStyle(a, targetLang, 'breadcrumb-lang');
         a.addEventListener('click', function(e) {
           if (!shouldHandleSpaClick(e)) return;
           e.preventDefault();
@@ -1541,63 +1707,32 @@
         return a;
       }
 
-      function makeBreadcrumbSep() {
-        const sep = document.createElement('span');
-        sep.className = 'breadcrumb-sep';
-        sep.setAttribute('aria-hidden', 'true');
-        sep.textContent = '>';
-        return sep;
-      }
-
-      function makeBreadcrumbCurrent(label) {
+      function makeBreadcrumbCurrent(label, targetLang) {
         const span = document.createElement('span');
-        span.className = 'breadcrumb-current';
+        span.className = 'breadcrumb-item breadcrumb-current';
         span.setAttribute('aria-current', 'page');
         span.textContent = label;
+        applyLangStyle(span, targetLang, 'breadcrumb-lang');
         return span;
       }
 
-      function renderBreadcrumb(user, date) {
+      function renderBreadcrumb(userObj, date) {
         breadcrumbEl.innerHTML = '';
-        if (!user) {
-          breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users'));
+        if (!userObj) {
+          breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users', null));
           return;
         }
-        breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null));
-        breadcrumbEl.appendChild(makeBreadcrumbSep());
+        breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, null));
         if (!date) {
-          breadcrumbEl.appendChild(makeBreadcrumbCurrent(user));
+          breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
           return;
         }
-        breadcrumbEl.appendChild(makeBreadcrumbLink(user, user, null));
-        breadcrumbEl.appendChild(makeBreadcrumbSep());
-        breadcrumbEl.appendChild(makeBreadcrumbCurrent(date));
+        breadcrumbEl.appendChild(makeBreadcrumbLink(userObj.user, userObj.user, null, userObj.targetLang));
+        breadcrumbEl.appendChild(makeBreadcrumbCurrent(date, userObj.targetLang));
       }
-
-      function updateToggleAllButton() {
-        const cards = Array.from(viewContainerEl.querySelectorAll('.note-card'));
-        if (cards.length === 0) {
-          toggleAllBtn.style.display = 'none';
-          return;
-        }
-        toggleAllBtn.style.display = 'inline-block';
-        const allRevealed = cards.every(function(c) { return c.classList.contains('is-revealed'); });
-        toggleAllBtn.textContent = allRevealed ? 'Hide all' : 'Show all';
-      }
-
-      toggleAllBtn.addEventListener('click', function() {
-        const cards = Array.from(viewContainerEl.querySelectorAll('.note-card'));
-        if (cards.length === 0) return;
-        const allRevealed = cards.every(function(c) { return c.classList.contains('is-revealed'); });
-        cards.forEach(function(c) {
-          c.classList.toggle('is-revealed', !allRevealed);
-        });
-        updateToggleAllButton();
-      });
 
       function renderUsersView() {
         document.title = PAGE_BASE_TITLE;
-        toggleAllBtn.style.display = 'none';
         footerEl.style.display = 'none';
         viewContainerEl.innerHTML = '';
 
@@ -1614,6 +1749,7 @@
           link.className = 'nav-pill';
           link.href = buildHref(userObj.user, null);
           link.textContent = userObj.user;
+          applyLangStyle(link, userObj.targetLang, 'nav-pill-lang');
           link.addEventListener('click', function(e) {
             if (!shouldHandleSpaClick(e)) return;
             e.preventDefault();
@@ -1627,7 +1763,6 @@
 
       function renderDatesView(userObj) {
         document.title = userObj.user + ' — ' + PAGE_BASE_TITLE;
-        toggleAllBtn.style.display = 'none';
         footerEl.style.display = 'none';
         viewContainerEl.innerHTML = '';
 
@@ -1672,10 +1807,23 @@
           const catBlock = document.createElement('section');
           catBlock.className = 'category-block category-' + cat.key;
 
-          const heading = document.createElement('h2');
-          heading.className = 'category-heading';
-          heading.innerHTML = '<span>' + escapeHtml(cat.label) + '</span><span class="category-count">' + items.length + '</span>';
-          catBlock.appendChild(heading);
+          const bar = document.createElement('button');
+          bar.type = 'button';
+          bar.className = 'category-bar';
+          bar.setAttribute('aria-expanded', 'false');
+          bar.innerHTML =
+            '<span>' + escapeHtml(cat.label) + '</span>' +
+            '<span class="category-bar-meta">' +
+              '<span class="category-count">' + items.length + '</span>' +
+              '<svg class="category-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+            '</span>';
+
+          bar.addEventListener('click', function() {
+            const isOpen = catBlock.classList.toggle('is-open');
+            bar.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+
+          catBlock.appendChild(bar);
 
           const list = document.createElement('div');
           list.className = 'items-list';
@@ -1689,17 +1837,13 @@
 
             card.innerHTML =
               '<div class="note-content">' +
-                '<div class="note-front-row">' +
-                  '<div class="note-front">' + escapeHtml(item.front) + '</div>' +
-                  '<span class="note-reveal-hint">show</span>' +
-                '</div>' +
+                '<div class="note-front">' + escapeHtml(item.front) + '</div>' +
                 '<div class="note-back">' + formatBackHtml(item.back) + '</div>' +
               '</div>';
 
             function toggleCard() {
               const revealed = card.classList.toggle('is-revealed');
               card.setAttribute('aria-expanded', revealed ? 'true' : 'false');
-              updateToggleAllButton();
             }
 
             card.addEventListener('click', function() {
@@ -1723,7 +1867,6 @@
         });
 
         if (totalItems === 0) {
-          toggleAllBtn.style.display = 'none';
           footerEl.style.display = 'none';
           viewContainerEl.innerHTML = '<div class="empty-state">No notes recorded for this date.</div>';
           return;
@@ -1731,7 +1874,6 @@
 
         viewContainerEl.appendChild(stack);
         footerEl.style.display = 'block';
-        updateToggleAllButton();
       }
 
       function renderRoute(route) {
@@ -1743,7 +1885,7 @@
           date: dateObj ? dateObj.date : null
         };
 
-        renderBreadcrumb(currentRoute.user, currentRoute.date);
+        renderBreadcrumb(userObj, currentRoute.date);
 
         if (!userObj) {
           renderUsersView();
