@@ -1,7 +1,7 @@
 == CORRECTIONS
 
 after the change of time
-after daylight savings time
+after daylight saving time
 
 you don't see many progress
 you don't see much progress
