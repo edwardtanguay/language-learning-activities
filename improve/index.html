@@ -55,6 +55,11 @@
       --crumb-neutral-hover: #dbd3c2;
       --crumb-neutral-current: #dcd4c2;
       --crumb-neutral-text: #22201e;
+      --crumb-track-bg: #f1ede4;
+      --correction-wrong-mark: #8c2f27;
+      --correction-wrong-text: #3d2422;
+      --correction-right-mark: #266041;
+      --correction-right-text: #1f3327;
       --lang-en: #9333ea;
       --lang-de: #7e4402;
       --lang-fr: #333388;
@@ -93,6 +98,11 @@
       --crumb-neutral-hover: #45403b;
       --crumb-neutral-current: #3f3a35;
       --crumb-neutral-text: #eae4d9;
+      --crumb-track-bg: #2a2724;
+      --correction-wrong-mark: #d4726a;
+      --correction-wrong-text: #efe0de;
+      --correction-right-mark: #69b88a;
+      --correction-right-text: #dcebe1;
       --lang-en: #8b33dc;
       --lang-de: #9a5609;
       --lang-fr: #4145a8;
@@ -319,37 +329,66 @@
       display: inline-flex;
       align-items: center;
       height: 32px;
-      padding: 2px calc(14px + var(--crumb-arrow)) 0 calc(14px + var(--crumb-arrow));
-      margin-left: calc(var(--crumb-gap) - var(--crumb-arrow));
+      padding: 2px 14px 0 calc(14px + var(--crumb-arrow) + var(--crumb-gap));
+      margin-left: 0;
       color: var(--crumb-neutral-text);
       text-decoration: none;
       font-weight: 700;
       letter-spacing: 0.2px;
       line-height: 1;
       white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .breadcrumb-item:nth-child(1) { z-index: 4; }
+    .breadcrumb-item:nth-child(2) { z-index: 3; }
+    .breadcrumb-item:nth-child(3) { z-index: 2; }
+    .breadcrumb-item:nth-child(4) { z-index: 1; }
+
+    .breadcrumb-item::before,
+    .breadcrumb-item::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      height: 100%;
+    }
+
+    /* Uniform diagonal gap painted as a single polygon so every seam has identical width */
+    .breadcrumb-item::before {
+      left: 100%;
+      width: calc(var(--crumb-arrow) + var(--crumb-gap));
+      background-color: var(--paper-sheet);
       clip-path: polygon(
         0 0,
-        calc(100% - var(--crumb-arrow)) 0,
+        var(--crumb-gap) 0,
         100% 50%,
-        calc(100% - var(--crumb-arrow)) 100%,
+        var(--crumb-gap) 100%,
         0 100%,
         var(--crumb-arrow) 50%
       );
-      transition: background-color 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Right-pointing chevron tip attached seamlessly to the item */
+    .breadcrumb-item::after {
+      left: calc(100% - 0.5px);
+      width: calc(var(--crumb-arrow) + 0.5px);
+      background-color: inherit;
+      clip-path: polygon(
+        0 0,
+        0.5px 0,
+        100% 50%,
+        0.5px 100%,
+        0 100%
+      );
+      z-index: 1;
     }
 
     .breadcrumb-item:first-child {
-      margin-left: 0;
       padding-left: 14px;
       border-top-left-radius: 4px;
       border-bottom-left-radius: 4px;
-      clip-path: polygon(
-        0 0,
-        calc(100% - var(--crumb-arrow)) 0,
-        100% 50%,
-        calc(100% - var(--crumb-arrow)) 100%,
-        0 100%
-      );
     }
 
     .breadcrumb-link {
@@ -365,8 +404,8 @@
     }
 
     .breadcrumb-link:focus-visible {
-      outline: none;
-      filter: brightness(1.12);
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
     }
 
     .breadcrumb-current {
@@ -382,9 +421,8 @@
     }
 
     .breadcrumb-link.breadcrumb-lang:hover {
-      background-color: var(--item-lang-color, var(--crumb-neutral-hover));
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-hover)) 88%, #ffffff);
       color: var(--item-lang-text, #ffffff);
-      filter: brightness(1.12);
     }
 
     .breadcrumb-current.breadcrumb-lang {
@@ -395,13 +433,29 @@
       padding-right: 14px;
       border-top-right-radius: 4px;
       border-bottom-right-radius: 4px;
-      clip-path: polygon(
-        0 0,
-        100% 0,
-        100% 100%,
-        0 100%,
-        var(--crumb-arrow) 50%
-      );
+    }
+
+    .breadcrumb-date::before,
+    .breadcrumb-date::after {
+      display: none;
+    }
+
+    .breadcrumb.is-users-root {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+
+    .breadcrumb-track {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-width: 24px;
+      height: 32px;
+      margin-left: 0;
+      background-color: var(--crumb-track-bg);
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
     }
 
     /* User & Date Navigation Boxes */
@@ -797,7 +851,14 @@
       color: var(--ink-muted);
     }
 
+    .note-tagged-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
     .note-tag {
+      flex-shrink: 0;
       font-family: var(--font-typewriter);
       font-size: 11.5px;
       font-weight: 700;
@@ -807,7 +868,73 @@
       border-radius: 2px;
       background-color: var(--highlight);
       color: var(--ink-main);
-      margin-right: 5px;
+      line-height: 1.35;
+    }
+
+    .note-tagged-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Corrections Wrong / Right Indicators */
+    .category-corrections .note-front {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--correction-wrong-text);
+    }
+
+    .category-corrections .note-card.is-learned .note-front {
+      display: none;
+    }
+
+    .category-corrections .note-card.is-learned.is-peeking .note-front {
+      display: flex;
+      color: var(--correction-wrong-text);
+      opacity: 0.78;
+    }
+
+    .category-corrections .note-back {
+      color: var(--correction-right-text);
+    }
+
+    .category-corrections .note-back-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .category-corrections .note-back-extra {
+      padding-left: 22px;
+    }
+
+    .correction-mark {
+      flex-shrink: 0;
+      width: 15px;
+      height: 15px;
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .correction-mark svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .correction-mark-wrong {
+      color: var(--correction-wrong-mark);
+    }
+
+    .correction-mark-right {
+      color: var(--correction-right-mark);
+    }
+
+    .correction-text {
+      flex: 1;
+      min-width: 0;
     }
 
     .empty-state {
@@ -922,7 +1049,7 @@
 
       .breadcrumb-item {
         height: 28px;
-        padding: 2px calc(10px + var(--crumb-arrow)) 0 calc(10px + var(--crumb-arrow));
+        padding: 2px 11px 0 calc(11px + var(--crumb-arrow) + var(--crumb-gap));
       }
 
       .breadcrumb-item:first-child {
@@ -931,6 +1058,10 @@
 
       .breadcrumb-date {
         padding-right: 11px;
+      }
+
+      .breadcrumb-track {
+        height: 28px;
       }
 
       .category-bar {
@@ -989,6 +1120,21 @@
       .note-back {
         font-size: 14.5px;
       }
+
+      .category-corrections .note-back-extra {
+        padding-left: 20px;
+      }
+
+      .correction-mark {
+        width: 14px;
+        height: 14px;
+        margin-top: 3px;
+      }
+
+      .correction-mark svg {
+        width: 13px;
+        height: 13px;
+      }
     }
   </style>
 </head>
@@ -1029,7 +1175,7 @@
       <p class="worksheet-subtitle">Notes taken during language tandems and classes to capture corrections, vocabulary, and pronunciation mistakes so you can review and learn from them here.</p>
     </header>
 
-    <div class="breadcrumb-bar" id="breadcrumb-bar" style="display: none;">
+    <div class="breadcrumb-bar" id="breadcrumb-bar">
       <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
     </div>
 
@@ -1744,6 +1890,8 @@
 
       const CHAIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
       const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      const WRONG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+      const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
       // Fix back link for local file:/// viewing
       const backLink = document.getElementById('back-link');
@@ -1783,15 +1931,25 @@
       function formatTaggedLine(line) {
         const prefixMatch = line.match(/^(NOTE|BETTER|HIGHER REGISTER):\s*(.*)$/i);
         if (prefixMatch) {
-          return '<span class="note-tag">' + escapeHtml(prefixMatch[1].toUpperCase()) + '</span>' + escapeHtml(prefixMatch[2]);
+          return (
+            '<span class="note-tagged-row">' +
+              '<span class="note-tag">' + escapeHtml(prefixMatch[1].toUpperCase()) + ':</span>' +
+              '<span class="note-tagged-text">' + escapeHtml(prefixMatch[2]) + '</span>' +
+            '</span>'
+          );
         }
         return escapeHtml(line);
       }
 
-      function formatBackHtml(backText) {
+      function formatBackHtml(backText, isCorrection) {
         const lines = String(backText || '').split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
         if (lines.length === 0) return '';
-        let html = '<div class="note-back-main">' + formatTaggedLine(lines[0]) + '</div>';
+        let html = '';
+        if (isCorrection) {
+          html += '<div class="note-back-main"><span class="correction-mark correction-mark-right" aria-label="Correct" title="Correct">' + RIGHT_SVG + '</span><span class="correction-text">' + formatTaggedLine(lines[0]) + '</span></div>';
+        } else {
+          html += '<div class="note-back-main">' + formatTaggedLine(lines[0]) + '</div>';
+        }
         for (let i = 1; i < lines.length; i++) {
           html += '<div class="note-back-extra">' + formatTaggedLine(lines[i]) + '</div>';
         }
@@ -2013,11 +2171,17 @@
 
       function renderBreadcrumb(userObj, date) {
         breadcrumbEl.innerHTML = '';
+        breadcrumbBarEl.style.display = '';
         if (!userObj) {
-          breadcrumbBarEl.style.display = 'none';
+          breadcrumbEl.classList.add('is-users-root');
+          breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users', null));
+          const track = document.createElement('span');
+          track.className = 'breadcrumb-track';
+          track.setAttribute('aria-hidden', 'true');
+          breadcrumbEl.appendChild(track);
           return;
         }
-        breadcrumbBarEl.style.display = '';
+        breadcrumbEl.classList.remove('is-users-root');
         breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, userObj.targetLang));
         if (!date) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
@@ -2200,10 +2364,15 @@
             card.setAttribute('tabindex', '0');
             card.setAttribute('aria-expanded', 'false');
 
+            const isCorrection = cat.key === 'corrections';
+            const frontHtml = isCorrection
+              ? '<span class="correction-mark correction-mark-wrong" aria-label="Incorrect" title="Incorrect">' + WRONG_SVG + '</span><span class="correction-text">' + escapeHtml(item.front) + '</span>'
+              : escapeHtml(item.front);
+
             card.innerHTML =
               '<div class="note-content">' +
-                '<div class="note-front">' + escapeHtml(item.front) + '</div>' +
-                '<div class="note-back">' + formatBackHtml(item.back) + '</div>' +
+                '<div class="note-front">' + frontHtml + '</div>' +
+                '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '</div>' +
               '<button type="button" class="note-learned-btn" role="checkbox" aria-checked="false" aria-label="Mark as learned" title="Mark as learned">' +
                 CHECK_SVG +
