@@ -21,6 +21,9 @@ BETTER: "it's not formatted" or "it has no layout and design"
 the property of the rooms
 the cleanliness of the rooms
 
+it's hard to find someone to take the laptops away
+it's hard to find someone to transport the laptops
+
 the rate of baby deaths
 HIGHER REGISTER: the infant mortality rate
 
@@ -43,9 +46,6 @@ mortality rate
 
 entmutigend
 daunting, discouraging, disheartening
-
-it's hard to find someone to take the laptops away
-it's hard to find someone to transport the laptops
 
 Zoll
 Customs
