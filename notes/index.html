@@ -516,8 +516,12 @@
     }
 
     .breadcrumb-progress.is-complete {
-      color: var(--correct-green);
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 85%, var(--ink-main));
       opacity: 0.96;
+    }
+
+    html[data-theme="dark"] .breadcrumb-progress.is-complete {
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 72%, #ffffff);
     }
 
     /* User & Date Navigation Boxes */
@@ -584,13 +588,13 @@
     }
 
     .nav-pill-date.is-complete {
-      border-color: rgba(35, 92, 52, 0.45);
-      color: var(--correct-green);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 48%, var(--ink-border));
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 85%, var(--ink-main));
     }
 
     .nav-pill-date.is-complete:hover {
-      border-color: rgba(35, 92, 52, 0.65);
-      color: var(--correct-green);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 66%, var(--ink-border));
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 85%, var(--ink-main));
     }
 
     .nav-pill-progress-fill {
@@ -599,21 +603,21 @@
       left: 0;
       bottom: 0;
       width: 0%;
-      background-color: #c8e3cb;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 20%, var(--paper-sheet));
       pointer-events: none;
       transition: width 0.22s ease, background-color 0.14s ease;
     }
 
     .nav-pill-date:hover .nav-pill-progress-fill {
-      background-color: #bcdbbf;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 26%, var(--paper-sheet));
     }
 
     .nav-pill-date.is-complete .nav-pill-progress-fill {
-      background-color: #b4dbb9;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 26%, var(--paper-sheet));
     }
 
     .nav-pill-date.is-complete:hover .nav-pill-progress-fill {
-      background-color: #a6d3ac;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 32%, var(--paper-sheet));
     }
 
     .nav-pill-date.is-recent-date {
@@ -644,29 +648,29 @@
     }
 
     html[data-theme="dark"] .nav-pill-date.is-complete {
-      border-color: rgba(105, 199, 127, 0.5);
-      color: var(--correct-green);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 58%, #45403a);
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 72%, #ffffff);
     }
 
     html[data-theme="dark"] .nav-pill-date.is-complete:hover {
-      border-color: rgba(105, 199, 127, 0.7);
-      color: var(--correct-green);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 74%, #45403a);
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 72%, #ffffff);
     }
 
     html[data-theme="dark"] .nav-pill-progress-fill {
-      background-color: #274a32;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 34%, #1c1a18);
     }
 
     html[data-theme="dark"] .nav-pill-date:hover .nav-pill-progress-fill {
-      background-color: #2e563b;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 42%, #1c1a18);
     }
 
     html[data-theme="dark"] .nav-pill-date.is-complete .nav-pill-progress-fill {
-      background-color: #2f5c3d;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 44%, #1c1a18);
     }
 
     html[data-theme="dark"] .nav-pill-date.is-complete:hover .nav-pill-progress-fill {
-      background-color: #366946;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 52%, #1c1a18);
     }
 
     html[data-theme="dark"] .nav-pill-date.is-recent-date {
@@ -687,6 +691,10 @@
     .nav-pill-label {
       position: relative;
       z-index: 1;
+    }
+
+    .nav-pill-date-full {
+      display: none;
     }
 
     /* User Language Columns */
@@ -813,9 +821,13 @@
       display: none;
       align-items: center;
       justify-content: center;
-      color: var(--correct-green);
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 85%, var(--ink-main));
       flex-shrink: 0;
       margin-top: -2px;
+    }
+
+    html[data-theme="dark"] .category-complete-check {
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 72%, #ffffff);
     }
 
     .category-bar.is-complete .category-complete-check {
@@ -852,7 +864,7 @@
     }
 
     .category-progress.is-complete {
-      border-color: rgba(35, 92, 52, 0.45);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 48%, var(--ink-border));
     }
 
     html[data-theme="dark"] .category-progress {
@@ -861,7 +873,7 @@
     }
 
     html[data-theme="dark"] .category-progress.is-complete {
-      border-color: rgba(105, 199, 127, 0.5);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 58%, #45403a);
     }
 
     .category-progress-fill {
@@ -870,21 +882,21 @@
       left: 0;
       bottom: 0;
       width: 0%;
-      background-color: #c8e3cb;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 22%, var(--paper-sheet));
       transition: width 0.22s ease, background-color 0.2s ease;
       pointer-events: none;
     }
 
     .category-progress.is-complete .category-progress-fill {
-      background-color: #b4dbb9;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 28%, var(--paper-sheet));
     }
 
     html[data-theme="dark"] .category-progress-fill {
-      background-color: #274a32;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 36%, #1c1a18);
     }
 
     html[data-theme="dark"] .category-progress.is-complete .category-progress-fill {
-      background-color: #2f5c3d;
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 46%, #1c1a18);
     }
 
     .category-progress-text {
@@ -900,7 +912,11 @@
     }
 
     .category-progress.is-complete .category-progress-text {
-      color: var(--correct-green);
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 85%, var(--ink-main));
+    }
+
+    html[data-theme="dark"] .category-progress.is-complete .category-progress-text {
+      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 72%, #ffffff);
     }
 
     .category-chevron {
@@ -1145,6 +1161,11 @@
       width: 15px;
       height: 15px;
       display: block;
+      flex-shrink: 0;
+    }
+
+    .note-action-label {
+      display: none;
     }
 
     /* Large Learned Checkbox on Far Right */
@@ -1167,7 +1188,7 @@
     }
 
     .note-learned-btn:hover {
-      border-color: var(--learned-btn-border);
+      border-color: var(--item-lang-color, var(--learned-btn-border));
     }
 
     .note-learned-btn:active {
@@ -1191,9 +1212,9 @@
     }
 
     .note-card.is-learned .note-learned-btn {
-      background-color: var(--learned-btn-bg);
-      border-color: var(--learned-btn-border);
-      color: var(--learned-btn-ink);
+      background-color: var(--item-lang-color, var(--learned-btn-bg));
+      border-color: var(--item-lang-color, var(--learned-btn-border));
+      color: var(--item-lang-text, #ffffff);
     }
 
     .category-pronunciation .note-back-main {
@@ -1574,6 +1595,72 @@
         padding: 2px 11px 0 11px;
       }
 
+      .nav-pill-date.is-most-recent {
+        flex: 1 0 100%;
+        width: 100%;
+        height: auto;
+        min-height: 62px;
+        padding: 12px 16px;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+        background-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 10%, var(--paper-sheet));
+        border-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 36%, var(--ink-border));
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 20%, transparent),
+          0 0 18px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 26%, transparent);
+      }
+
+      .nav-pill-date.is-most-recent:hover {
+        background-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 14%, var(--paper-sheet));
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 26%, transparent),
+          0 0 20px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 32%, transparent);
+      }
+
+      html[data-theme="dark"] .nav-pill-date.is-most-recent {
+        background-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 18%, #1c1a18);
+        border-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 44%, #45403a);
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 26%, transparent),
+          0 0 18px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 34%, transparent);
+      }
+
+      html[data-theme="dark"] .nav-pill-date.is-most-recent:hover {
+        background-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 22%, #23201d);
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 34%, transparent),
+          0 0 20px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 40%, transparent);
+      }
+
+      .nav-pill-date.is-most-recent .nav-pill-label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .nav-pill-date.is-most-recent .nav-pill-date-iso {
+        font-size: 16.5px;
+        line-height: 1.15;
+        letter-spacing: 0.35px;
+      }
+
+      .nav-pill-date.is-most-recent .nav-pill-date-full {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: 0;
+        color: var(--ink-muted);
+      }
+
+      .nav-pill-date.is-most-recent.is-complete .nav-pill-date-full {
+        color: inherit;
+        opacity: 0.85;
+      }
+
       .user-lang-columns {
         gap: 18px 22px;
       }
@@ -1653,18 +1740,48 @@
         border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 34%, var(--ink-border));
       }
 
+      .note-card.is-revealed .note-back,
+      .note-card.is-learned.is-peeking .note-back {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
       .note-actions {
-        gap: 5px;
+        gap: 6px;
+      }
+
+      .note-card.is-revealed .note-actions,
+      .note-card.is-learned.is-peeking .note-actions {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin-top: 9px;
       }
 
       .note-action-btn {
-        width: 26px;
-        height: 26px;
+        flex: 1 1 0;
+        width: auto;
+        height: 28px;
+        padding: 0 8px;
+        gap: 5px;
+        font-family: var(--font-typewriter);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
       }
 
       .note-action-btn svg {
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
+      }
+
+      .note-action-label {
+        display: inline;
+        line-height: 1;
+        padding-top: 1px;
       }
 
       .note-learned-btn {
@@ -2877,9 +2994,10 @@
         return span;
       }
 
-      function makeBreadcrumbTrack(progress) {
+      function makeBreadcrumbTrack(progress, targetLang) {
         const track = document.createElement('span');
         track.className = 'breadcrumb-track';
+        applyLangStyle(track, targetLang, 'has-lang');
         if (progress && typeof progress.total === 'number') {
           const pctEl = document.createElement('span');
           pctEl.className = 'breadcrumb-progress';
@@ -2929,12 +3047,12 @@
         breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, userObj.targetLang));
         if (!dateObj) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
-          breadcrumbEl.appendChild(makeBreadcrumbTrack(getUserProgress(userObj)));
+          breadcrumbEl.appendChild(makeBreadcrumbTrack(getUserProgress(userObj), userObj.targetLang));
           return;
         }
         breadcrumbEl.appendChild(makeBreadcrumbLink(userObj.user, userObj.user, null, userObj.targetLang));
         breadcrumbEl.appendChild(makeBreadcrumbCurrent(dateObj.date, userObj.targetLang));
-        breadcrumbEl.appendChild(makeBreadcrumbTrack(getDateProgress(userObj.user, dateObj)));
+        breadcrumbEl.appendChild(makeBreadcrumbTrack(getDateProgress(userObj.user, dateObj), userObj.targetLang));
       }
 
       function renderUsersView() {
@@ -3016,6 +3134,18 @@
         return { learned: learned, total: total };
       }
 
+      function formatFullEnglishDate(isoDate) {
+        const m = String(isoDate || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return '';
+        const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        if (isNaN(d.getTime())) return '';
+        try {
+          return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+        } catch (e) {
+          return '';
+        }
+      }
+
       function renderDatesView(userObj) {
         document.title = userObj.user + ' — ' + PAGE_BASE_TITLE;
         footerEl.style.display = 'none';
@@ -3053,13 +3183,13 @@
           const progress = getDateProgress(userObj.user, dateObj);
           const pct = progress.total > 0 ? Math.round((progress.learned / progress.total) * 100) : 0;
           const isComplete = progress.total > 0 && progress.learned === progress.total;
-          const isRecent = recentGlowDate && String(dateObj.date || '').trim() === recentGlowDate;
+          const trimmedDate = String(dateObj.date || '').trim();
+          const isMostRecent = Boolean(mostRecentDate && trimmedDate === mostRecentDate);
+          const isRecent = Boolean(recentGlowDate && trimmedDate === recentGlowDate);
 
           const link = document.createElement('a');
-          link.className = 'nav-pill nav-pill-date' + (isComplete ? ' is-complete' : '') + (isRecent ? ' is-recent-date' : '');
-          if (isRecent) {
-            applyLangStyle(link, userObj.targetLang, 'has-lang');
-          }
+          link.className = 'nav-pill nav-pill-date' + (isComplete ? ' is-complete' : '') + (isMostRecent ? ' is-most-recent' : '') + (isRecent ? ' is-recent-date' : '');
+          applyLangStyle(link, userObj.targetLang, 'has-lang');
           link.href = buildHref(userObj.user, dateObj.date);
           if (progress.total > 0) {
             const summary = progress.learned + ' of ' + progress.total + ' learned';
@@ -3074,7 +3204,21 @@
 
           const label = document.createElement('span');
           label.className = 'nav-pill-label';
-          label.textContent = dateObj.date;
+
+          const isoSpan = document.createElement('span');
+          isoSpan.className = 'nav-pill-date-iso';
+          isoSpan.textContent = dateObj.date;
+          label.appendChild(isoSpan);
+
+          if (isMostRecent) {
+            const fullDateText = formatFullEnglishDate(trimmedDate);
+            if (fullDateText) {
+              const fullSpan = document.createElement('span');
+              fullSpan.className = 'nav-pill-date-full';
+              fullSpan.textContent = fullDateText;
+              label.appendChild(fullSpan);
+            }
+          }
 
           link.appendChild(fill);
           link.appendChild(label);
@@ -3208,9 +3352,11 @@
               '<div class="note-actions">' +
                 '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google" title="3 examples on Google">' +
                   EXAMPLES_SVG +
+                  '<span class="note-action-label">Examples</span>' +
                 '</button>' +
                 '<button type="button" class="note-action-btn note-google-btn" aria-label="Open in Google Translate" title="Open in Google Translate">' +
                   GOOGLE_SVG +
+                  '<span class="note-action-label">Translate</span>' +
                 '</button>' +
                 '<button type="button" class="note-learned-btn" role="checkbox" aria-checked="false" aria-label="Mark as learned" title="Mark as learned">' +
                   CHECK_SVG +
