@@ -1095,8 +1095,13 @@
       gap: 8px;
     }
 
-    .quick-feedback-box.visible {
+    .quick-feedback-box.visible,
+    .quick-feedback-box.show {
       display: flex;
+    }
+
+    .quick-feedback-box span {
+      font-style: italic;
     }
 
     .quick-feedback-box.is-correct {
@@ -4757,26 +4762,26 @@
     // QUICK COMPREHENSION (20 RAPID-FIRE FACT QUESTIONS)
     // =========================================================
     const quickExplanations = {
-      "1": "I due amici partono all'alba dal traffico di Palermo.",
-      "2": "Lorenzo indica il profilo del Monte Pellegrino nello specchietto retrovisore.",
-      "3": "Lorenzo dice che partire all'alba ha regalato loro una luce splendida.",
-      "4": "Chiara ricorda lo scorcio di Cefalù con la cattedrale normanna sotto la rocca.",
-      "5": "Chiara osserva che hanno davanti otto ore di viaggio.",
-      "6": "Lorenzo e Chiara discutono per tutto il viaggio del film Jurassic Park.",
-      "7": "Lorenzo ricorda che sugli schermi del 1993 i movimenti dei dinosauri sembravano vivi.",
-      "8": "Lorenzo loda la pazienza con cui Spielberg prepara la prima apparizione dei dinosauri.",
-      "9": "Chiara critica Ian Malcolm, lo scienziato cinico che ripete frasi ad effetto.",
-      "10": "Chiara parla mentre si trovano sul traghetto in mezzo alle correnti dello Stretto.",
-      "11": "Chiara sostiene che il film addolcisce il tema rispetto al romanzo di Crichton.",
-      "12": "Lorenzo cita i silenzi nella pioggia e i cerchi nell'acqua dentro il bicchiere.",
-      "13": "Chiara indica sulla sinistra le case di Scilla aggrappate agli scogli.",
-      "14": "Chiara indica le scogliere di Tropea lungo la Costa degli Dei.",
-      "15": "Salgono verso Cosenza e l'altopiano della Sila, tra i boschi sui pendii.",
-      "16": "Chiara ripensa alla colonna sonora e alla cura artigianale dei modelli meccanici.",
-      "17": "Scendendo verso Salerno si intravede il profilo delle montagne sulla Costiera Amalfitana.",
-      "18": "Chiara osserva che passano accanto agli scavi di Pompei, proprio sotto l'ombra del Vesuvio.",
-      "19": "Lorenzo indica il golfo di Napoli con il mare che brilla sulle banchine del porto.",
-      "20": "Lorenzo conclude che il cinema migliore ti accompagna per settecento chilometri."
+      "1": "«Eccoci finalmente fuori dal traffico di Palermo, lungo la costa nord dell'isola.»",
+      "2": "«Guarda quel profilo del Monte Pellegrino nello specchietto retrovisore: partire all'alba ci ha regalato una luce splendida.»",
+      "3": "«Guarda quel profilo del Monte Pellegrino nello specchietto retrovisore: partire all'alba ci ha regalato una luce splendida.»",
+      "4": "«Vero, e tra poco passeremo davanti allo scorcio di Cefalù, con la cattedrale normanna sotto la rocca.»",
+      "5": "«Però, visto che abbiamo davanti otto ore di viaggio, voglio riprendere il discorso di ieri sera sulla storia del cinema.»",
+      "6": "«Tu continui a definire Jurassic Park un capolavoro, ma per me resta uno spettacolo esagerato costruito per le masse.»",
+      "7": "«Sugli schermi del 1993 quei movimenti sembravano vivi.»",
+      "8": "«Se guardi al ritmo della regia e alla pazienza con cui Spielberg prepara la prima apparizione dei dinosauri, capisci che non è affatto un film banale.»",
+      "9": "«Perfino lo scienziato cinico, Ian Malcolm, ripete frasi ad effetto pensate per piacere agli spettatori in sala.»",
+      "10": "«Qui siamo sul traghetto, in mezzo alle correnti dello Stretto di Messina: osserva la scia bianca sull'acqua mentre ci avviciniamo alla Calabria.»",
+      "11": "«Sì, ma guarda come quel tema viene addolcito rispetto al romanzo di Crichton.»",
+      "12": "«Però prova a pensare ai silenzi nella pioggia, ai cerchi nell'acqua dentro il bicchiere, al brivido prima che il tirannosauro rompa la recinzione.»",
+      "13": "«Guarda sulla sinistra: le case di Scilla aggrappate agli scogli, e più avanti le scogliere di Tropea, lungo la Costa degli Dei.»",
+      "14": "«Guarda sulla sinistra: le case di Scilla aggrappate agli scogli, e più avanti le scogliere di Tropea, lungo la Costa degli Dei.»",
+      "15": "«Intanto stiamo salendo verso Cosenza e l'altopiano della Sila: senti come cambia l'aria fresca dai finestrini, tra i boschi sui pendii?»",
+      "16": "«Ascoltandoti ho ripensato alla colonna sonora e alla cura artigianale dei modelli meccanici.»",
+      "17": "«Guarda adesso: stiamo scendendo verso Salerno, e laggiù si intravede il profilo delle montagne sulla Costiera Amalfitana.»",
+      "18": "«Tra poco passeremo accanto agli scavi di Pompei, proprio sotto l'ombra del Vesuvio: lì sì che la natura ricorda agli uomini quanto siano fragili i loro progetti.»",
+      "19": "«E guarda davanti a noi: ecco il golfo di Napoli, con il mare che brilla sulle banchine del porto.»",
+      "20": "«Alla fine, il cinema migliore è quello che ti accompagna per settecento chilometri e continua a farti discutere anche dopo l'arrivo.»"
 };
 
     let quickAnswers = {};
