@@ -1840,13 +1840,46 @@
         padding-top: 0;
       }
 
+      .note-card.is-revealed .note-actions,
+      .note-card.is-learned.is-peeking .note-actions {
+        gap: 5px;
+        min-width: 0;
+        max-width: 100%;
+      }
+
       .note-action-btn {
-        padding: 0 6px;
+        min-width: 0;
+        overflow: hidden;
+        padding: 0 5px;
+        gap: 4px;
+        font-size: 11px;
+      }
+
+      .note-action-btn svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .note-action-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .note-learned-btn {
         width: 26px;
         height: 26px;
+      }
+
+      .note-card.is-revealed .note-learned-btn,
+      .note-card.is-learned.is-peeking .note-learned-btn {
+        margin: 0 0 0 10px;
+      }
+
+      .note-card.is-revealed .note-learned-btn::after,
+      .note-card.is-learned.is-peeking .note-learned-btn::after {
+        left: -10px;
+        right: -10px;
       }
 
       .note-learned-btn svg {
@@ -1882,6 +1915,12 @@
       .correction-mark svg {
         width: 13px;
         height: 13px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .note-action-btn svg {
+        display: none;
       }
     }
   </style>
