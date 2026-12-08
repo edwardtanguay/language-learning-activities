@@ -450,6 +450,12 @@
       transform: translateY(-1px);
     }
 
+    .nav-pill-user {
+      padding: 2px 14px 0 14px;
+      clip-path: none;
+      border-radius: 3px;
+    }
+
     /* Categories */
     .sections-stack {
       display: flex;
@@ -734,6 +740,10 @@
         padding: 2px calc(10px + var(--crumb-arrow)) 0 11px;
       }
 
+      .nav-pill-user {
+        padding: 2px 11px 0 11px;
+      }
+
       .note-card {
         padding: 10px 11px;
       }
@@ -785,7 +795,7 @@
       <p class="worksheet-subtitle">Notes taken during language tandems and classes to capture corrections, vocabulary, and pronunciation mistakes so you can review and learn from them here.</p>
     </header>
 
-    <div class="breadcrumb-bar" id="breadcrumb-bar">
+    <div class="breadcrumb-bar" id="breadcrumb-bar" style="display: none;">
       <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
     </div>
 
@@ -1553,6 +1563,7 @@
         return html;
       }
 
+      const breadcrumbBarEl = document.getElementById('breadcrumb-bar');
       const breadcrumbEl = document.getElementById('breadcrumb');
       const viewContainerEl = document.getElementById('view-container');
       const footerEl = document.getElementById('handout-footer');
@@ -1719,9 +1730,10 @@
       function renderBreadcrumb(userObj, date) {
         breadcrumbEl.innerHTML = '';
         if (!userObj) {
-          breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users', null));
+          breadcrumbBarEl.style.display = 'none';
           return;
         }
+        breadcrumbBarEl.style.display = '';
         breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, null));
         if (!date) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
@@ -1746,7 +1758,7 @@
 
         IMPROVEMENTS_DATA.forEach(function(userObj) {
           const link = document.createElement('a');
-          link.className = 'nav-pill';
+          link.className = 'nav-pill nav-pill-user';
           link.href = buildHref(userObj.user, null);
           link.textContent = userObj.user;
           applyLangStyle(link, userObj.targetLang, 'nav-pill-lang');
