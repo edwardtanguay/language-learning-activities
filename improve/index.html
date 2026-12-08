@@ -145,7 +145,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: relative;
+      position: static;
       gap: 12px;
       font-family: var(--font-typewriter);
       font-size: 14px;
@@ -175,35 +175,40 @@
     }
 
     .activity-permalink-btn {
-      background: transparent;
-      border: none;
-      padding: 2px 2px;
+      position: absolute;
+      top: 18px;
+      right: 62px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-border);
+      background-color: var(--paper-sheet);
+      padding: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: var(--font-typewriter);
-      font-size: 12.5px;
-      line-height: 1.2;
+      justify-content: center;
       color: var(--ink-muted);
       cursor: pointer;
-      transition: color 0.15s;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
-      flex-shrink: 0;
+      z-index: 50;
     }
 
     .activity-permalink-btn:hover {
+      background-color: var(--pill-active-bg);
       color: var(--ink-main);
     }
 
     .activity-permalink-btn.is-copied {
       color: var(--correct-green);
+      border-color: var(--correct-green);
     }
 
     .activity-permalink-content {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
       opacity: 1;
       transition: opacity 0.22s ease;
     }
@@ -213,8 +218,8 @@
     }
 
     .activity-permalink-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
       display: block;
     }
@@ -438,9 +443,30 @@
       min-width: 0;
       height: 32px;
       margin-left: 0;
+      padding: 2px 10px 0 calc(var(--crumb-arrow) + var(--crumb-gap) + 6px);
       background-color: var(--crumb-track-bg);
       border-top-right-radius: 4px;
       border-bottom-right-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .breadcrumb-progress {
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      line-height: 1;
+      color: var(--ink-muted);
+      opacity: 0.78;
+      white-space: nowrap;
+      transition: color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .breadcrumb-progress.is-complete {
+      color: var(--correct-green);
+      opacity: 0.95;
     }
 
     /* User & Date Navigation Boxes */
@@ -794,20 +820,23 @@
     }
 
     .note-card.is-learned {
-      background-color: var(--correct-bg);
-      border-color: rgba(35, 92, 52, 0.35);
+      background-color: #f4f1e9;
+      border-color: #ddd6c7;
     }
 
     .note-card.is-learned:hover {
-      border-color: rgba(35, 92, 52, 0.58);
+      background-color: #eee9de;
+      border-color: var(--ink-muted);
     }
 
     html[data-theme="dark"] .note-card.is-learned {
-      border-color: rgba(105, 199, 127, 0.34);
+      background-color: #1c1a18;
+      border-color: #322e2a;
     }
 
     html[data-theme="dark"] .note-card.is-learned:hover {
-      border-color: rgba(105, 199, 127, 0.58);
+      background-color: #23201d;
+      border-color: #524c45;
     }
 
     /* Card Content */
@@ -849,6 +878,11 @@
       margin-top: 0;
       padding-top: 0;
       border-top: none;
+      color: var(--ink-muted);
+    }
+
+    .note-card.is-learned .note-back-extra {
+      display: none;
     }
 
     .note-card.is-learned.is-peeking .note-front {
@@ -860,6 +894,10 @@
       margin-top: 3px;
       padding-top: 3px;
       border-top: 1px dashed var(--ink-rule);
+    }
+
+    .note-card.is-learned.is-peeking .note-back-extra {
+      display: block;
     }
 
     /* Large Learned Checkbox on Far Right */
@@ -977,6 +1015,10 @@
       color: var(--correction-right-text);
     }
 
+    .category-corrections .note-card.is-learned .note-back {
+      color: var(--ink-muted);
+    }
+
     .category-corrections .note-back-main {
       display: flex;
       align-items: flex-start;
@@ -1064,6 +1106,107 @@
       outline-offset: 2px;
     }
 
+    /* Custom Confirmation Modal */
+    .confirm-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(20, 18, 16, 0.48);
+      backdrop-filter: blur(1.5px);
+    }
+
+    html[data-theme="dark"] .confirm-modal-overlay {
+      background-color: rgba(0, 0, 0, 0.64);
+    }
+
+    .confirm-modal-overlay.is-open {
+      display: flex;
+    }
+
+    .confirm-modal {
+      width: 100%;
+      max-width: 370px;
+      background-color: var(--paper-sheet);
+      border: 1px solid var(--ink-border);
+      border-radius: 3px;
+      padding: 20px 22px 18px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+    html[data-theme="dark"] .confirm-modal {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .confirm-modal-title {
+      font-family: var(--font-typewriter);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .confirm-modal-body {
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .confirm-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .confirm-modal-btn {
+      font-family: var(--font-typewriter);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 3px;
+      border: 1px solid var(--ink-border);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .confirm-modal-btn:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
+    }
+
+    .confirm-modal-cancel {
+      background-color: var(--card-bg);
+      color: var(--ink-main);
+    }
+
+    .confirm-modal-cancel:hover {
+      background-color: var(--card-hover);
+      border-color: var(--ink-muted);
+    }
+
+    .confirm-modal-confirm {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-red);
+      color: var(--wrong-red);
+    }
+
+    .confirm-modal-confirm:hover {
+      background-color: var(--wrong-red);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .confirm-modal-confirm:hover {
+      color: #161514;
+    }
+
     /* Mobile Responsive */
     @media (max-width: 680px) {
       body {
@@ -1071,6 +1214,7 @@
       }
 
       .utility-bar {
+        position: relative;
         justify-content: center;
         padding: 20px 0 12px 0;
         margin-bottom: 0;
@@ -1078,17 +1222,19 @@
 
       .activity-permalink-btn {
         position: absolute;
-        right: 0;
+        right: 9px;
         top: calc(50% + 4px);
         transform: translateY(-50%);
         width: 30px;
         height: 30px;
+        border: none;
+        background-color: transparent;
         justify-content: center;
         padding: 0;
       }
 
-      .activity-permalink-text {
-        display: none;
+      .activity-permalink-btn:hover {
+        background-color: transparent;
       }
 
       .activity-permalink-btn svg {
@@ -1139,6 +1285,11 @@
 
       .breadcrumb-track {
         height: 28px;
+        padding-right: 8px;
+      }
+
+      .breadcrumb-progress {
+        font-size: 11px;
       }
 
       .category-bar {
@@ -1232,7 +1383,7 @@
       <span>Back to Activities</span>
     </a>
     <button type="button" class="activity-permalink-btn" id="activity-permalink-btn" title="Copy link to this page" aria-label="Copy link to this page" aria-live="polite">
-      <span class="activity-permalink-content" id="activity-permalink-content"><span class="activity-permalink-text">Copy link</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
+      <span class="activity-permalink-content" id="activity-permalink-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
     </button>
   </nav>
 
@@ -1270,6 +1421,17 @@
       <button type="button" class="reset-progress-btn" id="reset-progress-btn" style="display: none;">Reset progress</button>
     </footer>
   </main>
+
+  <div class="confirm-modal-overlay" id="confirm-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-body" aria-hidden="true">
+    <div class="confirm-modal">
+      <div class="confirm-modal-title" id="confirm-modal-title">Reset progress?</div>
+      <p class="confirm-modal-body" id="confirm-modal-body">Are you sure you want to clear all learned marks for this date?</p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="confirm-modal-btn confirm-modal-cancel" id="confirm-modal-cancel">Cancel</button>
+        <button type="button" class="confirm-modal-btn confirm-modal-confirm" id="confirm-modal-confirm">Reset</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // BEGIN IMPROVEMENTS_DATA
@@ -2047,10 +2209,71 @@
       const resetProgressBtn = document.getElementById('reset-progress-btn');
       const permalinkBtn = document.getElementById('activity-permalink-btn');
       const permalinkContent = document.getElementById('activity-permalink-content');
+      const confirmModalOverlay = document.getElementById('confirm-modal-overlay');
+      const confirmModalBody = document.getElementById('confirm-modal-body');
+      const confirmModalCancelBtn = document.getElementById('confirm-modal-cancel');
+      const confirmModalConfirmBtn = document.getElementById('confirm-modal-confirm');
 
       let currentRoute = { user: null, date: null };
       let permalinkTimers = [];
       let resetProgressHandler = null;
+      let pendingConfirmAction = null;
+      let confirmModalOpenedAt = 0;
+      let breadcrumbProgressEl = null;
+
+      function closeConfirmModal(restoreFocus) {
+        if (!confirmModalOverlay || !confirmModalOverlay.classList.contains('is-open')) return;
+        confirmModalOverlay.classList.remove('is-open');
+        confirmModalOverlay.setAttribute('aria-hidden', 'true');
+        pendingConfirmAction = null;
+        if (restoreFocus && resetProgressBtn && resetProgressBtn.style.display !== 'none') {
+          resetProgressBtn.focus();
+        }
+      }
+
+      function openConfirmModal(message, onConfirm) {
+        if (!confirmModalOverlay) return;
+        confirmModalBody.textContent = message;
+        pendingConfirmAction = onConfirm;
+        confirmModalOpenedAt = Date.now();
+        confirmModalOverlay.classList.add('is-open');
+        confirmModalOverlay.setAttribute('aria-hidden', 'false');
+        if (confirmModalCancelBtn) {
+          confirmModalCancelBtn.focus();
+        }
+      }
+
+      if (confirmModalCancelBtn) {
+        confirmModalCancelBtn.addEventListener('click', function() {
+          closeConfirmModal(true);
+        });
+      }
+
+      if (confirmModalConfirmBtn) {
+        confirmModalConfirmBtn.addEventListener('click', function() {
+          if (Date.now() - confirmModalOpenedAt < 320) return;
+          const action = pendingConfirmAction;
+          closeConfirmModal(false);
+          if (typeof action === 'function') {
+            action();
+          }
+        });
+      }
+
+      if (confirmModalOverlay) {
+        confirmModalOverlay.addEventListener('click', function(e) {
+          if (e.target === confirmModalOverlay) {
+            closeConfirmModal(true);
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && confirmModalOverlay && confirmModalOverlay.classList.contains('is-open')) {
+          e.preventDefault();
+          closeConfirmModal(true);
+        }
+      });
 
       if (resetProgressBtn) {
         resetProgressBtn.addEventListener('click', function() {
@@ -2167,10 +2390,8 @@
         permalinkContent.classList.add('is-fading');
         permalinkTimers.push(setTimeout(function() {
           permalinkBtn.classList.add('is-copied');
-          const isMobile = window.innerWidth <= 680;
-          permalinkContent.innerHTML = isMobile
-            ? CHECK_SVG
-            : '<span class="activity-permalink-text">Link copied</span>';
+          permalinkBtn.setAttribute('title', 'Link copied');
+          permalinkContent.innerHTML = CHECK_SVG;
           permalinkContent.classList.remove('is-fading');
         }, 220));
 
@@ -2180,7 +2401,8 @@
 
         permalinkTimers.push(setTimeout(function() {
           permalinkBtn.classList.remove('is-copied');
-          permalinkContent.innerHTML = '<span class="activity-permalink-text">Copy link</span>' + CHAIN_SVG;
+          permalinkBtn.setAttribute('title', 'Copy link to this page');
+          permalinkContent.innerHTML = CHAIN_SVG;
           requestAnimationFrame(function() {
             permalinkContent.classList.remove('is-fading');
           });
@@ -2253,30 +2475,64 @@
         return span;
       }
 
-      function makeBreadcrumbTrack() {
+      function makeBreadcrumbTrack(progress) {
         const track = document.createElement('span');
         track.className = 'breadcrumb-track';
-        track.setAttribute('aria-hidden', 'true');
+        if (progress && typeof progress.total === 'number') {
+          const pctEl = document.createElement('span');
+          pctEl.className = 'breadcrumb-progress';
+          breadcrumbProgressEl = pctEl;
+          updateBreadcrumbProgress(progress.learned, progress.total);
+          track.appendChild(pctEl);
+        } else {
+          track.setAttribute('aria-hidden', 'true');
+        }
         return track;
       }
 
-      function renderBreadcrumb(userObj, date) {
+      function updateBreadcrumbProgress(learned, total) {
+        if (!breadcrumbProgressEl) return;
+        const safeTotal = total > 0 ? total : 0;
+        const safeLearned = learned > 0 ? Math.min(learned, safeTotal) : 0;
+        const pct = safeTotal > 0 ? Math.round((safeLearned / safeTotal) * 100) : 0;
+        const summary = safeLearned + ' of ' + safeTotal + ' learned';
+        breadcrumbProgressEl.textContent = pct + '%';
+        breadcrumbProgressEl.title = summary;
+        breadcrumbProgressEl.setAttribute('aria-label', pct + '% (' + summary + ')');
+        breadcrumbProgressEl.classList.toggle('is-complete', safeTotal > 0 && safeLearned === safeTotal);
+      }
+
+      function getUserProgress(userObj) {
+        let learned = 0;
+        let total = 0;
+        if (userObj && Array.isArray(userObj.dates)) {
+          userObj.dates.forEach(function(dateObj) {
+            const p = getDateProgress(userObj.user, dateObj);
+            learned += p.learned;
+            total += p.total;
+          });
+        }
+        return { learned: learned, total: total };
+      }
+
+      function renderBreadcrumb(userObj, dateObj) {
         breadcrumbEl.innerHTML = '';
+        breadcrumbProgressEl = null;
         breadcrumbBarEl.style.display = '';
         if (!userObj) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users', null));
-          breadcrumbEl.appendChild(makeBreadcrumbTrack());
+          breadcrumbEl.appendChild(makeBreadcrumbTrack(null));
           return;
         }
         breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, userObj.targetLang));
-        if (!date) {
+        if (!dateObj) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
-          breadcrumbEl.appendChild(makeBreadcrumbTrack());
+          breadcrumbEl.appendChild(makeBreadcrumbTrack(getUserProgress(userObj)));
           return;
         }
         breadcrumbEl.appendChild(makeBreadcrumbLink(userObj.user, userObj.user, null, userObj.targetLang));
-        breadcrumbEl.appendChild(makeBreadcrumbCurrent(date, userObj.targetLang));
-        breadcrumbEl.appendChild(makeBreadcrumbTrack());
+        breadcrumbEl.appendChild(makeBreadcrumbCurrent(dateObj.date, userObj.targetLang));
+        breadcrumbEl.appendChild(makeBreadcrumbTrack(getDateProgress(userObj.user, dateObj)));
       }
 
       function renderUsersView() {
@@ -2424,6 +2680,15 @@
         const stack = document.createElement('div');
         stack.className = 'sections-stack';
         let totalItems = 0;
+        const allItemIds = [];
+
+        function updateDateBreadcrumbProgress() {
+          let learnedCount = 0;
+          for (let i = 0; i < allItemIds.length; i++) {
+            if (learnedSet.has(allItemIds[i])) learnedCount++;
+          }
+          updateBreadcrumbProgress(learnedCount, totalItems);
+        }
 
         CATEGORIES.forEach(function(cat) {
           const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
@@ -2483,6 +2748,7 @@
             seenFrontCounts[frontKey] = dupIndex + 1;
             const itemId = cat.key + '::' + frontKey + '::' + dupIndex;
             catItemIds.push(itemId);
+            allItemIds.push(itemId);
 
             const card = document.createElement('div');
             card.className = 'note-card';
@@ -2550,6 +2816,7 @@
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
               syncCardLearnedUi(willBeLearned);
               updateCategoryProgress();
+              updateDateBreadcrumbProgress();
               updateResetButtonVisibility();
             }
 
@@ -2599,21 +2866,25 @@
 
         resetProgressHandler = function() {
           if (learnedSet.size === 0) return;
-          if (!window.confirm('Reset learned progress for ' + dateObj.date + '?')) return;
-          learnedSet.clear();
-          saveLearnedSet(userObj.user, dateObj.date, learnedSet);
-          cardResetters.forEach(function(fn) { fn(); });
-          categoryUpdaters.forEach(function(fn) { fn(); });
-          updateResetButtonVisibility();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          openConfirmModal('Are you sure you want to clear all learned marks for ' + dateObj.date + '?', function() {
+            learnedSet.clear();
+            saveLearnedSet(userObj.user, dateObj.date, learnedSet);
+            cardResetters.forEach(function(fn) { fn(); });
+            categoryUpdaters.forEach(function(fn) { fn(); });
+            updateDateBreadcrumbProgress();
+            updateResetButtonVisibility();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
         };
 
+        updateDateBreadcrumbProgress();
         updateResetButtonVisibility();
         viewContainerEl.appendChild(stack);
         footerEl.style.display = 'flex';
       }
 
       function renderRoute(route) {
+        closeConfirmModal(false);
         const userObj = getUserData(route.user);
         const dateObj = userObj ? getDateData(userObj, route.date) : null;
 
@@ -2622,7 +2893,7 @@
           date: dateObj ? dateObj.date : null
         };
 
-        renderBreadcrumb(userObj, currentRoute.date);
+        renderBreadcrumb(userObj, dateObj);
 
         if (!userObj) {
           renderUsersView();
