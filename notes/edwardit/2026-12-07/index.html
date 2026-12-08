@@ -22,11 +22,28 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Language Improvement Notes</title>
-  <meta name="description" content="Notes taken during language tandems and classes to capture corrections, vocabulary, and pronunciation mistakes so you can review and learn from them here.">
+  <!-- BEGIN NOTES_SEO_META -->
+  <title>2026-12-07 · edwardit — Language Improvement Notes</title>
+  <meta name="description" content="20 corrections, 5 vocabulary items, 1 pronunciation note — review and practice notes for edwardit (Italian) on 2026-12-07.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://language-learning-activities.vercel.app/improve">
-  <link rel="icon" type="image/svg+xml" href="../images/og-main.svg">
+  <link rel="canonical" href="https://language-learning-activities.vercel.app/notes/edwardit/2026-12-07">
+  <link rel="icon" type="image/svg+xml" href="../../../images/og-notes.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Language Learning Activities">
+  <meta property="og:title" content="Language improvement notes for edwardit on 2026-12-07">
+  <meta property="og:description" content="20 corrections, 5 vocabulary items, 1 pronunciation note — review and practice notes for edwardit (Italian) on 2026-12-07.">
+  <meta property="og:url" content="https://language-learning-activities.vercel.app/notes/edwardit/2026-12-07">
+  <meta property="og:image" content="https://language-learning-activities.vercel.app/images/og-notes.jpg?v=6e7785c7">
+  <meta property="og:image:secure_url" content="https://language-learning-activities.vercel.app/images/og-notes.jpg?v=6e7785c7">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:alt" content="Language improvement notes for edwardit on 2026-12-07">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Language improvement notes for edwardit on 2026-12-07">
+  <meta name="twitter:description" content="20 corrections, 5 vocabulary items, 1 pronunciation note — review and practice notes for edwardit (Italian) on 2026-12-07.">
+  <meta name="twitter:image" content="https://language-learning-activities.vercel.app/images/og-notes.jpg?v=6e7785c7">
+  <!-- END NOTES_SEO_META -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -44,6 +61,11 @@
       --stamp-blue: #1d4373;
       --correct-green: #235c34;
       --correct-bg: #eef7ee;
+      --learned-btn-bg: #263c30;
+      --learned-btn-border: #263c30;
+      --learned-btn-ink: #e2ebe4;
+      --card-open-border: #b8b0a0;
+      --card-focus-ring: rgba(94, 89, 83, 0.38);
       --wrong-red: #8f2a24;
       --wrong-bg: #faeef0;
       --highlight: #f2e9cb;
@@ -87,6 +109,11 @@
       --stamp-blue: #7aa7e0;
       --correct-green: #69c77f;
       --correct-bg: #1c2e22;
+      --learned-btn-bg: #223529;
+      --learned-btn-border: #334d3d;
+      --learned-btn-ink: #9bb8a3;
+      --card-open-border: #4e4943;
+      --card-focus-ring: rgba(166, 159, 148, 0.30);
       --wrong-red: #e87a72;
       --wrong-bg: #332020;
       --highlight: #363022;
@@ -151,27 +178,48 @@
       font-size: 14px;
     }
 
-    .back-link {
-      color: var(--stamp-blue);
+    .nav-area-link {
+      color: var(--ink-muted);
       text-decoration: none;
-      font-weight: 700;
+      font-family: var(--font-typewriter);
+      font-size: 13.5px;
+      font-weight: 400;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       line-height: 1;
-      transition: opacity 0.12s ease;
+      padding: 4px 8px 3px 6px;
+      border-radius: 4px;
+      opacity: 0.85;
+      transition: color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
-    .back-link:hover {
-      text-decoration: underline;
+    .nav-area-link:hover {
+      color: var(--ink-main);
+      background-color: rgba(120, 112, 100, 0.1);
+      opacity: 1;
+      text-decoration: none;
     }
 
-    .back-arrow {
-      width: 19px;
-      height: 19px;
-      stroke-width: 2.6;
+    .nav-area-link:focus-visible {
+      outline: 1.5px solid var(--card-focus-ring);
+      outline-offset: 2px;
+    }
+
+    .nav-area-icon {
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
+      stroke-width: 2;
       flex-shrink: 0;
+      display: block;
+      margin-top: -1px;
+    }
+
+    .utility-bar-actions {
+      display: contents;
     }
 
     .activity-permalink-btn {
@@ -256,6 +304,8 @@
       justify-content: center;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       z-index: 50;
     }
 
@@ -402,6 +452,7 @@
       background-color: var(--crumb-neutral-bg);
       color: var(--crumb-neutral-text);
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .breadcrumb-link:hover {
@@ -454,19 +505,19 @@
 
     .breadcrumb-progress {
       font-family: var(--font-typewriter);
-      font-size: 11.5px;
-      font-weight: 400;
-      letter-spacing: 0.2px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
       line-height: 1;
-      color: var(--ink-muted);
-      opacity: 0.78;
+      color: var(--ink-main);
+      opacity: 0.86;
       white-space: nowrap;
       transition: color 0.14s ease, opacity 0.14s ease;
     }
 
     .breadcrumb-progress.is-complete {
       color: var(--correct-green);
-      opacity: 0.95;
+      opacity: 0.96;
     }
 
     /* User & Date Navigation Boxes */
@@ -493,6 +544,7 @@
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
       transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
     }
 
@@ -671,8 +723,18 @@
     }
 
     .category-bar:focus-visible {
-      outline: 2px solid var(--stamp-blue);
+      outline: 1.5px solid var(--card-focus-ring);
       outline-offset: 2px;
+    }
+
+    .category-bar.has-lang {
+      background-color: color-mix(in srgb, var(--item-lang-color) 9%, #f5f2ea);
+      border-color: color-mix(in srgb, var(--item-lang-color) 24%, var(--ink-border));
+    }
+
+    .category-bar.has-lang:hover {
+      background-color: color-mix(in srgb, var(--item-lang-color) 14%, #efeae0);
+      border-color: color-mix(in srgb, var(--item-lang-color) 36%, var(--ink-border));
     }
 
     html[data-theme="dark"] .category-bar {
@@ -684,6 +746,43 @@
     html[data-theme="dark"] .category-bar:hover {
       background-color: #322e2a;
       border-color: #4f4943;
+    }
+
+    html[data-theme="dark"] .category-bar.has-lang {
+      background-color: color-mix(in srgb, var(--item-lang-color) 16%, #292623);
+      border-color: color-mix(in srgb, var(--item-lang-color) 32%, var(--ink-border));
+    }
+
+    html[data-theme="dark"] .category-bar.has-lang:hover {
+      background-color: color-mix(in srgb, var(--item-lang-color) 22%, #312d29);
+      border-color: color-mix(in srgb, var(--item-lang-color) 42%, #4f4943);
+    }
+
+    .category-bar-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .category-complete-check {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--correct-green);
+      flex-shrink: 0;
+      margin-top: -2px;
+    }
+
+    .category-bar.is-complete .category-complete-check {
+      display: inline-flex;
+    }
+
+    .category-complete-check svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      stroke-width: 2.8;
     }
 
     .category-bar-meta {
@@ -802,6 +901,8 @@
       border-radius: 2px;
       cursor: pointer;
       transition: background-color 0.14s ease, border-color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .note-card:hover {
@@ -809,19 +910,29 @@
       border-color: var(--ink-muted);
     }
 
+    .note-card:focus:not(:focus-visible) {
+      outline: none;
+    }
+
     .note-card:focus-visible {
-      outline: 2px solid var(--stamp-blue);
-      outline-offset: 2px;
+      outline: 1.5px solid var(--card-focus-ring);
+      outline-offset: 1px;
     }
 
     .note-card.is-revealed {
+      align-items: flex-end;
       background-color: var(--paper-sheet);
-      border-color: var(--stamp-blue);
+      border-color: var(--card-open-border);
     }
 
     .note-card.is-learned {
       background-color: #f4f1e9;
       border-color: #ddd6c7;
+    }
+
+    .note-card.is-learned.is-peeking {
+      align-items: flex-end;
+      border-color: var(--card-open-border);
     }
 
     .note-card.is-learned:hover {
@@ -900,6 +1011,62 @@
       display: block;
     }
 
+    /* Action Cluster on Far Right (3-Examples, Google Lookup, Learned Checkbox) */
+    .note-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .note-action-btn {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 5px;
+      border: 1px solid var(--ink-border);
+      background-color: var(--card-bg);
+      color: var(--ink-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .note-card.is-revealed .note-action-btn,
+    .note-card.is-learned.is-peeking .note-action-btn {
+      display: inline-flex;
+    }
+
+    .note-action-btn:hover {
+      background-color: var(--pill-active-bg);
+      border-color: var(--ink-muted);
+      color: var(--ink-main);
+    }
+
+    .note-action-btn:active {
+      transform: scale(0.94);
+    }
+
+    .note-action-btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .note-action-btn:focus-visible {
+      outline: 1.5px solid var(--card-focus-ring);
+      outline-offset: 1px;
+    }
+
+    .note-action-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
     /* Large Learned Checkbox on Far Right */
     .note-learned-btn {
       flex-shrink: 0;
@@ -920,33 +1087,33 @@
     }
 
     .note-learned-btn:hover {
-      border-color: var(--correct-green);
+      border-color: var(--learned-btn-border);
     }
 
     .note-learned-btn:active {
       transform: scale(0.94);
     }
 
+    .note-learned-btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+
     .note-learned-btn:focus-visible {
-      outline: 2px solid var(--stamp-blue);
-      outline-offset: 2px;
+      outline: 1.5px solid var(--card-focus-ring);
+      outline-offset: 1px;
     }
 
     .note-learned-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       display: block;
-      stroke-width: 2.8;
+      stroke-width: 2.6;
     }
 
     .note-card.is-learned .note-learned-btn {
-      background-color: var(--correct-green);
-      border-color: var(--correct-green);
-      color: #ffffff;
-    }
-
-    html[data-theme="dark"] .note-card.is-learned .note-learned-btn {
-      color: #161514;
+      background-color: var(--learned-btn-bg);
+      border-color: var(--learned-btn-border);
+      color: var(--learned-btn-ink);
     }
 
     .category-pronunciation .note-back-main {
@@ -1215,31 +1382,37 @@
 
       .utility-bar {
         position: relative;
-        justify-content: center;
-        padding: 20px 0 12px 0;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 2px 10px 2px;
         margin-bottom: 0;
       }
 
+      .utility-bar-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
       .activity-permalink-btn {
-        position: absolute;
-        right: 9px;
-        top: calc(50% + 4px);
-        transform: translateY(-50%);
+        position: static;
         width: 30px;
         height: 30px;
-        border: none;
-        background-color: transparent;
+        border-radius: 50%;
+        border: 1px solid var(--ink-border);
+        background-color: var(--paper-sheet);
         justify-content: center;
         padding: 0;
       }
 
       .activity-permalink-btn:hover {
-        background-color: transparent;
+        background-color: var(--pill-active-bg);
       }
 
       .activity-permalink-btn svg {
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
       }
 
       .handout-sheet {
@@ -1248,8 +1421,7 @@
       }
 
       .theme-toggle-btn {
-        top: 17px;
-        right: 8px;
+        position: static;
         width: 30px;
         height: 30px;
       }
@@ -1261,7 +1433,6 @@
 
       .worksheet-header h1 {
         font-size: 21px;
-        padding-right: 36px;
       }
 
       .worksheet-subtitle {
@@ -1289,7 +1460,7 @@
       }
 
       .breadcrumb-progress {
-        font-size: 11px;
+        font-size: 13px;
       }
 
       .category-bar {
@@ -1331,14 +1502,28 @@
         gap: 11px;
       }
 
+      .note-actions {
+        gap: 5px;
+      }
+
+      .note-action-btn {
+        width: 26px;
+        height: 26px;
+      }
+
+      .note-action-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+
       .note-learned-btn {
         width: 26px;
         height: 26px;
       }
 
       .note-learned-btn svg {
-        width: 15px;
-        height: 15px;
+        width: 14px;
+        height: 14px;
       }
 
       .note-front {
@@ -1375,35 +1560,37 @@
 </head>
 <body>
   <nav class="utility-bar" aria-label="Page navigation">
-    <a href="../" id="back-link" class="back-link">
-      <svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 12H5"></path>
-        <path d="M12 19l-7-7 7-7"></path>
+    <a href="../../../" id="back-link" class="nav-area-link">
+      <svg class="nav-area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
       </svg>
-      <span>Back to Activities</span>
+      <span>activities</span>
     </a>
-    <button type="button" class="activity-permalink-btn" id="activity-permalink-btn" title="Copy link to this page" aria-label="Copy link to this page" aria-live="polite">
-      <span class="activity-permalink-content" id="activity-permalink-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
-    </button>
+    <div class="utility-bar-actions">
+      <button type="button" class="activity-permalink-btn" id="activity-permalink-btn" title="Copy link to this page" aria-label="Copy link to this page" aria-live="polite">
+        <span class="activity-permalink-content" id="activity-permalink-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
+      </button>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch to dark mode" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
   </nav>
 
   <main class="handout-sheet">
-    <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch to dark mode" aria-label="Switch to dark mode">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-    </button>
 
     <header class="worksheet-header">
       <h1>Language Improvement Notes</h1>
@@ -1434,8 +1621,8 @@
   </div>
 
   <script>
-    // BEGIN IMPROVEMENTS_DATA
-    const IMPROVEMENTS_DATA = [
+    // BEGIN NOTES_DATA
+    const NOTES_DATA = [
   {
     "user": "edwardit",
     "nativeLang": "en",
@@ -2123,10 +2310,10 @@
     ]
   }
 ];
-    // END IMPROVEMENTS_DATA
+    // END NOTES_DATA
 
     (function() {
-      const SITE_IMPROVE_BASE = 'https://language-learning-activities.vercel.app/improve';
+      const SITE_NOTES_BASE = 'https://language-learning-activities.vercel.app/notes';
       const PAGE_BASE_TITLE = 'Language Improvement Notes';
       const CATEGORIES = [
         { key: 'corrections', label: 'Corrections' },
@@ -2138,11 +2325,24 @@
       const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const WRONG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
+      const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>';
 
-      // Fix back link for local file:/// viewing
+      const EXAMPLE_PROMPT_BUILDERS = [
+        function(phrase, langName) { return 'give me 3 examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
+        function(phrase, langName) { return 'produce 3 natural examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
+        function(phrase, langName) { return 'create 3 serious examples using "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
+        function(phrase, langName) { return 'write 3 everyday example sentences with "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
+        function(phrase, langName) { return 'show me 3 practical examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); }
+      ];
+
+      // Fix activities link for local file:/// viewing
       const backLink = document.getElementById('back-link');
       if (backLink && window.location.protocol === 'file:') {
-        backLink.setAttribute('href', '../index.html');
+        const href = backLink.getAttribute('href') || '../';
+        if (!/index\.html$/i.test(href)) {
+          backLink.setAttribute('href', href.replace(/\/?$/, '/index.html'));
+        }
       }
 
       // Theme toggle (persisted in site_theme)
@@ -2283,13 +2483,37 @@
         });
       }
 
+      function getCardLookupPhrase(item, categoryKey) {
+        if (categoryKey === 'pronunciation') {
+          return String(item.front || '').trim();
+        }
+        const firstLine = String(item.back || '').split('\n').map(function(l) { return l.trim(); }).filter(Boolean)[0] || '';
+        return firstLine.replace(/^(NOTE|BETTER|HIGHER REGISTER|[A-Z][A-Z0-9 _-]{1,20}):\s*/i, '').trim() || String(item.front || '').trim();
+      }
+
       function getLearnedStorageKey(user, date) {
+        return 'notes_learned_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
+      }
+
+      function getLegacyLearnedStorageKey(user, date) {
         return 'improve_learned_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
       }
 
       function loadLearnedSet(user, date) {
         try {
-          const raw = localStorage.getItem(getLearnedStorageKey(user, date));
+          const key = getLearnedStorageKey(user, date);
+          let raw = localStorage.getItem(key);
+          if (!raw) {
+            const legacyKey = getLegacyLearnedStorageKey(user, date);
+            const legacyRaw = localStorage.getItem(legacyKey);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              try {
+                localStorage.setItem(key, legacyRaw);
+                localStorage.removeItem(legacyKey);
+              } catch (e) {}
+            }
+          }
           if (!raw) return new Set();
           const parsed = JSON.parse(raw);
           return Array.isArray(parsed) ? new Set(parsed) : new Set();
@@ -2310,9 +2534,9 @@
       }
 
       function getUserData(user) {
-        if (!user || !Array.isArray(IMPROVEMENTS_DATA)) return null;
+        if (!user || !Array.isArray(NOTES_DATA)) return null;
         const target = String(user).trim().toLowerCase();
-        return IMPROVEMENTS_DATA.find(function(u) {
+        return NOTES_DATA.find(function(u) {
           return u.user.toLowerCase() === target;
         }) || null;
       }
@@ -2325,6 +2549,10 @@
         }) || null;
       }
 
+      function isHttpProtocol() {
+        return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      }
+
       function buildQueryString(user, date) {
         const params = new URLSearchParams();
         if (user) params.set('user', user);
@@ -2333,20 +2561,42 @@
         return qs ? '?' + qs : '';
       }
 
+      function buildPathSuffix(user, date) {
+        if (!user) return '';
+        let suffix = '/' + encodeURIComponent(user);
+        if (date) suffix += '/' + encodeURIComponent(date);
+        return suffix;
+      }
+
       function buildHref(user, date) {
+        if (isHttpProtocol()) {
+          return '/notes' + buildPathSuffix(user, date);
+        }
         const basePath = window.location.pathname || '';
         return basePath + buildQueryString(user, date);
       }
 
       function buildCanonicalPermalink(user, date) {
-        return SITE_IMPROVE_BASE + buildQueryString(user, date);
+        return SITE_NOTES_BASE + buildPathSuffix(user, date);
       }
 
       function getRouteFromLocation() {
         try {
-          const params = new URLSearchParams(window.location.search);
-          const rawUser = params.get('user');
-          const rawDate = params.get('date');
+          let rawUser = null;
+          let rawDate = null;
+          if (isHttpProtocol()) {
+            const cleanPath = (window.location.pathname || '').replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+            const pathMatch = cleanPath.match(/^\/notes(?:\/([^\/]+)(?:\/([^\/]+))?)?$/i);
+            if (pathMatch) {
+              rawUser = pathMatch[1] ? decodeURIComponent(pathMatch[1]) : null;
+              rawDate = pathMatch[2] ? decodeURIComponent(pathMatch[2]) : null;
+            }
+          }
+          if (!rawUser) {
+            const params = new URLSearchParams(window.location.search);
+            rawUser = params.get('user');
+            rawDate = params.get('date');
+          }
           const userObj = getUserData(rawUser);
           if (!userObj) return { user: null, date: null };
           const dateObj = getDateData(userObj, rawDate);
@@ -2540,13 +2790,13 @@
         footerEl.style.display = 'none';
         viewContainerEl.innerHTML = '';
 
-        if (!Array.isArray(IMPROVEMENTS_DATA) || IMPROVEMENTS_DATA.length === 0) {
+        if (!Array.isArray(NOTES_DATA) || NOTES_DATA.length === 0) {
           viewContainerEl.innerHTML = '<div class="empty-state">No improvement notes found yet.</div>';
           return;
         }
 
         const groupsMap = new Map();
-        IMPROVEMENTS_DATA.forEach(function(userObj) {
+        NOTES_DATA.forEach(function(userObj) {
           const rawCode = userObj.targetLang ? String(userObj.targetLang).trim().toLowerCase() : '';
           const code = Object.prototype.hasOwnProperty.call(LANG_NAMES, rawCode) ? rawCode : '';
           const label = code ? LANG_NAMES[code] : 'Other';
@@ -2702,9 +2952,13 @@
           const bar = document.createElement('button');
           bar.type = 'button';
           bar.className = 'category-bar';
+          applyLangStyle(bar, userObj.targetLang, 'has-lang');
           bar.setAttribute('aria-expanded', 'false');
           bar.innerHTML =
-            '<span>' + escapeHtml(cat.label) + '</span>' +
+            '<span class="category-bar-title">' +
+              '<span class="category-complete-check" aria-hidden="true">' + CHECK_SVG + '</span>' +
+              '<span>' + escapeHtml(cat.label) + '</span>' +
+            '</span>' +
             '<span class="category-bar-meta">' +
               '<span class="category-progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="0">' +
                 '<span class="category-progress-fill"></span>' +
@@ -2739,7 +2993,9 @@
             progressFillEl.style.width = pct + '%';
             progressTextEl.textContent = learnedCount + ' of ' + items.length;
             progressEl.setAttribute('aria-valuenow', String(learnedCount));
-            progressEl.classList.toggle('is-complete', learnedCount === items.length && items.length > 0);
+            const isCatComplete = learnedCount === items.length && items.length > 0;
+            progressEl.classList.toggle('is-complete', isCatComplete);
+            bar.classList.toggle('is-complete', isCatComplete);
           }
 
           items.forEach(function(item) {
@@ -2761,16 +3017,50 @@
               ? '<span class="correction-mark correction-mark-wrong" aria-label="Incorrect" title="Incorrect">' + WRONG_SVG + '</span><span class="correction-text">' + escapeHtml(item.front) + '</span>'
               : escapeHtml(item.front);
 
+            const lookupPhrase = getCardLookupPhrase(item, cat.key);
+            const targetLangCode = userObj.targetLang ? String(userObj.targetLang).trim().toLowerCase() : '';
+            const targetLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, targetLangCode) ? LANG_NAMES[targetLangCode] : '';
+
             card.innerHTML =
               '<div class="note-content">' +
                 '<div class="note-front">' + frontHtml + '</div>' +
                 '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '</div>' +
-              '<button type="button" class="note-learned-btn" role="checkbox" aria-checked="false" aria-label="Mark as learned" title="Mark as learned">' +
-                CHECK_SVG +
-              '</button>';
+              '<div class="note-actions">' +
+                '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google" title="3 examples on Google">' +
+                  EXAMPLES_SVG +
+                '</button>' +
+                '<button type="button" class="note-action-btn note-google-btn" aria-label="Look up in Google" title="Look up in Google">' +
+                  GOOGLE_SVG +
+                '</button>' +
+                '<button type="button" class="note-learned-btn" role="checkbox" aria-checked="false" aria-label="Mark as learned" title="Mark as learned">' +
+                  CHECK_SVG +
+                '</button>' +
+              '</div>';
 
+            const examplesBtn = card.querySelector('.note-examples-btn');
+            const googleBtn = card.querySelector('.note-google-btn');
             const learnedBtn = card.querySelector('.note-learned-btn');
+            let lastPromptIdx = -1;
+
+            examplesBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              if (!lookupPhrase) return;
+              let idx = Math.floor(Math.random() * EXAMPLE_PROMPT_BUILDERS.length);
+              if (idx === lastPromptIdx && EXAMPLE_PROMPT_BUILDERS.length > 1) {
+                idx = (idx + 1 + Math.floor(Math.random() * (EXAMPLE_PROMPT_BUILDERS.length - 1))) % EXAMPLE_PROMPT_BUILDERS.length;
+              }
+              lastPromptIdx = idx;
+              const prompt = EXAMPLE_PROMPT_BUILDERS[idx](lookupPhrase, targetLangName);
+              window.open('https://www.google.com/search?q=' + encodeURIComponent(prompt), '_blank', 'noopener,noreferrer');
+            });
+
+            googleBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              if (!lookupPhrase) return;
+              const query = cat.key === 'pronunciation' ? (lookupPhrase + ' pronunciation') : lookupPhrase;
+              window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank', 'noopener,noreferrer');
+            });
 
             function syncCardLearnedUi(isLearned) {
               card.classList.toggle('is-learned', isLearned);
@@ -2840,7 +3130,7 @@
             });
 
             card.addEventListener('keydown', function(e) {
-              if (e.target === learnedBtn) return;
+              if (e.target === learnedBtn || e.target === examplesBtn || e.target === googleBtn) return;
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 toggleCard();

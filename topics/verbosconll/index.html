@@ -3142,6 +3142,63 @@
       color: var(--ink-muted);
       opacity: 0.38;
     }
+  
+    /* Subtle Notes Cross-Link */
+    .activity-notes-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-family: var(--font-typewriter);
+      font-size: 13px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1;
+      padding: 4px 8px 3px 6px;
+      border-radius: 4px;
+      margin-left: auto;
+      margin-right: 10px;
+      opacity: 0.82;
+      transition: color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .activity-notes-link:hover {
+      color: var(--ink-main);
+      background-color: rgba(120, 112, 100, 0.1);
+      opacity: 1;
+      text-decoration: none;
+    }
+    .activity-notes-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2;
+      flex-shrink: 0;
+      display: block;
+      margin-top: -1px;
+    }
+    @media (max-width: 680px) {
+      .activity-notes-link {
+        position: absolute;
+        left: 0;
+        top: calc(50% + 5px);
+        transform: translateY(-50%);
+        margin: 0;
+        padding: 4px 5px;
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 390px) {
+      .activity-notes-link .activity-notes-label {
+        display: none;
+      }
+    }
+    @media print {
+      .activity-notes-link {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -3169,6 +3226,7 @@
       <svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       <span>Índice de Actividades</span>
     </a>
+    <a href="../../notes" class="activity-notes-link" title="Language Improvement Notes" aria-label="Language Improvement Notes" onclick="if(window.location.protocol==='file:'){this.href='../../notes/index.html';}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="16" y2="7"></line><line x1="9" y1="11" x2="16" y2="11"></line></svg><span class="activity-notes-label">notes</span></a>
     <button type="button" class="activity-permalink-btn" id="activity-permalink-btn" onclick="copyActivityPermalink()" title="Copiar URL de esta actividad" aria-label="Copiar URL de esta actividad" aria-live="polite">
       <span class="activity-permalink-content" id="activity-permalink-content"><span class="activity-permalink-text">Copiar URL de esta actividad</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
     </button>

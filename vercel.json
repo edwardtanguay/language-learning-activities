@@ -1,5 +1,17 @@
 {
   "trailingSlash": false,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/improve",
+      "destination": "/notes",
+      "permanent": true
+    },
+    {
+      "source": "/improve/:path*",
+      "destination": "/notes",
+      "permanent": true
+    }
+  ]
 }
 

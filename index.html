@@ -149,6 +149,57 @@
       background-size: 24px 24px;
     }
 
+    /* Subtle Notes Cross-Link */
+    .catalog-notes-link {
+      position: absolute;
+      top: 15px;
+      right: 58px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-family: var(--font-typewriter);
+      font-size: 13px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1;
+      padding: 6px 8px 5px 6px;
+      border-radius: 4px;
+      opacity: 0.82;
+      z-index: 850;
+      transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .catalog-notes-link:hover {
+      background-color: rgba(34, 32, 30, 0.08);
+      color: var(--ink-main);
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    html[data-theme="dark"] .catalog-notes-link:hover,
+    :host([data-theme="dark"]) .catalog-notes-link:hover {
+      background-color: rgba(255, 253, 249, 0.1);
+      color: var(--ink-main);
+    }
+
+    .catalog-notes-link:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
+    }
+
+    .catalog-notes-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2;
+      flex-shrink: 0;
+      display: block;
+      margin-top: -1px;
+    }
+
     /* Upper-right Theme Toggle (Moon / Sun) */
     .theme-toggle-btn {
       position: absolute;
@@ -1337,6 +1388,13 @@
         overflow-x: hidden;
         padding: 8px 8px 12px 8px;
       }
+      .catalog-notes-link {
+        top: 19px;
+        left: 10px;
+        right: auto;
+        padding: 4px 6px;
+        font-size: 12px;
+      }
       .theme-toggle-btn {
         top: 17px;
         right: 8px;
@@ -1582,6 +1640,11 @@
 <body>
 
   <main class="handout-sheet">
+
+    <a href="notes" class="catalog-notes-link" title="Language Improvement Notes" aria-label="Language Improvement Notes" onclick="if(window.location.protocol==='file:'){this.href='notes/index.html';}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="16" y2="7"></line><line x1="9" y1="11" x2="16" y2="11"></line></svg>
+      <span>notes</span>
+    </a>
 
     <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleSiteTheme()" title="Switch to dark mode" aria-label="Switch to dark mode">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>

@@ -9,8 +9,9 @@ const IMPORT_IMAGES_DIR = path.join(ROOT_DIR, 'import-images');
 const LEGACY_IMAGEPARSE_DIR = path.join(ROOT_DIR, 'imageparse');
 const IMPORT_TEXT_DIR = path.join(ROOT_DIR, 'import-text');
 const IMPORT_DPOD_PATH = path.join(IMPORT_TEXT_DIR, 'import.dpod.txt');
-const IMPROVEMENTS_DIR = path.join(ROOT_DIR, 'data', 'improve');
-const IMPROVE_HTML_PATH = path.join(ROOT_DIR, 'improve', 'index.html');
+const NOTES_DATA_DIR = path.join(ROOT_DIR, 'data', 'notes');
+const NOTES_DIR = path.join(ROOT_DIR, 'notes');
+const NOTES_HTML_PATH = path.join(NOTES_DIR, 'index.html');
 const SUPPORTED_EXTS = new Set(['.jpg', '.png', '.gif']);
 
 const SECTION_QUESTIONS_I18N = {
@@ -3039,6 +3040,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   html = html.replace(/[ \t]*initImageLabelsGame\(\);\r?\n?/g, '');
 
   html = syncActivityCreatedDate(html, activity);
+  html = syncActivityNotesLink(html);
   html = syncActivitySeoAndFavicon(html, activity);
   html = normalizePunctuationSpacesInHtml(html);
 
@@ -3220,7 +3222,104 @@ function getTopicImageFiles(activity) {
   return imageFiles;
 }
 
-function parseImprovementsFile(filePath) {
+const ACTIVITY_NOTES_LINK_CSS = `    /* Subtle Notes Cross-Link */
+    .activity-notes-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-family: var(--font-typewriter);
+      font-size: 13px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1;
+      padding: 4px 8px 3px 6px;
+      border-radius: 4px;
+      margin-left: auto;
+      margin-right: 10px;
+      opacity: 0.82;
+      transition: color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .activity-notes-link:hover {
+      color: var(--ink-main);
+      background-color: rgba(120, 112, 100, 0.1);
+      opacity: 1;
+      text-decoration: none;
+    }
+    .activity-notes-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2;
+      flex-shrink: 0;
+      display: block;
+      margin-top: -1px;
+    }
+    @media (max-width: 680px) {
+      .activity-notes-link {
+        position: absolute;
+        left: 0;
+        top: calc(50% + 5px);
+        transform: translateY(-50%);
+        margin: 0;
+        padding: 4px 5px;
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 390px) {
+      .activity-notes-link .activity-notes-label {
+        display: none;
+      }
+    }
+    @media print {
+      .activity-notes-link {
+        display: none !important;
+      }
+    }`;
+
+const ACTIVITY_NOTES_LINK_HTML = `<a href="../../notes" class="activity-notes-link" title="Language Improvement Notes" aria-label="Language Improvement Notes" onclick="if(window.location.protocol==='file:'){this.href='../../notes/index.html';}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="16" y2="7"></line><line x1="9" y1="11" x2="16" y2="11"></line></svg><span class="activity-notes-label">notes</span></a>`;
+
+function syncActivityNotesLink(html) {
+  let out = html;
+
+  // 1. Sync CSS block idempotently
+  const cssBlockRegex = /[ \t]*\/\* Subtle Notes Cross-Link \*\/[\s\S]*?\.activity-notes-link\s*\{\s*display:\s*none\s*!important;\s*\}\s*\}/;
+  if (cssBlockRegex.test(out)) {
+    out = out.replace(cssBlockRegex, ACTIVITY_NOTES_LINK_CSS);
+  } else {
+    out = out.replace('</style>', `\n${ACTIVITY_NOTES_LINK_CSS}\n  </style>`);
+  }
+
+  // 2. Sync link HTML inside .utility-bar right before .activity-permalink-btn
+  const linkRegex = /[ \t]*<a [^>]*class="activity-notes-link"[^>]*>[\s\S]*?<\/a>\r?\n?/g;
+  out = out.replace(linkRegex, '');
+  if (out.includes('class="activity-permalink-btn"')) {
+    out = out.replace(
+      /([ \t]*)(<button[^>]*class="activity-permalink-btn")/,
+      `$1${ACTIVITY_NOTES_LINK_HTML}\n$1$2`
+    );
+  }
+
+  return out;
+}
+
+const NOTES_LANG_NAMES = {
+  en: 'English',
+  de: 'German',
+  fr: 'French',
+  es: 'Spanish',
+  it: 'Italian',
+  nl: 'Dutch',
+  pl: 'Polish',
+  ru: 'Russian',
+  el: 'Greek',
+  is: 'Icelandic',
+  da: 'Danish'
+};
+
+function parseNotesFile(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const lines = raw.split('\n');
   const sections = {
@@ -3270,8 +3369,8 @@ function parseImprovementsFile(filePath) {
   return sections;
 }
 
-function parseImprovementsConfig() {
-  const configPath = path.join(IMPROVEMENTS_DIR, '_config.txt');
+function parseNotesConfig() {
+  const configPath = path.join(NOTES_DATA_DIR, '_config.txt');
   const configMap = new Map();
   if (!fs.existsSync(configPath)) return configMap;
 
@@ -3292,11 +3391,11 @@ function parseImprovementsConfig() {
   return configMap;
 }
 
-function parseImprovementsData() {
-  if (!fs.existsSync(IMPROVEMENTS_DIR)) return [];
+function parseNotesData() {
+  if (!fs.existsSync(NOTES_DATA_DIR)) return [];
 
-  const userConfigMap = parseImprovementsConfig();
-  const files = fs.readdirSync(IMPROVEMENTS_DIR)
+  const userConfigMap = parseNotesConfig();
+  const files = fs.readdirSync(NOTES_DATA_DIR)
     .filter(f => /\.dpod\.spc\.txt$/i.test(f));
 
   const usersMap = new Map();
@@ -3304,12 +3403,12 @@ function parseImprovementsData() {
   for (const file of files) {
     const match = file.match(/^(.+)-(\d{4}-\d{2}-\d{2})\.dpod\.spc\.txt$/i);
     if (!match) {
-      console.warn(`Skipping unrecognized improvements filename: ${file}`);
+      console.warn(`Skipping unrecognized notes filename: ${file}`);
       continue;
     }
     const user = match[1].trim().toLowerCase();
     const date = match[2];
-    const parsed = parseImprovementsFile(path.join(IMPROVEMENTS_DIR, file));
+    const parsed = parseNotesFile(path.join(NOTES_DATA_DIR, file));
 
     if (!usersMap.has(user)) {
       usersMap.set(user, new Map());
@@ -3342,27 +3441,170 @@ function parseImprovementsData() {
     });
 }
 
-function syncImprovementsPage() {
-  if (!fs.existsSync(IMPROVE_HTML_PATH)) return;
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
-  const data = parseImprovementsData();
-  const html = fs.readFileSync(IMPROVE_HTML_PATH, 'utf8');
-  const markerRegex = /(\/\/\s*BEGIN IMPROVEMENTS_DATA[^\r\n]*\r?\n)([\s\S]*?)(\r?\n[ \t]*\/\/\s*END IMPROVEMENTS_DATA)/;
+function buildNotesSeoMetaBlock({ title, ogTitle, description, canonicalUrl, ogImageUrl, rootRel }) {
+  const safeTitle = escapeHtmlAttr(title);
+  const safeOgTitle = escapeHtmlAttr(ogTitle || title);
+  const safeDesc = escapeHtmlAttr(description);
+  const safeUrl = escapeHtmlAttr(canonicalUrl);
+  const safeImg = escapeHtmlAttr(ogImageUrl);
+  const safeFavicon = escapeHtmlAttr(`${rootRel}images/og-notes.svg`);
 
-  if (!markerRegex.test(html)) {
-    console.warn('Could not find IMPROVEMENTS_DATA markers in improve/index.html.');
+  return [
+    '  <!-- BEGIN NOTES_SEO_META -->',
+    `  <title>${safeTitle}</title>`,
+    `  <meta name="description" content="${safeDesc}">`,
+    '  <meta name="robots" content="noindex, nofollow">',
+    `  <link rel="canonical" href="${safeUrl}">`,
+    `  <link rel="icon" type="image/svg+xml" href="${safeFavicon}">`,
+    '  <meta property="og:type" content="website">',
+    '  <meta property="og:site_name" content="Language Learning Activities">',
+    `  <meta property="og:title" content="${safeOgTitle}">`,
+    `  <meta property="og:description" content="${safeDesc}">`,
+    `  <meta property="og:url" content="${safeUrl}">`,
+    `  <meta property="og:image" content="${safeImg}">`,
+    `  <meta property="og:image:secure_url" content="${safeImg}">`,
+    '  <meta property="og:image:type" content="image/jpeg">',
+    '  <meta property="og:image:width" content="256">',
+    '  <meta property="og:image:height" content="256">',
+    `  <meta property="og:image:alt" content="${safeOgTitle}">`,
+    '  <meta name="twitter:card" content="summary">',
+    `  <meta name="twitter:title" content="${safeOgTitle}">`,
+    `  <meta name="twitter:description" content="${safeDesc}">`,
+    `  <meta name="twitter:image" content="${safeImg}">`,
+    '  <!-- END NOTES_SEO_META -->'
+  ].join('\n');
+}
+
+function renderNotesHtmlVariant(masterHtml, seoOpts) {
+  const seoRegex = /[ \t]*<!-- BEGIN NOTES_SEO_META -->[\s\S]*?<!-- END NOTES_SEO_META -->/;
+  let out = masterHtml.replace(seoRegex, buildNotesSeoMetaBlock(seoOpts));
+  out = out.replace(
+    /(<a\s+href=")[^"]*("\s+id="back-link")/,
+    `$1${seoOpts.rootRel}$2`
+  );
+  return out;
+}
+
+function buildDateDescription(userObj, dateObj) {
+  const parts = [];
+  const c = (dateObj.corrections || []).length;
+  const v = (dateObj.vocabulary || []).length;
+  const p = (dateObj.pronunciation || []).length;
+  if (c > 0) parts.push(`${c} ${c === 1 ? 'correction' : 'corrections'}`);
+  if (v > 0) parts.push(`${v} vocabulary ${v === 1 ? 'item' : 'items'}`);
+  if (p > 0) parts.push(`${p} pronunciation ${p === 1 ? 'note' : 'notes'}`);
+  const langName = userObj.targetLang && NOTES_LANG_NAMES[userObj.targetLang] ? ` (${NOTES_LANG_NAMES[userObj.targetLang]})` : '';
+  if (parts.length === 0) {
+    return `Language improvement notes for ${userObj.user}${langName} on ${dateObj.date}.`;
+  }
+  return `${parts.join(', ')} — review and practice notes for ${userObj.user}${langName} on ${dateObj.date}.`;
+}
+
+function syncNotesPages() {
+  if (!fs.existsSync(NOTES_HTML_PATH)) return;
+
+  const data = parseNotesData();
+  const originalHtml = fs.readFileSync(NOTES_HTML_PATH, 'utf8');
+  const markerRegex = /(\/\/\s*BEGIN NOTES_DATA[^\r\n]*\r?\n)([\s\S]*?)(\r?\n[ \t]*\/\/\s*END NOTES_DATA)/;
+
+  if (!markerRegex.test(originalHtml)) {
+    console.warn('Could not find NOTES_DATA markers in notes/index.html.');
     return;
   }
 
-  const serialized = JSON.stringify(data, null, 2).replace(/<\/script>/gi, '<\\/script>');
-  const replacement = `$1    const IMPROVEMENTS_DATA = ${serialized};$3`;
-  const updatedHtml = html.replace(markerRegex, replacement);
+  const ogNotesPath = path.join(ROOT_DIR, 'images', 'og-notes.jpg');
+  const ogHash = fs.existsSync(ogNotesPath) ? getFileShortHash(ogNotesPath) : '';
+  const ogVer = ogHash ? `?v=${ogHash}` : '';
+  const ogNotesUrl = `${SITE_ORIGIN}/images/og-notes.jpg${ogVer}`;
 
-  if (updatedHtml !== html) {
-    fs.writeFileSync(IMPROVE_HTML_PATH, updatedHtml, 'utf8');
+  const serialized = JSON.stringify(data, null, 2).replace(/<\/script>/gi, '<\\/script>');
+  const replacement = `$1    const NOTES_DATA = ${serialized};$3`;
+  const withDataHtml = originalHtml.replace(markerRegex, replacement);
+
+  const rootHtml = renderNotesHtmlVariant(withDataHtml, {
+    title: 'Language Improvement Notes',
+    ogTitle: 'Language Improvement Notes',
+    description: 'Notes taken during language tandems and classes to capture corrections, vocabulary, and pronunciation mistakes so you can review and learn from them here.',
+    canonicalUrl: `${SITE_ORIGIN}/notes`,
+    ogImageUrl: ogNotesUrl,
+    rootRel: '../'
+  });
+
+  if (rootHtml !== originalHtml) {
+    fs.writeFileSync(NOTES_HTML_PATH, rootHtml, 'utf8');
   }
+
+  // Generate static sub-pages at notes/<user>/index.html and notes/<user>/<date>/index.html
+  const expectedUsers = new Set();
+  let generatedPages = 1;
+
+  for (const userObj of data) {
+    expectedUsers.add(userObj.user);
+    const userDir = path.join(NOTES_DIR, userObj.user);
+    fs.mkdirSync(userDir, { recursive: true });
+
+    const langName = userObj.targetLang && NOTES_LANG_NAMES[userObj.targetLang] ? ` (${NOTES_LANG_NAMES[userObj.targetLang]})` : '';
+    const sessionCount = userObj.dates.length;
+    const userHtml = renderNotesHtmlVariant(rootHtml, {
+      title: `${userObj.user} — Language Improvement Notes`,
+      ogTitle: `Language improvement notes for ${userObj.user}`,
+      description: `Review ${sessionCount} ${sessionCount === 1 ? 'session' : 'sessions'} of language improvement notes for ${userObj.user}${langName}.`,
+      canonicalUrl: `${SITE_ORIGIN}/notes/${encodeURIComponent(userObj.user)}`,
+      ogImageUrl: ogNotesUrl,
+      rootRel: '../../'
+    });
+    const userIndexPath = path.join(userDir, 'index.html');
+    if (!fs.existsSync(userIndexPath) || fs.readFileSync(userIndexPath, 'utf8') !== userHtml) {
+      fs.writeFileSync(userIndexPath, userHtml, 'utf8');
+    }
+    generatedPages++;
+
+    const expectedDates = new Set();
+    for (const dateObj of userObj.dates) {
+      expectedDates.add(dateObj.date);
+      const dateDir = path.join(userDir, dateObj.date);
+      fs.mkdirSync(dateDir, { recursive: true });
+
+      const dateHtml = renderNotesHtmlVariant(rootHtml, {
+        title: `${dateObj.date} · ${userObj.user} — Language Improvement Notes`,
+        ogTitle: `Language improvement notes for ${userObj.user} on ${dateObj.date}`,
+        description: buildDateDescription(userObj, dateObj),
+        canonicalUrl: `${SITE_ORIGIN}/notes/${encodeURIComponent(userObj.user)}/${encodeURIComponent(dateObj.date)}`,
+        ogImageUrl: ogNotesUrl,
+        rootRel: '../../../'
+      });
+      const dateIndexPath = path.join(dateDir, 'index.html');
+      if (!fs.existsSync(dateIndexPath) || fs.readFileSync(dateIndexPath, 'utf8') !== dateHtml) {
+        fs.writeFileSync(dateIndexPath, dateHtml, 'utf8');
+      }
+      generatedPages++;
+    }
+
+    // Remove stale date subdirs under userDir
+    for (const entry of fs.readdirSync(userDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && !expectedDates.has(entry.name)) {
+        fs.rmSync(path.join(userDir, entry.name), { recursive: true, force: true });
+      }
+    }
+  }
+
+  // Remove stale user subdirs under NOTES_DIR
+  for (const entry of fs.readdirSync(NOTES_DIR, { withFileTypes: true })) {
+    if (entry.isDirectory() && !expectedUsers.has(entry.name)) {
+      fs.rmSync(path.join(NOTES_DIR, entry.name), { recursive: true, force: true });
+    }
+  }
+
   const sessionCount = data.reduce((sum, u) => sum + u.dates.length, 0);
-  console.log(`Synced improve/index.html with ${data.length} user(s) and ${sessionCount} session(s).`);
+  console.log(`Synced notes pages (${generatedPages} HTML files) for ${data.length} user(s) and ${sessionCount} session(s).`);
 }
 
 function main() {
@@ -3382,7 +3624,7 @@ function main() {
   }
 
   updateCatalogHtmlForIcons(activities);
-  syncImprovementsPage();
+  syncNotesPages();
 }
 
 main();
