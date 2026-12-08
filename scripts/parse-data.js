@@ -2272,7 +2272,7 @@ function ensureLightboxAssets(html) {
       }
     }
     try {
-      if (localStorage.getItem('site_theme') === 'dark') {
+      if (localStorage.getItem('site_theme') !== 'light') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     } catch (e) {}

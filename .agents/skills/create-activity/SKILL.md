@@ -54,7 +54,7 @@ Whenever this skill runs, **always start with a `/grill-me` style interactive in
            }
          }
          try {
-           if (localStorage.getItem('site_theme') === 'dark') {
+           if (localStorage.getItem('site_theme') !== 'light') {
              document.documentElement.setAttribute('data-theme', 'dark');
            }
          } catch (e) {}

@@ -14,7 +14,7 @@
         }
       }
       try {
-        if (localStorage.getItem('site_theme') === 'dark') {
+        if (localStorage.getItem('site_theme') !== 'light') {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
       } catch (e) {}
@@ -24,14 +24,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- BEGIN NOTES_SEO_META -->
   <title>2026-12-08 · edwardit — Language Improvement Notes</title>
-  <meta name="description" content="21 corrections, 1 vocabulary item, 2 pronunciation notes — review and practice notes for edwardit (Italian) on 2026-12-08.">
+  <meta name="description" content="20 corrections, 2 vocabulary items, 2 pronunciation notes — review and practice notes for edwardit (Italian) on 2026-12-08.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://language-learning-activities.vercel.app/notes/edwardit/2026-12-08">
   <link rel="icon" type="image/svg+xml" href="../../../images/og-notes.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Language Learning Activities">
   <meta property="og:title" content="Language improvement notes for edwardit on 2026-12-08">
-  <meta property="og:description" content="21 corrections, 1 vocabulary item, 2 pronunciation notes — review and practice notes for edwardit (Italian) on 2026-12-08.">
+  <meta property="og:description" content="20 corrections, 2 vocabulary items, 2 pronunciation notes — review and practice notes for edwardit (Italian) on 2026-12-08.">
   <meta property="og:url" content="https://language-learning-activities.vercel.app/notes/edwardit/2026-12-08">
   <meta property="og:image" content="https://language-learning-activities.vercel.app/images/og-notes.jpg?v=6e7785c7">
   <meta property="og:image:secure_url" content="https://language-learning-activities.vercel.app/images/og-notes.jpg?v=6e7785c7">
@@ -41,7 +41,7 @@
   <meta property="og:image:alt" content="Language improvement notes for edwardit on 2026-12-08">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Language improvement notes for edwardit on 2026-12-08">
-  <meta name="twitter:description" content="21 corrections, 1 vocabulary item, 2 pronunciation notes — review and practice notes for edwardit (Italian) on 2026-12-08.">
+  <meta name="twitter:description" content="20 corrections, 2 vocabulary items, 2 pronunciation notes — review and practice notes for edwardit (Italian) on 2026-12-08.">
   <meta name="twitter:image" content="https://language-learning-activities.vercel.app/images/og-notes.jpg?v=6e7785c7">
   <!-- END NOTES_SEO_META -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,7 +370,7 @@
       flex-wrap: nowrap;
       align-items: center;
       width: 100%;
-      overflow: hidden;
+      overflow: visible;
       border-radius: 4px;
       font-family: var(--font-typewriter);
       font-size: 13.5px;
@@ -482,6 +482,16 @@
 
     .breadcrumb-current.breadcrumb-lang {
       opacity: 1;
+    }
+
+    .breadcrumb-current.breadcrumb-lang.breadcrumb-date {
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-current)) 80%, #ffffff);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 44%, transparent);
+    }
+
+    html[data-theme="dark"] .breadcrumb-current.breadcrumb-lang.breadcrumb-date {
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-current)) 72%, #ffffff);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 58%, transparent);
     }
 
     .breadcrumb-track {
@@ -1046,6 +1056,9 @@
       border: 1px solid var(--ink-border);
       background-color: var(--card-bg);
       color: var(--ink-muted);
+      font-family: var(--font-typewriter);
+      font-weight: 700;
+      line-height: 1;
       cursor: pointer;
       transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
       -webkit-tap-highlight-color: transparent;
@@ -1067,11 +1080,21 @@
       outline-offset: 0;
     }
 
-    .note-flip-btn svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .note-flip-count {
+      display: inline-block;
+      font-size: 22px;
+      line-height: 1;
+      padding-top: 2px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .note-flip-count.is-multi-digit {
+      font-size: 18px;
+    }
+
+    .note-card-row.has-count .note-flip-btn {
+      color: var(--ink-main);
     }
 
     .note-card-row.is-flipped .note-flip-btn {
@@ -1088,13 +1111,20 @@
       background-color: #25221f;
     }
 
-    .note-card-row.is-flipped .note-flip-btn svg {
-      transform: rotate(180deg);
+    .note-card-row.is-flipped .note-flip-count {
+      transform: rotate(360deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .note-flip-count {
+        transition: none;
+      }
     }
 
     .note-card-row.is-learned .note-flip-btn {
       background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 11%, #f5f2ea);
       border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 26%, var(--ink-border));
+      color: color-mix(in srgb, var(--item-lang-color, var(--ink-muted)) 58%, var(--ink-muted));
     }
 
     .note-card-row.is-learned .note-flip-btn:hover {
@@ -1104,6 +1134,7 @@
     html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn {
       background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 18%, #24211e);
       border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 34%, var(--ink-border));
+      color: color-mix(in srgb, var(--item-lang-color, var(--ink-muted)) 45%, var(--ink-muted));
     }
 
     html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn:hover {
@@ -1933,10 +1964,6 @@
             "back": "tutte le idee"
           },
           {
-            "front": "una idea",
-            "back": "due idee"
-          },
-          {
             "front": "examinare",
             "back": "esaminare"
           },
@@ -2017,6 +2044,10 @@
           {
             "front": "the dinosaurs are metaphorical",
             "back": "I dinosauri sono metaforici"
+          },
+          {
+            "front": "one idea / two ideas",
+            "back": "una idea / due idee"
           }
         ],
         "pronunciation": [
@@ -2729,7 +2760,6 @@
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
       const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>';
-      const FLIP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M21 21v-5h-5"></path></svg>';
 
       const EXAMPLE_PROMPT_BUILDERS = [
         function(phrase, langName) { return 'give me 3 examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
@@ -2936,6 +2966,46 @@
         } catch (e) {}
       }
 
+      function getTestCountsStorageKey(user, date) {
+        return 'notes_counts_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
+      }
+
+      function loadTestCounts(user, date) {
+        const counts = Object.create(null);
+        try {
+          const raw = localStorage.getItem(getTestCountsStorageKey(user, date));
+          if (!raw) return counts;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            Object.keys(parsed).forEach(function(k) {
+              const n = parseInt(parsed[k], 10);
+              if (n > 0) counts[k] = n;
+            });
+          }
+        } catch (e) {}
+        return counts;
+      }
+
+      function saveTestCounts(user, date, counts) {
+        try {
+          const key = getTestCountsStorageKey(user, date);
+          const clean = {};
+          let hasAny = false;
+          Object.keys(counts).forEach(function(k) {
+            const n = parseInt(counts[k], 10);
+            if (n > 0) {
+              clean[k] = n;
+              hasAny = true;
+            }
+          });
+          if (!hasAny) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, JSON.stringify(clean));
+          }
+        } catch (e) {}
+      }
+
       function getUserData(user) {
         if (!user || !Array.isArray(NOTES_DATA)) return null;
         const target = String(user).trim().toLowerCase();
@@ -3119,9 +3189,9 @@
         return a;
       }
 
-      function makeBreadcrumbCurrent(label, targetLang) {
+      function makeBreadcrumbCurrent(label, targetLang, extraClass) {
         const span = document.createElement('span');
-        span.className = 'breadcrumb-item breadcrumb-current';
+        span.className = 'breadcrumb-item breadcrumb-current' + (extraClass ? ' ' + extraClass : '');
         span.setAttribute('aria-current', 'page');
         span.textContent = label;
         applyLangStyle(span, targetLang, 'breadcrumb-lang');
@@ -3185,7 +3255,7 @@
           return;
         }
         breadcrumbEl.appendChild(makeBreadcrumbLink(userObj.user, userObj.user, null, userObj.targetLang));
-        breadcrumbEl.appendChild(makeBreadcrumbCurrent(dateObj.date, userObj.targetLang));
+        breadcrumbEl.appendChild(makeBreadcrumbCurrent(dateObj.date, userObj.targetLang, 'breadcrumb-date'));
         breadcrumbEl.appendChild(makeBreadcrumbTrack(getDateProgress(userObj.user, dateObj), userObj.targetLang));
       }
 
@@ -3378,12 +3448,20 @@
         viewContainerEl.innerHTML = '';
 
         const learnedSet = loadLearnedSet(userObj.user, dateObj.date);
+        const testCounts = loadTestCounts(userObj.user, dateObj.date);
+        const lockedCardIds = new Set();
         const categoryUpdaters = [];
         const cardResetters = [];
 
+        function hasAnyTestCounts() {
+          return Object.keys(testCounts).some(function(k) {
+            return testCounts[k] > 0;
+          });
+        }
+
         function updateResetButtonVisibility() {
           if (!resetProgressBtn) return;
-          resetProgressBtn.style.display = learnedSet.size > 0 ? '' : 'none';
+          resetProgressBtn.style.display = (learnedSet.size > 0 || hasAnyTestCounts()) ? '' : 'none';
         }
 
         const stack = document.createElement('div');
@@ -3510,9 +3588,21 @@
             const flipBtn = document.createElement('button');
             flipBtn.type = 'button';
             flipBtn.className = 'note-flip-btn';
-            flipBtn.setAttribute('aria-label', 'Flip flashcard');
-            flipBtn.setAttribute('title', 'Flip flashcard');
-            flipBtn.innerHTML = FLIP_SVG;
+            const flipCountEl = document.createElement('span');
+            flipCountEl.className = 'note-flip-count';
+            flipCountEl.setAttribute('aria-hidden', 'true');
+            flipBtn.appendChild(flipCountEl);
+
+            function syncCardCountUi() {
+              const count = testCounts[itemId] || 0;
+              flipCountEl.textContent = String(count);
+              flipCountEl.classList.toggle('is-multi-digit', count >= 10);
+              cardRow.classList.toggle('has-count', count > 0);
+              const label = 'Flip flashcard (tested ' + count + (count === 1 ? ' time)' : ' times)');
+              flipBtn.setAttribute('aria-label', label);
+              flipBtn.setAttribute('title', label);
+            }
+            syncCardCountUi();
 
             const examplesBtn = card.querySelector('.note-examples-btn');
             const googleBtn = card.querySelector('.note-google-btn');
@@ -3561,6 +3651,7 @@
 
             cardResetters.push(function() {
               syncCardLearnedUi(false);
+              syncCardCountUi();
             });
 
             function toggleCard() {
@@ -3573,6 +3664,19 @@
               const revealed = card.classList.toggle('is-revealed');
               cardRow.classList.toggle('is-flipped', revealed);
               card.setAttribute('aria-expanded', revealed ? 'true' : 'false');
+              if (revealed) {
+                if (!lockedCardIds.has(itemId)) {
+                  testCounts[itemId] = (testCounts[itemId] || 0) + 1;
+                  lockedCardIds.add(itemId);
+                  saveTestCounts(userObj.user, dateObj.date, testCounts);
+                  syncCardCountUi();
+                  updateResetButtonVisibility();
+                }
+              } else {
+                const keepSelf = lockedCardIds.has(itemId);
+                lockedCardIds.clear();
+                if (keepSelf) lockedCardIds.add(itemId);
+              }
             }
 
             flipBtn.addEventListener('click', function(e) {
@@ -3641,10 +3745,13 @@
         }
 
         resetProgressHandler = function() {
-          if (learnedSet.size === 0) return;
-          openConfirmModal('Are you sure you want to clear all learned marks for ' + dateObj.date + '?', function() {
+          if (learnedSet.size === 0 && !hasAnyTestCounts()) return;
+          openConfirmModal('Are you sure you want to clear all learned marks and test counts for ' + dateObj.date + '?', function() {
             learnedSet.clear();
             saveLearnedSet(userObj.user, dateObj.date, learnedSet);
+            Object.keys(testCounts).forEach(function(k) { delete testCounts[k]; });
+            lockedCardIds.clear();
+            saveTestCounts(userObj.user, dateObj.date, testCounts);
             cardResetters.forEach(function(fn) { fn(); });
             categoryUpdaters.forEach(function(fn) { fn(); });
             updateDateBreadcrumbProgress();

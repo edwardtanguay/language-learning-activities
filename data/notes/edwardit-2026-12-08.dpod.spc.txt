@@ -3,9 +3,6 @@
 tutti i idee
 tutte le idee
 
-una idea
-due idee
-
 examinare
 esaminare
 
@@ -67,6 +64,9 @@ di quest'anno
 
 the dinosaurs are metaphorical
 I dinosauri sono metaforici
+
+one idea / two ideas
+una idea / due idee
 
 == PRONUNCIATION
 
