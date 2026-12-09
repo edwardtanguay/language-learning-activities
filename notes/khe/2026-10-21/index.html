@@ -79,7 +79,7 @@
       --crumb-neutral-text: #22201e;
       --crumb-track-bg: #f1ede4;
       --correction-wrong-mark: #b91c1c;
-      --correction-wrong-text: var(--ink-main);
+      --correction-wrong-text: #b91c1c;
       --correction-wrong-open-text: #b91c1c;
       --correction-right-mark: #15803d;
       --correction-right-text: #15803d;
@@ -128,7 +128,7 @@
       --crumb-neutral-text: #eae4d9;
       --crumb-track-bg: #2a2724;
       --correction-wrong-mark: #f87171;
-      --correction-wrong-text: var(--ink-main);
+      --correction-wrong-text: #f87171;
       --correction-wrong-open-text: #f87171;
       --correction-right-mark: #4ade80;
       --correction-right-text: #4ade80;
@@ -516,9 +516,21 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      transition: background-color 0.2s ease;
+    }
+
+    .breadcrumb-track.is-complete {
+      background-color: color-mix(in srgb, var(--correct-green) 14%, var(--paper-sheet));
+    }
+
+    html[data-theme="dark"] .breadcrumb-track.is-complete {
+      background-color: color-mix(in srgb, var(--correct-green) 16%, #211f1d);
     }
 
     .breadcrumb-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-family: var(--font-typewriter);
       font-size: 14px;
       font-weight: 700;
@@ -535,6 +547,21 @@
       color: var(--correct-green);
       font-size: 17.5px;
       opacity: 1;
+    }
+
+    .breadcrumb-medal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--correct-green);
+      margin-top: -2px;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb-medal-icon {
+      width: 16px;
+      height: 16px;
+      display: block;
     }
 
     /* User & Date Navigation Boxes */
@@ -644,11 +671,24 @@
       gap: 16px;
       text-align: left;
       white-space: normal;
-      box-shadow: 0 0 14px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 24%, transparent);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 46%, var(--ink-border));
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 24%, transparent),
+        0 0 18px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 46%, transparent),
+        0 0 32px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 22%, transparent);
     }
 
     .nav-pill-date.is-most-recent:hover {
-      box-shadow: 0 0 18px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 32%, transparent);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 62%, var(--ink-border));
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 32%, transparent),
+        0 0 22px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 56%, transparent),
+        0 0 38px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 28%, transparent);
+    }
+
+    .nav-pill-date.is-most-recent.is-complete,
+    .nav-pill-date.is-most-recent.is-complete:hover {
+      box-shadow: none;
     }
 
     html[data-theme="dark"] .nav-pill-date {
@@ -690,11 +730,24 @@
     }
 
     html[data-theme="dark"] .nav-pill-date.is-most-recent {
-      box-shadow: 0 0 16px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 32%, transparent);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 60%, #45403a);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 34%, transparent),
+        0 0 20px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 62%, transparent),
+        0 0 38px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 32%, transparent);
     }
 
     html[data-theme="dark"] .nav-pill-date.is-most-recent:hover {
-      box-shadow: 0 0 20px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 40%, transparent);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 76%, #45403a);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 44%, transparent),
+        0 0 24px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 72%, transparent),
+        0 0 44px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 38%, transparent);
+    }
+
+    html[data-theme="dark"] .nav-pill-date.is-most-recent.is-complete,
+    html[data-theme="dark"] .nav-pill-date.is-most-recent.is-complete:hover {
+      box-shadow: none;
     }
 
     .nav-pill-label {
@@ -843,14 +896,17 @@
       border-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
     }
 
+    .category-bar.is-complete,
     .category-bar.has-lang.is-complete {
-      background-color: var(--item-lang-color);
-      border-color: var(--item-lang-color);
+      background-color: color-mix(in srgb, var(--correct-green) 11%, var(--paper-sheet));
+      border-color: color-mix(in srgb, var(--correct-green) 38%, var(--ink-border));
+      color: var(--correct-green);
     }
 
+    .category-bar.is-complete:hover,
     .category-bar.has-lang.is-complete:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
+      background-color: color-mix(in srgb, var(--correct-green) 16%, var(--paper-sheet));
+      border-color: color-mix(in srgb, var(--correct-green) 52%, var(--ink-border));
     }
 
     html[data-theme="dark"] .category-bar {
@@ -874,14 +930,17 @@
       border-color: color-mix(in srgb, var(--item-lang-color) 64%, #ffffff);
     }
 
+    html[data-theme="dark"] .category-bar.is-complete,
     html[data-theme="dark"] .category-bar.has-lang.is-complete {
-      background-color: var(--item-lang-color);
-      border-color: var(--item-lang-color);
+      background-color: color-mix(in srgb, var(--correct-green) 14%, #211f1d);
+      border-color: color-mix(in srgb, var(--correct-green) 36%, var(--ink-border));
+      color: var(--correct-green);
     }
 
+    html[data-theme="dark"] .category-bar.is-complete:hover,
     html[data-theme="dark"] .category-bar.has-lang.is-complete:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
+      background-color: color-mix(in srgb, var(--correct-green) 20%, #211f1d);
+      border-color: color-mix(in srgb, var(--correct-green) 48%, var(--ink-border));
     }
 
     .category-bar-title {
@@ -909,8 +968,12 @@
       color: var(--item-lang-text, #ffffff);
     }
 
-    .category-bar.is-complete .category-complete-check {
+    .category-bar.is-complete .category-complete-check,
+    .category-bar.has-lang.is-complete .category-complete-check,
+    html[data-theme="dark"] .category-bar.is-complete .category-complete-check,
+    html[data-theme="dark"] .category-bar.has-lang.is-complete .category-complete-check {
       display: inline-flex;
+      color: var(--correct-green);
     }
 
     .category-complete-check svg {
@@ -946,9 +1009,12 @@
       border-color: color-mix(in srgb, var(--correct-green) 48%, var(--ink-border));
     }
 
-    .category-bar.has-lang .category-progress,
-    .category-bar.has-lang .category-progress.is-complete {
+    .category-bar.has-lang .category-progress {
       border-color: transparent;
+    }
+
+    .category-bar.has-lang.is-complete .category-progress.is-complete {
+      border-color: color-mix(in srgb, var(--correct-green) 48%, var(--ink-border));
     }
 
     html[data-theme="dark"] .category-progress {
@@ -956,7 +1022,8 @@
       border-color: #45403a;
     }
 
-    html[data-theme="dark"] .category-progress.is-complete {
+    html[data-theme="dark"] .category-progress.is-complete,
+    html[data-theme="dark"] .category-bar.has-lang.is-complete .category-progress.is-complete {
       border-color: color-mix(in srgb, var(--correct-green) 58%, #45403a);
     }
 
@@ -1025,8 +1092,49 @@
       opacity: 1;
     }
 
+    .category-bar.is-complete .category-chevron,
+    .category-bar.has-lang.is-complete .category-chevron,
+    .category-block.is-open .category-bar.is-complete .category-chevron,
+    .category-block.is-open .category-bar.has-lang.is-complete .category-chevron {
+      color: var(--correct-green);
+      opacity: 0.88;
+    }
+
+    .items-list-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        visibility 0s linear 0.34s;
+    }
+
+    .category-block.is-open .items-list-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition:
+        grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        visibility 0s linear 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .items-list-collapse,
+      .category-block.is-open .items-list-collapse {
+        transition: none;
+      }
+    }
+
+    .items-list-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
     .items-list {
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 7px;
       margin-top: 8px;
@@ -1034,10 +1142,6 @@
       margin-left: 6px;
       padding-left: 14px;
       border-left: 2px solid var(--ink-rule);
-    }
-
-    .category-block.is-open .items-list {
-      display: flex;
     }
 
     /* Flashcard / Note Item */
@@ -1819,6 +1923,11 @@
       .breadcrumb-progress.is-complete,
       html[data-theme="dark"] .breadcrumb-progress.is-complete {
         font-size: 15.5px;
+      }
+
+      .breadcrumb-medal-icon {
+        width: 14px;
+        height: 14px;
       }
 
       .category-bar {
@@ -2836,7 +2945,8 @@
       const WRONG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
-      const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>';
+      const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+      const MEDAL_SVG = '<svg class="breadcrumb-medal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>';
       const FLIP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M21 21v-5h-5"></path></svg>';
 
       const EXAMPLE_PROMPT_BUILDERS = [
@@ -2931,6 +3041,7 @@
       let pendingConfirmAction = null;
       let confirmModalOpenedAt = 0;
       let breadcrumbProgressEl = null;
+      let breadcrumbTrackEl = null;
       let breadcrumbDateEl = null;
 
       function closeConfirmModal(restoreFocus) {
@@ -3281,6 +3392,7 @@
         const track = document.createElement('span');
         track.className = 'breadcrumb-track';
         applyLangStyle(track, targetLang, 'has-lang');
+        breadcrumbTrackEl = track;
         if (progress && typeof progress.total === 'number') {
           const pctEl = document.createElement('span');
           pctEl.className = 'breadcrumb-progress';
@@ -3300,10 +3412,17 @@
         const pct = safeTotal > 0 ? Math.round((safeLearned / safeTotal) * 100) : 0;
         const summary = safeLearned + ' of ' + safeTotal + ' learned';
         const isComplete = safeTotal > 0 && safeLearned === safeTotal;
-        breadcrumbProgressEl.textContent = pct + '%';
+        if (isComplete) {
+          breadcrumbProgressEl.innerHTML = '<span class="breadcrumb-medal" aria-hidden="true">' + MEDAL_SVG + '</span><span>' + pct + '%</span>';
+        } else {
+          breadcrumbProgressEl.textContent = pct + '%';
+        }
         breadcrumbProgressEl.title = summary;
         breadcrumbProgressEl.setAttribute('aria-label', pct + '% (' + summary + ')');
         breadcrumbProgressEl.classList.toggle('is-complete', isComplete);
+        if (breadcrumbTrackEl) {
+          breadcrumbTrackEl.classList.toggle('is-complete', isComplete);
+        }
         if (breadcrumbDateEl) {
           breadcrumbDateEl.classList.toggle('is-complete', isComplete);
         }
@@ -3325,6 +3444,7 @@
       function renderBreadcrumb(userObj, dateObj) {
         breadcrumbEl.innerHTML = '';
         breadcrumbProgressEl = null;
+        breadcrumbTrackEl = null;
         breadcrumbDateEl = null;
         breadcrumbBarEl.style.display = '';
         if (!userObj) {
@@ -3537,6 +3657,7 @@
         const testCounts = loadTestCounts(userObj.user, dateObj.date);
         const lockedCardIds = new Set();
         const categoryUpdaters = [];
+        const categoryResetters = [];
         const cardResetters = [];
 
         function hasAnyTestCounts() {
@@ -3563,14 +3684,27 @@
           updateBreadcrumbProgress(learnedCount, totalItems);
         }
 
-        let openedFirstCategory = false;
+        let openedFirstIncompleteCategory = false;
 
         CATEGORIES.forEach(function(cat) {
           const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
           if (items.length === 0) return;
 
-          const shouldOpenByDefault = !openedFirstCategory;
-          openedFirstCategory = true;
+          const preSeenFrontCounts = Object.create(null);
+          let initialLearnedCount = 0;
+          items.forEach(function(item) {
+            const fk = String(item.front || '');
+            const di = preSeenFrontCounts[fk] || 0;
+            preSeenFrontCounts[fk] = di + 1;
+            if (learnedSet.has(cat.key + '::' + fk + '::' + di)) {
+              initialLearnedCount++;
+            }
+          });
+          const isInitiallyComplete = initialLearnedCount === items.length && items.length > 0;
+          const shouldOpenByDefault = !isInitiallyComplete && !openedFirstIncompleteCategory;
+          if (shouldOpenByDefault) {
+            openedFirstIncompleteCategory = true;
+          }
 
           totalItems += items.length;
 
@@ -3600,20 +3734,38 @@
           const progressFillEl = bar.querySelector('.category-progress-fill');
           const progressTextEl = bar.querySelector('.category-progress-text');
 
-          bar.addEventListener('click', function() {
-            const isOpen = catBlock.classList.toggle('is-open');
+          let autoCloseTimer = null;
+          function cancelAutoClose() {
+            if (autoCloseTimer !== null) {
+              clearTimeout(autoCloseTimer);
+              autoCloseTimer = null;
+            }
+          }
+
+          function setCategoryOpen(isOpen) {
+            catBlock.classList.toggle('is-open', isOpen);
             bar.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          }
+
+          bar.addEventListener('click', function() {
+            cancelAutoClose();
+            setCategoryOpen(!catBlock.classList.contains('is-open'));
           });
 
           catBlock.appendChild(bar);
 
+          const collapseWrap = document.createElement('div');
+          collapseWrap.className = 'items-list-collapse';
+          const collapseInner = document.createElement('div');
+          collapseInner.className = 'items-list-inner';
           const list = document.createElement('div');
           list.className = 'items-list';
 
           const catItemIds = [];
           const seenFrontCounts = Object.create(null);
+          let wasCatComplete = isInitiallyComplete;
 
-          function updateCategoryProgress() {
+          function updateCategoryProgress(allowAutoClose) {
             let learnedCount = 0;
             for (let i = 0; i < catItemIds.length; i++) {
               if (learnedSet.has(catItemIds[i])) learnedCount++;
@@ -3625,6 +3777,19 @@
             const isCatComplete = learnedCount === items.length && items.length > 0;
             progressEl.classList.toggle('is-complete', isCatComplete);
             bar.classList.toggle('is-complete', isCatComplete);
+
+            if (!isCatComplete) {
+              cancelAutoClose();
+            } else if (allowAutoClose && !wasCatComplete && catBlock.classList.contains('is-open')) {
+              cancelAutoClose();
+              autoCloseTimer = setTimeout(function() {
+                autoCloseTimer = null;
+                if (bar.classList.contains('is-complete') && catBlock.classList.contains('is-open')) {
+                  setCategoryOpen(false);
+                }
+              }, 300);
+            }
+            wasCatComplete = isCatComplete;
           }
 
           items.forEach(function(item) {
@@ -3796,7 +3961,7 @@
               }
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
               syncCardLearnedUi(willBeLearned);
-              updateCategoryProgress();
+              updateCategoryProgress(willBeLearned);
               updateDateBreadcrumbProgress();
               updateResetButtonVisibility();
             }
@@ -3833,10 +3998,16 @@
             list.appendChild(cardRow);
           });
 
-          updateCategoryProgress();
-          categoryUpdaters.push(updateCategoryProgress);
+          updateCategoryProgress(false);
+          categoryUpdaters.push(function() { updateCategoryProgress(false); });
+          categoryResetters.push(function(openFirst) {
+            cancelAutoClose();
+            setCategoryOpen(openFirst);
+          });
 
-          catBlock.appendChild(list);
+          collapseInner.appendChild(list);
+          collapseWrap.appendChild(collapseInner);
+          catBlock.appendChild(collapseWrap);
           stack.appendChild(catBlock);
         });
 
@@ -3857,6 +4028,7 @@
             saveTestCounts(userObj.user, dateObj.date, testCounts);
             cardResetters.forEach(function(fn) { fn(); });
             categoryUpdaters.forEach(function(fn) { fn(); });
+            categoryResetters.forEach(function(fn, idx) { fn(idx === 0); });
             updateDateBreadcrumbProgress();
             updateResetButtonVisibility();
             window.scrollTo({ top: 0, behavior: 'smooth' });
