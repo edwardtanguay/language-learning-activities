@@ -59,14 +59,14 @@
       --ink-border: #d5cebf;
       --ink-rule: #d5cebf;
       --stamp-blue: #1d4373;
-      --correct-green: #235c34;
+      --correct-green: #15803d;
       --correct-bg: #eef7ee;
       --learned-btn-bg: #263c30;
       --learned-btn-border: #263c30;
       --learned-btn-ink: #e2ebe4;
       --card-open-border: #b8b0a0;
       --card-focus-ring: rgba(94, 89, 83, 0.18);
-      --wrong-red: #8f2a24;
+      --wrong-red: #b91c1c;
       --wrong-bg: #faeef0;
       --highlight: #f2e9cb;
       --card-bg: #fbf8f1;
@@ -78,10 +78,11 @@
       --crumb-neutral-current: #dcd4c2;
       --crumb-neutral-text: #22201e;
       --crumb-track-bg: #f1ede4;
-      --correction-wrong-mark: #8c2f27;
-      --correction-wrong-text: #3d2422;
-      --correction-right-mark: #266041;
-      --correction-right-text: #1f3327;
+      --correction-wrong-mark: #b91c1c;
+      --correction-wrong-text: var(--ink-main);
+      --correction-wrong-open-text: #b91c1c;
+      --correction-right-mark: #15803d;
+      --correction-right-text: #15803d;
       --lang-en: #9333ea;
       --lang-de: #7e4402;
       --lang-fr: #333388;
@@ -107,14 +108,14 @@
       --ink-border: #3a3632;
       --ink-rule: #383430;
       --stamp-blue: #7aa7e0;
-      --correct-green: #69c77f;
+      --correct-green: #4ade80;
       --correct-bg: #1c2e22;
       --learned-btn-bg: #223529;
       --learned-btn-border: #334d3d;
       --learned-btn-ink: #9bb8a3;
       --card-open-border: #4e4943;
       --card-focus-ring: rgba(166, 159, 148, 0.16);
-      --wrong-red: #e87a72;
+      --wrong-red: #f87171;
       --wrong-bg: #332020;
       --highlight: #363022;
       --card-bg: #272421;
@@ -126,10 +127,11 @@
       --crumb-neutral-current: #3f3a35;
       --crumb-neutral-text: #eae4d9;
       --crumb-track-bg: #2a2724;
-      --correction-wrong-mark: #d4726a;
-      --correction-wrong-text: #efe0de;
-      --correction-right-mark: #69b88a;
-      --correction-right-text: #dcebe1;
+      --correction-wrong-mark: #f87171;
+      --correction-wrong-text: var(--ink-main);
+      --correction-wrong-open-text: #f87171;
+      --correction-right-mark: #4ade80;
+      --correction-right-text: #4ade80;
       --lang-en: #8b33dc;
       --lang-de: #9a5609;
       --lang-fr: #4145a8;
@@ -494,6 +496,12 @@
       box-shadow: 0 0 14px color-mix(in srgb, var(--item-lang-color, var(--stamp-blue)) 58%, transparent);
     }
 
+    .breadcrumb-current.breadcrumb-lang.breadcrumb-date.is-complete,
+    html[data-theme="dark"] .breadcrumb-current.breadcrumb-lang.breadcrumb-date.is-complete {
+      background-color: var(--item-lang-color, var(--crumb-neutral-current));
+      box-shadow: none;
+    }
+
     .breadcrumb-track {
       position: relative;
       z-index: 1;
@@ -519,16 +527,14 @@
       color: var(--ink-main);
       opacity: 0.86;
       white-space: nowrap;
-      transition: color 0.14s ease, opacity 0.14s ease;
+      transition: color 0.14s ease, opacity 0.14s ease, font-size 0.14s ease;
     }
 
-    .breadcrumb-progress.is-complete {
-      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 85%, var(--ink-main));
-      opacity: 0.96;
-    }
-
+    .breadcrumb-progress.is-complete,
     html[data-theme="dark"] .breadcrumb-progress.is-complete {
-      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 72%, #ffffff);
+      color: var(--correct-green);
+      font-size: 17.5px;
+      opacity: 1;
     }
 
     /* User & Date Navigation Boxes */
@@ -827,14 +833,14 @@
     }
 
     .category-bar.has-lang {
-      background-color: var(--item-lang-color);
-      border-color: var(--item-lang-color);
+      background-color: color-mix(in srgb, var(--item-lang-color) 80%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 80%, #ffffff);
       color: var(--item-lang-text, #ffffff);
     }
 
     .category-bar.has-lang:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
+      background-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
     }
 
     .category-bar.has-lang.is-complete {
@@ -858,14 +864,14 @@
     }
 
     html[data-theme="dark"] .category-bar.has-lang {
-      background-color: var(--item-lang-color);
-      border-color: var(--item-lang-color);
+      background-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
       color: var(--item-lang-text, #ffffff);
     }
 
     html[data-theme="dark"] .category-bar.has-lang:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 88%, #ffffff);
+      background-color: color-mix(in srgb, var(--item-lang-color) 64%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 64%, #ffffff);
     }
 
     html[data-theme="dark"] .category-bar.has-lang.is-complete {
@@ -937,7 +943,7 @@
     }
 
     .category-progress.is-complete {
-      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 48%, var(--ink-border));
+      border-color: color-mix(in srgb, var(--correct-green) 48%, var(--ink-border));
     }
 
     .category-bar.has-lang .category-progress,
@@ -951,7 +957,7 @@
     }
 
     html[data-theme="dark"] .category-progress.is-complete {
-      border-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 58%, #45403a);
+      border-color: color-mix(in srgb, var(--correct-green) 58%, #45403a);
     }
 
     .category-progress-fill {
@@ -966,7 +972,7 @@
     }
 
     .category-progress.is-complete .category-progress-fill {
-      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 28%, var(--paper-sheet));
+      background-color: color-mix(in srgb, var(--correct-green) 16%, var(--paper-sheet));
     }
 
     html[data-theme="dark"] .category-progress-fill {
@@ -974,7 +980,7 @@
     }
 
     html[data-theme="dark"] .category-progress.is-complete .category-progress-fill {
-      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 46%, #1c1a18);
+      background-color: color-mix(in srgb, var(--correct-green) 20%, #1c1a18);
     }
 
     .category-progress-text {
@@ -989,12 +995,9 @@
       white-space: nowrap;
     }
 
-    .category-progress.is-complete .category-progress-text {
-      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 85%, var(--ink-main));
-    }
-
+    .category-progress.is-complete .category-progress-text,
     html[data-theme="dark"] .category-progress.is-complete .category-progress-text {
-      color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 72%, #ffffff);
+      color: var(--correct-green);
     }
 
     .category-chevron {
@@ -1287,7 +1290,7 @@
       margin-top: 0;
       padding-top: 2px;
       border-top: none;
-      color: var(--ink-muted);
+      color: var(--correct-green);
     }
 
     .note-card.is-learned .note-back-extra {
@@ -1509,7 +1512,8 @@
     }
 
     .category-corrections .note-card.is-revealed .note-front {
-      opacity: 0.72;
+      color: var(--correction-wrong-open-text);
+      opacity: 0.58;
     }
 
     .category-corrections .note-card.is-learned .note-front {
@@ -1518,8 +1522,8 @@
 
     .category-corrections .note-card.is-learned.is-peeking .note-front {
       display: flex;
-      color: var(--correction-wrong-text);
-      opacity: 0.72;
+      color: var(--correction-wrong-open-text);
+      opacity: 0.58;
     }
 
     .category-corrections .note-back {
@@ -1527,7 +1531,7 @@
     }
 
     .category-corrections .note-card.is-learned .note-back {
-      color: var(--ink-muted);
+      color: var(--correction-right-text);
     }
 
     .category-corrections .note-back-main {
@@ -1810,6 +1814,11 @@
 
       .breadcrumb-progress {
         font-size: 13px;
+      }
+
+      .breadcrumb-progress.is-complete,
+      html[data-theme="dark"] .breadcrumb-progress.is-complete {
+        font-size: 15.5px;
       }
 
       .category-bar {
@@ -2922,6 +2931,7 @@
       let pendingConfirmAction = null;
       let confirmModalOpenedAt = 0;
       let breadcrumbProgressEl = null;
+      let breadcrumbDateEl = null;
 
       function closeConfirmModal(restoreFocus) {
         if (!confirmModalOverlay || !confirmModalOverlay.classList.contains('is-open')) return;
@@ -3289,10 +3299,14 @@
         const safeLearned = learned > 0 ? Math.min(learned, safeTotal) : 0;
         const pct = safeTotal > 0 ? Math.round((safeLearned / safeTotal) * 100) : 0;
         const summary = safeLearned + ' of ' + safeTotal + ' learned';
+        const isComplete = safeTotal > 0 && safeLearned === safeTotal;
         breadcrumbProgressEl.textContent = pct + '%';
         breadcrumbProgressEl.title = summary;
         breadcrumbProgressEl.setAttribute('aria-label', pct + '% (' + summary + ')');
-        breadcrumbProgressEl.classList.toggle('is-complete', safeTotal > 0 && safeLearned === safeTotal);
+        breadcrumbProgressEl.classList.toggle('is-complete', isComplete);
+        if (breadcrumbDateEl) {
+          breadcrumbDateEl.classList.toggle('is-complete', isComplete);
+        }
       }
 
       function getUserProgress(userObj) {
@@ -3311,6 +3325,7 @@
       function renderBreadcrumb(userObj, dateObj) {
         breadcrumbEl.innerHTML = '';
         breadcrumbProgressEl = null;
+        breadcrumbDateEl = null;
         breadcrumbBarEl.style.display = '';
         if (!userObj) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users', null));
@@ -3324,7 +3339,9 @@
           return;
         }
         breadcrumbEl.appendChild(makeBreadcrumbLink(userObj.user, userObj.user, null, userObj.targetLang));
-        breadcrumbEl.appendChild(makeBreadcrumbCurrent(dateObj.date, userObj.targetLang, 'breadcrumb-date'));
+        const dateCrumb = makeBreadcrumbCurrent(dateObj.date, userObj.targetLang, 'breadcrumb-date');
+        breadcrumbDateEl = dateCrumb;
+        breadcrumbEl.appendChild(dateCrumb);
         breadcrumbEl.appendChild(makeBreadcrumbTrack(getDateProgress(userObj.user, dateObj), userObj.targetLang));
       }
 
@@ -3744,7 +3761,6 @@
                 const peeking = card.classList.toggle('is-peeking');
                 cardRow.classList.toggle('is-flipped', peeking);
                 card.setAttribute('aria-expanded', peeking ? 'true' : 'false');
-                triggerFlipSpin(peeking);
                 return;
               }
               const revealed = card.classList.toggle('is-revealed');
