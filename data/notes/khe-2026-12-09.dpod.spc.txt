@@ -1,4 +1,4 @@
-CORRECTIONS
+== CORRECTIONS
 
 it was a good travel
 it was a good trip
@@ -24,8 +24,7 @@ the director of a theater
 and not only at midday
 and not only at noon
 
-
-VOCABULARY
+== VOCABULARY
 
 privatisieren
 privatize
@@ -45,7 +44,7 @@ authority
 Tankstellen
 gas stations
 
-PRONUNCIATION
+== PRONUNCIATION
 
 they can do it / they can't do it
 [kandoo-it] / [CANT-doo-it]
