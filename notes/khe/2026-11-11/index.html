@@ -765,14 +765,21 @@
     }
 
     .nav-pill-progress-fill {
+      --pill-fill-feather: 1.5px;
       position: absolute;
       top: 0;
       left: 0;
       bottom: 0;
       width: 0%;
       background-color: color-mix(in srgb, var(--correct-green) 16%, var(--paper-sheet));
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--pill-fill-feather)), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--pill-fill-feather)), transparent 100%);
       pointer-events: none;
       transition: width 0.22s ease, background-color 0.14s ease;
+    }
+
+    .nav-pill-date.is-most-recent .nav-pill-progress-fill {
+      --pill-fill-feather: 2.5px;
     }
 
     .nav-pill-date:hover .nav-pill-progress-fill {
@@ -781,6 +788,8 @@
 
     .nav-pill-date.is-complete .nav-pill-progress-fill {
       background-color: color-mix(in srgb, var(--correct-green) 18%, var(--paper-sheet));
+      -webkit-mask-image: none;
+      mask-image: none;
     }
 
     .nav-pill-date.is-complete:hover .nav-pill-progress-fill {
@@ -3887,7 +3896,9 @@
           const fill = document.createElement('span');
           fill.className = 'nav-pill-progress-fill';
           fill.setAttribute('aria-hidden', 'true');
-          fill.style.width = pct + '%';
+          fill.style.width = (pct > 0 && !isComplete)
+            ? 'calc(' + pct + '% + var(--pill-fill-feather) / 2)'
+            : pct + '%';
 
           const label = document.createElement('span');
           label.className = 'nav-pill-label';
