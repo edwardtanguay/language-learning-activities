@@ -521,14 +521,6 @@
       transition: background-color 0.2s ease;
     }
 
-    .breadcrumb-track.is-ramping {
-      background-color: color-mix(in srgb, var(--correct-green) var(--green-track-light, 0%), var(--crumb-track-bg));
-    }
-
-    html[data-theme="dark"] .breadcrumb-track.is-ramping {
-      background-color: color-mix(in srgb, var(--correct-green) var(--green-track-dark, 0%), var(--crumb-track-bg));
-    }
-
     .breadcrumb-track.is-complete {
       background-color: color-mix(in srgb, var(--correct-green) 14%, var(--paper-sheet));
     }
@@ -618,6 +610,39 @@
       50% { transform: rotate(7deg); }
     }
 
+    @keyframes breadcrumbMedalPop {
+      0% {
+        transform: scale(0.55) rotate(0deg);
+        opacity: 0;
+      }
+      55% {
+        transform: scale(1.32) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes breadcrumbMedalRockFromCenter {
+      0% {
+        transform: rotate(0deg);
+        animation-timing-function: ease-out;
+      }
+      25% {
+        transform: rotate(-7deg);
+        animation-timing-function: ease-in-out;
+      }
+      75% {
+        transform: rotate(7deg);
+        animation-timing-function: ease-in;
+      }
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
     .breadcrumb-medal .status-icon-medal {
       position: absolute;
       top: 1px;
@@ -630,6 +655,12 @@
       animation: breadcrumbMedalRock 2.6s ease-in-out -0.65s infinite;
       filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
       will-change: transform;
+    }
+
+    .breadcrumb-medal.is-celebrating .status-icon-medal {
+      animation:
+        breadcrumbMedalPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 both,
+        breadcrumbMedalRockFromCenter 2.6s linear 0.42s infinite;
     }
 
     .breadcrumb-working {
@@ -647,7 +678,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .breadcrumb-medal .status-icon-medal {
+      .breadcrumb-medal .status-icon-medal,
+      .breadcrumb-medal.is-celebrating .status-icon-medal {
         animation: none;
       }
 
@@ -712,7 +744,7 @@
       gap: 6px;
       padding-right: 10px;
       background-color: var(--paper-sheet);
-      border: 1px solid color-mix(in srgb, var(--item-lang-color, var(--ink-border)) 48%, var(--ink-border));
+      border: 2px solid color-mix(in srgb, var(--item-lang-color, var(--ink-border)) 48%, var(--ink-border));
       color: var(--ink-main);
     }
 
@@ -3263,6 +3295,14 @@
       let breadcrumbTrackEl = null;
       let breadcrumbDateEl = null;
       let breadcrumbUserLinkEl = null;
+      let pendingCompletionTimer = null;
+
+      function cancelPendingCompletion() {
+        if (pendingCompletionTimer !== null) {
+          clearTimeout(pendingCompletionTimer);
+          pendingCompletionTimer = null;
+        }
+      }
 
       function closeConfirmModal(restoreFocus) {
         if (!confirmModalOverlay || !confirmModalOverlay.classList.contains('is-open')) return;
@@ -3631,23 +3671,27 @@
         return (pct - 50) / 50;
       }
 
-      function updateBreadcrumbProgress(learned, total) {
+      function updateBreadcrumbProgress(learned, total, options) {
         if (!breadcrumbProgressEl) return;
         const safeTotal = total > 0 ? total : 0;
         const safeLearned = learned > 0 ? Math.min(learned, safeTotal) : 0;
         const pct = safeTotal > 0 ? Math.round((safeLearned / safeTotal) * 100) : 0;
         const summary = safeLearned + ' of ' + safeTotal + ' learned';
         const isComplete = safeTotal > 0 && safeLearned === safeTotal;
-        const greenRatio = isComplete ? 1 : getGreenRampRatio(pct);
-        const isRamping = !isComplete && greenRatio > 0;
-        if (isComplete) {
-          breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="breadcrumb-medal" aria-hidden="true">' + MEDAL_SVG + '</span>';
+        const deferCompletion = Boolean(options && options.deferCompletion);
+        const celebrateMedal = Boolean(options && options.celebrateMedal);
+        const showCompleteUi = isComplete && !deferCompletion;
+        const greenRatio = showCompleteUi ? 1 : getGreenRampRatio(pct);
+        const isRamping = !showCompleteUi && greenRatio > 0;
+        if (showCompleteUi) {
+          const medalClass = celebrateMedal ? 'breadcrumb-medal is-celebrating' : 'breadcrumb-medal';
+          breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="' + medalClass + '" aria-hidden="true">' + MEDAL_SVG + '</span>';
         } else {
           breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="breadcrumb-working" aria-hidden="true">' + HAMMER_SVG + '</span>';
         }
         breadcrumbProgressEl.title = summary;
         breadcrumbProgressEl.setAttribute('aria-label', pct + '% (' + summary + ')');
-        breadcrumbProgressEl.classList.toggle('is-complete', isComplete);
+        breadcrumbProgressEl.classList.toggle('is-complete', showCompleteUi);
         breadcrumbProgressEl.classList.toggle('is-ramping', isRamping);
         if (isRamping) {
           breadcrumbProgressEl.style.setProperty('--green-text-pct', Math.round(greenRatio * 90) + '%');
@@ -3655,21 +3699,13 @@
           breadcrumbProgressEl.style.removeProperty('--green-text-pct');
         }
         if (breadcrumbTrackEl) {
-          breadcrumbTrackEl.classList.toggle('is-complete', isComplete);
-          breadcrumbTrackEl.classList.toggle('is-ramping', isRamping);
-          if (isRamping) {
-            breadcrumbTrackEl.style.setProperty('--green-track-light', (greenRatio * 12).toFixed(1) + '%');
-            breadcrumbTrackEl.style.setProperty('--green-track-dark', (greenRatio * 14).toFixed(1) + '%');
-          } else {
-            breadcrumbTrackEl.style.removeProperty('--green-track-light');
-            breadcrumbTrackEl.style.removeProperty('--green-track-dark');
-          }
+          breadcrumbTrackEl.classList.toggle('is-complete', showCompleteUi);
         }
         if (breadcrumbDateEl) {
-          breadcrumbDateEl.classList.toggle('is-complete', isComplete);
+          breadcrumbDateEl.classList.toggle('is-complete', showCompleteUi);
         }
         if (breadcrumbUserLinkEl) {
-          breadcrumbUserLinkEl.classList.toggle('is-complete', isComplete);
+          breadcrumbUserLinkEl.classList.toggle('is-complete', showCompleteUi);
         }
       }
 
@@ -3932,6 +3968,7 @@
         const lockedCardIds = new Set();
         const categoryUpdaters = [];
         const categoryResetters = [];
+        const categoryControllers = [];
         const cardResetters = [];
 
         function hasAnyTestCounts() {
@@ -3950,12 +3987,37 @@
         let totalItems = 0;
         const allItemIds = [];
 
-        function updateDateBreadcrumbProgress() {
+        function isAllLearned() {
+          if (totalItems <= 0) return false;
+          for (let i = 0; i < allItemIds.length; i++) {
+            if (!learnedSet.has(allItemIds[i])) return false;
+          }
+          return true;
+        }
+
+        function updateDateBreadcrumbProgress(options) {
           let learnedCount = 0;
           for (let i = 0; i < allItemIds.length; i++) {
             if (learnedSet.has(allItemIds[i])) learnedCount++;
           }
-          updateBreadcrumbProgress(learnedCount, totalItems);
+          updateBreadcrumbProgress(learnedCount, totalItems, options);
+        }
+
+        function openNextIncompleteCategory(completedIndex) {
+          const count = categoryControllers.length;
+          if (count <= 1) return;
+          for (let i = 0; i < count; i++) {
+            if (i !== completedIndex && !categoryControllers[i].isComplete() && categoryControllers[i].isOpen()) {
+              return;
+            }
+          }
+          for (let offset = 1; offset < count; offset++) {
+            const idx = (completedIndex + offset) % count;
+            if (!categoryControllers[idx].isComplete()) {
+              categoryControllers[idx].setOpen(true);
+              return;
+            }
+          }
         }
 
         let openedFirstIncompleteCategory = false;
@@ -4051,6 +4113,19 @@
           const catItemIds = [];
           const seenFrontCounts = Object.create(null);
           let wasCatComplete = isInitiallyComplete;
+          const catIndex = categoryControllers.length;
+
+          categoryControllers.push({
+            isComplete: function() {
+              return bar.classList.contains('is-complete');
+            },
+            isOpen: function() {
+              return catBlock.classList.contains('is-open');
+            },
+            setOpen: function(open) {
+              setCategoryOpen(open);
+            }
+          });
 
           function updateCategoryProgress(allowAutoClose) {
             let learnedCount = 0;
@@ -4065,20 +4140,36 @@
             progressEl.classList.toggle('is-complete', isCatComplete);
             bar.classList.toggle('is-complete', isCatComplete);
 
+            let scheduledAutoClose = false;
             if (!isCatComplete) {
               cancelAutoClose();
             } else if (allowAutoClose && !wasCatComplete && catBlock.classList.contains('is-open')) {
               cancelAutoClose();
               setCategoryFrozen(true);
+              scheduledAutoClose = true;
               autoCloseTimer = setTimeout(function() {
                 autoCloseTimer = null;
+                if (!catBlock.isConnected) return;
                 setCategoryFrozen(false);
                 if (bar.classList.contains('is-complete') && catBlock.classList.contains('is-open')) {
                   setCategoryOpen(false);
+                  if (isAllLearned()) {
+                    cancelPendingCompletion();
+                    const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+                    const slideDelayMs = prefersReduced ? 0 : 360;
+                    pendingCompletionTimer = setTimeout(function() {
+                      pendingCompletionTimer = null;
+                      if (!catBlock.isConnected || !isAllLearned()) return;
+                      updateDateBreadcrumbProgress({ celebrateMedal: true });
+                    }, slideDelayMs);
+                  } else {
+                    openNextIncompleteCategory(catIndex);
+                  }
                 }
               }, 500);
             }
             wasCatComplete = isCatComplete;
+            return scheduledAutoClose;
           }
 
           items.forEach(function(item) {
@@ -4252,8 +4343,12 @@
               }
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
               syncCardLearnedUi(willBeLearned);
-              updateCategoryProgress(willBeLearned);
-              updateDateBreadcrumbProgress();
+              const scheduledAutoClose = updateCategoryProgress(willBeLearned);
+              const deferFinalCelebration = Boolean(scheduledAutoClose && isAllLearned());
+              if (!deferFinalCelebration) {
+                cancelPendingCompletion();
+              }
+              updateDateBreadcrumbProgress(deferFinalCelebration ? { deferCompletion: true } : null);
               updateResetButtonVisibility();
             }
 
@@ -4316,6 +4411,7 @@
         resetProgressHandler = function() {
           if (learnedSet.size === 0 && !hasAnyTestCounts()) return;
           openConfirmModal('Are you sure you want to clear all learned marks and test counts for ' + dateObj.date + '?', function() {
+            cancelPendingCompletion();
             learnedSet.clear();
             saveLearnedSet(userObj.user, dateObj.date, learnedSet);
             Object.keys(testCounts).forEach(function(k) { delete testCounts[k]; });
@@ -4337,6 +4433,7 @@
       }
 
       function renderRoute(route) {
+        cancelPendingCompletion();
         closeConfirmModal(false);
         const userObj = getUserData(route.user);
         const dateObj = userObj ? getDateData(userObj, route.date) : null;
