@@ -3366,7 +3366,10 @@ function parseNotesFile(filePath) {
   }
   flushBlock();
 
-  return sections;
+  return {
+    rawText: raw,
+    ...sections
+  };
 }
 
 function parseNotesConfig() {
