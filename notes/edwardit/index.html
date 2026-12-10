@@ -497,6 +497,17 @@
       border-bottom-left-radius: 4px;
     }
 
+    .breadcrumb-item.breadcrumb-users-link {
+      padding: 0 10px 0 11px;
+    }
+
+    .breadcrumb-users-icon {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+    }
+
     .breadcrumb-link {
       background-color: var(--crumb-neutral-bg);
       color: var(--crumb-neutral-text);
@@ -2355,6 +2366,15 @@
         padding-left: 11px;
       }
 
+      .breadcrumb-item.breadcrumb-users-link {
+        padding: 0 8px 0 9px;
+      }
+
+      .breadcrumb-users-icon {
+        width: 15px;
+        height: 15px;
+      }
+
       .breadcrumb-track {
         height: 28px;
         padding-right: 8px;
@@ -3547,6 +3567,7 @@
       const HAMMER_SVG = '<svg class="status-icon-hammer" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.7" y="10.0" width="2.6" height="16.2" rx="1.25" fill="#d97706" stroke="#78350f" stroke-width="1.05"></rect><line x1="11.6" y1="11.6" x2="11.6" y2="24.8" stroke="#fbbf24" stroke-width="0.8" stroke-linecap="round" opacity="0.65"></line><path d="M6.0 3.8H18.0L19.4 5.2V9.4L18.0 10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#7c8ea4" stroke="#1e293b" stroke-width="1.15" stroke-linejoin="round"></path><path d="M6.0 3.8H7.2V10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.0 3.8H16.8V10.8H18.0L19.4 9.4V5.2L18.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><line x1="8.4" y1="5.6" x2="15.6" y2="5.6" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round"></line></g></svg>';
       const PAGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>';
       const COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      const USERS_SVG = '<svg class="breadcrumb-users-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
 
       function buildExampleLangSuffix(targetLangName, nativeLangName) {
         let suffix = '';
@@ -4279,7 +4300,11 @@
           breadcrumbEl.appendChild(makeBreadcrumbTrack(null));
           return;
         }
-        breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, userObj.targetLang));
+        const usersCrumb = makeBreadcrumbLink('', null, null, userObj.targetLang);
+        usersCrumb.classList.add('breadcrumb-users-link');
+        usersCrumb.setAttribute('aria-label', 'Users');
+        usersCrumb.innerHTML = USERS_SVG;
+        breadcrumbEl.appendChild(usersCrumb);
         if (!dateObj) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
           breadcrumbEl.appendChild(makeBreadcrumbTrack(getUserProgress(userObj), userObj.targetLang));
