@@ -4805,23 +4805,23 @@
               '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '<div class="note-actions">' +
                 '<div class="note-actions-group note-actions-study">' +
-                  '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google" title="3 examples on Google">' +
+                  '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google">' +
                     EXAMPLES_SVG +
                     '<span class="note-action-label">Examples</span>' +
                   '</button>' +
-                  '<button type="button" class="note-action-btn note-google-btn" aria-label="Open in Google Translate" title="Open in Google Translate">' +
+                  '<button type="button" class="note-action-btn note-google-btn" aria-label="Open in Google Translate">' +
                     GOOGLE_SVG +
                     '<span class="note-action-label">Translate</span>' +
                   '</button>' +
                 '</div>' +
                 '<div class="note-actions-group note-actions-status">' +
-                  '<button type="button" class="note-action-btn note-learned-btn" aria-label="Mark as learned" title="Mark as learned">' +
-                    CHECK_SVG +
-                    '<span class="note-action-label">Learned</span>' +
-                  '</button>' +
-                  '<button type="button" class="note-action-btn note-retry-btn" aria-label="Review again in 5 minutes" title="Review again in 5 minutes">' +
+                  '<button type="button" class="note-action-btn note-retry-btn" aria-label="Review again in 5 minutes">' +
                     CLOCK_SVG +
                     '<span class="note-action-label">Later</span>' +
+                  '</button>' +
+                  '<button type="button" class="note-action-btn note-learned-btn" aria-label="Mark as learned">' +
+                    CHECK_SVG +
+                    '<span class="note-action-label">Learned</span>' +
                   '</button>' +
                   '<span class="note-wait-countdown" aria-hidden="true">05:00</span>' +
                 '</div>' +
@@ -4885,10 +4885,8 @@
 
               if (isLearned) {
                 learnedBtn.setAttribute('aria-label', 'Marked as learned');
-                learnedBtn.setAttribute('title', 'Marked as learned');
               } else {
                 learnedBtn.setAttribute('aria-label', 'Mark as learned');
-                learnedBtn.setAttribute('title', 'Mark as learned');
               }
 
               if (waiting) {
