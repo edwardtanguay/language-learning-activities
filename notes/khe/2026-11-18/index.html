@@ -64,6 +64,30 @@
       --learned-btn-bg: #263c30;
       --learned-btn-border: #263c30;
       --learned-btn-ink: #e2ebe4;
+      --action-learned-bg: #e7f4ec;
+      --action-learned-hover: #d4ecdd;
+      --action-learned-border: #86c59c;
+      --action-learned-ink: #156534;
+      --action-learned-active-bg: #15803d;
+      --action-learned-active-border: #15803d;
+      --action-learned-active-ink: #ffffff;
+      --action-neutral-bg: #ebe6db;
+      --action-neutral-hover: #dfd8ca;
+      --action-neutral-border: #bfb6a4;
+      --action-neutral-ink: #47433d;
+      --action-retry-bg: #fcf1c7;
+      --action-retry-hover: #f7e49e;
+      --action-retry-border: #d6b24c;
+      --action-retry-ink: #7c5206;
+      --recent-progress-yellow: #c48a04;
+      --wait-bg: #fcf3c7;
+      --wait-hover: #f8eaab;
+      --wait-open-bg: #fdf7db;
+      --wait-open-hover: #fbf1c7;
+      --wait-border: #d9bd5b;
+      --wait-countdown-bg: rgba(255, 253, 249, 0.92);
+      --wait-countdown-border: #d6b24c;
+      --wait-countdown-ink: #6b4504;
       --card-open-border: #b8b0a0;
       --card-focus-ring: rgba(94, 89, 83, 0.18);
       --wrong-red: #b91c1c;
@@ -113,6 +137,30 @@
       --learned-btn-bg: #223529;
       --learned-btn-border: #334d3d;
       --learned-btn-ink: #9bb8a3;
+      --action-learned-bg: #1c3325;
+      --action-learned-hover: #234230;
+      --action-learned-border: #2f6b47;
+      --action-learned-ink: #6ee7a0;
+      --action-learned-active-bg: #166534;
+      --action-learned-active-border: #22c55e;
+      --action-learned-active-ink: #ecfdf5;
+      --action-neutral-bg: #34312d;
+      --action-neutral-hover: #423e39;
+      --action-neutral-border: #59544e;
+      --action-neutral-ink: #d4cdc2;
+      --action-retry-bg: #3b3116;
+      --action-retry-hover: #4c3f1b;
+      --action-retry-border: #856b24;
+      --action-retry-ink: #fcd34d;
+      --recent-progress-yellow: #facc15;
+      --wait-bg: #3b3218;
+      --wait-hover: #473c1c;
+      --wait-open-bg: #352d16;
+      --wait-open-hover: #40361a;
+      --wait-border: #7a6426;
+      --wait-countdown-bg: rgba(33, 31, 29, 0.92);
+      --wait-countdown-border: #856b24;
+      --wait-countdown-ink: #fde68a;
       --card-open-border: #4e4943;
       --card-focus-ring: rgba(166, 159, 148, 0.16);
       --wrong-red: #f87171;
@@ -449,6 +497,17 @@
       border-bottom-left-radius: 4px;
     }
 
+    .breadcrumb-item.breadcrumb-users-link {
+      padding: 0 10px 0 11px;
+    }
+
+    .breadcrumb-users-icon {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+    }
+
     .breadcrumb-link {
       background-color: var(--crumb-neutral-bg);
       color: var(--crumb-neutral-text);
@@ -538,15 +597,15 @@
       font-weight: 700;
       letter-spacing: 0.25px;
       line-height: 1;
-      color: var(--ink-main);
-      opacity: 0.86;
+      color: var(--recent-progress-yellow);
+      opacity: 1;
       white-space: nowrap;
       transition: color 0.14s ease, opacity 0.14s ease, font-size 0.14s ease;
     }
 
     .breadcrumb-progress.is-ramping {
-      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--ink-main));
-      opacity: 0.94;
+      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--recent-progress-yellow));
+      opacity: 1;
     }
 
     .breadcrumb-progress.is-complete,
@@ -974,13 +1033,13 @@
       flex-shrink: 0;
       text-align: center;
       gap: 2px;
-      color: var(--ink-muted);
-      opacity: 0.88;
+      color: var(--recent-progress-yellow);
+      opacity: 1;
     }
 
     .nav-pill-progress-stat.is-ramping {
-      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--ink-muted));
-      opacity: 0.96;
+      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--recent-progress-yellow));
+      opacity: 1;
     }
 
     .nav-pill-progress-pct {
@@ -1100,18 +1159,19 @@
 
     .category-bar.has-lang {
       background-color: color-mix(in srgb, var(--item-lang-color) 80%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 80%, #ffffff);
+      border: 1.5px solid color-mix(in srgb, var(--item-lang-color) 88%, #000000);
       color: var(--item-lang-text, #ffffff);
     }
 
     .category-bar.has-lang:hover {
       background-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 84%, #000000);
     }
 
     .category-bar.is-complete,
     .category-bar.has-lang.is-complete {
       background-color: color-mix(in srgb, var(--correct-green) 11%, var(--paper-sheet));
+      border-width: 1px;
       border-color: color-mix(in srgb, var(--correct-green) 38%, var(--ink-border));
       color: var(--correct-green);
     }
@@ -1134,18 +1194,19 @@
 
     html[data-theme="dark"] .category-bar.has-lang {
       background-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
+      border: 1.5px solid color-mix(in srgb, var(--item-lang-color) 78%, #000000);
       color: var(--item-lang-text, #ffffff);
     }
 
     html[data-theme="dark"] .category-bar.has-lang:hover {
       background-color: color-mix(in srgb, var(--item-lang-color) 64%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 64%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 74%, #000000);
     }
 
     html[data-theme="dark"] .category-bar.is-complete,
     html[data-theme="dark"] .category-bar.has-lang.is-complete {
       background-color: color-mix(in srgb, var(--correct-green) 14%, #211f1d);
+      border-width: 1px;
       border-color: color-mix(in srgb, var(--correct-green) 36%, var(--ink-border));
       color: var(--correct-green);
     }
@@ -1364,137 +1425,11 @@
       gap: 6px;
     }
 
-    .note-flip-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      width: 46px;
-      min-height: 44px;
-      padding: 0;
-      border-radius: 2px;
-      border: 1px solid var(--ink-border);
-      background-color: var(--card-bg);
-      color: var(--ink-muted);
-      font-family: var(--font-typewriter);
-      font-weight: 700;
-      line-height: 1;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .note-flip-btn:hover,
-    .note-flip-btn:active {
-      background-color: var(--card-hover);
-      color: var(--ink-main);
-    }
-
-    .note-flip-btn:focus:not(:focus-visible) {
-      outline: none;
-    }
-
-    .note-flip-btn:focus-visible {
-      outline: 1px solid var(--card-focus-ring);
-      outline-offset: 0;
-    }
-
-    .note-flip-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      line-height: 1;
-      padding-top: 2px;
-      transform-origin: center center;
-      will-change: transform;
-    }
-
-    .note-flip-count.is-icon {
-      padding-top: 0;
-    }
-
-    .note-flip-count svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    .note-flip-count.is-multi-digit {
-      font-size: 18px;
-    }
-
-    .note-card-row.has-count .note-flip-btn {
-      color: var(--ink-main);
-    }
-
-    .note-card-row.is-flipped .note-flip-btn {
-      background-color: var(--paper-sheet);
-      border-color: var(--card-open-border);
-      color: var(--ink-main);
-    }
-
-    .note-card-row.is-flipped .note-flip-btn:hover {
-      background-color: #faf7f0;
-    }
-
-    html[data-theme="dark"] .note-card-row.is-flipped .note-flip-btn:hover {
-      background-color: #25221f;
-    }
-
-    @keyframes noteFlipSpinOpen {
-      0% { transform: rotate(0deg); }
-      50% { transform: rotate(180deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes noteFlipSpinClose {
-      0% { transform: rotate(360deg); }
-      50% { transform: rotate(180deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    .note-flip-count.is-spinning-open {
-      animation: noteFlipSpinOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .note-flip-count.is-spinning-close {
-      animation: noteFlipSpinClose 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .note-flip-count.is-spinning-open,
-      .note-flip-count.is-spinning-close {
-        animation: none;
-      }
-    }
-
-    .note-card-row.is-learned .note-flip-btn {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 11%, #f5f2ea);
-      border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 26%, var(--ink-border));
-      color: color-mix(in srgb, var(--item-lang-color, var(--ink-muted)) 58%, var(--ink-muted));
-    }
-
-    .note-card-row.is-learned .note-flip-btn:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 14%, #efeae0);
-    }
-
-    html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 18%, #24211e);
-      border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 34%, var(--ink-border));
-      color: color-mix(in srgb, var(--item-lang-color, var(--ink-muted)) 45%, var(--ink-muted));
-    }
-
-    html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 22%, #2b2723);
-    }
-
     .note-card {
       flex: 1;
       min-width: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
       align-items: start;
       align-content: start;
       column-gap: 14px;
@@ -1535,6 +1470,50 @@
       background-color: #25221f;
     }
 
+    .note-card.is-waiting {
+      background-color: var(--wait-bg);
+      border-color: var(--wait-border);
+    }
+
+    .note-card.is-waiting:not(.is-revealed) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .note-card.is-waiting:hover {
+      background-color: var(--wait-hover);
+    }
+
+    .note-wait-inline-countdown {
+      display: none;
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
+      color: var(--wait-countdown-ink);
+      opacity: 0.88;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .note-card.is-waiting:not(.is-revealed) .note-wait-inline-countdown {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .note-card.is-waiting.is-revealed {
+      background-color: var(--wait-open-bg);
+      border-color: var(--wait-border);
+    }
+
+    .note-card.is-waiting.is-revealed:hover {
+      background-color: var(--wait-open-hover);
+    }
+
     .note-card.is-learned {
       background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 11%, #f5f2ea);
       border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 26%, var(--ink-border));
@@ -1563,9 +1542,9 @@
       grid-row: 1;
       min-width: 0;
       padding-top: 2px;
-      font-family: var(--font-body);
+      font-family: var(--font-ui);
       font-size: 16px;
-      line-height: 1.48;
+      line-height: 1.5;
       color: var(--ink-main);
       word-break: break-word;
     }
@@ -1575,7 +1554,7 @@
       grid-column: 1;
       grid-row: 2;
       min-width: 0;
-      margin-top: 6px;
+      margin-top: 5px;
       padding-top: 0;
       border-top: none;
       font-family: var(--font-ui);
@@ -1624,7 +1603,7 @@
     .note-card.is-learned.is-peeking .note-back {
       grid-column: 1 / -1;
       grid-row: 2;
-      margin-top: 6px;
+      margin-top: 5px;
       padding-top: 0;
       border-top: none;
     }
@@ -1633,29 +1612,35 @@
       display: block;
     }
 
-    /* Action Cluster on Far Right (3-Examples, Google Translate, Learned Checkbox) */
+    /* Action Row on Open Cards (Examples, Translate, Learned, Retry) */
     .note-actions {
-      grid-column: 2;
-      grid-row: 1;
-      display: inline-flex;
-      align-items: center;
+      grid-column: 1 / -1;
+      grid-row: 3;
+      display: none;
+      align-items: stretch;
       gap: 6px;
-      flex-shrink: 0;
+      width: 100%;
+      margin-top: 9px;
+      cursor: default;
     }
 
     .note-card.is-revealed .note-actions,
     .note-card.is-learned.is-peeking .note-actions {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      align-self: stretch;
       display: flex;
-      align-items: center;
-      width: 100%;
-      margin-top: 9px;
+    }
+
+    .note-actions-group {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      position: relative;
     }
 
     .note-action-btn {
       flex: 1 1 0;
+      min-width: 0;
       width: auto;
       height: 28px;
       padding: 0 8px;
@@ -1666,31 +1651,26 @@
       font-weight: 700;
       letter-spacing: 0.2px;
       border-radius: 5px;
-      border: 1px solid var(--ink-border);
-      background-color: var(--card-bg);
-      color: var(--ink-muted);
-      display: none;
+      border: 1px solid var(--action-neutral-border);
+      background-color: var(--action-neutral-bg);
+      color: var(--action-neutral-ink);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease, transform 0.1s ease;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
 
-    .note-card.is-revealed .note-action-btn,
-    .note-card.is-learned.is-peeking .note-action-btn {
-      display: inline-flex;
-    }
-
-    .note-action-btn:hover {
-      background-color: var(--pill-active-bg);
-      border-color: var(--ink-muted);
+    .note-action-btn:hover:not(:disabled) {
+      background-color: var(--action-neutral-hover);
+      border-color: var(--action-neutral-ink);
       color: var(--ink-main);
     }
 
-    .note-action-btn:active {
-      transform: scale(0.94);
+    .note-action-btn:active:not(:disabled) {
+      transform: scale(0.95);
     }
 
     .note-action-btn:focus:not(:focus-visible) {
@@ -1702,6 +1682,10 @@
       outline-offset: 1px;
     }
 
+    .note-action-btn:disabled {
+      cursor: not-allowed;
+    }
+
     .note-action-btn svg {
       width: 13px;
       height: 13px;
@@ -1710,79 +1694,80 @@
     }
 
     .note-action-label {
-      display: inline;
+      display: inline-block;
       line-height: 1;
-      padding-top: 1px;
+      transform: translateY(1.5px);
     }
 
-    /* Large Learned Checkbox on Far Right */
     .note-learned-btn {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border-radius: 5px;
-      border: 2px solid var(--ink-border);
-      background-color: var(--paper-sheet);
-      color: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
+      background-color: var(--action-learned-bg);
+      border-color: var(--action-learned-border);
+      color: var(--action-learned-ink);
     }
 
-    .note-card.is-revealed .note-learned-btn,
-    .note-card.is-learned.is-peeking .note-learned-btn {
-      position: relative;
-      margin: 0 0 0 34px;
-    }
-
-    .note-card.is-revealed .note-learned-btn::after,
-    .note-card.is-learned.is-peeking .note-learned-btn::after {
-      content: '';
-      position: absolute;
-      top: -8px;
-      bottom: -10px;
-      left: -36px;
-      right: -12px;
-    }
-
-    .note-learned-btn:hover {
-      border-color: var(--item-lang-color, var(--learned-btn-border));
-    }
-
-    .note-learned-btn:active {
-      transform: scale(0.94);
-    }
-
-    .note-learned-btn:focus:not(:focus-visible) {
-      outline: none;
-    }
-
-    .note-learned-btn:focus-visible {
-      outline: 1.5px solid var(--card-focus-ring);
-      outline-offset: 1px;
-    }
-
-    .note-learned-btn svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-      stroke-width: 2.6;
+    .note-learned-btn:hover:not(:disabled) {
+      background-color: var(--action-learned-hover);
+      border-color: var(--action-learned-ink);
+      color: var(--action-learned-ink);
     }
 
     .note-card.is-learned .note-learned-btn {
-      background-color: var(--item-lang-color, var(--learned-btn-bg));
-      border-color: var(--item-lang-color, var(--learned-btn-border));
-      color: var(--item-lang-text, #ffffff);
+      background-color: var(--action-learned-active-bg);
+      border-color: var(--action-learned-active-border);
+      color: var(--action-learned-active-ink);
+      opacity: 0.78;
+      cursor: default;
     }
 
-    .category-pronunciation .note-back-main {
+    .note-retry-btn {
+      background-color: var(--action-retry-bg);
+      border-color: var(--action-retry-border);
+      color: var(--action-retry-ink);
+    }
+
+    .note-retry-btn:hover:not(:disabled) {
+      background-color: var(--action-retry-hover);
+      border-color: var(--action-retry-ink);
+      color: var(--action-retry-ink);
+    }
+
+    .note-card.is-waiting .note-learned-btn,
+    .note-card.is-waiting .note-retry-btn {
+      opacity: 0.34;
+      filter: blur(1.4px);
+      pointer-events: none;
+    }
+
+    .note-wait-countdown {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--wait-countdown-ink);
       font-family: var(--font-typewriter);
-      font-size: 14.5px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    html[data-theme="dark"] .note-wait-countdown {
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .note-card.is-waiting.is-revealed .note-wait-countdown {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .note-back-extra {
@@ -1830,8 +1815,8 @@
     }
 
     .category-corrections .note-card.is-revealed .note-front {
-      color: var(--correction-wrong-open-text);
-      opacity: 0.58;
+      color: var(--correction-wrong-text);
+      opacity: 1;
     }
 
     .category-corrections .note-card.is-learned .note-front {
@@ -1840,8 +1825,8 @@
 
     .category-corrections .note-card.is-learned.is-peeking .note-front {
       display: flex;
-      color: var(--correction-wrong-open-text);
-      opacity: 0.58;
+      color: var(--correction-wrong-text);
+      opacity: 1;
     }
 
     .category-corrections .note-back {
@@ -2378,6 +2363,15 @@
         padding-left: 11px;
       }
 
+      .breadcrumb-item.breadcrumb-users-link {
+        padding: 0 8px 0 9px;
+      }
+
+      .breadcrumb-users-icon {
+        width: 15px;
+        height: 15px;
+      }
+
       .breadcrumb-track {
         height: 28px;
         padding-right: 8px;
@@ -2502,49 +2496,37 @@
 
       .note-card.is-revealed .note-actions,
       .note-card.is-learned.is-peeking .note-actions {
-        gap: 5px;
+        flex-direction: row;
+        gap: 6px;
         min-width: 0;
         max-width: 100%;
       }
 
+      .note-actions-group {
+        flex: 1 1 0;
+        min-width: 0;
+        gap: 6px;
+      }
+
       .note-action-btn {
         min-width: 0;
+        height: 34px;
         overflow: hidden;
-        padding: 0 5px;
-        gap: 4px;
-        font-size: 11px;
+        padding: 0;
+        gap: 0;
       }
 
       .note-action-btn svg {
-        width: 12px;
-        height: 12px;
+        width: 16px;
+        height: 16px;
       }
 
       .note-action-label {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        display: none;
       }
 
-      .note-learned-btn {
-        width: 26px;
-        height: 26px;
-      }
-
-      .note-card.is-revealed .note-learned-btn,
-      .note-card.is-learned.is-peeking .note-learned-btn {
-        margin: 0 0 0 10px;
-      }
-
-      .note-card.is-revealed .note-learned-btn::after,
-      .note-card.is-learned.is-peeking .note-learned-btn::after {
-        left: -10px;
-        right: -10px;
-      }
-
-      .note-learned-btn svg {
-        width: 14px;
-        height: 14px;
+      .note-wait-countdown {
+        font-size: 19px;
       }
 
       .note-front {
@@ -2600,12 +2582,6 @@
         line-height: 1.6;
       }
     }
-
-    @media (max-width: 380px) {
-      .note-action-btn svg {
-        display: none;
-      }
-    }
   </style>
 </head>
 <body>
@@ -2654,7 +2630,7 @@
     <div id="view-container"></div>
 
     <footer class="handout-footer" id="handout-footer" style="display: none;">
-      <span>Click any item to reveal the correction or note. Check the box on the right when learned.</span>
+      <span>Click any item to reveal the correction or note, then mark it as Learned or Later.</span>
       <button type="button" class="reset-progress-btn" id="reset-progress-btn" style="display: none;">Reset progress</button>
     </footer>
   </main>
@@ -3582,11 +3558,13 @@
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
       const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+      const CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>';
+      const WAIT_DURATION_MS = 5 * 60 * 1000;
       const MEDAL_SVG = '<svg class="status-icon-medal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 1.5h4.2l2.9 7.8h-3.1L5.5 1.5z" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.5 1.5h-4.2l-2.9 7.8h3.1l4-7.8z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><rect x="9.6" y="8.4" width="4.8" height="2" rx="0.9" fill="#d97706" stroke="#92400e" stroke-width="0.8"></rect><circle cx="12" cy="15.9" r="6.7" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"></circle><circle cx="12" cy="15.9" r="5" fill="#fbbf24" stroke="#fde68a" stroke-width="0.8"></circle><path d="M12 12.2l1.08 2.19 2.42.35-1.75 1.71.41 2.41L12 17.72l-2.16 1.14.41-2.41-1.75-1.71 2.42-.35L12 12.2z" fill="#fffbeb" stroke="#b45309" stroke-width="0.6" stroke-linejoin="round"></path></svg>';
       const HAMMER_SVG = '<svg class="status-icon-hammer" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.7" y="10.0" width="2.6" height="16.2" rx="1.25" fill="#d97706" stroke="#78350f" stroke-width="1.05"></rect><line x1="11.6" y1="11.6" x2="11.6" y2="24.8" stroke="#fbbf24" stroke-width="0.8" stroke-linecap="round" opacity="0.65"></line><path d="M6.0 3.8H18.0L19.4 5.2V9.4L18.0 10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#7c8ea4" stroke="#1e293b" stroke-width="1.15" stroke-linejoin="round"></path><path d="M6.0 3.8H7.2V10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.0 3.8H16.8V10.8H18.0L19.4 9.4V5.2L18.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><line x1="8.4" y1="5.6" x2="15.6" y2="5.6" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round"></line></g></svg>';
-      const FLIP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M21 21v-5h-5"></path></svg>';
       const PAGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>';
       const COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      const USERS_SVG = '<svg class="breadcrumb-users-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
 
       function buildExampleLangSuffix(targetLangName, nativeLangName) {
         let suffix = '';
@@ -3702,11 +3680,19 @@
       let breadcrumbDateEl = null;
       let breadcrumbUserLinkEl = null;
       let pendingCompletionTimer = null;
+      let activeWaitInterval = null;
 
       function cancelPendingCompletion() {
         if (pendingCompletionTimer !== null) {
           clearTimeout(pendingCompletionTimer);
           pendingCompletionTimer = null;
+        }
+      }
+
+      function clearActiveWaitInterval() {
+        if (activeWaitInterval !== null) {
+          clearInterval(activeWaitInterval);
+          activeWaitInterval = null;
         }
       }
 
@@ -3972,6 +3958,65 @@
             localStorage.setItem(key, JSON.stringify(clean));
           }
         } catch (e) {}
+      }
+
+      function getWaitStorageKey(user, date) {
+        return 'notes_wait_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
+      }
+
+      function loadWaitMap(user, date) {
+        const waits = Object.create(null);
+        const now = Date.now();
+        let pruned = false;
+        try {
+          const raw = localStorage.getItem(getWaitStorageKey(user, date));
+          if (!raw) return waits;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            Object.keys(parsed).forEach(function(k) {
+              const expiresAt = Number(parsed[k]);
+              if (Number.isFinite(expiresAt) && expiresAt > now) {
+                waits[k] = expiresAt;
+              } else {
+                pruned = true;
+              }
+            });
+          } else {
+            pruned = true;
+          }
+          if (pruned) {
+            saveWaitMap(user, date, waits);
+          }
+        } catch (e) {}
+        return waits;
+      }
+
+      function saveWaitMap(user, date, waits) {
+        try {
+          const key = getWaitStorageKey(user, date);
+          const now = Date.now();
+          const clean = {};
+          let hasAny = false;
+          Object.keys(waits).forEach(function(k) {
+            const expiresAt = Number(waits[k]);
+            if (Number.isFinite(expiresAt) && expiresAt > now) {
+              clean[k] = expiresAt;
+              hasAny = true;
+            }
+          });
+          if (!hasAny) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, JSON.stringify(clean));
+          }
+        } catch (e) {}
+      }
+
+      function formatWaitCountdown(remainingMs) {
+        const totalSecs = Math.max(1, Math.ceil(remainingMs / 1000));
+        const mins = Math.floor(totalSecs / 60);
+        const secs = totalSecs % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
       }
 
       function getUserData(user) {
@@ -4252,7 +4297,11 @@
           breadcrumbEl.appendChild(makeBreadcrumbTrack(null));
           return;
         }
-        breadcrumbEl.appendChild(makeBreadcrumbLink('Users', null, null, userObj.targetLang));
+        const usersCrumb = makeBreadcrumbLink('', null, null, userObj.targetLang);
+        usersCrumb.classList.add('breadcrumb-users-link');
+        usersCrumb.setAttribute('aria-label', 'Users');
+        usersCrumb.innerHTML = USERS_SVG;
+        breadcrumbEl.appendChild(usersCrumb);
         if (!dateObj) {
           breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
           breadcrumbEl.appendChild(makeBreadcrumbTrack(getUserProgress(userObj), userObj.targetLang));
@@ -4485,7 +4534,9 @@
 
         const learnedSet = loadLearnedSet(userObj.user, dateObj.date);
         const testCounts = loadTestCounts(userObj.user, dateObj.date);
+        const waitMap = loadWaitMap(userObj.user, dateObj.date);
         const lockedCardIds = new Set();
+        const waitCardSyncers = new Map();
         const categoryUpdaters = [];
         const categoryResetters = [];
         const categoryControllers = [];
@@ -4497,9 +4548,52 @@
           });
         }
 
+        function hasAnyWaitTimers() {
+          const now = Date.now();
+          return Object.keys(waitMap).some(function(k) {
+            return Number(waitMap[k]) > now;
+          });
+        }
+
         function updateResetButtonVisibility() {
           if (!resetProgressBtn) return;
-          resetProgressBtn.style.display = (learnedSet.size > 0 || hasAnyTestCounts()) ? '' : 'none';
+          resetProgressBtn.style.display = (learnedSet.size > 0 || hasAnyTestCounts() || hasAnyWaitTimers()) ? '' : 'none';
+        }
+
+        function isCardWaiting(itemId) {
+          const expiresAt = Number(waitMap[itemId]);
+          return Number.isFinite(expiresAt) && expiresAt > Date.now();
+        }
+
+        function tickWaitTimers() {
+          const now = Date.now();
+          let anyActive = false;
+          let storageDirty = false;
+          Object.keys(waitMap).forEach(function(id) {
+            const expiresAt = Number(waitMap[id]);
+            const syncFn = waitCardSyncers.get(id);
+            if (!Number.isFinite(expiresAt) || expiresAt <= now) {
+              delete waitMap[id];
+              storageDirty = true;
+              if (syncFn) syncFn();
+            } else {
+              anyActive = true;
+              if (syncFn) syncFn();
+            }
+          });
+          if (storageDirty) {
+            saveWaitMap(userObj.user, dateObj.date, waitMap);
+            updateResetButtonVisibility();
+          }
+          if (!anyActive) {
+            clearActiveWaitInterval();
+          }
+        }
+
+        function ensureWaitInterval() {
+          if (activeWaitInterval !== null) return;
+          if (!hasAnyWaitTimers()) return;
+          activeWaitInterval = setInterval(tickWaitTimers, 200);
         }
 
         const stack = document.createElement('div');
@@ -4723,59 +4817,44 @@
 
             card.innerHTML =
               '<div class="note-front">' + frontHtml + '</div>' +
+              '<span class="note-wait-inline-countdown" aria-hidden="true">05:00</span>' +
               '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '<div class="note-actions">' +
-                '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google" title="3 examples on Google">' +
-                  EXAMPLES_SVG +
-                  '<span class="note-action-label">Examples</span>' +
-                '</button>' +
-                '<button type="button" class="note-action-btn note-google-btn" aria-label="Open in Google Translate" title="Open in Google Translate">' +
-                  GOOGLE_SVG +
-                  '<span class="note-action-label">Translate</span>' +
-                '</button>' +
-                '<button type="button" class="note-learned-btn" role="checkbox" aria-checked="false" aria-label="Mark as learned" title="Mark as learned">' +
-                  CHECK_SVG +
-                '</button>' +
+                '<div class="note-actions-group note-actions-study">' +
+                  '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google">' +
+                    EXAMPLES_SVG +
+                    '<span class="note-action-label">Examples</span>' +
+                  '</button>' +
+                  '<button type="button" class="note-action-btn note-google-btn" aria-label="Open in Google Translate">' +
+                    GOOGLE_SVG +
+                    '<span class="note-action-label">Translate</span>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="note-actions-group note-actions-status">' +
+                  '<button type="button" class="note-action-btn note-retry-btn" aria-label="Review again in 5 minutes">' +
+                    CLOCK_SVG +
+                    '<span class="note-action-label">Later</span>' +
+                  '</button>' +
+                  '<button type="button" class="note-action-btn note-learned-btn" aria-label="Mark as learned">' +
+                    CHECK_SVG +
+                    '<span class="note-action-label">Learned</span>' +
+                  '</button>' +
+                  '<span class="note-wait-countdown" aria-hidden="true">05:00</span>' +
+                '</div>' +
               '</div>';
 
-            const flipBtn = document.createElement('button');
-            flipBtn.type = 'button';
-            flipBtn.className = 'note-flip-btn';
-            const flipCountEl = document.createElement('span');
-            flipCountEl.className = 'note-flip-count';
-            flipCountEl.setAttribute('aria-hidden', 'true');
-            flipBtn.appendChild(flipCountEl);
-
-            function syncCardCountUi() {
-              const count = testCounts[itemId] || 0;
-              if (count === 0) {
-                flipCountEl.innerHTML = FLIP_SVG;
-                flipCountEl.classList.add('is-icon');
-                flipCountEl.classList.remove('is-multi-digit');
-              } else {
-                flipCountEl.textContent = String(count);
-                flipCountEl.classList.remove('is-icon');
-                flipCountEl.classList.toggle('is-multi-digit', count >= 10);
-              }
-              cardRow.classList.toggle('has-count', count > 0);
-              const label = count === 0
-                ? 'Flip flashcard'
-                : 'Flip flashcard (tested ' + count + (count === 1 ? ' time)' : ' times)');
-              flipBtn.setAttribute('aria-label', label);
-              flipBtn.setAttribute('title', label);
-            }
-            syncCardCountUi();
-
-            function triggerFlipSpin(isOpening) {
-              flipCountEl.classList.remove('is-spinning-open', 'is-spinning-close');
-              void flipCountEl.offsetWidth;
-              flipCountEl.classList.add(isOpening ? 'is-spinning-open' : 'is-spinning-close');
-            }
-
+            const actionsEl = card.querySelector('.note-actions');
             const examplesBtn = card.querySelector('.note-examples-btn');
             const googleBtn = card.querySelector('.note-google-btn');
             const learnedBtn = card.querySelector('.note-learned-btn');
+            const retryBtn = card.querySelector('.note-retry-btn');
+            const waitCountdownEl = card.querySelector('.note-wait-countdown');
+            const waitInlineCountdownEl = card.querySelector('.note-wait-inline-countdown');
             let lastPromptIdx = -1;
+
+            actionsEl.addEventListener('click', function(e) {
+              e.stopPropagation();
+            });
 
             examplesBtn.addEventListener('click', function(e) {
               e.stopPropagation();
@@ -4801,26 +4880,67 @@
               window.open(translateUrl, '_blank', 'noopener,noreferrer');
             });
 
+            function syncCardStatusButtons() {
+              const isLearned = card.classList.contains('is-learned');
+              const wasWaiting = card.classList.contains('is-waiting');
+              const expiresAt = Number(waitMap[itemId]);
+              const remainingMs = Number.isFinite(expiresAt) ? expiresAt - Date.now() : 0;
+              const waiting = !isLearned && remainingMs > 0;
+
+              card.classList.toggle('is-waiting', waiting);
+              cardRow.classList.toggle('is-waiting', waiting);
+
+              if (wasWaiting && !waiting && card.classList.contains('is-revealed')) {
+                card.classList.remove('is-revealed');
+                cardRow.classList.remove('is-flipped');
+                card.setAttribute('aria-expanded', 'false');
+              }
+
+              learnedBtn.disabled = isLearned || waiting;
+              retryBtn.disabled = waiting;
+
+              if (isLearned) {
+                learnedBtn.setAttribute('aria-label', 'Marked as learned');
+              } else {
+                learnedBtn.setAttribute('aria-label', 'Mark as learned');
+              }
+
+              if (waiting) {
+                const formatted = formatWaitCountdown(remainingMs);
+                if (waitCountdownEl.textContent !== formatted) {
+                  waitCountdownEl.textContent = formatted;
+                }
+                if (waitInlineCountdownEl && waitInlineCountdownEl.textContent !== formatted) {
+                  waitInlineCountdownEl.textContent = formatted;
+                }
+              }
+            }
+
+            waitCardSyncers.set(itemId, syncCardStatusButtons);
+
             function syncCardLearnedUi(isLearned) {
               card.classList.toggle('is-learned', isLearned);
               cardRow.classList.toggle('is-learned', isLearned);
               cardRow.classList.remove('is-flipped');
-              flipCountEl.classList.remove('is-spinning-open', 'is-spinning-close');
-              learnedBtn.setAttribute('aria-checked', isLearned ? 'true' : 'false');
-              learnedBtn.setAttribute('aria-label', isLearned ? 'Marked as learned' : 'Mark as learned');
-              learnedBtn.setAttribute('title', isLearned ? 'Marked as learned' : 'Mark as learned');
               card.classList.remove('is-revealed');
               card.classList.remove('is-peeking');
               card.setAttribute('aria-expanded', 'false');
+              syncCardStatusButtons();
             }
 
             if (learnedSet.has(itemId)) {
+              if (waitMap[itemId]) {
+                delete waitMap[itemId];
+                saveWaitMap(userObj.user, dateObj.date, waitMap);
+              }
               syncCardLearnedUi(true);
+            } else {
+              syncCardStatusButtons();
             }
 
             cardResetters.push(function() {
               syncCardLearnedUi(false);
-              syncCardCountUi();
+              syncCardStatusButtons();
             });
 
             function toggleCard() {
@@ -4830,42 +4950,34 @@
                 card.setAttribute('aria-expanded', peeking ? 'true' : 'false');
                 return;
               }
+              const waiting = isCardWaiting(itemId);
               const revealed = card.classList.toggle('is-revealed');
               cardRow.classList.toggle('is-flipped', revealed);
               card.setAttribute('aria-expanded', revealed ? 'true' : 'false');
               if (revealed) {
-                if (!lockedCardIds.has(itemId)) {
+                if (!waiting && !lockedCardIds.has(itemId)) {
                   testCounts[itemId] = (testCounts[itemId] || 0) + 1;
                   lockedCardIds.add(itemId);
                   saveTestCounts(userObj.user, dateObj.date, testCounts);
-                  syncCardCountUi();
                   updateResetButtonVisibility();
                 }
-              } else {
+                if (waiting) {
+                  syncCardStatusButtons();
+                }
+              } else if (!waiting) {
                 const keepSelf = lockedCardIds.has(itemId);
                 lockedCardIds.clear();
                 if (keepSelf) lockedCardIds.add(itemId);
               }
-              triggerFlipSpin(revealed);
             }
 
-            flipBtn.addEventListener('click', function(e) {
-              e.stopPropagation();
+            function markAsLearned() {
               if (isFreezing) return;
-              toggleCard();
-            });
-
-            function toggleLearned() {
-              if (isFreezing) return;
-              const willBeLearned = !learnedSet.has(itemId);
-              if (willBeLearned) {
-                learnedSet.add(itemId);
-              } else {
-                learnedSet.delete(itemId);
-              }
+              if (learnedSet.has(itemId) || isCardWaiting(itemId)) return;
+              learnedSet.add(itemId);
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
-              syncCardLearnedUi(willBeLearned);
-              const scheduledAutoClose = updateCategoryProgress(willBeLearned);
+              syncCardLearnedUi(true);
+              const scheduledAutoClose = updateCategoryProgress(true);
               const deferFinalCelebration = Boolean(scheduledAutoClose && isAllLearned());
               if (!deferFinalCelebration) {
                 cancelPendingCompletion();
@@ -4874,19 +4986,38 @@
               updateResetButtonVisibility();
             }
 
+            function triggerRetry() {
+              if (isFreezing) return;
+              if (isCardWaiting(itemId)) return;
+              const wasLearned = learnedSet.has(itemId);
+              if (wasLearned) {
+                learnedSet.delete(itemId);
+                saveLearnedSet(userObj.user, dateObj.date, learnedSet);
+                syncCardLearnedUi(false);
+                updateCategoryProgress(false);
+                cancelPendingCompletion();
+                updateDateBreadcrumbProgress(null);
+              } else {
+                card.classList.remove('is-revealed');
+                cardRow.classList.remove('is-flipped');
+                card.setAttribute('aria-expanded', 'false');
+              }
+              lockedCardIds.delete(itemId);
+              waitMap[itemId] = Date.now() + WAIT_DURATION_MS;
+              saveWaitMap(userObj.user, dateObj.date, waitMap);
+              syncCardStatusButtons();
+              ensureWaitInterval();
+              updateResetButtonVisibility();
+            }
+
             learnedBtn.addEventListener('click', function(e) {
               e.stopPropagation();
-              if (isFreezing) return;
-              toggleLearned();
+              markAsLearned();
             });
 
-            learnedBtn.addEventListener('keydown', function(e) {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                e.stopPropagation();
-                if (isFreezing) return;
-                toggleLearned();
-              }
+            retryBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              triggerRetry();
             });
 
             card.addEventListener('click', function() {
@@ -4897,7 +5028,7 @@
             });
 
             card.addEventListener('keydown', function(e) {
-              if (e.target === learnedBtn || e.target === examplesBtn || e.target === googleBtn) return;
+              if (e.target && e.target.closest && e.target.closest('.note-actions')) return;
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 if (isFreezing) return;
@@ -4906,7 +5037,6 @@
             });
 
             cardRow.appendChild(card);
-            cardRow.appendChild(flipBtn);
             list.appendChild(cardRow);
           });
 
@@ -4931,14 +5061,17 @@
         }
 
         resetProgressHandler = function() {
-          if (learnedSet.size === 0 && !hasAnyTestCounts()) return;
+          if (learnedSet.size === 0 && !hasAnyTestCounts() && !hasAnyWaitTimers()) return;
           openConfirmModal('Are you sure you want to clear all learned marks and test counts for ' + dateObj.date + '?', function() {
             cancelPendingCompletion();
+            clearActiveWaitInterval();
             learnedSet.clear();
             saveLearnedSet(userObj.user, dateObj.date, learnedSet);
             Object.keys(testCounts).forEach(function(k) { delete testCounts[k]; });
             lockedCardIds.clear();
             saveTestCounts(userObj.user, dateObj.date, testCounts);
+            Object.keys(waitMap).forEach(function(k) { delete waitMap[k]; });
+            saveWaitMap(userObj.user, dateObj.date, waitMap);
             cardResetters.forEach(function(fn) { fn(); });
             categoryUpdaters.forEach(function(fn) { fn(); });
             categoryResetters.forEach(function(fn, idx) { fn(idx === 0); });
@@ -4948,6 +5081,7 @@
           });
         };
 
+        ensureWaitInterval();
         updateDateBreadcrumbProgress();
         updateResetButtonVisibility();
 
@@ -4973,6 +5107,7 @@
 
       function renderRoute(route) {
         cancelPendingCompletion();
+        clearActiveWaitInterval();
         closeConfirmModal(false);
         closeRawNotesModal(false);
         const userObj = getUserData(route.user);
