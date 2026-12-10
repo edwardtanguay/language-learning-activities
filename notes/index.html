@@ -4541,6 +4541,45 @@
         const categoryResetters = [];
         const categoryControllers = [];
         const cardResetters = [];
+        let lastCardCollapseInfo = null;
+
+        function recordCardCollapse(e) {
+          const hasCoords = Boolean(
+            e &&
+            typeof e.clientX === 'number' &&
+            typeof e.clientY === 'number' &&
+            (e.clientX !== 0 || e.clientY !== 0)
+          );
+          lastCardCollapseInfo = {
+            time: Date.now(),
+            hasCoords: hasCoords,
+            x: hasCoords ? e.clientX : 0,
+            y: hasCoords ? e.clientY : 0
+          };
+        }
+
+        function shouldIgnorePostCollapseClick(e) {
+          if (!lastCardCollapseInfo) return false;
+          const elapsed = Date.now() - lastCardCollapseInfo.time;
+          if (elapsed > 450) {
+            lastCardCollapseInfo = null;
+            return false;
+          }
+          if (elapsed < 180) return true;
+          if (
+            lastCardCollapseInfo.hasCoords &&
+            e &&
+            typeof e.clientX === 'number' &&
+            typeof e.clientY === 'number'
+          ) {
+            const dx = e.clientX - lastCardCollapseInfo.x;
+            const dy = e.clientY - lastCardCollapseInfo.y;
+            if ((dx * dx + dy * dy) <= 28 * 28) {
+              return true;
+            }
+          }
+          return false;
+        }
 
         function hasAnyTestCounts() {
           return Object.keys(testCounts).some(function(k) {
@@ -4709,8 +4748,9 @@
             bar.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           }
 
-          bar.addEventListener('click', function() {
+          bar.addEventListener('click', function(e) {
             if (isFreezing) return;
+            if (shouldIgnorePostCollapseClick(e)) return;
             cancelAutoClose();
             setCategoryOpen(!catBlock.classList.contains('is-open'));
           });
@@ -4971,9 +5011,10 @@
               }
             }
 
-            function markAsLearned() {
+            function markAsLearned(triggerEvent) {
               if (isFreezing) return;
               if (learnedSet.has(itemId) || isCardWaiting(itemId)) return;
+              recordCardCollapse(triggerEvent);
               learnedSet.add(itemId);
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
               syncCardLearnedUi(true);
@@ -4986,9 +5027,10 @@
               updateResetButtonVisibility();
             }
 
-            function triggerRetry() {
+            function triggerRetry(triggerEvent) {
               if (isFreezing) return;
               if (isCardWaiting(itemId)) return;
+              recordCardCollapse(triggerEvent);
               const wasLearned = learnedSet.has(itemId);
               if (wasLearned) {
                 learnedSet.delete(itemId);
@@ -5012,16 +5054,17 @@
 
             learnedBtn.addEventListener('click', function(e) {
               e.stopPropagation();
-              markAsLearned();
+              markAsLearned(e);
             });
 
             retryBtn.addEventListener('click', function(e) {
               e.stopPropagation();
-              triggerRetry();
+              triggerRetry(e);
             });
 
-            card.addEventListener('click', function() {
+            card.addEventListener('click', function(e) {
               if (isFreezing) return;
+              if (shouldIgnorePostCollapseClick(e)) return;
               const selection = window.getSelection && window.getSelection().toString();
               if (selection && selection.length > 0) return;
               toggleCard();
