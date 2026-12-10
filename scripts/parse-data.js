@@ -3344,10 +3344,17 @@ function parseNotesFile(filePath) {
 
   for (const rawLine of lines) {
     const line = rawLine.replace(/\u00A0/g, ' ').trim();
+    const capsSectionMatch = line.match(/\b(CORRECTIONS|VOCABULARY|PRONUNCIATION)\b/);
+    if (capsSectionMatch) {
+      flushBlock();
+      currentSection = capsSectionMatch[1].toLowerCase();
+      continue;
+    }
+
     const headerMatch = line.match(/^==\s*(.+?)\s*$/);
     if (headerMatch) {
       flushBlock();
-      const key = headerMatch[1].toLowerCase();
+      const key = headerMatch[1].replace(/\s*==\s*$/, '').toLowerCase();
       if (key === 'corrections' || key === 'vocabulary' || key === 'pronunciation') {
         currentSection = key;
       } else {
