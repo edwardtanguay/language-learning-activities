@@ -1782,43 +1782,13 @@
       color: var(--action-retry-ink);
     }
 
-    .note-card.is-waiting .note-learned-btn,
     .note-card.is-waiting .note-retry-btn {
-      opacity: 0.34;
-      filter: blur(1.4px);
-      pointer-events: none;
-    }
-
-    .note-wait-countdown {
-      display: none;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      padding: 0;
-      border: none;
-      background: transparent;
-      color: var(--wait-countdown-ink);
-      font-family: var(--font-typewriter);
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 1px;
       font-variant-numeric: tabular-nums;
-      pointer-events: none;
-      user-select: none;
-      white-space: nowrap;
-      z-index: 2;
+      letter-spacing: 0.4px;
     }
 
-    html[data-theme="dark"] .note-wait-countdown {
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-    }
-
-    .note-card.is-waiting.is-revealed .note-wait-countdown {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .note-card.is-waiting .note-retry-btn svg {
+      display: none;
     }
 
     .note-back-extra {
@@ -2603,8 +2573,9 @@
         display: none;
       }
 
-      .note-wait-countdown {
-        font-size: 19px;
+      .note-card.is-waiting .note-retry-btn .note-action-label {
+        display: inline-block;
+        font-size: 11px;
       }
 
       .category-bar-meta {
@@ -5154,7 +5125,6 @@
                     CHECK_SVG +
                     '<span class="note-action-label">Learned</span>' +
                   '</button>' +
-                  '<span class="note-wait-countdown" aria-hidden="true">05:00</span>' +
                 '</div>' +
               '</div>';
 
@@ -5163,7 +5133,7 @@
             const googleBtn = card.querySelector('.note-google-btn');
             const learnedBtn = card.querySelector('.note-learned-btn');
             const retryBtn = card.querySelector('.note-retry-btn');
-            const waitCountdownEl = card.querySelector('.note-wait-countdown');
+            const retryLabelEl = retryBtn.querySelector('.note-action-label');
             const waitInlineCountdownEl = card.querySelector('.note-wait-inline-countdown');
             let lastPromptIdx = -1;
 
@@ -5211,9 +5181,10 @@
                 card.setAttribute('aria-expanded', 'false');
               }
 
-              learnedBtn.disabled = waiting;
-              retryBtn.disabled = waiting;
+              learnedBtn.disabled = false;
+              retryBtn.disabled = false;
               learnedBtn.setAttribute('aria-pressed', isLearned ? 'true' : 'false');
+              retryBtn.setAttribute('aria-pressed', waiting ? 'true' : 'false');
 
               if (isLearned) {
                 learnedBtn.setAttribute('aria-label', 'Mark as unlearned');
@@ -5223,12 +5194,18 @@
 
               if (waiting) {
                 const formatted = formatWaitCountdown(remainingMs);
-                if (waitCountdownEl.textContent !== formatted) {
-                  waitCountdownEl.textContent = formatted;
+                if (retryLabelEl && retryLabelEl.textContent !== formatted) {
+                  retryLabelEl.textContent = formatted;
                 }
+                retryBtn.setAttribute('aria-label', 'Cancel wait and return to testing');
                 if (waitInlineCountdownEl && waitInlineCountdownEl.textContent !== formatted) {
                   waitInlineCountdownEl.textContent = formatted;
                 }
+              } else {
+                if (retryLabelEl && retryLabelEl.textContent !== 'Later') {
+                  retryLabelEl.textContent = 'Later';
+                }
+                retryBtn.setAttribute('aria-label', 'Review again in 5 minutes');
               }
             }
 
@@ -5289,7 +5266,6 @@
 
             function markAsLearned(triggerEvent) {
               if (isFreezing) return;
-              if (isCardWaiting(itemId)) return;
               if (learnedSet.has(itemId)) {
                 learnedSet.delete(itemId);
                 saveLearnedSet(userObj.user, dateObj.date, learnedSet);
@@ -5307,6 +5283,13 @@
                 return;
               }
               recordCardCollapse(triggerEvent);
+              if (waitMap[itemId]) {
+                delete waitMap[itemId];
+                saveWaitMap(userObj.user, dateObj.date, waitMap);
+                if (!hasAnyWaitTimers()) {
+                  clearActiveWaitInterval();
+                }
+              }
               learnedSet.add(itemId);
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
               syncCardLearnedUi(true);
@@ -5321,8 +5304,22 @@
 
             function triggerRetry(triggerEvent) {
               if (isFreezing) return;
-              if (isCardWaiting(itemId)) return;
               recordCardCollapse(triggerEvent);
+              if (isCardWaiting(itemId)) {
+                delete waitMap[itemId];
+                saveWaitMap(userObj.user, dateObj.date, waitMap);
+                lockedCardIds.delete(itemId);
+                card.classList.remove('is-revealed');
+                cardRow.classList.remove('is-flipped');
+                card.setAttribute('aria-expanded', 'false');
+                syncCardStatusButtons();
+                updateCategoryProgress(false);
+                if (!hasAnyWaitTimers()) {
+                  clearActiveWaitInterval();
+                }
+                updateResetButtonVisibility();
+                return;
+              }
               const wasLearned = learnedSet.has(itemId);
               if (wasLearned) {
                 learnedSet.delete(itemId);
