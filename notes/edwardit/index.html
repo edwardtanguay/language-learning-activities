@@ -1159,18 +1159,19 @@
 
     .category-bar.has-lang {
       background-color: color-mix(in srgb, var(--item-lang-color) 80%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 80%, #ffffff);
+      border: 1.5px solid color-mix(in srgb, var(--item-lang-color) 88%, #000000);
       color: var(--item-lang-text, #ffffff);
     }
 
     .category-bar.has-lang:hover {
       background-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 84%, #000000);
     }
 
     .category-bar.is-complete,
     .category-bar.has-lang.is-complete {
       background-color: color-mix(in srgb, var(--correct-green) 11%, var(--paper-sheet));
+      border-width: 1px;
       border-color: color-mix(in srgb, var(--correct-green) 38%, var(--ink-border));
       color: var(--correct-green);
     }
@@ -1193,18 +1194,19 @@
 
     html[data-theme="dark"] .category-bar.has-lang {
       background-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
+      border: 1.5px solid color-mix(in srgb, var(--item-lang-color) 78%, #000000);
       color: var(--item-lang-text, #ffffff);
     }
 
     html[data-theme="dark"] .category-bar.has-lang:hover {
       background-color: color-mix(in srgb, var(--item-lang-color) 64%, #ffffff);
-      border-color: color-mix(in srgb, var(--item-lang-color) 64%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color) 74%, #000000);
     }
 
     html[data-theme="dark"] .category-bar.is-complete,
     html[data-theme="dark"] .category-bar.has-lang.is-complete {
       background-color: color-mix(in srgb, var(--correct-green) 14%, #211f1d);
+      border-width: 1px;
       border-color: color-mix(in srgb, var(--correct-green) 36%, var(--ink-border));
       color: var(--correct-green);
     }
@@ -1540,9 +1542,9 @@
       grid-row: 1;
       min-width: 0;
       padding-top: 2px;
-      font-family: var(--font-body);
+      font-family: var(--font-ui);
       font-size: 16px;
-      line-height: 1.48;
+      line-height: 1.5;
       color: var(--ink-main);
       word-break: break-word;
     }
@@ -1552,7 +1554,7 @@
       grid-column: 1;
       grid-row: 2;
       min-width: 0;
-      margin-top: 6px;
+      margin-top: 5px;
       padding-top: 0;
       border-top: none;
       font-family: var(--font-ui);
@@ -1601,7 +1603,7 @@
     .note-card.is-learned.is-peeking .note-back {
       grid-column: 1 / -1;
       grid-row: 2;
-      margin-top: 6px;
+      margin-top: 5px;
       padding-top: 0;
       border-top: none;
     }
@@ -1768,11 +1770,6 @@
       justify-content: center;
     }
 
-    .category-pronunciation .note-back-main {
-      font-family: var(--font-typewriter);
-      font-size: 14.5px;
-    }
-
     .note-back-extra {
       margin-top: 5px;
       font-family: var(--font-ui);
@@ -1818,8 +1815,8 @@
     }
 
     .category-corrections .note-card.is-revealed .note-front {
-      color: var(--correction-wrong-open-text);
-      opacity: 0.58;
+      color: var(--correction-wrong-text);
+      opacity: 1;
     }
 
     .category-corrections .note-card.is-learned .note-front {
@@ -1828,8 +1825,8 @@
 
     .category-corrections .note-card.is-learned.is-peeking .note-front {
       display: flex;
-      color: var(--correction-wrong-open-text);
-      opacity: 0.58;
+      color: var(--correction-wrong-text);
+      opacity: 1;
     }
 
     .category-corrections .note-back {
