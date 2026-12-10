@@ -1831,6 +1831,7 @@
     .note-card.is-waiting .note-learned-btn,
     .note-card.is-waiting .note-retry-btn {
       opacity: 0.34;
+      filter: blur(1.4px);
       pointer-events: none;
     }
 
@@ -1840,21 +1841,24 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      padding: 2px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--wait-countdown-border);
-      background-color: var(--wait-countdown-bg);
+      padding: 0;
+      border: none;
+      background: transparent;
       color: var(--wait-countdown-ink);
       font-family: var(--font-typewriter);
-      font-size: 13.5px;
+      font-size: 20px;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: 0.8px;
+      line-height: 1;
+      letter-spacing: 1px;
       font-variant-numeric: tabular-nums;
       pointer-events: none;
       user-select: none;
       white-space: nowrap;
       z-index: 2;
+    }
+
+    html[data-theme="dark"] .note-wait-countdown {
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     }
 
     .note-card.is-waiting.is-revealed .note-wait-countdown {
@@ -2617,8 +2621,7 @@
       }
 
       .note-wait-countdown {
-        font-size: 14px;
-        padding: 2px 12px;
+        font-size: 21px;
       }
 
       .note-front {
