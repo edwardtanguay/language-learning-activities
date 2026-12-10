@@ -5015,7 +5015,7 @@
             defaultOpenedController = categoryController;
           }
 
-          function updateCategoryProgress(allowAutoClose) {
+          function updateCategoryProgress(allowAutoClose, forceIfComplete) {
             const stats = getCategoryStats();
             const learnedPct = items.length > 0 ? (stats.learnedCount / items.length) * 100 : 0;
             const waitingPct = items.length > 0 ? Math.min(100 - learnedPct, (stats.waitingCount / items.length) * 100) : 0;
@@ -5042,7 +5042,11 @@
             let scheduledAutoClose = false;
             if (!isZeroTestable) {
               cancelAutoClose();
-            } else if (allowAutoClose && !wasZeroTestable && catBlock.classList.contains('is-open')) {
+            } else if (
+              allowAutoClose &&
+              (!wasZeroTestable || (forceIfComplete && isCatComplete)) &&
+              catBlock.classList.contains('is-open')
+            ) {
               cancelAutoClose();
               setCategoryFrozen(true);
               scheduledAutoClose = true;
@@ -5283,7 +5287,8 @@
                 return;
               }
               recordCardCollapse(triggerEvent);
-              if (waitMap[itemId]) {
+              const wasWaiting = Boolean(waitMap[itemId]);
+              if (wasWaiting) {
                 delete waitMap[itemId];
                 saveWaitMap(userObj.user, dateObj.date, waitMap);
                 if (!hasAnyWaitTimers()) {
@@ -5293,7 +5298,7 @@
               learnedSet.add(itemId);
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
               syncCardLearnedUi(true);
-              const scheduledAutoClose = updateCategoryProgress(true);
+              const scheduledAutoClose = updateCategoryProgress(true, wasWaiting);
               const deferFinalCelebration = Boolean(scheduledAutoClose && isAllLearned());
               if (!deferFinalCelebration) {
                 cancelPendingCompletion();
