@@ -1455,8 +1455,20 @@
       font-size: 22px;
       line-height: 1;
       padding-top: 2px;
+      transform: rotate(0deg);
       transform-origin: center center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
+    }
+
+    .note-card-row.is-flipped .note-flip-count {
+      transform: rotate(45deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .note-flip-count {
+        transition: none;
+      }
     }
 
     .note-flip-count.is-icon {
@@ -1489,33 +1501,6 @@
 
     html[data-theme="dark"] .note-card-row.is-flipped .note-flip-btn:hover {
       background-color: #25221f;
-    }
-
-    @keyframes noteFlipSpinOpen {
-      0% { transform: rotate(0deg); }
-      50% { transform: rotate(180deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes noteFlipSpinClose {
-      0% { transform: rotate(360deg); }
-      50% { transform: rotate(180deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    .note-flip-count.is-spinning-open {
-      animation: noteFlipSpinOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .note-flip-count.is-spinning-close {
-      animation: noteFlipSpinClose 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .note-flip-count.is-spinning-open,
-      .note-flip-count.is-spinning-close {
-        animation: none;
-      }
     }
 
     .note-card-row.is-learned .note-flip-btn {
@@ -4996,12 +4981,6 @@
             }
             syncCardCountUi();
 
-            function triggerFlipSpin(isOpening) {
-              flipCountEl.classList.remove('is-spinning-open', 'is-spinning-close');
-              void flipCountEl.offsetWidth;
-              flipCountEl.classList.add(isOpening ? 'is-spinning-open' : 'is-spinning-close');
-            }
-
             const actionsEl = card.querySelector('.note-actions');
             const examplesBtn = card.querySelector('.note-examples-btn');
             const googleBtn = card.querySelector('.note-google-btn');
@@ -5053,7 +5032,6 @@
                 card.classList.remove('is-revealed');
                 cardRow.classList.remove('is-flipped');
                 card.setAttribute('aria-expanded', 'false');
-                triggerFlipSpin(false);
               }
 
               learnedBtn.disabled = isLearned || waiting;
@@ -5084,7 +5062,6 @@
               card.classList.toggle('is-learned', isLearned);
               cardRow.classList.toggle('is-learned', isLearned);
               cardRow.classList.remove('is-flipped');
-              flipCountEl.classList.remove('is-spinning-open', 'is-spinning-close');
               card.classList.remove('is-revealed');
               card.classList.remove('is-peeking');
               card.setAttribute('aria-expanded', 'false');
@@ -5112,7 +5089,6 @@
                 const peeking = card.classList.toggle('is-peeking');
                 cardRow.classList.toggle('is-flipped', peeking);
                 card.setAttribute('aria-expanded', peeking ? 'true' : 'false');
-                triggerFlipSpin(peeking);
                 return;
               }
               const waiting = isCardWaiting(itemId);
@@ -5135,7 +5111,6 @@
                 lockedCardIds.clear();
                 if (keepSelf) lockedCardIds.add(itemId);
               }
-              triggerFlipSpin(revealed);
             }
 
             flipBtn.addEventListener('click', function(e) {
@@ -5174,7 +5149,6 @@
                 card.classList.remove('is-revealed');
                 cardRow.classList.remove('is-flipped');
                 card.setAttribute('aria-expanded', 'false');
-                triggerFlipSpin(false);
               }
               lockedCardIds.delete(itemId);
               waitMap[itemId] = Date.now() + WAIT_DURATION_MS;
