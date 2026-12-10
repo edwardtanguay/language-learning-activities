@@ -1412,137 +1412,6 @@
       gap: 6px;
     }
 
-    .note-flip-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      width: 46px;
-      min-height: 44px;
-      padding: 0;
-      border-radius: 2px;
-      border: 1px solid var(--ink-border);
-      background-color: var(--card-bg);
-      color: var(--ink-muted);
-      font-family: var(--font-typewriter);
-      font-weight: 700;
-      line-height: 1;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .note-flip-btn:hover,
-    .note-flip-btn:active {
-      background-color: var(--card-hover);
-      color: var(--ink-main);
-    }
-
-    .note-flip-btn:focus:not(:focus-visible) {
-      outline: none;
-    }
-
-    .note-flip-btn:focus-visible {
-      outline: 1px solid var(--card-focus-ring);
-      outline-offset: 0;
-    }
-
-    .note-flip-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      line-height: 1;
-      padding-top: 2px;
-      transform: rotate(0deg);
-      transform-origin: center center;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .note-card-row.is-flipped .note-flip-count {
-      transform: rotate(45deg);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .note-flip-count {
-        transition: none;
-      }
-    }
-
-    .note-flip-count.is-icon {
-      padding-top: 0;
-    }
-
-    .note-flip-count svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    .note-flip-count.is-multi-digit {
-      font-size: 18px;
-    }
-
-    .note-card-row.has-count .note-flip-btn {
-      color: var(--ink-main);
-    }
-
-    .note-card-row.is-flipped .note-flip-btn {
-      background-color: var(--paper-sheet);
-      border-color: var(--card-open-border);
-      color: var(--ink-main);
-    }
-
-    .note-card-row.is-flipped .note-flip-btn:hover {
-      background-color: #faf7f0;
-    }
-
-    html[data-theme="dark"] .note-card-row.is-flipped .note-flip-btn:hover {
-      background-color: #25221f;
-    }
-
-    .note-card-row.is-learned .note-flip-btn {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 11%, #f5f2ea);
-      border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 26%, var(--ink-border));
-      color: color-mix(in srgb, var(--item-lang-color, var(--ink-muted)) 58%, var(--ink-muted));
-    }
-
-    .note-card-row.is-learned .note-flip-btn:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 14%, #efeae0);
-    }
-
-    html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 18%, #24211e);
-      border-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 34%, var(--ink-border));
-      color: color-mix(in srgb, var(--item-lang-color, var(--ink-muted)) 45%, var(--ink-muted));
-    }
-
-    html[data-theme="dark"] .note-card-row.is-learned .note-flip-btn:hover {
-      background-color: color-mix(in srgb, var(--item-lang-color, #4a4845) 22%, #2b2723);
-    }
-
-    .note-card-row.is-waiting .note-flip-btn {
-      background-color: var(--wait-bg);
-      border-color: var(--wait-border);
-      color: var(--action-retry-ink);
-    }
-
-    .note-card-row.is-waiting .note-flip-btn:hover {
-      background-color: var(--wait-hover);
-    }
-
-    .note-card-row.is-waiting.is-flipped .note-flip-btn {
-      background-color: var(--wait-open-bg);
-      border-color: var(--wait-border);
-      color: var(--action-retry-ink);
-    }
-
-    .note-card-row.is-waiting.is-flipped .note-flip-btn:hover {
-      background-color: var(--wait-open-hover);
-    }
-
     .note-card {
       flex: 1;
       min-width: 0;
@@ -3682,7 +3551,6 @@
       const WAIT_DURATION_MS = 5 * 60 * 1000;
       const MEDAL_SVG = '<svg class="status-icon-medal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 1.5h4.2l2.9 7.8h-3.1L5.5 1.5z" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.5 1.5h-4.2l-2.9 7.8h3.1l4-7.8z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><rect x="9.6" y="8.4" width="4.8" height="2" rx="0.9" fill="#d97706" stroke="#92400e" stroke-width="0.8"></rect><circle cx="12" cy="15.9" r="6.7" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"></circle><circle cx="12" cy="15.9" r="5" fill="#fbbf24" stroke="#fde68a" stroke-width="0.8"></circle><path d="M12 12.2l1.08 2.19 2.42.35-1.75 1.71.41 2.41L12 17.72l-2.16 1.14.41-2.41-1.75-1.71 2.42-.35L12 12.2z" fill="#fffbeb" stroke="#b45309" stroke-width="0.6" stroke-linejoin="round"></path></svg>';
       const HAMMER_SVG = '<svg class="status-icon-hammer" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.7" y="10.0" width="2.6" height="16.2" rx="1.25" fill="#d97706" stroke="#78350f" stroke-width="1.05"></rect><line x1="11.6" y1="11.6" x2="11.6" y2="24.8" stroke="#fbbf24" stroke-width="0.8" stroke-linecap="round" opacity="0.65"></line><path d="M6.0 3.8H18.0L19.4 5.2V9.4L18.0 10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#7c8ea4" stroke="#1e293b" stroke-width="1.15" stroke-linejoin="round"></path><path d="M6.0 3.8H7.2V10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.0 3.8H16.8V10.8H18.0L19.4 9.4V5.2L18.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><line x1="8.4" y1="5.6" x2="15.6" y2="5.6" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round"></line></g></svg>';
-      const FLIP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M21 21v-5h-5"></path></svg>';
       const PAGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>';
       const COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 
@@ -4959,28 +4827,6 @@
                 '</div>' +
               '</div>';
 
-            const flipBtn = document.createElement('button');
-            flipBtn.type = 'button';
-            flipBtn.className = 'note-flip-btn';
-            const flipCountEl = document.createElement('span');
-            flipCountEl.className = 'note-flip-count';
-            flipCountEl.setAttribute('aria-hidden', 'true');
-            flipBtn.appendChild(flipCountEl);
-
-            function syncCardCountUi() {
-              const count = testCounts[itemId] || 0;
-              flipCountEl.innerHTML = FLIP_SVG;
-              flipCountEl.classList.add('is-icon');
-              flipCountEl.classList.remove('is-multi-digit');
-              cardRow.classList.toggle('has-count', count > 0);
-              const label = count === 0
-                ? 'Flip flashcard'
-                : 'Flip flashcard (tested ' + count + (count === 1 ? ' time)' : ' times)');
-              flipBtn.setAttribute('aria-label', label);
-              flipBtn.setAttribute('title', label);
-            }
-            syncCardCountUi();
-
             const actionsEl = card.querySelector('.note-actions');
             const examplesBtn = card.querySelector('.note-examples-btn');
             const googleBtn = card.querySelector('.note-google-btn');
@@ -5081,7 +4927,6 @@
             cardResetters.push(function() {
               syncCardLearnedUi(false);
               syncCardStatusButtons();
-              syncCardCountUi();
             });
 
             function toggleCard() {
@@ -5100,7 +4945,6 @@
                   testCounts[itemId] = (testCounts[itemId] || 0) + 1;
                   lockedCardIds.add(itemId);
                   saveTestCounts(userObj.user, dateObj.date, testCounts);
-                  syncCardCountUi();
                   updateResetButtonVisibility();
                 }
                 if (waiting) {
@@ -5112,12 +4956,6 @@
                 if (keepSelf) lockedCardIds.add(itemId);
               }
             }
-
-            flipBtn.addEventListener('click', function(e) {
-              e.stopPropagation();
-              if (isFreezing) return;
-              toggleCard();
-            });
 
             function markAsLearned() {
               if (isFreezing) return;
@@ -5185,7 +5023,6 @@
             });
 
             cardRow.appendChild(card);
-            cardRow.appendChild(flipBtn);
             list.appendChild(cardRow);
           });
 
