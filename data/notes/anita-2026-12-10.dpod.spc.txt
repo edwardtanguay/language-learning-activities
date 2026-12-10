@@ -1,4 +1,4 @@
-CORRECTIONS
+== CORRECTIONS
 
 how are you / it's ok
 how are you / I'm doing fine
@@ -30,7 +30,7 @@ this is one of the pieces of my experience
 but this is special convention
 but this is a special convention
 
-PRONUNCATION
+== PRONUNCIATION
 
 August
 [AW-gust]
