@@ -19,7 +19,7 @@ there was a stop bus
 there was a bus stop
 
 the bus stopped and he can't find a ticket
-the bus stopped and he could't find a ticket
+the bus stopped and he couldn't find a ticket
 
 when he finally find his ticket
 when he finally found his ticket
