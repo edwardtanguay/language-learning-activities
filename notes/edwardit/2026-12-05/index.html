@@ -68,9 +68,10 @@
       --action-learned-hover: #d4ecdd;
       --action-learned-border: #86c59c;
       --action-learned-ink: #156534;
-      --action-learned-active-bg: #15803d;
-      --action-learned-active-border: #15803d;
-      --action-learned-active-ink: #ffffff;
+      --action-learned-active-bg: #524d47;
+      --action-learned-active-hover: #423e39;
+      --action-learned-active-border: #3d3934;
+      --action-learned-active-ink: #f5f2eb;
       --action-neutral-bg: #ebe6db;
       --action-neutral-hover: #dfd8ca;
       --action-neutral-border: #bfb6a4;
@@ -141,9 +142,10 @@
       --action-learned-hover: #234230;
       --action-learned-border: #2f6b47;
       --action-learned-ink: #6ee7a0;
-      --action-learned-active-bg: #166534;
-      --action-learned-active-border: #22c55e;
-      --action-learned-active-ink: #ecfdf5;
+      --action-learned-active-bg: #201e1c;
+      --action-learned-active-hover: #2a2724;
+      --action-learned-active-border: #4a4540;
+      --action-learned-active-ink: #c7c0b5;
       --action-neutral-bg: #34312d;
       --action-neutral-hover: #423e39;
       --action-neutral-border: #59544e;
@@ -1765,9 +1767,29 @@
     }
 
     .note-card.is-learned .note-learned-btn:hover:not(:disabled) {
-      background-color: var(--action-learned-hover);
-      border-color: var(--action-learned-ink);
-      color: var(--action-learned-ink);
+      background-color: var(--action-learned-active-hover);
+      border-color: var(--action-learned-active-ink);
+      color: var(--action-learned-active-ink);
+    }
+
+    .note-learned-icon-check,
+    .note-learned-icon-unlearn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .note-learned-icon-unlearn {
+      display: none;
+    }
+
+    .note-card.is-learned .note-learned-icon-check {
+      display: none;
+    }
+
+    .note-card.is-learned .note-learned-icon-unlearn {
+      display: inline-flex;
     }
 
     .note-retry-btn {
@@ -3612,6 +3634,7 @@
 
       const CHAIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
       const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      const CLOSE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
       const WRONG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
@@ -5126,7 +5149,8 @@
                     '<span class="note-action-label">Later</span>' +
                   '</button>' +
                   '<button type="button" class="note-action-btn note-learned-btn" aria-label="Mark as learned">' +
-                    CHECK_SVG +
+                    '<span class="note-learned-icon-check" aria-hidden="true">' + CHECK_SVG + '</span>' +
+                    '<span class="note-learned-icon-unlearn" aria-hidden="true">' + CLOSE_SVG + '</span>' +
                     '<span class="note-action-label">Learned</span>' +
                   '</button>' +
                 '</div>' +
@@ -5191,7 +5215,7 @@
               retryBtn.setAttribute('aria-pressed', waiting ? 'true' : 'false');
 
               if (isLearned) {
-                learnedBtn.setAttribute('aria-label', 'Mark as unlearned');
+                learnedBtn.setAttribute('aria-label', 'Unlearn');
               } else {
                 learnedBtn.setAttribute('aria-label', 'Mark as learned');
               }
