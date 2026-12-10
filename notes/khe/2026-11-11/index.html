@@ -4507,11 +4507,15 @@
         breadcrumbUserLinkEl = null;
         breadcrumbBarEl.style.display = '';
         if (!userObj) {
-          breadcrumbEl.appendChild(makeBreadcrumbCurrent('Users', null));
+          const usersCurrent = makeBreadcrumbCurrent('', null);
+          usersCurrent.classList.add('breadcrumb-users-link');
+          usersCurrent.setAttribute('aria-label', 'Users');
+          usersCurrent.innerHTML = USERS_SVG;
+          breadcrumbEl.appendChild(usersCurrent);
           breadcrumbEl.appendChild(makeBreadcrumbTrack(null));
           return;
         }
-        const usersCrumb = makeBreadcrumbLink('', null, null, userObj.targetLang);
+        const usersCrumb = makeBreadcrumbLink('', null, null, null);
         usersCrumb.classList.add('breadcrumb-users-link');
         usersCrumb.setAttribute('aria-label', 'Users');
         usersCrumb.innerHTML = USERS_SVG;
@@ -5033,7 +5037,11 @@
             if (isFreezing) return;
             if (shouldIgnorePostCollapseClick(e)) return;
             cancelAutoClose();
-            setCategoryOpen(!catBlock.classList.contains('is-open'));
+            const willOpen = !catBlock.classList.contains('is-open');
+            setCategoryOpen(willOpen);
+            if (willOpen) {
+              scrollToFirstTestableCard(true, null);
+            }
           });
 
           catBlock.appendChild(bar);
@@ -5078,14 +5086,40 @@
             };
           }
 
-          function scrollToFirstTestableCard(waitForTransition) {
+          function scrollToFirstTestableCard(waitForTransition, afterCardEl) {
             cancelAutoScroll();
             const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
             const delayMs = waitForTransition && !prefersReduced ? 360 : 0;
             function performScroll() {
               autoScrollTimer = null;
               if (!catBlock.isConnected || !catBlock.classList.contains('is-open')) return;
-              const targetCard = list.querySelector('.note-card:not(.is-learned):not(.is-waiting)');
+              const allCards = Array.prototype.slice.call(list.querySelectorAll('.note-card'));
+              let targetCard = null;
+              function isTestableCard(el) {
+                return !el.classList.contains('is-learned') && !el.classList.contains('is-waiting');
+              }
+              if (afterCardEl) {
+                const startIdx = allCards.indexOf(afterCardEl);
+                if (startIdx >= 0) {
+                  for (let i = startIdx + 1; i < allCards.length; i++) {
+                    if (isTestableCard(allCards[i])) {
+                      targetCard = allCards[i];
+                      break;
+                    }
+                  }
+                  if (!targetCard) {
+                    for (let i = 0; i < startIdx; i++) {
+                      if (isTestableCard(allCards[i])) {
+                        targetCard = allCards[i];
+                        break;
+                      }
+                    }
+                  }
+                }
+              }
+              if (!targetCard) {
+                targetCard = list.querySelector('.note-card:not(.is-learned):not(.is-waiting)');
+              }
               if (!targetCard) return;
               const rect = targetCard.getBoundingClientRect();
               const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -5438,6 +5472,11 @@
                 cancelPendingCompletion();
               }
               updateDateBreadcrumbProgress(deferFinalCelebration ? { deferCompletion: true } : null);
+              if (!scheduledAutoClose) {
+                requestAnimationFrame(function() {
+                  scrollToFirstTestableCard(false, card);
+                });
+              }
               updateResetButtonVisibility();
             }
 
@@ -5477,7 +5516,12 @@
               waitMap[itemId] = Date.now() + WAIT_DURATION_MS;
               saveWaitMap(userObj.user, dateObj.date, waitMap);
               syncCardStatusButtons();
-              updateCategoryProgress(true);
+              const scheduledAutoClose = updateCategoryProgress(true);
+              if (!scheduledAutoClose) {
+                requestAnimationFrame(function() {
+                  scrollToFirstTestableCard(false, card);
+                });
+              }
               ensureWaitInterval();
               updateResetButtonVisibility();
             }
