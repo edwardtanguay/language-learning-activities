@@ -1911,6 +1911,29 @@
       margin-top: 5px;
     }
 
+    .correction-mark-wrong-x,
+    .correction-mark-wait-clock {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .correction-mark-wait-clock {
+      display: none;
+    }
+
+    .note-card.is-waiting .correction-mark-wrong {
+      color: var(--recent-progress-yellow);
+    }
+
+    .note-card.is-waiting .correction-mark-wrong-x {
+      display: none;
+    }
+
+    .note-card.is-waiting .correction-mark-wait-clock {
+      display: inline-flex;
+    }
+
     .correction-mark-right {
       color: var(--correction-right-mark);
       margin-top: 5px;
@@ -2859,7 +2882,7 @@
       },
       {
         "date": "2026-12-07",
-        "rawText": "== CORRECTIONS\n\nho creado durante la classe\nho creato durante la classe\n\ncon tre regione\ncon tre regioni\n\nso exactamente che lui ha detto\nso esattamente ciò/quello che lui ha detto\n\nes importante che \nè importante che\n\neri molti silenzio\neri molto silenzioso \n\nal fino di classe vediamo le frasi insieme\nalla fine della classe vediamo le frasi insieme\n\nlui prova di pensare la frase correcta\nlui prova a pensare alla frase corretta\n\nal fine, mi posso consentrarmi sugli errori più effettivamente\nalla fine, posso concentrarmi sugli errori più efficacemente\n\nho molti buene memoria in Milano di 2025\nho molte buone memorie a Milano del 2025\n\nera in 2025 il maratone\nla maratona era nel 2025\n\nl'IA ha creado questa mappa\nl'IA ha creato questa mappa\n\nil mia domanda è quanto è precisa questa mappa \nla mia domanda è quanto è precisa questa mappa\n\nper ehempio, duomo Milano è al centro\nper esempio, il duomo di Milano è in centro\n\nho cercando città studi, perche non era claro per me\nho cercato città studi, perche non era chiaro per me\n\nCitta Studi è luogo Milano ou tutti studenti vivono?\nCittà Studi è un luogo a Milano dove tutti gli studenti vivono?\n\nil mia figlia e io volevano usare le pisine qui\nmia figlia ed io volevamo usare la piscina qui\n\ndifficile di trovare informazioni\nè difficile trovare informazioni\n\ncommenciare\ncominciare\n\nuno piccolo domanda perchè ero un po' confusato per me\nuna piccola domanda perché ero un po' confuso\n\nnon era claro per me si e un luogo privato pero era molto belle\nnon era chiaro per me se è un luogo privato però era molto bello\n\n== VOCABULARY\n\nthe piece of data / the data / the date / the dates\nil dato / i dati / la data / le date\n\nit is effective and efficient\nè efficace ed efficiente\n\ngood to know\nbuono a sapersi / buono da sapere \n\ngo ahead\nvai pure \n\nit works\nfunziona\n\n\n== PRONUNCIATION\n\ndopo la versione corretta \n[ver-see-oh-nay] not [ver-zee-oh-nay]\n",
+        "rawText": "== CORRECTIONS\n\nho creado durante la classe\nho creato durante la classe\n\ncon tre regione\ncon tre regioni\n\nso exactamente che lui ha detto\nso esattamente ciò/quello che lui ha detto\n\nes importante che \nè importante che\n\neri molti silenzio\neri molto silenzioso \n\nal fino di classe vediamo le frasi insieme\nalla fine della classe vediamo le frasi insieme\n\nlui prova di pensare la frase correcta\nlui prova a pensare alla frase corretta\n\nal fine, mi posso consentrarmi sugli errori più effettivamente\nalla fine, posso concentrarmi sugli errori più efficacemente\n\nho molti buene memoria in Milano di 2025\nho molte buone memorie a Milano del 2025\n\nera in 2025 il maratone\nla maratona era nel 2025\n\nl'IA ha creado questa mappa\nl'IA ha creato questa mappa\n\nil mia domanda è quanto è precisa questa mappa \nla mia domanda è quanto è precisa questa mappa\n\nper ehempio, duomo Milano è al centro\nper esempio, il duomo di Milano è in centro\n\nho cercando città studi, perche non era claro per me\nho cercato città studi, perché non era chiaro per me\n\nCitta Studi è luogo Milano ou tutti studenti vivono?\nCittà Studi è un luogo a Milano dove tutti gli studenti vivono?\n\nil mia figlia e io volevano usare le pisine qui\nmia figlia ed io volevamo usare la piscina qui\n\ndifficile di trovare informazioni\nè difficile trovare informazioni\n\ncommenciare\ncominciare\n\nuno piccolo domanda perchè ero un po' confusato per me\nuna piccola domanda perché ero un po' confuso\n\nnon era claro per me si e un luogo privato pero era molto belle\nnon era chiaro per me se è un luogo privato però era molto bello\n\n== VOCABULARY\n\nthe piece of data / the data / the date / the dates\nil dato / i dati / la data / le date\n\nit is effective and efficient\nè efficace ed efficiente\n\ngood to know\nbuono a sapersi / buono da sapere \n\ngo ahead\nvai pure \n\nit works\nfunziona\n\n\n== PRONUNCIATION\n\ndopo la versione corretta \n[ver-see-oh-nay] not [ver-zee-oh-nay]\n",
         "corrections": [
           {
             "front": "ho creado durante la classe",
@@ -2915,7 +2938,7 @@
           },
           {
             "front": "ho cercando città studi, perche non era claro per me",
-            "back": "ho cercato città studi, perche non era chiaro per me"
+            "back": "ho cercato città studi, perché non era chiaro per me"
           },
           {
             "front": "Citta Studi è luogo Milano ou tutti studenti vivono?",
@@ -5118,7 +5141,7 @@
 
             const isCorrection = cat.key === 'corrections';
             const frontHtml = isCorrection
-              ? '<span class="correction-mark correction-mark-wrong" aria-label="Incorrect" title="Incorrect">' + WRONG_SVG + '</span><span class="correction-text">' + escapeHtml(item.front) + '</span>'
+              ? '<span class="correction-mark correction-mark-wrong" aria-label="Incorrect" title="Incorrect"><span class="correction-mark-wrong-x" aria-hidden="true">' + WRONG_SVG + '</span><span class="correction-mark-wait-clock" aria-hidden="true">' + CLOCK_SVG + '</span></span><span class="correction-text">' + escapeHtml(item.front) + '</span>'
               : escapeHtml(item.front);
 
             const lookupPhrase = getCardLookupPhrase(item, cat.key);
