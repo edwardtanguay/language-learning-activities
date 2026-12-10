@@ -1294,7 +1294,8 @@
 
     .category-wait-countdown-time {
       display: inline-block;
-      padding-top: 1px;
+      position: relative;
+      top: 1px;
       text-shadow: 0 0 6px rgba(250, 204, 21, 0.35);
     }
 
@@ -1317,26 +1318,13 @@
       transition: border-color 0.2s ease;
     }
 
-    .category-progress.is-complete {
-      border-color: color-mix(in srgb, var(--correct-green) 48%, var(--ink-border));
-    }
-
     .category-bar.has-lang .category-progress {
       border-color: transparent;
-    }
-
-    .category-bar.has-lang.is-complete .category-progress.is-complete {
-      border-color: color-mix(in srgb, var(--correct-green) 48%, var(--ink-border));
     }
 
     html[data-theme="dark"] .category-progress {
       background-color: #1c1a18;
       border-color: #45403a;
-    }
-
-    html[data-theme="dark"] .category-progress.is-complete,
-    html[data-theme="dark"] .category-bar.has-lang.is-complete .category-progress.is-complete {
-      border-color: color-mix(in srgb, var(--correct-green) 58%, #45403a);
     }
 
     .category-progress-fill {
@@ -1379,6 +1367,7 @@
 
     .category-progress-text {
       position: relative;
+      top: 1px;
       z-index: 1;
       font-size: 11.5px;
       font-weight: 700;
@@ -1772,8 +1761,13 @@
       background-color: var(--action-learned-active-bg);
       border-color: var(--action-learned-active-border);
       color: var(--action-learned-active-ink);
-      opacity: 0.78;
-      cursor: default;
+      cursor: pointer;
+    }
+
+    .note-card.is-learned .note-learned-btn:hover:not(:disabled) {
+      background-color: var(--action-learned-hover);
+      border-color: var(--action-learned-ink);
+      color: var(--action-learned-ink);
     }
 
     .note-retry-btn {
@@ -4757,6 +4751,17 @@
 
         function tickWaitTimers() {
           const now = Date.now();
+          const prevZeroTestable = categoryControllers.map(function(controller) {
+            return controller.wasZeroTestable();
+          });
+          const hadNothingTestableAnywhere =
+            categoryControllers.length > 0 &&
+            prevZeroTestable.every(Boolean);
+          const allCategoriesClosed =
+            categoryControllers.length > 0 &&
+            categoryControllers.every(function(controller) {
+              return !controller.isOpen();
+            });
           let anyActive = false;
           let storageDirty = false;
           Object.keys(waitMap).forEach(function(id) {
@@ -4772,6 +4777,18 @@
             }
           });
           categoryUpdaters.forEach(function(fn) { fn(); });
+          if (storageDirty && (hadNothingTestableAnywhere || allCategoriesClosed)) {
+            for (let i = 0; i < categoryControllers.length; i++) {
+              if (prevZeroTestable[i] && categoryControllers[i].hasTestableCards()) {
+                const wasOpen = categoryControllers[i].isOpen();
+                if (!wasOpen) {
+                  categoryControllers[i].setOpen(true);
+                }
+                categoryControllers[i].scrollToFirstTestable(!wasOpen);
+                break;
+              }
+            }
+          }
           if (storageDirty) {
             saveWaitMap(userObj.user, dateObj.date, waitMap);
             updateResetButtonVisibility();
@@ -4820,12 +4837,14 @@
             const idx = (completedIndex + offset) % count;
             if (categoryControllers[idx].hasTestableCards()) {
               categoryControllers[idx].setOpen(true);
+              categoryControllers[idx].scrollToFirstTestable(true);
               return;
             }
           }
         }
 
         let openedFirstTestableCategory = false;
+        let defaultOpenedController = null;
 
         CATEGORIES.forEach(function(cat) {
           const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
@@ -4885,6 +4904,7 @@
           const progressTextEl = bar.querySelector('.category-progress-text');
 
           let autoCloseTimer = null;
+          let autoScrollTimer = null;
           let isFreezing = false;
           function setCategoryFrozen(frozen) {
             isFreezing = frozen;
@@ -4892,6 +4912,13 @@
             bar.disabled = frozen;
             bar.setAttribute('aria-disabled', frozen ? 'true' : 'false');
             catBlock.setAttribute('aria-busy', frozen ? 'true' : 'false');
+          }
+
+          function cancelAutoScroll() {
+            if (autoScrollTimer !== null) {
+              clearTimeout(autoScrollTimer);
+              autoScrollTimer = null;
+            }
           }
 
           function cancelAutoClose() {
@@ -4905,6 +4932,9 @@
           }
 
           function setCategoryOpen(isOpen) {
+            if (!isOpen) {
+              cancelAutoScroll();
+            }
             catBlock.classList.toggle('is-open', isOpen);
             bar.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           }
@@ -4958,20 +4988,61 @@
             };
           }
 
-          categoryControllers.push({
+          function scrollToFirstTestableCard(waitForTransition) {
+            cancelAutoScroll();
+            const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            const delayMs = waitForTransition && !prefersReduced ? 360 : 0;
+            function performScroll() {
+              autoScrollTimer = null;
+              if (!catBlock.isConnected || !catBlock.classList.contains('is-open')) return;
+              const targetCard = list.querySelector('.note-card:not(.is-learned):not(.is-waiting)');
+              if (!targetCard) return;
+              const rect = targetCard.getBoundingClientRect();
+              const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+              if (viewportHeight <= 0) return;
+              const topMargin = 20;
+              const bottomMargin = 24;
+              if (rect.top >= topMargin && rect.bottom <= viewportHeight - bottomMargin) {
+                return;
+              }
+              const desiredTopOffset = Math.min(120, Math.max(48, Math.round(viewportHeight * 0.18)));
+              const targetY = Math.max(0, window.scrollY + rect.top - desiredTopOffset);
+              window.scrollTo({
+                top: targetY,
+                behavior: prefersReduced ? 'auto' : 'smooth'
+              });
+            }
+            if (delayMs > 0) {
+              autoScrollTimer = setTimeout(performScroll, delayMs);
+            } else {
+              performScroll();
+            }
+          }
+
+          const categoryController = {
             isComplete: function() {
               return bar.classList.contains('is-complete');
             },
             hasTestableCards: function() {
               return getCategoryStats().testableCount > 0;
             },
+            wasZeroTestable: function() {
+              return wasZeroTestable;
+            },
             isOpen: function() {
               return catBlock.classList.contains('is-open');
             },
             setOpen: function(open) {
               setCategoryOpen(open);
+            },
+            scrollToFirstTestable: function(waitForTransition) {
+              scrollToFirstTestableCard(waitForTransition);
             }
-          });
+          };
+          categoryControllers.push(categoryController);
+          if (shouldOpenByDefault) {
+            defaultOpenedController = categoryController;
+          }
 
           function updateCategoryProgress(allowAutoClose) {
             const stats = getCategoryStats();
@@ -5140,11 +5211,12 @@
                 card.setAttribute('aria-expanded', 'false');
               }
 
-              learnedBtn.disabled = isLearned || waiting;
+              learnedBtn.disabled = waiting;
               retryBtn.disabled = waiting;
+              learnedBtn.setAttribute('aria-pressed', isLearned ? 'true' : 'false');
 
               if (isLearned) {
-                learnedBtn.setAttribute('aria-label', 'Marked as learned');
+                learnedBtn.setAttribute('aria-label', 'Mark as unlearned');
               } else {
                 learnedBtn.setAttribute('aria-label', 'Mark as learned');
               }
@@ -5217,7 +5289,23 @@
 
             function markAsLearned(triggerEvent) {
               if (isFreezing) return;
-              if (learnedSet.has(itemId) || isCardWaiting(itemId)) return;
+              if (isCardWaiting(itemId)) return;
+              if (learnedSet.has(itemId)) {
+                learnedSet.delete(itemId);
+                saveLearnedSet(userObj.user, dateObj.date, learnedSet);
+                lockedCardIds.delete(itemId);
+                card.classList.remove('is-learned', 'is-peeking');
+                cardRow.classList.remove('is-learned');
+                card.classList.add('is-revealed');
+                cardRow.classList.add('is-flipped');
+                card.setAttribute('aria-expanded', 'true');
+                syncCardStatusButtons();
+                cancelPendingCompletion();
+                updateCategoryProgress(false);
+                updateDateBreadcrumbProgress(null);
+                updateResetButtonVisibility();
+                return;
+              }
               recordCardCollapse(triggerEvent);
               learnedSet.add(itemId);
               saveLearnedSet(userObj.user, dateObj.date, learnedSet);
@@ -5349,6 +5437,11 @@
         }
 
         viewContainerEl.appendChild(stack);
+        if (defaultOpenedController) {
+          requestAnimationFrame(function() {
+            defaultOpenedController.scrollToFirstTestable(false);
+          });
+        }
       }
 
       function renderRoute(route) {
