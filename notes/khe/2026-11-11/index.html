@@ -586,15 +586,15 @@
       font-weight: 700;
       letter-spacing: 0.25px;
       line-height: 1;
-      color: var(--ink-main);
-      opacity: 0.86;
+      color: var(--recent-progress-yellow);
+      opacity: 1;
       white-space: nowrap;
       transition: color 0.14s ease, opacity 0.14s ease, font-size 0.14s ease;
     }
 
     .breadcrumb-progress.is-ramping {
-      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--ink-main));
-      opacity: 0.94;
+      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--recent-progress-yellow));
+      opacity: 1;
     }
 
     .breadcrumb-progress.is-complete,
@@ -2610,39 +2610,37 @@
 
       .note-card.is-revealed .note-actions,
       .note-card.is-learned.is-peeking .note-actions {
-        flex-direction: column;
+        flex-direction: row;
         gap: 6px;
         min-width: 0;
         max-width: 100%;
       }
 
       .note-actions-group {
-        width: 100%;
+        flex: 1 1 0;
+        min-width: 0;
         gap: 6px;
       }
 
       .note-action-btn {
         min-width: 0;
-        height: 31px;
+        height: 34px;
         overflow: hidden;
-        padding: 0 6px;
-        gap: 5px;
-        font-size: 11.5px;
+        padding: 0;
+        gap: 0;
       }
 
       .note-action-btn svg {
-        width: 13px;
-        height: 13px;
+        width: 16px;
+        height: 16px;
       }
 
       .note-action-label {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        display: none;
       }
 
       .note-wait-countdown {
-        font-size: 21px;
+        font-size: 19px;
       }
 
       .note-front {
@@ -2752,7 +2750,7 @@
     <div id="view-container"></div>
 
     <footer class="handout-footer" id="handout-footer" style="display: none;">
-      <span>Click any item to reveal the correction or note, then mark it as Learned or Retry.</span>
+      <span>Click any item to reveal the correction or note, then mark it as Learned or Later.</span>
       <button type="button" class="reset-progress-btn" id="reset-progress-btn" style="display: none;">Reset progress</button>
     </footer>
   </main>
@@ -4953,9 +4951,9 @@
                     CHECK_SVG +
                     '<span class="note-action-label">Learned</span>' +
                   '</button>' +
-                  '<button type="button" class="note-action-btn note-retry-btn" aria-label="Retry in 5 minutes" title="Retry in 5 minutes">' +
+                  '<button type="button" class="note-action-btn note-retry-btn" aria-label="Review again in 5 minutes" title="Review again in 5 minutes">' +
                     CLOCK_SVG +
-                    '<span class="note-action-label">Retry</span>' +
+                    '<span class="note-action-label">Later</span>' +
                   '</button>' +
                   '<span class="note-wait-countdown" aria-hidden="true">05:00</span>' +
                 '</div>' +
