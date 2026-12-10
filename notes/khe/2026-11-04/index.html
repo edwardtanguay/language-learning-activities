@@ -2040,6 +2040,259 @@
       color: #161514;
     }
 
+    /* Day Page Raw Notes Link */
+    .day-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .raw-notes-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 3px 7px;
+      font-family: var(--font-typewriter);
+      font-size: 12.5px;
+      line-height: 1.2;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .raw-notes-link svg {
+      width: 13.5px;
+      height: 13.5px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .raw-notes-link:hover {
+      color: var(--ink-main);
+      background-color: var(--pill-bg);
+      border-color: var(--ink-border);
+    }
+
+    .raw-notes-link:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
+    }
+
+    /* 1970s Wooden Table & Typewriter Paper Raw Notes Modal */
+    .raw-notes-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: rgba(14, 11, 8, 0.72);
+      backdrop-filter: blur(2px);
+    }
+
+    html[data-theme="dark"] .raw-notes-modal-overlay {
+      background-color: rgba(6, 5, 4, 0.8);
+    }
+
+    .raw-notes-modal-overlay.is-open {
+      display: flex;
+    }
+
+    .raw-notes-desk {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 26px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 224, 185, 0.14);
+      background-color: #3b2415;
+      background-image:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 214, 165, 0.08) 0%, rgba(18, 9, 3, 0.42) 100%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 220, 175, 0.025) 0px,
+          rgba(255, 220, 175, 0.025) 2px,
+          rgba(20, 10, 4, 0.06) 2px,
+          rgba(20, 10, 4, 0.06) 7px,
+          rgba(120, 72, 36, 0.05) 7px,
+          rgba(120, 72, 36, 0.05) 14px
+        ),
+        repeating-linear-gradient(
+          89deg,
+          rgba(32, 16, 7, 0.12) 0px,
+          rgba(32, 16, 7, 0.12) 1px,
+          transparent 1px,
+          transparent 23px
+        ),
+        linear-gradient(135deg, #4b2f1c 0%, #3a2314 48%, #2e1b0f 100%);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 6px 18px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 225, 190, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="dark"] .raw-notes-desk {
+      background-color: #2f1d11;
+      background-image:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 214, 165, 0.06) 0%, rgba(12, 6, 2, 0.5) 100%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 220, 175, 0.02) 0px,
+          rgba(255, 220, 175, 0.02) 2px,
+          rgba(16, 8, 3, 0.07) 2px,
+          rgba(16, 8, 3, 0.07) 7px,
+          rgba(105, 62, 30, 0.045) 7px,
+          rgba(105, 62, 30, 0.045) 14px
+        ),
+        repeating-linear-gradient(
+          89deg,
+          rgba(24, 12, 5, 0.14) 0px,
+          rgba(24, 12, 5, 0.14) 1px,
+          transparent 1px,
+          transparent 23px
+        ),
+        linear-gradient(135deg, #3c2516 0%, #2e1c10 48%, #24150b 100%);
+    }
+
+    .raw-notes-paper {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 220px;
+      max-height: calc(90vh - 46px);
+      overflow-y: auto;
+      background-color: #f6f0e0;
+      background-image:
+        radial-gradient(ellipse at 50% 30%, #faf6ea 0%, #f3ecda 68%, #eae0c8 100%);
+      border: 1px solid #cfc3a8;
+      border-radius: 2px;
+      box-shadow:
+        0 10px 26px rgba(14, 7, 2, 0.48),
+        0 2px 6px rgba(14, 7, 2, 0.3),
+        inset 0 0 28px rgba(130, 108, 72, 0.1);
+      color: #23201c;
+    }
+
+    html[data-theme="dark"] .raw-notes-paper {
+      background-color: #e4dccb;
+      background-image:
+        radial-gradient(ellipse at 50% 30%, #e9e2d2 0%, #dfd6c3 68%, #d4cab4 100%);
+      border-color: #b7aa8f;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.58),
+        0 2px 8px rgba(0, 0, 0, 0.36),
+        inset 0 0 28px rgba(95, 78, 50, 0.12);
+      color: #1f1c18;
+    }
+
+    .raw-notes-paper-actions {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      padding: 12px 14px 4px 14px;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .raw-notes-paper-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: var(--font-typewriter);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      color: #3a342c;
+      background-color: rgba(246, 240, 224, 0.92);
+      border: 1px solid #bfb399;
+      border-radius: 2px;
+      padding: 6px 10px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(35, 32, 28, 0.08);
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    html[data-theme="dark"] .raw-notes-paper-btn {
+      background-color: rgba(228, 220, 203, 0.92);
+      border-color: #a99b80;
+      color: #2b2620;
+    }
+
+    .raw-notes-paper-btn:hover {
+      background-color: #ece3cd;
+      border-color: #8f8268;
+      color: #1a1714;
+    }
+
+    html[data-theme="dark"] .raw-notes-paper-btn:hover {
+      background-color: #d6ccb6;
+      border-color: #7c6f56;
+      color: #141210;
+    }
+
+    .raw-notes-paper-btn:focus-visible {
+      outline: 2px solid #5c4028;
+      outline-offset: 2px;
+    }
+
+    .raw-notes-paper-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .raw-notes-copy-btn.is-copied {
+      color: #14532d;
+      border-color: #5b8c6b;
+      background-color: #e6f0e6;
+    }
+
+    .raw-notes-close-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+    }
+
+    .raw-notes-close-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .raw-notes-content {
+      margin: 0;
+      padding: 8px 40px 38px 40px;
+      font-family: var(--font-typewriter);
+      font-size: 14.5px;
+      line-height: 1.68;
+      letter-spacing: 0.15px;
+      color: inherit;
+      text-shadow: 0 0 0.4px rgba(35, 32, 28, 0.3);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+    }
+
+    .raw-notes-content::selection {
+      background-color: rgba(176, 138, 66, 0.34);
+      color: #141210;
+    }
+
     /* Mobile Responsive */
     @media (max-width: 680px) {
       body {
@@ -2323,6 +2576,29 @@
         width: 13px;
         height: 13px;
       }
+
+      .raw-notes-modal-overlay {
+        padding: 10px;
+      }
+
+      .raw-notes-desk {
+        padding: 12px 10px;
+        max-height: 92vh;
+      }
+
+      .raw-notes-paper {
+        max-height: calc(92vh - 26px);
+      }
+
+      .raw-notes-paper-actions {
+        padding: 10px 10px 4px 10px;
+      }
+
+      .raw-notes-content {
+        padding: 6px 18px 26px 18px;
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
     }
 
     @media (max-width: 380px) {
@@ -2394,6 +2670,23 @@
     </div>
   </div>
 
+  <div class="raw-notes-modal-overlay" id="raw-notes-modal-overlay" role="dialog" aria-modal="true" aria-label="Raw notes" aria-hidden="true">
+    <div class="raw-notes-desk">
+      <div class="raw-notes-paper" id="raw-notes-paper">
+        <div class="raw-notes-paper-actions">
+          <button type="button" class="raw-notes-paper-btn raw-notes-copy-btn" id="raw-notes-copy-btn" aria-live="polite" title="Copy raw notes to clipboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="raw-notes-copy-label">Copy to clipboard</span>
+          </button>
+          <button type="button" class="raw-notes-paper-btn raw-notes-close-btn" id="raw-notes-close-btn" aria-label="Close raw notes" title="Close (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <pre class="raw-notes-content" id="raw-notes-content"></pre>
+      </div>
+    </div>
+  </div>
+
   <script>
     // BEGIN NOTES_DATA
     const NOTES_DATA = [
@@ -2404,6 +2697,7 @@
     "dates": [
       {
         "date": "2026-12-08",
+        "rawText": "== CORRECTIONS\n\ntutti i idee\ntutte le idee\n\nexaminare\nesaminare\n\nalla fine di classe\nalla fine della classe\n\ncondividere mi schermo\ncondividere il mio schermo\n\nla route\nla strada\n\nla strada di amici\nla strada dei amici\n\nquanti duranti il tragitto\nquanto dura il tragitto\n\nsopreso\nsorpreso \n\nnaggiare\nnuotare\n\nloro naggiono\nloro nuotano\n\nuna mappa di Calabria\nuna mappa della Calabria\n\nmolti montagna\nmolte montagne\n\ncomo se dise\ncome si dice\n\nmucio spiaggia\nmolte spiaggie\n\nno se esattamento\nnon so esattamente\n\ndue mile fà\ndue mila anni fa\n\nencreible\nincredibile\n\nsogno di me\nil mio sogno \n\ni dinosauri sono pericoloso\ni dinosauri sono pericolosi\n\ndi questi anno\ndi quest'anno\n\n== VOCABULARY\n\nthe dinosaurs are metaphorical\nI dinosauri sono metaforici\n\none idea / two ideas\nuna idea / due idee\n\n== PRONUNCIATION\n\nho bisogno \n[bee] not [beh]\n\nesercizio\n[eh-zehr-CHEE-tsee-oh]\n",
         "corrections": [
           {
             "front": "tutti i idee",
@@ -2509,6 +2803,7 @@
       },
       {
         "date": "2026-12-07",
+        "rawText": "== CORRECTIONS\n\nho creado durante la classe\nho creato durante la classe\n\ncon tre regione\ncon tre regioni\n\nso exactamente che lui ha detto\nso esattamente ciò/quello che lui ha detto\n\nes importante che \nè importante che\n\neri molti silenzio\neri molto silenzioso \n\nal fino di classe vediamo le frasi insieme\nalla fine della classe vediamo le frasi insieme\n\nlui prova di pensare la frase correcta\nlui prova a pensare alla frase corretta\n\nal fine, mi posso consentrarmi sugli errori più effettivamente\nalla fine, posso concentrarmi sugli errori più efficacemente\n\nho molti buene memoria in Milano di 2025\nho molte buone memorie a Milano del 2025\n\nera in 2025 il maratone\nla maratona era nel 2025\n\nl'IA ha creado questa mappa\nl'IA ha creato questa mappa\n\nil mia domanda è quanto è precisa questa mappa \nla mia domanda è quanto è precisa questa mappa\n\nper ehempio, duomo Milano è al centro\nper esempio, il duomo di Milano è in centro\n\nho cercando città studi, perche non era claro per me\nho cercato città studi, perche non era chiaro per me\n\nCitta Studi è luogo Milano ou tutti studenti vivono?\nCittà Studi è un luogo a Milano dove tutti gli studenti vivono?\n\nil mia figlia e io volevano usare le pisine qui\nmia figlia ed io volevamo usare la piscina qui\n\ndifficile di trovare informazioni\nè difficile trovare informazioni\n\ncommenciare\ncominciare\n\nuno piccolo domanda perchè ero un po' confusato per me\nuna piccola domanda perchè ero un po' confuso\n\nnon era claro per me si e un luogo privato pero era molto belle\nnon era chiaro per me se è un luogo privato però era molto bello\n\n== VOCABULARY\n\nthe piece of data / the data / the date / the dates\nil dato / i dati / la data / le date\n\nit is effective and efficient\nè efficace ed efficiente\n\ngood to know\nbuono a sapersi / buono da sapere \n\ngo ahead\nvai pure \n\nit works\nfunziona\n\n\n== PRONUNCIATION\n\ndopo la versione corretta \n[ver-see-oh-nay] not [ver-zee-oh-nay]\n",
         "corrections": [
           {
             "front": "ho creado durante la classe",
@@ -2622,6 +2917,7 @@
       },
       {
         "date": "2026-12-05",
+        "rawText": "== CORRECTIONS\n\nbueno\nbuono / bene\n\nejemplo\nesempio\n\nestudio l'italiano\nstudio l'italiano\n\n== VOCABULARY\n\nwhere are you calling from?\nda dove stai chiamando?\n\nI want to stay healthy\nvoglio restare sano / in salute\n\nsoftware developer\nprogrammatore\n\nI am practicing verb tenses.\nmi sto esercitando sui tempi verbali.\n\nat what age?\na che età?\n\n== PRONUNCIATION\n\nè, e\n[eh] and [ay]\n",
         "corrections": [
           {
             "front": "bueno",
@@ -2674,6 +2970,7 @@
     "dates": [
       {
         "date": "2026-12-09",
+        "rawText": "== CORRECTIONS\n\nit was a good travel\nit was a good trip\n\nmany people discuss over the five members who were elected\nmany people discuss the five members who were elected\n\nif you think that someone else will make something against you\nif you think that someone else will do something to you\n\nit's not only an ethic problem\nit's not only an ethical problem\n\nthey shortened the funds\nthey reduced the funding\n\nthey have competence to change the private sector\nthey have jurisdiction to change the private sector\n\nthe boss of a theater\nthe director of a theater\n\nand not only at midday\nand not only at noon\n\n== VOCABULARY\n\nprivatisieren\nprivatize\n\neine Kaution\na deposit\n\nStraflosigkeit\nimpunity\n\nwegschicken\ndeport\n\nBehörde\nauthority\n\nTankstellen\ngas stations\n\n== PRONUNCIATION\n\nthey can do it / they can't do it\n[kandoo-it] / [CANT-doo-it]\n\nthe Nazi period\n[NOT-see]",
         "corrections": [
           {
             "front": "it was a good travel",
@@ -2747,6 +3044,7 @@
       },
       {
         "date": "2026-12-02",
+        "rawText": "== CORRECTIONS\n\nthey received a little bit money \nthey received a little bit of money \n\nthe twenty of July\nthe twentieth of July\n\nthe opponents of the Nazi regime\nthe opposition of the Nazi regime\n\nit's a problem of finance\nit's a financial problem\n\nthere's a piece of channel\nthere's an area of the canal\n\nif you make larger the plan\nif you enlarge the map\n\n== VOCABULARY\n\nder Kanal, der Kanal\ncanal, channel\n\nFeuerwehr\nfire department\n\ndie Pfütze\nthe puddle\n\nBahnstrecke\nrailway line\n\n== PRONUNCIATION\n\nswamp\n[swahmp] rhymes with \"romp\", not [swamp] rhymes with \"camp\"\n\nbombers\n[BAHM-ers] not [BAHM-bers]\n\n",
         "corrections": [
           {
             "front": "they received a little bit money",
@@ -2804,6 +3102,7 @@
       },
       {
         "date": "2026-11-18",
+        "rawText": "== CORRECTIONS\n\nthis PDF is for the impression\nthis PDF is for printing\n\nwe can watch this version\nwe can look at this version\n\n3 of 1000 babies who dies before their first birthday\n3 of 1000 babies die before their first birthday\n\n500 euro for teachers\n500 euros for teachers\n\nwe will finish all Saturday\nwe will finish everything Saturday\n\nwe will have to actualize the pamphlet\nwe will have to update the pamphlet\n\nthe work is more than you see\nBETTER: the work is more than you realize\n\n== VOCABULARY\n\nmittellos\nneedy\n\nsie sind ausgebildet\nthey are trained\n\nBildung rettet Leben - dauerhaft\nEducation saves lives – permanently\n\nPraktikum\ninternship\n\nVorlage\nTemplate\n\n== PRONUNCIATION\n\nrecognized\n[REH-kog-nized] not [REE-kog-nized]\n\nnecessary\n[NEH-seh-sair-ee] not [neh-SEH-sair-ee]\n\nthey are very cooperative\n[coh-AH-prah-tiv] not [coh-ah-per-AY-tiv]\n\n",
         "corrections": [
           {
             "front": "this PDF is for the impression",
@@ -2873,6 +3172,7 @@
       },
       {
         "date": "2026-11-11",
+        "rawText": "== CORRECTIONS\n\nmany persons\nmany people\n\nthe 9th November\n\"the 9th of November\" or \"November 9th\"\n\nhe was afraid to lose the rule over Germany\nhe was afraid to lose control over Germany\n\nhe was arrested until 1929\nhe was arrested in 1923 and imprisoned until 1929\n\nthe night where Jewish synagogues were destroyed\nthe night on which Jewish synogogues were destroyed\n\nthe forms that you have fulfill\nthe forms that you have to fill out\n\nthe financial department controls if we are abiding by the laws\nthe financial department checks if we are abiding by the laws\n\none hundred euros is not so few\none hundred euros is not so little\n\nwe'll place it otherwhere\nwe'll place it elsewhere\n\nit's the same like here\nit's the same as here\n\n== VOCABULARY\n\nder Schatzmeister\nthe treasurer\n\neine Überprüfung\na review\n\nwe need not to pay taxes\nwe don't have to pay taxes\n\nPraktikum\ninternship\n\nZulassungsarbeit\nqualifying thesis\n\nein Dankesbrief\na thank-you letter\n\nSpendenaufruf\ncall for donations\n\n== PRONUNCIATION\n\nsynogogue\n[SIN-ah-gog]\n\nemperor\n[EM-per-or]\n\nriot / right\n[RIGH-uht] / [RIGHT]\n\nassembly\n[ah-SEM-blee]\n\nresearch\n[REE-seerch] (not [REE-zerch])\n\nmandatory\n[MAN-da-tor-ee]\n\nagenda\n[ah-JEN-dah]",
         "corrections": [
           {
             "front": "many persons",
@@ -2978,6 +3278,7 @@
       },
       {
         "date": "2026-11-04",
+        "rawText": "== CORRECTIONS\n\nhere is it\nhere it is\n\nsomething what I didn't like very much\nsomething that I didn't like very much\n\nthere were some children in the representation\nthere were some children in the play\n\nand she said us: yes, it's possible\nand she told us: yes, it's possible\n\nyou have 50 meters or more\nit's at least 50 meters long\n\nand you can see all\nand you can see everything\n\nyou can see all what you want to see\nyou can see everything that you want to see\n\ndepartures and arrivings\ndepartures and arrivals\n\nthe departure hall\nthe departure terminal\n\nthere are controls so you can't go there\nthere are identification checkpoints so you can't go there\n\nthere were too less passengers\nthere were too few passengers\n\nwe participate on this program\nwe participate in this program\n\nI've been there for several times\nI've been there several times\n\n== VOCABULARY\n\nSchlagzeug\ndrums\n\nKostüme / Bräuche\ncostumes / customs\n\ndie Rutsch\nthe slide\n\nDieb / Diebstahl\nthief / theft\n\ner entkommt ihm\nhe escapes him\n\nzwei Start- und Landebahnen\ntwo runways\n\n== PRONUNCIATION\n\ncontroversial\nnot [con-troh-ver-sal] but [con-troh-ver-shul]",
         "corrections": [
           {
             "front": "here is it",
@@ -3067,6 +3368,7 @@
       },
       {
         "date": "2026-10-28",
+        "rawText": "== CORRECTIONS\n\nafter the change of time\nafter daylight saving time\n\nyou don't see many progress\nyou don't see much progress\n\nthere are about three women who dies\nthere are about three women who die\n\nthere are problems with how the blood floods\nthere are problems with how the blood flows\n\nthe baby is in a position that is not good for the birth\nHIGHER REGISTER: the baby is in an unfavorable position for delivery\n\nit's not layouted, there are only facts\nBETTER: \"it's not formatted\" or \"it has no layout and design\"\n\nthe property of the rooms\nthe cleanliness of the rooms\n\nit's hard to find someone to take the laptops away\nit's hard to find someone to transport the laptops\n\nthe rate of baby deaths\nHIGHER REGISTER: the infant mortality rate\n\nwe make what we can\nwe do what we can\n\n100 women can study nurse\n100 women can study nursing\n\nI don't know how to make\nI don't know how to do it\n\n== VOCABULARY\n\nSauberkeit\ncleanliness\n\nSterblichkeitsrate\nmortality rate\n\nentmutigend\ndaunting, discouraging, disheartening\n\nZoll\nCustoms\n\nKrankenpflege\nnursing\n\nPflegeheim\nNursing home\n\n== PRONUNCIATION\n\ncleanliness, clean\n[KLENN-lee-ness] but [KLEEN]\n\nwoman, women\n[WUH-man] but [WEH-men]\n",
         "corrections": [
           {
             "front": "after the change of time",
@@ -3156,6 +3458,7 @@
       },
       {
         "date": "2026-10-21",
+        "rawText": "== CORRECTIONS\n\nwe have been there for two weeks\nwe were there for two weeks\nNOTE: \"we have been here for two weeks\" means \"we are still here\"\n\nit should be the largest vacation center all over Germany\nit's supposed to be the largest vacation center in Germany\n\nthis is an ancient bunker\nthis is a former bunker\n\nthere is not so much place as in Rügen\nthere is not so much space as in Rügen\n\nthe water of the Baltic Sea takes away much rocks\nthe water of the Baltic Sea washes away many rocks\n\nall the year there are waves which change the rocks\nthroughout the year there are waves which erode the rocks\n\nall is in the underground in the cellar at the visitor center\neverything is on an underground floor at the visitor center\n\nall the phenomonens\nall the phenomena\n\nwe drive in a bus\nwe drove with the bus, BETTER: we took the bus\n\nit's not so difficult to not have a car\ngetting by without a car isn't so difficult\n\nyou have to constantly watch the clock\nyou have to constantly be aware of the time\n\nsometimes it was very small on the shore\nsometimes there wasn't much space (to move around) on the shore\n\nhe is pastor\nhe is a pastor\n\nand we have been here in this house\nand we were here in this house\nNOTE: \"we have been here in this house for three days\" means you are still there\n\nwe had a sleeping room and a kitchen\nwe had a bedroom and a kitchen\n\nin former times it was occupied by Swedish troops\nit was formerly occupied by Swedish troops\n\n== VOCABULARY\n\nKreidefelsen\nchalk cliffs\n\nmit der Strömung\nwith the current\n\nes ist sehr beeindruckend\nit is very impressive\n\nWanderstöcke\nhiking poles\n\nKirchengemeinde\nchurch congregation\n\nHeimatmuseum\nheritage museum\n\n== PRONUNCIATION\n\nwhen we were there\nnot [WHAIR, rhymes with \"air\"], but [WUR, rhymes with \"fur\"]\nNOTE: \"were\" = [WUR], \"where\" =  [WHAIR, rhymes with \"air\"] \n\nthere was no wind\nnot [WIGHND, rhymes with \"mind\"], but [WIHHND, rhymes with \"in\"]\nNOTE: \"there was no wind\" [WIHHND, rhymes with \"in\"] is correct, but also \"I have to wind up the toy before it will move\" [WIGHND, rhymes with \"mind\"]",
         "corrections": [
           {
             "front": "we have been there for two weeks",
@@ -3282,13 +3585,24 @@
       const MEDAL_SVG = '<svg class="status-icon-medal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 1.5h4.2l2.9 7.8h-3.1L5.5 1.5z" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.5 1.5h-4.2l-2.9 7.8h3.1l4-7.8z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><rect x="9.6" y="8.4" width="4.8" height="2" rx="0.9" fill="#d97706" stroke="#92400e" stroke-width="0.8"></rect><circle cx="12" cy="15.9" r="6.7" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"></circle><circle cx="12" cy="15.9" r="5" fill="#fbbf24" stroke="#fde68a" stroke-width="0.8"></circle><path d="M12 12.2l1.08 2.19 2.42.35-1.75 1.71.41 2.41L12 17.72l-2.16 1.14.41-2.41-1.75-1.71 2.42-.35L12 12.2z" fill="#fffbeb" stroke="#b45309" stroke-width="0.6" stroke-linejoin="round"></path></svg>';
       const HAMMER_SVG = '<svg class="status-icon-hammer" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.7" y="10.0" width="2.6" height="16.2" rx="1.25" fill="#d97706" stroke="#78350f" stroke-width="1.05"></rect><line x1="11.6" y1="11.6" x2="11.6" y2="24.8" stroke="#fbbf24" stroke-width="0.8" stroke-linecap="round" opacity="0.65"></line><path d="M6.0 3.8H18.0L19.4 5.2V9.4L18.0 10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#7c8ea4" stroke="#1e293b" stroke-width="1.15" stroke-linejoin="round"></path><path d="M6.0 3.8H7.2V10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.0 3.8H16.8V10.8H18.0L19.4 9.4V5.2L18.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><line x1="8.4" y1="5.6" x2="15.6" y2="5.6" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round"></line></g></svg>';
       const FLIP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M21 21v-5h-5"></path></svg>';
+      const PAGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>';
+      const COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+
+      function buildExampleLangSuffix(targetLangName, nativeLangName) {
+        let suffix = '';
+        if (targetLangName) suffix += ' in ' + targetLangName;
+        if (nativeLangName && nativeLangName !== targetLangName) {
+          suffix += ' with ' + nativeLangName + ' translations';
+        }
+        return suffix;
+      }
 
       const EXAMPLE_PROMPT_BUILDERS = [
-        function(phrase, langName) { return 'give me 3 examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
-        function(phrase, langName) { return 'produce 3 natural examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
-        function(phrase, langName) { return 'create 3 serious examples using "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
-        function(phrase, langName) { return 'write 3 everyday example sentences with "' + phrase + '"' + (langName ? ' in ' + langName : ''); },
-        function(phrase, langName) { return 'show me 3 practical examples of "' + phrase + '"' + (langName ? ' in ' + langName : ''); }
+        function(phrase, targetLangName, nativeLangName) { return 'give me 3 examples of "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
+        function(phrase, targetLangName, nativeLangName) { return 'produce 3 natural examples of "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
+        function(phrase, targetLangName, nativeLangName) { return 'create 3 serious examples using "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
+        function(phrase, targetLangName, nativeLangName) { return 'write 3 everyday example sentences with "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
+        function(phrase, targetLangName, nativeLangName) { return 'show me 3 practical examples of "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); }
       ];
 
       // Fix activities link for local file:/// viewing
@@ -3368,12 +3682,21 @@
       const confirmModalBody = document.getElementById('confirm-modal-body');
       const confirmModalCancelBtn = document.getElementById('confirm-modal-cancel');
       const confirmModalConfirmBtn = document.getElementById('confirm-modal-confirm');
+      const rawNotesModalOverlay = document.getElementById('raw-notes-modal-overlay');
+      const rawNotesPaper = document.getElementById('raw-notes-paper');
+      const rawNotesContent = document.getElementById('raw-notes-content');
+      const rawNotesCopyBtn = document.getElementById('raw-notes-copy-btn');
+      const rawNotesCloseBtn = document.getElementById('raw-notes-close-btn');
 
       let currentRoute = { user: null, date: null };
       let permalinkTimers = [];
       let resetProgressHandler = null;
       let pendingConfirmAction = null;
       let confirmModalOpenedAt = 0;
+      let currentRawNotesText = '';
+      let rawNotesReturnFocusEl = null;
+      let rawNotesCopyTimer = null;
+      let rawNotesPointerDownInPaper = false;
       let breadcrumbProgressEl = null;
       let breadcrumbTrackEl = null;
       let breadcrumbDateEl = null;
@@ -3434,10 +3757,122 @@
         });
       }
 
+      function resetRawNotesCopyBtn() {
+        if (rawNotesCopyTimer !== null) {
+          clearTimeout(rawNotesCopyTimer);
+          rawNotesCopyTimer = null;
+        }
+        if (rawNotesCopyBtn) {
+          rawNotesCopyBtn.classList.remove('is-copied');
+          rawNotesCopyBtn.innerHTML = COPY_SVG + '<span>Copy to clipboard</span>';
+        }
+      }
+
+      function closeRawNotesModal(restoreFocus) {
+        if (!rawNotesModalOverlay || !rawNotesModalOverlay.classList.contains('is-open')) return;
+        rawNotesModalOverlay.classList.remove('is-open');
+        rawNotesModalOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        resetRawNotesCopyBtn();
+        const returnEl = rawNotesReturnFocusEl;
+        rawNotesReturnFocusEl = null;
+        if (restoreFocus && returnEl && returnEl.isConnected) {
+          returnEl.focus();
+        }
+      }
+
+      function openRawNotesModal(rawText, triggerEl) {
+        if (!rawNotesModalOverlay || !rawNotesContent) return;
+        currentRawNotesText = String(rawText || '');
+        rawNotesReturnFocusEl = triggerEl || null;
+        rawNotesContent.textContent = currentRawNotesText;
+        resetRawNotesCopyBtn();
+        if (rawNotesPaper) {
+          rawNotesPaper.scrollTop = 0;
+        }
+        rawNotesModalOverlay.classList.add('is-open');
+        rawNotesModalOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (rawNotesCloseBtn) {
+          rawNotesCloseBtn.focus();
+        }
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(function() {
+            return legacyCopyText(text);
+          });
+        }
+        return Promise.resolve(legacyCopyText(text));
+      }
+
+      function legacyCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      if (rawNotesCopyBtn) {
+        rawNotesCopyBtn.addEventListener('click', function() {
+          copyTextWithFallback(currentRawNotesText).then(function() {
+            if (rawNotesCopyTimer !== null) {
+              clearTimeout(rawNotesCopyTimer);
+            }
+            rawNotesCopyBtn.classList.add('is-copied');
+            rawNotesCopyBtn.innerHTML = CHECK_SVG + '<span>Copied!</span>';
+            rawNotesCopyTimer = setTimeout(function() {
+              rawNotesCopyTimer = null;
+              resetRawNotesCopyBtn();
+            }, 1800);
+          });
+        });
+      }
+
+      if (rawNotesCloseBtn) {
+        rawNotesCloseBtn.addEventListener('click', function() {
+          closeRawNotesModal(true);
+        });
+      }
+
+      if (rawNotesModalOverlay) {
+        rawNotesModalOverlay.addEventListener('mousedown', function(e) {
+          rawNotesPointerDownInPaper = Boolean(rawNotesPaper && rawNotesPaper.contains(e.target));
+        });
+        rawNotesModalOverlay.addEventListener('click', function(e) {
+          const startedInPaper = rawNotesPointerDownInPaper;
+          rawNotesPointerDownInPaper = false;
+          if (startedInPaper) return;
+          if (!rawNotesPaper || !rawNotesPaper.contains(e.target)) {
+            closeRawNotesModal(true);
+          }
+        });
+      }
+
       document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && confirmModalOverlay && confirmModalOverlay.classList.contains('is-open')) {
-          e.preventDefault();
-          closeConfirmModal(true);
+        if (e.key === 'Escape') {
+          if (rawNotesModalOverlay && rawNotesModalOverlay.classList.contains('is-open')) {
+            e.preventDefault();
+            closeRawNotesModal(true);
+            return;
+          }
+          if (confirmModalOverlay && confirmModalOverlay.classList.contains('is-open')) {
+            e.preventDefault();
+            closeConfirmModal(true);
+          }
         }
       });
 
@@ -4281,8 +4716,10 @@
 
             const lookupPhrase = getCardLookupPhrase(item, cat.key);
             const targetLangCode = userObj.targetLang ? String(userObj.targetLang).trim().toLowerCase() : '';
-            const nativeLangCode = userObj.nativeLang ? String(userObj.nativeLang).trim().toLowerCase() : 'en';
+            const nativeLangCodeRaw = userObj.nativeLang ? String(userObj.nativeLang).trim().toLowerCase() : '';
+            const nativeLangCode = nativeLangCodeRaw || 'en';
             const targetLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, targetLangCode) ? LANG_NAMES[targetLangCode] : '';
+            const nativeLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, nativeLangCodeRaw) ? LANG_NAMES[nativeLangCodeRaw] : '';
 
             card.innerHTML =
               '<div class="note-front">' + frontHtml + '</div>' +
@@ -4348,7 +4785,7 @@
                 idx = (idx + 1 + Math.floor(Math.random() * (EXAMPLE_PROMPT_BUILDERS.length - 1))) % EXAMPLE_PROMPT_BUILDERS.length;
               }
               lastPromptIdx = idx;
-              const prompt = EXAMPLE_PROMPT_BUILDERS[idx](lookupPhrase, targetLangName);
+              const prompt = EXAMPLE_PROMPT_BUILDERS[idx](lookupPhrase, targetLangName, nativeLangName);
               window.open('https://www.google.com/search?q=' + encodeURIComponent(prompt), '_blank', 'noopener,noreferrer');
             });
 
@@ -4513,6 +4950,23 @@
 
         updateDateBreadcrumbProgress();
         updateResetButtonVisibility();
+
+        if (typeof dateObj.rawText === 'string' && dateObj.rawText.length > 0) {
+          const dayToolbar = document.createElement('div');
+          dayToolbar.className = 'day-toolbar';
+          const rawNotesBtn = document.createElement('button');
+          rawNotesBtn.type = 'button';
+          rawNotesBtn.className = 'raw-notes-link';
+          rawNotesBtn.setAttribute('aria-haspopup', 'dialog');
+          rawNotesBtn.setAttribute('title', 'View raw notes');
+          rawNotesBtn.innerHTML = PAGE_SVG + '<span>raw notes</span>';
+          rawNotesBtn.addEventListener('click', function() {
+            openRawNotesModal(dateObj.rawText, rawNotesBtn);
+          });
+          dayToolbar.appendChild(rawNotesBtn);
+          viewContainerEl.appendChild(dayToolbar);
+        }
+
         viewContainerEl.appendChild(stack);
         footerEl.style.display = 'flex';
       }
@@ -4520,6 +4974,7 @@
       function renderRoute(route) {
         cancelPendingCompletion();
         closeConfirmModal(false);
+        closeRawNotesModal(false);
         const userObj = getUserData(route.user);
         const dateObj = userObj ? getDateData(userObj, route.date) : null;
 

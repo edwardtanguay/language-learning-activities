@@ -3420,12 +3420,16 @@ function parseNotesData() {
     if (!datesMap.has(date)) {
       datesMap.set(date, {
         date,
+        rawText: '',
         corrections: [],
         vocabulary: [],
         pronunciation: []
       });
     }
     const dateEntry = datesMap.get(date);
+    dateEntry.rawText = dateEntry.rawText
+      ? `${dateEntry.rawText}\n\n${parsed.rawText}`
+      : parsed.rawText;
     dateEntry.corrections.push(...parsed.corrections);
     dateEntry.vocabulary.push(...parsed.vocabulary);
     dateEntry.pronunciation.push(...parsed.pronunciation);
