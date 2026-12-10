@@ -1423,6 +1423,10 @@
     }
 
     .items-list-collapse {
+      position: relative;
+      z-index: 1;
+      margin-top: -2px;
+      margin-bottom: 2px;
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
@@ -1455,15 +1459,43 @@
       min-height: 0;
     }
 
+    .category-block.is-open .category-bar {
+      border-bottom-left-radius: 0;
+      border-left-color: transparent !important;
+    }
+
     .items-list {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      margin-top: 8px;
+      margin-top: 0;
+      padding-top: 10px;
       margin-bottom: 6px;
-      margin-left: 6px;
+      margin-left: 0;
       padding-left: 14px;
-      border-left: 2px solid var(--ink-rule);
+      margin-left: 0;
+      border-left: 3px solid #f1ede4;
+      border-bottom-left-radius: 2px;
+      transition: border-left-color 0.14s ease;
+    }
+
+    html[data-theme="dark"] .items-list {
+      border-left-color: #2a2724;
+    }
+
+    .category-bar.has-lang + .items-list-collapse .items-list {
+      border-left-color: color-mix(in srgb, var(--item-lang-color) 80%, #ffffff);
+    }
+
+    html[data-theme="dark"] .category-bar.has-lang + .items-list-collapse .items-list {
+      border-left-color: color-mix(in srgb, var(--item-lang-color) 72%, #ffffff);
+    }
+
+    .category-bar.is-complete + .items-list-collapse .items-list,
+    .category-bar.has-lang.is-complete + .items-list-collapse .items-list,
+    html[data-theme="dark"] .category-bar.is-complete + .items-list-collapse .items-list,
+    html[data-theme="dark"] .category-bar.has-lang.is-complete + .items-list-collapse .items-list {
+      border-left-color: var(--item-lang-color, var(--crumb-neutral-current));
     }
 
     /* Flashcard / Note Item */
@@ -2520,7 +2552,7 @@
       }
 
       .items-list {
-        margin-left: 4px;
+        margin-left: 0;
         padding-left: 10px;
       }
 
