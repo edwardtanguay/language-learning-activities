@@ -1170,16 +1170,15 @@
 
     .category-bar.is-complete,
     .category-bar.has-lang.is-complete {
-      background-color: color-mix(in srgb, var(--correct-green) 11%, var(--paper-sheet));
-      border-width: 1px;
-      border-color: color-mix(in srgb, var(--correct-green) 38%, var(--ink-border));
-      color: var(--correct-green);
+      background-color: var(--item-lang-color, var(--crumb-neutral-current));
+      border: 1.5px solid color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-current)) 88%, #000000);
+      color: var(--item-lang-text, #ffffff);
     }
 
     .category-bar.is-complete:hover,
     .category-bar.has-lang.is-complete:hover {
-      background-color: color-mix(in srgb, var(--correct-green) 16%, var(--paper-sheet));
-      border-color: color-mix(in srgb, var(--correct-green) 52%, var(--ink-border));
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-hover)) 88%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-hover)) 84%, #000000);
     }
 
     html[data-theme="dark"] .category-bar {
@@ -1205,16 +1204,15 @@
 
     html[data-theme="dark"] .category-bar.is-complete,
     html[data-theme="dark"] .category-bar.has-lang.is-complete {
-      background-color: color-mix(in srgb, var(--correct-green) 14%, #211f1d);
-      border-width: 1px;
-      border-color: color-mix(in srgb, var(--correct-green) 36%, var(--ink-border));
-      color: var(--correct-green);
+      background-color: var(--item-lang-color, var(--crumb-neutral-current));
+      border: 1.5px solid color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-current)) 78%, #000000);
+      color: var(--item-lang-text, #ffffff);
     }
 
     html[data-theme="dark"] .category-bar.is-complete:hover,
     html[data-theme="dark"] .category-bar.has-lang.is-complete:hover {
-      background-color: color-mix(in srgb, var(--correct-green) 20%, #211f1d);
-      border-color: color-mix(in srgb, var(--correct-green) 48%, var(--ink-border));
+      background-color: color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-hover)) 88%, #ffffff);
+      border-color: color-mix(in srgb, var(--item-lang-color, var(--crumb-neutral-hover)) 74%, #000000);
     }
 
     .category-bar-title {
@@ -1247,7 +1245,7 @@
     html[data-theme="dark"] .category-bar.is-complete .category-complete-check,
     html[data-theme="dark"] .category-bar.has-lang.is-complete .category-complete-check {
       display: inline-flex;
-      color: var(--correct-green);
+      color: var(--item-lang-text, #ffffff);
     }
 
     .category-complete-check svg {
@@ -1262,6 +1260,46 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
+    }
+
+    .category-wait-countdown {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      height: 22px;
+      padding: 0 8px 0 7px;
+      border-radius: 4px;
+      background-color: #0e0d0c;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 8px rgba(250, 204, 21, 0.22);
+      color: #facc15;
+      font-family: var(--font-typewriter);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.7px;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .category-wait-countdown svg {
+      width: 11px;
+      height: 11px;
+      display: block;
+      flex-shrink: 0;
+      color: #fde047;
+      opacity: 0.92;
+    }
+
+    .category-wait-countdown-time {
+      display: inline-block;
+      padding-top: 1px;
+      text-shadow: 0 0 6px rgba(250, 204, 21, 0.35);
+    }
+
+    .category-block:not(.is-open) .category-wait-countdown.is-active {
+      display: inline-flex;
     }
 
     .category-progress {
@@ -1307,21 +1345,36 @@
       left: 0;
       bottom: 0;
       width: 0%;
-      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 22%, var(--paper-sheet));
+      background-color: color-mix(in srgb, var(--correct-green) 22%, var(--paper-sheet));
       transition: width 0.22s ease, background-color 0.2s ease;
       pointer-events: none;
     }
 
     .category-progress.is-complete .category-progress-fill {
-      background-color: color-mix(in srgb, var(--correct-green) 16%, var(--paper-sheet));
+      background-color: color-mix(in srgb, var(--correct-green) 22%, var(--paper-sheet));
     }
 
     html[data-theme="dark"] .category-progress-fill {
-      background-color: color-mix(in srgb, var(--item-lang-color, var(--correct-green)) 36%, #1c1a18);
+      background-color: color-mix(in srgb, var(--correct-green) 28%, #1c1a18);
     }
 
     html[data-theme="dark"] .category-progress.is-complete .category-progress-fill {
-      background-color: color-mix(in srgb, var(--correct-green) 20%, #1c1a18);
+      background-color: color-mix(in srgb, var(--correct-green) 28%, #1c1a18);
+    }
+
+    .category-progress-wait-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background-color: color-mix(in srgb, var(--recent-progress-yellow) 44%, var(--paper-sheet));
+      transition: left 0.22s ease, width 0.22s ease, background-color 0.2s ease;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .category-progress-wait-fill {
+      background-color: color-mix(in srgb, var(--recent-progress-yellow) 38%, #1c1a18);
     }
 
     .category-progress-text {
@@ -1367,11 +1420,15 @@
     }
 
     .category-bar.is-complete .category-chevron,
-    .category-bar.has-lang.is-complete .category-chevron,
+    .category-bar.has-lang.is-complete .category-chevron {
+      color: var(--item-lang-text, #ffffff);
+      opacity: 0.85;
+    }
+
     .category-block.is-open .category-bar.is-complete .category-chevron,
     .category-block.is-open .category-bar.has-lang.is-complete .category-chevron {
-      color: var(--correct-green);
-      opacity: 0.88;
+      color: var(--item-lang-text, #ffffff);
+      opacity: 1;
     }
 
     .items-list-collapse {
@@ -1902,21 +1959,34 @@
     }
 
     .reset-progress-btn {
-      background: transparent;
-      border: 1px solid var(--ink-border);
+      background-color: #7f1d1d;
+      border: 1px solid #631515;
       border-radius: 3px;
-      padding: 5px 12px;
+      padding: 6px 14px;
       font-family: var(--font-typewriter);
       font-size: 12px;
-      color: var(--ink-muted);
+      font-weight: 700;
+      color: #fef2f2;
       cursor: pointer;
       transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .reset-progress-btn:hover {
-      background-color: var(--wrong-bg);
-      border-color: var(--wrong-red);
-      color: var(--wrong-red);
+      background-color: #991b1b;
+      border-color: #7f1d1d;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .reset-progress-btn {
+      background-color: #6b1616;
+      border-color: #8f2424;
+      color: #fde8e8;
+    }
+
+    html[data-theme="dark"] .reset-progress-btn:hover {
+      background-color: #841c1c;
+      border-color: #b02e2e;
+      color: #ffffff;
     }
 
     .reset-progress-btn:focus-visible {
@@ -1945,6 +2015,14 @@
       display: flex;
     }
 
+    .confirm-modal-overlay.is-anchored {
+      display: none;
+    }
+
+    .confirm-modal-overlay.is-anchored.is-open {
+      display: block;
+    }
+
     .confirm-modal {
       width: 100%;
       max-width: 370px;
@@ -1954,6 +2032,12 @@
       padding: 20px 22px 18px 22px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.1);
       text-align: left;
+    }
+
+    .confirm-modal-overlay.is-anchored .confirm-modal {
+      position: fixed;
+      width: min(370px, calc(100vw - 24px));
+      margin: 0;
     }
 
     html[data-theme="dark"] .confirm-modal {
@@ -2529,6 +2613,16 @@
         font-size: 19px;
       }
 
+      .category-bar-meta {
+        gap: 6px;
+      }
+
+      .category-wait-countdown {
+        font-size: 11px;
+        padding: 0 6px;
+        gap: 4px;
+      }
+
       .note-front {
         font-size: 15px;
       }
@@ -2630,7 +2724,6 @@
     <div id="view-container"></div>
 
     <footer class="handout-footer" id="handout-footer" style="display: none;">
-      <span>Click any item to reveal the correction or note, then mark it as Learned or Later.</span>
       <button type="button" class="reset-progress-btn" id="reset-progress-btn" style="display: none;">Reset progress</button>
     </footer>
   </main>
@@ -3657,6 +3750,7 @@
       const permalinkBtn = document.getElementById('activity-permalink-btn');
       const permalinkContent = document.getElementById('activity-permalink-content');
       const confirmModalOverlay = document.getElementById('confirm-modal-overlay');
+      const confirmModalBox = confirmModalOverlay ? confirmModalOverlay.querySelector('.confirm-modal') : null;
       const confirmModalBody = document.getElementById('confirm-modal-body');
       const confirmModalCancelBtn = document.getElementById('confirm-modal-cancel');
       const confirmModalConfirmBtn = document.getElementById('confirm-modal-confirm');
@@ -3699,20 +3793,72 @@
       function closeConfirmModal(restoreFocus) {
         if (!confirmModalOverlay || !confirmModalOverlay.classList.contains('is-open')) return;
         confirmModalOverlay.classList.remove('is-open');
+        confirmModalOverlay.classList.remove('is-anchored');
         confirmModalOverlay.setAttribute('aria-hidden', 'true');
+        if (confirmModalBox) {
+          confirmModalBox.style.left = '';
+          confirmModalBox.style.top = '';
+        }
         pendingConfirmAction = null;
         if (restoreFocus && resetProgressBtn && resetProgressBtn.style.display !== 'none') {
           resetProgressBtn.focus();
         }
       }
 
-      function openConfirmModal(message, onConfirm) {
+      function getConfirmModalAnchor(triggerEvent) {
+        if (
+          triggerEvent &&
+          typeof triggerEvent.clientX === 'number' &&
+          typeof triggerEvent.clientY === 'number' &&
+          (triggerEvent.clientX !== 0 || triggerEvent.clientY !== 0)
+        ) {
+          return { x: triggerEvent.clientX, y: triggerEvent.clientY };
+        }
+        const targetEl = (triggerEvent && triggerEvent.currentTarget && triggerEvent.currentTarget.getBoundingClientRect)
+          ? triggerEvent.currentTarget
+          : (resetProgressBtn && resetProgressBtn.style.display !== 'none' ? resetProgressBtn : null);
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          if (rect.width > 0 || rect.height > 0) {
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+          }
+        }
+        return null;
+      }
+
+      function openConfirmModal(message, onConfirm, triggerEvent) {
         if (!confirmModalOverlay) return;
         confirmModalBody.textContent = message;
         pendingConfirmAction = onConfirm;
         confirmModalOpenedAt = Date.now();
+        const anchor = getConfirmModalAnchor(triggerEvent);
+        if (anchor && confirmModalBox) {
+          confirmModalOverlay.classList.add('is-anchored');
+        } else {
+          confirmModalOverlay.classList.remove('is-anchored');
+          if (confirmModalBox) {
+            confirmModalBox.style.left = '';
+            confirmModalBox.style.top = '';
+          }
+        }
         confirmModalOverlay.classList.add('is-open');
         confirmModalOverlay.setAttribute('aria-hidden', 'false');
+        if (anchor && confirmModalBox) {
+          const margin = 12;
+          const gap = 14;
+          const modalW = confirmModalBox.offsetWidth || 340;
+          const modalH = confirmModalBox.offsetHeight || 160;
+          const maxLeft = Math.max(margin, window.innerWidth - modalW - margin);
+          const maxTop = Math.max(margin, window.innerHeight - modalH - margin);
+          const left = Math.max(margin, Math.min(maxLeft, Math.round(anchor.x - modalW / 2)));
+          let top = Math.round(anchor.y - modalH - gap);
+          if (top < margin) {
+            top = Math.round(anchor.y + gap);
+          }
+          top = Math.max(margin, Math.min(maxTop, top));
+          confirmModalBox.style.left = left + 'px';
+          confirmModalBox.style.top = top + 'px';
+        }
         if (confirmModalCancelBtn) {
           confirmModalCancelBtn.focus();
         }
@@ -3863,9 +4009,9 @@
       });
 
       if (resetProgressBtn) {
-        resetProgressBtn.addEventListener('click', function() {
+        resetProgressBtn.addEventListener('click', function(e) {
           if (typeof resetProgressHandler === 'function') {
-            resetProgressHandler();
+            resetProgressHandler(e);
           }
         });
       }
@@ -4595,8 +4741,13 @@
         }
 
         function updateResetButtonVisibility() {
-          if (!resetProgressBtn) return;
-          resetProgressBtn.style.display = (learnedSet.size > 0 || hasAnyTestCounts() || hasAnyWaitTimers()) ? '' : 'none';
+          const hasProgress = learnedSet.size > 0 || hasAnyTestCounts() || hasAnyWaitTimers();
+          if (resetProgressBtn) {
+            resetProgressBtn.style.display = hasProgress ? '' : 'none';
+          }
+          if (footerEl) {
+            footerEl.style.display = hasProgress ? 'flex' : 'none';
+          }
         }
 
         function isCardWaiting(itemId) {
@@ -4620,6 +4771,7 @@
               if (syncFn) syncFn();
             }
           });
+          categoryUpdaters.forEach(function(fn) { fn(); });
           if (storageDirty) {
             saveWaitMap(userObj.user, dateObj.date, waitMap);
             updateResetButtonVisibility();
@@ -4656,43 +4808,44 @@
           updateBreadcrumbProgress(learnedCount, totalItems, options);
         }
 
-        function openNextIncompleteCategory(completedIndex) {
+        function openNextTestableCategory(completedIndex) {
           const count = categoryControllers.length;
           if (count <= 1) return;
           for (let i = 0; i < count; i++) {
-            if (i !== completedIndex && !categoryControllers[i].isComplete() && categoryControllers[i].isOpen()) {
+            if (i !== completedIndex && categoryControllers[i].hasTestableCards() && categoryControllers[i].isOpen()) {
               return;
             }
           }
           for (let offset = 1; offset < count; offset++) {
             const idx = (completedIndex + offset) % count;
-            if (!categoryControllers[idx].isComplete()) {
+            if (categoryControllers[idx].hasTestableCards()) {
               categoryControllers[idx].setOpen(true);
               return;
             }
           }
         }
 
-        let openedFirstIncompleteCategory = false;
+        let openedFirstTestableCategory = false;
 
         CATEGORIES.forEach(function(cat) {
           const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
           if (items.length === 0) return;
 
           const preSeenFrontCounts = Object.create(null);
-          let initialLearnedCount = 0;
+          let initialTestableCount = 0;
           items.forEach(function(item) {
             const fk = String(item.front || '');
             const di = preSeenFrontCounts[fk] || 0;
             preSeenFrontCounts[fk] = di + 1;
-            if (learnedSet.has(cat.key + '::' + fk + '::' + di)) {
-              initialLearnedCount++;
+            const id = cat.key + '::' + fk + '::' + di;
+            if (!learnedSet.has(id) && !isCardWaiting(id)) {
+              initialTestableCount++;
             }
           });
-          const isInitiallyComplete = initialLearnedCount === items.length && items.length > 0;
-          const shouldOpenByDefault = !isInitiallyComplete && !openedFirstIncompleteCategory;
+          const isInitiallyZeroTestable = initialTestableCount === 0 && items.length > 0;
+          const shouldOpenByDefault = !isInitiallyZeroTestable && !openedFirstTestableCategory;
           if (shouldOpenByDefault) {
-            openedFirstIncompleteCategory = true;
+            openedFirstTestableCategory = true;
           }
 
           totalItems += items.length;
@@ -4712,15 +4865,23 @@
               '<span>' + escapeHtml(cat.label) + '</span>' +
             '</span>' +
             '<span class="category-bar-meta">' +
+              '<span class="category-wait-countdown" aria-hidden="true">' +
+                CLOCK_SVG +
+                '<span class="category-wait-countdown-time">05:00</span>' +
+              '</span>' +
               '<span class="category-progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="0">' +
                 '<span class="category-progress-fill"></span>' +
+                '<span class="category-progress-wait-fill"></span>' +
                 '<span class="category-progress-text">0 of ' + items.length + '</span>' +
               '</span>' +
               '<svg class="category-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
             '</span>';
 
+          const catWaitCountdownEl = bar.querySelector('.category-wait-countdown');
+          const catWaitCountdownTimeEl = bar.querySelector('.category-wait-countdown-time');
           const progressEl = bar.querySelector('.category-progress');
           const progressFillEl = bar.querySelector('.category-progress-fill');
+          const progressWaitFillEl = bar.querySelector('.category-progress-wait-fill');
           const progressTextEl = bar.querySelector('.category-progress-text');
 
           let autoCloseTimer = null;
@@ -4766,12 +4927,43 @@
 
           const catItemIds = [];
           const seenFrontCounts = Object.create(null);
-          let wasCatComplete = isInitiallyComplete;
+          let wasZeroTestable = isInitiallyZeroTestable;
           const catIndex = categoryControllers.length;
+
+          function getCategoryStats() {
+            const now = Date.now();
+            let learnedCount = 0;
+            let waitingCount = 0;
+            let soonestWaitExpiresAt = Infinity;
+            for (let i = 0; i < catItemIds.length; i++) {
+              const id = catItemIds[i];
+              if (learnedSet.has(id)) {
+                learnedCount++;
+              } else {
+                const expiresAt = Number(waitMap[id]);
+                if (Number.isFinite(expiresAt) && expiresAt > now) {
+                  waitingCount++;
+                  if (expiresAt < soonestWaitExpiresAt) {
+                    soonestWaitExpiresAt = expiresAt;
+                  }
+                }
+              }
+            }
+            return {
+              now: now,
+              learnedCount: learnedCount,
+              waitingCount: waitingCount,
+              testableCount: items.length - learnedCount - waitingCount,
+              soonestWaitExpiresAt: soonestWaitExpiresAt
+            };
+          }
 
           categoryControllers.push({
             isComplete: function() {
               return bar.classList.contains('is-complete');
+            },
+            hasTestableCards: function() {
+              return getCategoryStats().testableCount > 0;
             },
             isOpen: function() {
               return catBlock.classList.contains('is-open');
@@ -4782,22 +4974,33 @@
           });
 
           function updateCategoryProgress(allowAutoClose) {
-            let learnedCount = 0;
-            for (let i = 0; i < catItemIds.length; i++) {
-              if (learnedSet.has(catItemIds[i])) learnedCount++;
-            }
-            const pct = items.length > 0 ? Math.round((learnedCount / items.length) * 100) : 0;
-            progressFillEl.style.width = pct + '%';
-            progressTextEl.textContent = learnedCount + ' of ' + items.length;
-            progressEl.setAttribute('aria-valuenow', String(learnedCount));
-            const isCatComplete = learnedCount === items.length && items.length > 0;
+            const stats = getCategoryStats();
+            const learnedPct = items.length > 0 ? (stats.learnedCount / items.length) * 100 : 0;
+            const waitingPct = items.length > 0 ? Math.min(100 - learnedPct, (stats.waitingCount / items.length) * 100) : 0;
+            progressFillEl.style.width = learnedPct + '%';
+            progressWaitFillEl.style.left = learnedPct + '%';
+            progressWaitFillEl.style.width = waitingPct + '%';
+            progressTextEl.textContent = stats.learnedCount + ' of ' + items.length;
+            progressEl.setAttribute('aria-valuenow', String(stats.learnedCount));
+            const isCatComplete = stats.learnedCount === items.length && items.length > 0;
             progressEl.classList.toggle('is-complete', isCatComplete);
             bar.classList.toggle('is-complete', isCatComplete);
 
+            const isZeroTestable = stats.testableCount === 0 && items.length > 0;
+            const showCategoryCountdown = isZeroTestable && stats.waitingCount > 0 && Number.isFinite(stats.soonestWaitExpiresAt);
+            catWaitCountdownEl.classList.toggle('is-active', showCategoryCountdown);
+            catWaitCountdownEl.setAttribute('aria-hidden', showCategoryCountdown ? 'false' : 'true');
+            if (showCategoryCountdown) {
+              const formattedNext = formatWaitCountdown(stats.soonestWaitExpiresAt - stats.now);
+              if (catWaitCountdownTimeEl.textContent !== formattedNext) {
+                catWaitCountdownTimeEl.textContent = formattedNext;
+              }
+            }
+
             let scheduledAutoClose = false;
-            if (!isCatComplete) {
+            if (!isZeroTestable) {
               cancelAutoClose();
-            } else if (allowAutoClose && !wasCatComplete && catBlock.classList.contains('is-open')) {
+            } else if (allowAutoClose && !wasZeroTestable && catBlock.classList.contains('is-open')) {
               cancelAutoClose();
               setCategoryFrozen(true);
               scheduledAutoClose = true;
@@ -4805,7 +5008,8 @@
                 autoCloseTimer = null;
                 if (!catBlock.isConnected) return;
                 setCategoryFrozen(false);
-                if (bar.classList.contains('is-complete') && catBlock.classList.contains('is-open')) {
+                const latestStats = getCategoryStats();
+                if (latestStats.testableCount === 0 && catBlock.classList.contains('is-open')) {
                   setCategoryOpen(false);
                   if (isAllLearned()) {
                     cancelPendingCompletion();
@@ -4817,12 +5021,12 @@
                       updateDateBreadcrumbProgress({ celebrateMedal: true });
                     }, slideDelayMs);
                   } else {
-                    openNextIncompleteCategory(catIndex);
+                    openNextTestableCategory(catIndex);
                   }
                 }
               }, 500);
             }
-            wasCatComplete = isCatComplete;
+            wasZeroTestable = isZeroTestable;
             return scheduledAutoClose;
           }
 
@@ -5036,7 +5240,6 @@
                 learnedSet.delete(itemId);
                 saveLearnedSet(userObj.user, dateObj.date, learnedSet);
                 syncCardLearnedUi(false);
-                updateCategoryProgress(false);
                 cancelPendingCompletion();
                 updateDateBreadcrumbProgress(null);
               } else {
@@ -5048,6 +5251,7 @@
               waitMap[itemId] = Date.now() + WAIT_DURATION_MS;
               saveWaitMap(userObj.user, dateObj.date, waitMap);
               syncCardStatusButtons();
+              updateCategoryProgress(true);
               ensureWaitInterval();
               updateResetButtonVisibility();
             }
@@ -5103,7 +5307,7 @@
           return;
         }
 
-        resetProgressHandler = function() {
+        resetProgressHandler = function(triggerEvent) {
           if (learnedSet.size === 0 && !hasAnyTestCounts() && !hasAnyWaitTimers()) return;
           openConfirmModal('Are you sure you want to clear all learned marks and test counts for ' + dateObj.date + '?', function() {
             cancelPendingCompletion();
@@ -5121,7 +5325,7 @@
             updateDateBreadcrumbProgress();
             updateResetButtonVisibility();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
+          }, triggerEvent);
         };
 
         ensureWaitInterval();
@@ -5145,7 +5349,6 @@
         }
 
         viewContainerEl.appendChild(stack);
-        footerEl.style.display = 'flex';
       }
 
       function renderRoute(route) {
