@@ -71,10 +71,15 @@
       --action-learned-active-bg: #15803d;
       --action-learned-active-border: #15803d;
       --action-learned-active-ink: #ffffff;
+      --action-neutral-bg: #ebe6db;
+      --action-neutral-hover: #dfd8ca;
+      --action-neutral-border: #bfb6a4;
+      --action-neutral-ink: #47433d;
       --action-retry-bg: #fcf1c7;
       --action-retry-hover: #f7e49e;
       --action-retry-border: #d6b24c;
       --action-retry-ink: #7c5206;
+      --recent-progress-yellow: #c48a04;
       --wait-bg: #fcf3c7;
       --wait-hover: #f8eaab;
       --wait-open-bg: #fdf7db;
@@ -139,10 +144,15 @@
       --action-learned-active-bg: #166534;
       --action-learned-active-border: #22c55e;
       --action-learned-active-ink: #ecfdf5;
+      --action-neutral-bg: #34312d;
+      --action-neutral-hover: #423e39;
+      --action-neutral-border: #59544e;
+      --action-neutral-ink: #d4cdc2;
       --action-retry-bg: #3b3116;
       --action-retry-hover: #4c3f1b;
       --action-retry-border: #856b24;
       --action-retry-ink: #fcd34d;
+      --recent-progress-yellow: #facc15;
       --wait-bg: #3b3218;
       --wait-hover: #473c1c;
       --wait-open-bg: #352d16;
@@ -1012,13 +1022,13 @@
       flex-shrink: 0;
       text-align: center;
       gap: 2px;
-      color: var(--ink-muted);
-      opacity: 0.88;
+      color: var(--recent-progress-yellow);
+      opacity: 1;
     }
 
     .nav-pill-progress-stat.is-ramping {
-      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--ink-muted));
-      opacity: 0.96;
+      color: color-mix(in srgb, var(--correct-green) var(--green-text-pct, 0%), var(--recent-progress-yellow));
+      opacity: 1;
     }
 
     .nav-pill-progress-pct {
@@ -1598,8 +1608,34 @@
       border-color: var(--wait-border);
     }
 
+    .note-card.is-waiting:not(.is-revealed) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
     .note-card.is-waiting:hover {
       background-color: var(--wait-hover);
+    }
+
+    .note-wait-inline-countdown {
+      display: none;
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
+      color: var(--wait-countdown-ink);
+      opacity: 0.88;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .note-card.is-waiting:not(.is-revealed) .note-wait-inline-countdown {
+      display: inline-flex;
+      align-items: center;
     }
 
     .note-card.is-waiting.is-revealed {
@@ -1748,9 +1784,9 @@
       font-weight: 700;
       letter-spacing: 0.2px;
       border-radius: 5px;
-      border: 1px solid var(--ink-border);
-      background-color: var(--card-bg);
-      color: var(--ink-muted);
+      border: 1px solid var(--action-neutral-border);
+      background-color: var(--action-neutral-bg);
+      color: var(--action-neutral-ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1761,8 +1797,8 @@
     }
 
     .note-action-btn:hover:not(:disabled) {
-      background-color: var(--pill-active-bg);
-      border-color: var(--ink-muted);
+      background-color: var(--action-neutral-hover);
+      border-color: var(--action-neutral-ink);
       color: var(--ink-main);
     }
 
@@ -4912,6 +4948,7 @@
 
             card.innerHTML =
               '<div class="note-front">' + frontHtml + '</div>' +
+              '<span class="note-wait-inline-countdown" aria-hidden="true">00:10</span>' +
               '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '<div class="note-actions">' +
                 '<div class="note-actions-group note-actions-study">' +
@@ -4947,15 +4984,9 @@
 
             function syncCardCountUi() {
               const count = testCounts[itemId] || 0;
-              if (count === 0) {
-                flipCountEl.innerHTML = FLIP_SVG;
-                flipCountEl.classList.add('is-icon');
-                flipCountEl.classList.remove('is-multi-digit');
-              } else {
-                flipCountEl.textContent = String(count);
-                flipCountEl.classList.remove('is-icon');
-                flipCountEl.classList.toggle('is-multi-digit', count >= 10);
-              }
+              flipCountEl.innerHTML = FLIP_SVG;
+              flipCountEl.classList.add('is-icon');
+              flipCountEl.classList.remove('is-multi-digit');
               cardRow.classList.toggle('has-count', count > 0);
               const label = count === 0
                 ? 'Flip flashcard'
@@ -4977,6 +5008,7 @@
             const learnedBtn = card.querySelector('.note-learned-btn');
             const retryBtn = card.querySelector('.note-retry-btn');
             const waitCountdownEl = card.querySelector('.note-wait-countdown');
+            const waitInlineCountdownEl = card.querySelector('.note-wait-inline-countdown');
             let lastPromptIdx = -1;
 
             actionsEl.addEventListener('click', function(e) {
@@ -5009,12 +5041,20 @@
 
             function syncCardStatusButtons() {
               const isLearned = card.classList.contains('is-learned');
+              const wasWaiting = card.classList.contains('is-waiting');
               const expiresAt = Number(waitMap[itemId]);
               const remainingMs = Number.isFinite(expiresAt) ? expiresAt - Date.now() : 0;
               const waiting = !isLearned && remainingMs > 0;
 
               card.classList.toggle('is-waiting', waiting);
               cardRow.classList.toggle('is-waiting', waiting);
+
+              if (wasWaiting && !waiting && card.classList.contains('is-revealed')) {
+                card.classList.remove('is-revealed');
+                cardRow.classList.remove('is-flipped');
+                card.setAttribute('aria-expanded', 'false');
+                triggerFlipSpin(false);
+              }
 
               learnedBtn.disabled = isLearned || waiting;
               retryBtn.disabled = waiting;
@@ -5031,6 +5071,9 @@
                 const formatted = formatWaitCountdown(remainingMs);
                 if (waitCountdownEl.textContent !== formatted) {
                   waitCountdownEl.textContent = formatted;
+                }
+                if (waitInlineCountdownEl && waitInlineCountdownEl.textContent !== formatted) {
+                  waitInlineCountdownEl.textContent = formatted;
                 }
               }
             }
@@ -5069,6 +5112,7 @@
                 const peeking = card.classList.toggle('is-peeking');
                 cardRow.classList.toggle('is-flipped', peeking);
                 card.setAttribute('aria-expanded', peeking ? 'true' : 'false');
+                triggerFlipSpin(peeking);
                 return;
               }
               const waiting = isCardWaiting(itemId);
