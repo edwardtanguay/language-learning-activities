@@ -436,7 +436,7 @@ function formatImageTitle(rawName) {
 }
 
 function cleanImageSlug(rawName) {
-  return normalize(rawName).replace(/[_\s()]+/g, '');
+  return normalize(rawName).replace(/[_\s()'’‘`´"]+/g, '');
 }
 
 function getFileShortHash(filePath) {
@@ -2234,7 +2234,9 @@ function buildSectionImagesHtml(activity, imageFiles, imageQuestionsMap, section
         qBadgesHtml = `\n          <div class="image-thumb-questions">${badges}</div>`;
       }
 
-      return `        <div class="image-thumb-wrap" data-image-id="${rawSlug}" data-image-title="${safeAlt}" onclick="openImageLightbox('images/${file}', '${safeAltJs}', '${safeQuestionsJson}')">\n          <img ${imgAttrs}>\n          <div class="image-thumb-title">${safeAlt}</div>${qBadgesHtml}\n        </div>`;
+      const safeRawSlug = rawSlug.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const safeFileJs = file.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+      return `        <div class="image-thumb-wrap" data-image-id="${safeRawSlug}" data-image-title="${safeAlt}" onclick="openImageLightbox('images/${safeFileJs}', '${safeAltJs}', '${safeQuestionsJson}')">\n          <img ${imgAttrs}>\n          <div class="image-thumb-title">${safeAlt}</div>${qBadgesHtml}\n        </div>`;
     })
     .join('\n');
 
