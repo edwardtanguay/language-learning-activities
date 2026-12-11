@@ -1,3 +1,9 @@
+## veronadublino
+
+[Scogliere di Moher (Wikipedia)](https://it.wikipedia.org/wiki/Scogliere_di_Moher) - Geografia, altezza e curiosità delle spettacolari falesie atlantiche nella contea di Clare, in Irlanda
+[Trieste (Wikipedia)](https://it.wikipedia.org/wiki/Trieste) - Storia, cultura mitteleuropea, Piazza Unità d'Italia e curiosità sul capoluogo del Friuli-Venezia Giulia
+[Riuscire (Vocabolario Treccani)](https://www.treccani.it/vocabolario/riuscire/) - Voce completa del Vocabolario Treccani con tutti i significati, le costruzioni e gli esempi d'uso del verbo riuscire
+
 ## fratellitorino
 
 [Mole Antonelliana](https://it.wikipedia.org/wiki/Mole_Antonelliana) - Storia, architettura e curiosità del monumento simbolo di Torino, oggi sede del Museo Nazionale del Cinema
