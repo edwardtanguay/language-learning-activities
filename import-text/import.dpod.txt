@@ -17,6 +17,8 @@ mare: Hai mai fatto immersioni in posti come questo?
 pronomi: Ho scelto questo argomento perché incontro spesso queste parole composte, ma non ne ho mai imparato le regole.
 pronomi:Sembra piuttosto semplice.
 lecce: Conosci qualcuno di Lecce o di queste altre città, oppure la Puglia è una zona dell'Italia piuttosto isolata?
+focaccia: Conosci questo cibo?
+focaccia: Assomiglia più a una pizza o a una torta?
 
 ## veronadublino
 
