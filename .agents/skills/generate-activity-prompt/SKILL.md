@@ -46,6 +46,9 @@ Compose a clear, well-structured prompt for `/create-activity` that includes **a
    - **Activity Icon**: Ask `create-activity` to generate a clean, iconic square illustration for the activity (`icon-<foldername>.<ext>`).
    - **Geography Map (Section 1 Images)**: Ask `create-activity` to generate a clear, stylized map showing **all places mentioned in the story** plus nearby major cities, regions, or bodies of water for geographic context (with target-language labels).
    - **Grammar Infographic (Section 1 Images)**: Ask `create-activity` to generate a clear, memorable visual infographic explaining the target grammar concept in a way that helps learners remember and apply it (with target-language labels/examples).
+5. **Audio Narration Voice Direction**:
+   - Specify that the Lectura audio must always be read with a **dark, serious, intellectual voice** (either a woman or a man).
+   - If the reading features **two distinct voices/speakers**, usually pair a **man and a woman** so they are clearly distinguishable; if the story calls for two women or two men, make sure their voices are clearly differentiated (e.g., distinct voice models, pitch, cadence, or tone).
 
 ## 4. Human-in-the-Loop Delivery
 

@@ -1,3 +1,9 @@
+## viaggiopuglia
+
+[Alberobello (Wikipedia)](https://it.wikipedia.org/wiki/Alberobello) - Storia, architettura e curiosità sui celebri trulli della Valle d'Itria, patrimonio mondiale dell'umanità UNESCO
+[Lecce (Wikipedia)](https://it.wikipedia.org/wiki/Lecce) - Guida al capoluogo del Salento, alla sua architettura barocca in pietra leccese e alle tradizioni culturali pugliesi
+[Pronomi personali (Treccani)](https://www.treccani.it/enciclopedia/personali-pronomi_(La-grammatica-italiana)/) - Approfondimento della grammatica italiana Treccani sui pronomi personali atoni, le loro trasformazioni e i pronomi combinati
+
 ## veronadublino
 
 [Scogliere di Moher (Wikipedia)](https://it.wikipedia.org/wiki/Scogliere_di_Moher) - Geografia, altezza e curiosità delle spettacolari falesie atlantiche nella contea di Clare, in Irlanda
