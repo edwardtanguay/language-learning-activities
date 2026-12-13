@@ -5031,18 +5031,18 @@
       if (value === correctVal) {
         card.classList.remove('incorrect');
         card.classList.add('correct');
-        feedbackBox.className = 'feedback-box show is-correct';
+        feedbackBox.className = 'feedback-box show correct-text';
         feedbackBox.innerHTML = `
-          <svg class="feedback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <div>${explanation}</div>
+          <svg class="feedback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="feedback-content">${explanation}</div>
         `;
       } else {
         card.classList.remove('correct');
         card.classList.add('incorrect');
-        feedbackBox.className = 'feedback-box show is-wrong';
+        feedbackBox.className = 'feedback-box show wrong-text';
         feedbackBox.innerHTML = `
-          <svg class="feedback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          <div>${explanation}</div>
+          <svg class="feedback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <div class="feedback-content">${explanation}</div>
         `;
       }
     }

@@ -41,7 +41,7 @@ Compose a clear, well-structured prompt for `/create-activity` that includes **a
    - Include explicit instructions in the generated prompt to:
      - **Weave the grammar concept naturally and thoroughly into the reading text** (covering all core forms where applicable, e.g., using all 35 articulated prepositions if that is the focus).
      - **Highlight every occurrence of that grammar concept in the reading text with a light dotted underline** (visually distinct from the soft background highlight used for the 10 vocabulary words).
-     - **Create a Grammar Quiz section with 10 multiple-choice questions** testing the learner on that grammar concept, placed **immediately after the Deep Comprehension quiz** (before Vocabulary), with randomized balanced answer letters (`A`–`D`) and specific inline explanations for every choice.
+     - **Create a Grammar Quiz section with 10 multiple-choice questions** testing the learner on that grammar concept, placed **immediately after the Deep Comprehension quiz** (before Vocabulary), with randomized balanced answer letters (`A`–`D`) and specific inline explanations for every choice styled identically to Deep Comprehension (pastel green `.correct-text` with green check for correct answers, pastel red `.wrong-text` with red X for wrong answers).
 4. **3 Requested Visual Assets**:
    - **Activity Icon**: Ask `create-activity` to generate a clean, iconic square illustration for the activity (`icon-<foldername>.<ext>`).
    - **Geography Map (Section 1 Images)**: Ask `create-activity` to generate a clear, stylized map showing **all places mentioned in the story** plus nearby major cities, regions, or bodies of water for geographic context (with target-language labels).
