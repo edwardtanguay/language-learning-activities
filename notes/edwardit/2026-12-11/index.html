@@ -201,6 +201,10 @@
       padding: 0;
     }
 
+    html {
+      scrollbar-gutter: stable;
+    }
+
     html, body {
       touch-action: manipulation;
     }
@@ -230,44 +234,50 @@
       font-size: 14px;
     }
 
-    .nav-area-link {
+    /* Top-left site menu */
+    .site-nav-menu {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .site-nav-item {
       color: var(--ink-muted);
       text-decoration: none;
       font-family: var(--font-typewriter);
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 400;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       line-height: 1;
-      padding: 4px 8px 3px 6px;
+      padding: 5px 8px 4px 8px;
       border-radius: 4px;
       opacity: 0.85;
       transition: color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      white-space: nowrap;
     }
 
-    .nav-area-link:hover {
+    .site-nav-item:hover {
       color: var(--ink-main);
       background-color: rgba(120, 112, 100, 0.1);
       opacity: 1;
       text-decoration: none;
     }
 
-    .nav-area-link:focus-visible {
+    .site-nav-item:focus-visible {
       outline: 1.5px solid var(--card-focus-ring);
       outline-offset: 2px;
     }
 
-    .nav-area-icon {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      stroke-width: 2;
-      flex-shrink: 0;
-      display: block;
-      margin-top: -1px;
+    .site-nav-item.is-active {
+      color: var(--ink-main);
+      font-weight: 700;
+      background-color: var(--pill-active-bg);
+      opacity: 1;
     }
 
     .utility-bar-actions {
@@ -2424,6 +2434,11 @@
         flex-shrink: 0;
       }
 
+      .site-nav-item {
+        font-size: 11.5px;
+        padding: 5px 7px 4px 7px;
+      }
+
       .activity-permalink-btn {
         position: static;
         width: 30px;
@@ -2722,13 +2737,10 @@
 </head>
 <body>
   <nav class="utility-bar" aria-label="Page navigation">
-    <a href="../../../" id="back-link" class="nav-area-link">
-      <svg class="nav-area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-      </svg>
-      <span>activities</span>
-    </a>
+    <div class="site-nav-menu" role="list">
+      <a href="../../../" id="back-link" class="site-nav-item" role="listitem" title="Language Learning Activities" aria-label="Language Learning Activities">activities</a>
+      <a href="../../../notes" id="notes-nav-link" class="site-nav-item is-active" aria-current="page" role="listitem" title="Language Improvement Notes" aria-label="Language Improvement Notes">notes</a>
+    </div>
     <div class="utility-bar-actions">
       <button type="button" class="activity-permalink-btn" id="activity-permalink-btn" title="Copy link to this page" aria-label="Copy link to this page" aria-live="polite">
         <span class="activity-permalink-content" id="activity-permalink-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
@@ -3948,13 +3960,17 @@
         function(phrase, targetLangName, nativeLangName) { return 'show me 3 practical examples of "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); }
       ];
 
-      // Fix activities link for local file:/// viewing
+      // Fix site nav links for local file:/// viewing
       const backLink = document.getElementById('back-link');
-      if (backLink && window.location.protocol === 'file:') {
-        const href = backLink.getAttribute('href') || '../';
-        if (!/index\.html$/i.test(href)) {
-          backLink.setAttribute('href', href.replace(/\/?$/, '/index.html'));
-        }
+      const notesNavLink = document.getElementById('notes-nav-link');
+      if (window.location.protocol === 'file:') {
+        [backLink, notesNavLink].forEach(function(link) {
+          if (!link) return;
+          const href = link.getAttribute('href') || '../';
+          if (!/index\.html$/i.test(href)) {
+            link.setAttribute('href', href.replace(/\/?$/, '/index.html'));
+          }
+        });
       }
 
       // Theme toggle (persisted in site_theme)

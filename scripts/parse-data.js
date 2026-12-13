@@ -277,6 +277,20 @@ const SECTION_QUIZ_I18N = {
   da: 'Forståelse'
 };
 
+const SECTION_GRAMMAR_QUIZ_I18N = {
+  es: 'Gramática',
+  en: 'Grammar',
+  de: 'Grammatik',
+  fr: 'Grammaire',
+  it: 'Grammatica',
+  nl: 'Grammatica',
+  pl: 'Gramatyka',
+  ru: 'Грамматика',
+  el: 'Γραμματική',
+  is: 'Málfræði',
+  da: 'Grammatik'
+};
+
 
 const SECTION_INSTRUCTIONS_LABEL_I18N = {
   es: 'INSTRUCCIONES',
@@ -2414,7 +2428,14 @@ function updateAllSectionHeadings(html, nums) {
         .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.quickQuizNum}</span>`);
     }
 
-    // 5b. Quiz / Comprehension
+    // 5b. Grammar Quiz (when present — check before general Quiz/Comprehension because it also uses multiple choice)
+    if (nums.grammarQuizNum && (headingHtml.includes('data-section-type="grammar-quiz"') || headingHtml.includes('Gramática') || headingHtml.includes('Grammatica') || headingHtml.includes('Grammaire') || headingHtml.includes('Grammar') || headingHtml.includes('Grammatik') || headingHtml.includes('Gramatyka') || headingHtml.includes('Грамматика') || headingHtml.includes('Γραμματική') || headingHtml.includes('Málfræði') || headingHtml.includes('Grammatik'))) {
+      return headingHtml
+        .replace(/id="seccion-\d+"/, `id="seccion-${nums.grammarQuizNum}"`)
+        .replace(/<span class="section-num">\d+<\/span>/, `<span class="section-num">${nums.grammarQuizNum}</span>`);
+    }
+
+    // 5c. Quiz / Comprehension
     if (headingHtml.includes('opción múltiple') || headingHtml.includes('multiple choice') || headingHtml.includes('choix multiple') || headingHtml.includes('scelta multipla') || headingHtml.includes('meerkeuze') || headingHtml.includes('Comprensión') || headingHtml.includes('Comprehension') || headingHtml.includes('Compréhension') || headingHtml.includes('Comprensione') || headingHtml.includes('Diepgaand begrip') || headingHtml.includes('Begrip')) {
       return headingHtml
         .replace(/id="seccion-\d+"/, `id="seccion-${nums.quizNum}"`)
@@ -2727,9 +2748,11 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   }
 
   const hasQuickQuiz = Boolean(quickQuizBlock) || html.includes('id="quick-quiz-container"');
+  const hasGrammarQuiz = html.includes('data-section-type="grammar-quiz"') || html.includes('id="grammar-quiz-container"');
   const readingNum = currentNum++;
   const quickQuizNum = hasQuickQuiz ? currentNum++ : null;
   const quizNum = currentNum++;
+  const grammarQuizNum = hasGrammarQuiz ? currentNum++ : null;
   const vocabNum = currentNum++;
   const discussNum = currentNum++;
   const relatedLinksNum = hasRelatedLinks ? currentNum++ : null;
@@ -2755,6 +2778,10 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
     jumpLinks.push(`<a href="#seccion-${quickQuizNum}" class="jump-num" title="Ir a Sección ${quickQuizNum}: ${quickQuizTitle}">${quickQuizNum}</a>`);
   }
   jumpLinks.push(`<a href="#seccion-${quizNum}" class="jump-num" title="Ir a Sección ${quizNum}: ${quizTitle}">${quizNum}</a>`);
+  if (hasGrammarQuiz) {
+    const grammarQuizTitle = SECTION_GRAMMAR_QUIZ_I18N[activity.lang] || SECTION_GRAMMAR_QUIZ_I18N.es;
+    jumpLinks.push(`<a href="#seccion-${grammarQuizNum}" class="jump-num" title="Ir a Sección ${grammarQuizNum}: ${grammarQuizTitle}">${grammarQuizNum}</a>`);
+  }
   jumpLinks.push(`<a href="#seccion-${vocabNum}" class="jump-num" title="Ir a Sección ${vocabNum}: ${vocabTitle}">${vocabNum}</a>`);
   jumpLinks.push(`<a href="#seccion-${discussNum}" class="jump-num" title="Ir a Sección ${discussNum}: ${discussTitle}">${discussNum}</a>`);
   if (hasRelatedLinks) {
@@ -2826,6 +2853,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
     vocabNum,
     quickQuizNum,
     quizNum,
+    grammarQuizNum,
     discussNum,
     relatedLinksNum,
     discussHeadingHtml: SECTION_DISCUSS_HEADING_I18N[activity.lang] || SECTION_DISCUSS_HEADING_I18N.es
@@ -3225,85 +3253,102 @@ function getTopicImageFiles(activity) {
   return imageFiles;
 }
 
-const ACTIVITY_NOTES_LINK_CSS = `    /* Subtle Notes Cross-Link */
-    .activity-notes-link {
+const ACTIVITY_SITE_MENU_CSS = `    /* Top-left Site Menu */
+    html {
+      scrollbar-gutter: stable;
+    }
+    .site-nav-menu {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+    }
+    .site-nav-item {
       color: var(--ink-muted);
       text-decoration: none;
       font-family: var(--font-typewriter);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 400;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       line-height: 1;
-      padding: 4px 8px 3px 6px;
+      padding: 5px 8px 4px 8px;
       border-radius: 4px;
-      margin-left: auto;
-      margin-right: 10px;
-      opacity: 0.82;
+      opacity: 0.85;
       transition: color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      white-space: nowrap;
     }
-    .activity-notes-link:hover {
+    .site-nav-item:hover {
       color: var(--ink-main);
       background-color: rgba(120, 112, 100, 0.1);
       opacity: 1;
       text-decoration: none;
     }
-    .activity-notes-link svg {
-      width: 14px;
-      height: 14px;
-      stroke: currentColor;
-      stroke-width: 2;
-      flex-shrink: 0;
-      display: block;
-      margin-top: -1px;
+    .site-nav-item:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
+    }
+    .site-nav-item.is-active {
+      color: var(--ink-main);
+      font-weight: 700;
+      background-color: #e6e0d2;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .site-nav-item.is-active,
+    :host([data-theme="dark"]) .site-nav-item.is-active {
+      background-color: #3b3630;
+      color: var(--ink-main);
     }
     @media (max-width: 680px) {
-      .activity-notes-link {
-        position: absolute;
-        left: 0;
-        top: calc(50% + 5px);
-        transform: translateY(-50%);
-        margin: 0;
-        padding: 4px 5px;
-        font-size: 12px;
+      .utility-bar {
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 14px 2px 10px 2px !important;
       }
-    }
-    @media (max-width: 390px) {
-      .activity-notes-link .activity-notes-label {
-        display: none;
+      .site-nav-item {
+        font-size: 11.5px;
+        padding: 5px 7px 4px 7px;
+      }
+      .activity-permalink-btn {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        margin-top: 0 !important;
+        transform: none !important;
       }
     }
     @media print {
-      .activity-notes-link {
+      .site-nav-menu {
         display: none !important;
       }
     }`;
 
-const ACTIVITY_NOTES_LINK_HTML = `<a href="../../notes" class="activity-notes-link" title="Language Improvement Notes" aria-label="Language Improvement Notes" onclick="if(window.location.protocol==='file:'){this.href='../../notes/index.html';}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="16" y2="7"></line><line x1="9" y1="11" x2="16" y2="11"></line></svg><span class="activity-notes-label">notes</span></a>`;
+const ACTIVITY_SITE_MENU_HTML = `<div class="site-nav-menu" role="list"><a href="../../index.html" class="site-nav-item is-active" aria-current="page" role="listitem" onclick="handleBackNavigation(event, '../../index.html')" title="Language Learning Activities" aria-label="Language Learning Activities">activities</a><a href="../../notes" class="site-nav-item" role="listitem" title="Language Improvement Notes" aria-label="Language Improvement Notes" onclick="if(window.location.protocol==='file:'){this.href='../../notes/index.html';}">notes</a></div>`;
 
 function syncActivityNotesLink(html) {
   let out = html;
 
-  // 1. Sync CSS block idempotently
-  const cssBlockRegex = /[ \t]*\/\* Subtle Notes Cross-Link \*\/[\s\S]*?\.activity-notes-link\s*\{\s*display:\s*none\s*!important;\s*\}\s*\}/;
-  if (cssBlockRegex.test(out)) {
-    out = out.replace(cssBlockRegex, ACTIVITY_NOTES_LINK_CSS);
+  // 1. Sync CSS block idempotently (replaces legacy Subtle Notes Cross-Link or existing Top-left Site Menu)
+  const legacyCssRegex = /[ \t]*\/\* Subtle Notes Cross-Link \*\/[\s\S]*?\.activity-notes-link\s*\{\s*display:\s*none\s*!important;\s*\}\s*\}/;
+  const menuCssRegex = /[ \t]*\/\* Top-left Site Menu \*\/[\s\S]*?\.site-nav-menu\s*\{\s*display:\s*none\s*!important;\s*\}\s*\}/;
+  if (menuCssRegex.test(out)) {
+    out = out.replace(menuCssRegex, ACTIVITY_SITE_MENU_CSS);
+  } else if (legacyCssRegex.test(out)) {
+    out = out.replace(legacyCssRegex, ACTIVITY_SITE_MENU_CSS);
   } else {
-    out = out.replace('</style>', `\n${ACTIVITY_NOTES_LINK_CSS}\n  </style>`);
+    out = out.replace('</style>', `\n${ACTIVITY_SITE_MENU_CSS}\n  </style>`);
   }
 
-  // 2. Sync link HTML inside .utility-bar right before .activity-permalink-btn
-  const linkRegex = /[ \t]*<a [^>]*class="activity-notes-link"[^>]*>[\s\S]*?<\/a>\r?\n?/g;
-  out = out.replace(linkRegex, '');
-  if (out.includes('class="activity-permalink-btn"')) {
-    out = out.replace(
-      /([ \t]*)(<button[^>]*class="activity-permalink-btn")/,
-      `$1${ACTIVITY_NOTES_LINK_HTML}\n$1$2`
-    );
-  }
+  // 2. Sync unified site menu inside .utility-bar (replacing legacy .back-link and .activity-notes-link inside .utility-bar)
+  out = out.replace(
+    /(<(?:div|nav)[^>]*class="utility-bar"[^>]*>)([\s\S]*?)(<button[^>]*class="activity-permalink-btn")/,
+    (match, openTag, between, permalinkBtn) => {
+      return `${openTag}\n    ${ACTIVITY_SITE_MENU_HTML}\n    ${permalinkBtn}`;
+    }
+  );
 
   return out;
 }
@@ -3506,6 +3551,10 @@ function renderNotesHtmlVariant(masterHtml, seoOpts) {
   out = out.replace(
     /(<a\s+href=")[^"]*("\s+id="back-link")/,
     `$1${seoOpts.rootRel}$2`
+  );
+  out = out.replace(
+    /(<a\s+href=")[^"]*("\s+id="notes-nav-link")/,
+    `$1${seoOpts.rootRel}notes$2`
   );
   return out;
 }
