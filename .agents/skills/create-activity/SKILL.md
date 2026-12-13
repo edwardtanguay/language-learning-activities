@@ -95,13 +95,12 @@ Follow the project design philosophy defined in `AGENTS.md`:
   - Do not use dark or black solid borders (which evoke death notices in certain cultures).
   - Glossary boxes, question cards, and clickable option choices must have no borders (`border: none;`), relying on soft parchment background fills (`--paper-bg`), subtle shadows, and tinted feedback states.
 - **Typography & Mobile Optimization**:
-  - Monospace / Typewriter font stack: `"Courier New", Courier, "Courier Prime", monospace` for headers, instructions, numbers, and buttons.
-  - Clean readable serif/sans for long reading passages: `Georgia, "Times New Roman", serif` or clean typewriter.
-  - Subsection titles under reading passages use the serif body font with standard capitalization (`text-transform: none; font-weight: 700;`) so learners can distinguish uppercase from lowercase letters.
+  - Unified modern, readable sans-serif font stack across the entire site: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` (loaded via Google Fonts `Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600`) assigned to `--font-typewriter`, `--font-body`, and `--font-ui` (no serif or slab-serif fonts).
+  - Subsection titles under reading passages use `var(--font-body)` with standard capitalization (`text-transform: none; font-weight: 700;`) so learners can distinguish uppercase from lowercase letters.
   - On mobile (`max-width: 680px`), use tight line-heights (`1.15`–`1.25`), reduced letter-spacing (`0` to `-0.2px`), and scaled heading sizes (`21px` for title, `15px` for section titles) so multi-line titles read cohesively and headings fit on one line.
 - **Title Area & Content Overview**:
   - Unboxed title header (`border: none;`).
-  - Contains the activity title (`<h1>`), the prominent tilted stamp badge, and directly beneath them a concise 1–2 sentence description of the content in the target language (italicized serif text, `font-size: 16px; color: var(--ink-muted); margin: 18px 0; line-height: 1.5;` with balanced vertical spacing having as much padding/margin below as above) before the instructions box.
+  - Contains the activity title (`<h1>`), the prominent tilted stamp badge, and directly beneath them a concise 1–2 sentence description of the content in the target language (italicized body text, `font-size: 16px; color: var(--ink-muted); margin: 18px 0; line-height: 1.5;` with balanced vertical spacing having as much padding/margin below as above) before the instructions box.
   - Do NOT include generic subtitle slogans, student name/date fill-in lines, or metadata tag lists.
 - **Circular Section Numbers, Jump Links & Right-Side Action Hints**:
   - **Centered Jump Links (1, 2, 3, 4 [and 5/6 when images exist]) & Sticky Floating Section Nav**:
@@ -201,7 +200,7 @@ Each activity file should include the following sections:
      - Saved in `localStorage` (`bookmarks` array under `STORAGE_KEY`) and remains until the bookmark icon is clicked (which deletes it) or "Reiniciar respuestas" is confirmed.
      - When one or more bookmarks exist, a circular bookmark jump button (`.jump-bookmark-btn`, with bookmark ribbon SVG colored in `var(--lang-color)`) appears at the right end of `.sticky-jump-nav` to jump to the next bookmark down (wrapping to the top), disappearing when a single bookmark is scrolled into view.
    - Paragraphs and subsection cards must NOT have vertical lines on the left (clean unbordered text).
-   - Divided into logical paragraphs or subsections. Subsection titles use the serif body font with standard capitalization (`text-transform: none; font-weight: 700;`) without numbers (e.g., `<h3>La Costa (Región Litoral)</h3>`).
+   - Divided into logical paragraphs or subsections. Subsection titles use `var(--font-body)` with standard capitalization (`text-transform: none; font-weight: 700;`) without numbers (e.g., `<h3>La Costa (Región Litoral)</h3>`).
    - **Lectura Audio Recording & Player**:
      - Generate `topics/<foldername>/audio/lectura-<foldername>.mp3` from the plain text of `<article class="reading-content">` (subsection titles + paragraphs, stripping HTML tags and preserving paragraph breaks) using `edge-tts` (`rate='-5%'`, with a natural voice for the target language/region such as `es-ES-AlvaroNeural` for Spanish).
      - **Voice Tone & Multi-Speaker Rule**: Always use a **dark, serious, intellectual voice** (either a woman or a man — e.g., deeper, composed, documentary/literary delivery, adjusting `pitch` slightly downward when helpful). If the reading features **two voices/speakers**, usually pair a **man and a woman** so they are clearly distinguishable; if the story calls for two women or two men, differentiate their voices clearly (e.g., distinct voice models, pitch, cadence, or timbre) so the listener can tell them apart effortlessly.
@@ -308,7 +307,7 @@ After creating `topics/<topic-slug>/index.html`:
    - Title link has `pointer-events: none;` and no hover underline or color change so learners intuitively feel the entire card panel is clickable.
    - The "Abrir actividad →" button is omitted from the card.
    - Mobile view (`max-width: 680px`): reduced card padding, slightly smaller description font.
-   - Catalog dropdown filter controls use standard body serif font (`"Lora", Georgia, serif`). On mobile (`max-width: 680px`), "Idioma:" and "Nivel:" labels are removed, dropdowns sit centered together on one line (50%/50%) with smaller font (`font-size: 12.5px; padding: 5px 4px;`) so full labels like "Todos los idiomas" fit completely, and the search bar extends across full width with a clear ("X") button on the far right when text is present.
+   - Catalog dropdown filter controls use the modern sans-serif UI font (`var(--font-ui)`). On mobile (`max-width: 680px`), "Idioma:" and "Nivel:" labels are removed, dropdowns sit centered together on one line (50%/50%) with smaller font (`font-size: 12.5px; padding: 5px 4px;`) so full labels like "Todos los idiomas" fit completely, and the search bar extends across full width with a clear ("X") button on the far right when text is present.
    - Catalog footer displays: `<a href="https://github.com/edwardtanguay/language-learning-activities">Crea tus propias actividades</a> • See more projects by <a href="https://tanguay.info" target="_blank" rel="noopener noreferrer">Edward</a>` (without arrows).
 3. Maintain tidy chronological or categorical sorting.
 
