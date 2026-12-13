@@ -49,6 +49,9 @@ Compose a clear, well-structured prompt for `/create-activity` that includes **a
 5. **Audio Narration Voice Direction**:
    - Specify that the Lectura audio must always be read with a **dark, serious, intellectual voice** (either a woman or a man).
    - If the reading features **two distinct voices/speakers**, usually pair a **man and a woman** so they are clearly distinguishable; if the story calls for two women or two men, make sure their voices are clearly differentiated (e.g., distinct voice models, pitch, cadence, or tone).
+6. **Quick Comprehension Quote Feedback & Open Discussion Persona**:
+   - Specify that in the **Quick Comprehension** quiz, clicking any answer (**right or wrong**) must display the **exact verbatim quote from the reading text** that contains the answer.
+   - Specify that the Google lookup hints on the **open discussion questions** at the end must always assume the reader is from **Germany** (`assume you are from Germany`).
 
 ## 4. Human-in-the-Loop Delivery
 
