@@ -1,215 +1,105 @@
-ERRORI 4
-
-
+==CORRECTIONS
 
 le ho chiedato
-
 le ho chiesto
 
-
-
-I asked him
-
-gli ho chiesto
-
-
-
-i don't like it at all
-
-non mi piace per niente / mica
-
-
-
-non mi piace mica= don't you dare think that I like it
-
-
-
 muy interessante
-
 molto interessante
 
-
-
-molto = (masch. sing) / very 
-
-molte = many (fem plur)
-
-
-
 esattamento
-
 esattamente
 
-
-
 giovana
-
 giovane
 
-
-
 repetire
-
 ripetere
 
-
-
 differenzia
-
 differenza
 
-
-
-tolleranza = tolerance
-
-somiglianza = similarity
-
-importanza = importance
-
-
-
-
-
-le scelte = the choices
-
-
-
 io scelte 
-
 io scelgo
 
-
-
 nel peise
-
 nel paese
 
-
-
 c'est possible che
-
 è possibile che
 
-
-
-c'è = there is
-
-è = it is
-
-
-
 intelligenza artificiale
+AI (same as in English)
 
-AI (eiai)
-
-
-
-he resembles
-
-lui assomiglia (living thing)
-
-
-
-it looks like..
-
-sembra... (non-living thing)
-
-
-
-somiglianza = similarity
-
-
-
-
-
-heart
-
-cuore
-
-
-
+inizio di leggere 
 inizio a leggere 
 
-
-
+è possibile de mettere
 è possibile mettere
 
-
-
-
-
 como
-
 come
 
-
-
-similari
-
-simile (sing)
-
-simili (plur)
-
-
-
 imozionale
-
 emozionante
 
-
-
 correttura 
-
 correzione
 
-
-
-correction
-
-tion= zione
-
-
-
-congratulations= congratulazioni
-
-action= azione
-
-definition = definizione
-
-
-
 oggiurdui
-
 oggi
 
-aujourd'hui
+==VOCABULARY
 
-al giorno d'oggi
+I asked him
+gli ho chiesto
 
+various ways to say: maybe 
+same: forse / può darsi che; magari (it might be)
 
+I don't like it at all
+non mi piace per niente
+
+don't you dare think that I like it
+non mi piace mica
+
+she is young and he is young
+lei è giovane e lui è giovane
+
+tolerance
+tolleranza 
 
 similarity
-
 somiglianza
 
+importance
+importanza 
 
+the choices
+le scelte
 
+there is / it is
+c'è / è 
 
+he resembles / it looks like
+lui assomiglia (living thing) / sembra (non-living thing)
 
-_______________________________
+heart
+cuore
 
+it is similar / they are similar
+è simile / sono simili
 
+what is the "tion" rule?
+tion --> zione
 
-young= giovane
+congratulations
+congratulazioni
 
+action
+azione
 
+definition
+definizione
 
-forse= maybe
-
-può darsi che ...= perhaps
-
-magari= it might be
-
-
-
-il might be that= può essere questo
+similarity
+somiglianza

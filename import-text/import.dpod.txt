@@ -1,3 +1,9 @@
+## carnetdebretagne
+
+[Pointe du Raz (Wikipédia)](https://fr.wikipedia.org/wiki/Pointe_du_Raz) - Présentation géographique et historique du célèbre promontoire rocheux du Finistère face à la mer d'Iroise
+[Dinan (Wikipédia)](https://fr.wikipedia.org/wiki/Dinan) - Histoire, remparts et architecture médiévale de la cité des Côtes-d'Armor dominant la Rance et sa célèbre rue du Jerzual
+[Subjonctif en français (Wikipédia)](https://fr.wikipedia.org/wiki/Subjonctif_en_fran%C3%A7ais) - Synthèse claire sur la formation et les emplois du subjonctif présent et passé ainsi que ses contrastes avec l'indicatif
+
 ## viaggioabruzzo
 
 [Rocca Calascio (Wikipedia)](https://it.wikipedia.org/wiki/Rocca_Calascio) - Storia, architettura e curiosità sulla celebre rocca medievale abruzzese nel Parco nazionale del Gran Sasso
