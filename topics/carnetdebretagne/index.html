@@ -3677,6 +3677,26 @@
           <img src="images/fr-carnetdebretagne-carte-bretagne.jpg" alt="Bretagne : l&#39;itinéraire du carnet" width="1152" height="864" style="--img-ratio: 1.3333;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Bretagne&nbsp;: l&#39;itinéraire du carnet</div>
         </div>
+        <div class="image-thumb-wrap" data-image-id="dinan" data-image-title="Dinan" onclick="openImageLightbox('images/fr-carnetdebretagne-dinan.jpg', 'Dinan', '[]')">
+          <img src="images/fr-carnetdebretagne-dinan.jpg" alt="Dinan" width="1326" height="823" style="--img-ratio: 1.6112;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Dinan</div>
+        </div>
+        <div class="image-thumb-wrap" data-image-id="lapointeduraz" data-image-title="La Pointe du Raz" onclick="openImageLightbox('images/fr-carnetdebretagne-lapointeduraz.jpg', 'La Pointe du Raz', '[]')">
+          <img src="images/fr-carnetdebretagne-lapointeduraz.jpg" alt="La Pointe du Raz" width="1335" height="821" style="--img-ratio: 1.6261;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">La Pointe du Raz</div>
+        </div>
+        <div class="image-thumb-wrap" data-image-id="morlaix" data-image-title="Morlaix" onclick="openImageLightbox('images/fr-carnetdebretagne-morlaix.jpg', 'Morlaix', '[]')">
+          <img src="images/fr-carnetdebretagne-morlaix.jpg" alt="Morlaix" width="973" height="725" style="--img-ratio: 1.3421;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Morlaix</div>
+        </div>
+        <div class="image-thumb-wrap" data-image-id="paimpol" data-image-title="Paimpol" onclick="openImageLightbox('images/fr-carnetdebretagne-paimpol.jpg', 'Paimpol', '[]')">
+          <img src="images/fr-carnetdebretagne-paimpol.jpg" alt="Paimpol" width="1349" height="899" style="--img-ratio: 1.5006;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Paimpol</div>
+        </div>
+        <div class="image-thumb-wrap" data-image-id="quimper" data-image-title="Quimper" onclick="openImageLightbox('images/fr-carnetdebretagne-quimper.jpg', 'Quimper', '[]')">
+          <img src="images/fr-carnetdebretagne-quimper.jpg" alt="Quimper" width="1208" height="893" style="--img-ratio: 1.3527;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <div class="image-thumb-title">Quimper</div>
+        </div>
         <div class="image-thumb-wrap" data-image-id="subjonctif" data-image-title="Le subjonctif présent et passé" onclick="openImageLightbox('images/fr-carnetdebretagne-subjonctif.jpg', 'Le subjonctif présent et passé', '[]')">
           <img src="images/fr-carnetdebretagne-subjonctif.jpg" alt="Le subjonctif présent et passé" width="1152" height="864" style="--img-ratio: 1.3333;" class="image-thumb" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
           <div class="image-thumb-title">Le subjonctif présent et passé</div>
@@ -3693,16 +3713,15 @@
     <div class="lectura-section-body">
     <div class="lectura-audio-player" id="lectura-audio-player">
       <audio id="lectura-audio" preload="metadata" src="audio/lectura-carnetdebretagne.mp3"></audio>
-      <button type="button" class="lectura-audio-play" id="lectura-audio-play" aria-label="Écouter la lecture" title="Écouter la lecture">
-        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,5 20,12 7,19"></polygon></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+      <button type="button" class="lectura-audio-btn" id="lectura-play-btn" aria-label="Écouter la lecture" title="Écouter la lecture">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 14,8 4,14"></polygon></svg>
       </button>
-      <div class="lectura-audio-time" id="lectura-audio-time">0:00 / 0:00</div>
       <input type="range" class="lectura-audio-range" id="lectura-audio-range" min="0" max="100" step="0.1" value="0" aria-label="Progression audio">
-      <button type="button" class="lectura-audio-speed" id="lectura-audio-speed" title="Vitesse de lecture" aria-label="Vitesse de lecture">1&times;</button>
+      <span class="lectura-audio-time" id="lectura-audio-time">0:00 / 0:00</span>
+      <button type="button" class="lectura-audio-speed" id="lectura-speed-btn" aria-label="Vitesse de lecture" title="Vitesse de lecture">1&times;</button>
       <div class="lectura-audio-seek-group">
-        <button type="button" class="lectura-audio-seek" id="lectura-audio-back" title="Reculer de 5 secondes (Ctrl+←)" aria-label="Reculer de 5 secondes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg></button>
-        <button type="button" class="lectura-audio-seek" id="lectura-audio-fwd" title="Avancer de 5 secondes (Ctrl+→)" aria-label="Avancer de 5 secondes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg></button>
+        <button type="button" class="lectura-audio-seek" id="lectura-rewind-btn" aria-label="Reculer de 5 secondes" title="Reculer de 5 secondes (Ctrl+←)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 3.5 3 8 7.5 12.5"></polyline><polyline points="13 3.5 8.5 8 13 12.5"></polyline></svg></button>
+        <button type="button" class="lectura-audio-seek" id="lectura-forward-btn" aria-label="Avancer de 5 secondes" title="Avancer de 5 secondes (Ctrl+→)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 3.5 7.5 8 3 12.5"></polyline><polyline points="8.5 3.5 13 8 8.5 12.5"></polyline></svg></button>
       </div>
     </div>
 
