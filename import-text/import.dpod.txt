@@ -1,3 +1,9 @@
+## viaggioabruzzo
+
+[Rocca Calascio (Wikipedia)](https://it.wikipedia.org/wiki/Rocca_Calascio) - Storia, architettura e curiosità sulla celebre rocca medievale abruzzese nel Parco nazionale del Gran Sasso
+[Scanno (Wikipedia)](https://it.wikipedia.org/wiki/Scanno) - Guida al borgo montano dei Monti Marsicani, celebre per i vicoli in pietra, i fotografi e il lago a forma di cuore
+[Connettivi (Treccani)](https://www.treccani.it/enciclopedia/connettivi_(La-grammatica-italiana)/) - Approfondimento della grammatica italiana Treccani sui connettivi, le congiunzioni e le particelle discorsive
+
 ## weightlifterhalfmarathon
 
 [Ponta Delgada (Wikipedia)](https://en.wikipedia.org/wiki/Ponta_Delgada) - Overview of Ponta Delgada, the capital of the Azores on São Miguel Island, its coastal harbor, and local landmarks
