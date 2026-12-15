@@ -1,4 +1,5 @@
 # users
 edwardit:en->it
 khe:de->en
+kathrin:de->en
 anita:pl->en
