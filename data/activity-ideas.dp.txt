@@ -22,3 +22,6 @@
 			- mica etc.
 	- places
 	- plots
+- french
+	- grammar
+		- ne explétif: It is not a real negation: Avant que tu ne juges trop vite
