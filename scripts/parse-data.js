@@ -450,7 +450,7 @@ function formatImageTitle(rawName) {
 }
 
 function cleanImageSlug(rawName) {
-  return normalize(rawName).replace(/[_\s()'’‘`´"]+/g, '');
+  return normalize(rawName).replace(/[_\s,()'’‘`´"]+/g, '');
 }
 
 function getFileShortHash(filePath) {
@@ -3228,7 +3228,7 @@ function getTopicImageFiles(activity) {
           fs.unlinkSync(oldPath);
         }
         if (!activity.recordedTitles[newFile] || (/[^\u0000-\u007F]/.test(rawSlug) && !/[^\u0000-\u007F]/.test(activity.recordedTitles[newFile]))) {
-          activity.recordedTitles[newFile] = formatImageTitle(rawSlug);
+          activity.recordedTitles[newFile] = activity.recordedTitles[file] || formatImageTitle(rawSlug);
         }
         imageFiles.push(newFile);
         continue;
