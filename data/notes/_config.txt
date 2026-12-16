@@ -2,4 +2,5 @@
 edwardit:en->it
 khe:de->en
 kathrin:de->en
+thalles:pt->en
 anita:pl->en
