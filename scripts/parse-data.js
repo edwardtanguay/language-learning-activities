@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const readline = require('readline');
 
 const SITE_ORIGIN = 'https://language-learning-activities.vercel.app';
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -393,6 +394,133 @@ function extractCreatedDateFromHtml(html) {
   return metaMatch ? metaMatch[1] : null;
 }
 
+function extractActivityUserFromHtml(html) {
+  const metaMatch = html.match(/<meta\s+name=["']activity-user["']\s+content=["']([^"']+)["'][^>]*>/i)
+    || html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']activity-user["'][^>]*>/i);
+  return metaMatch ? metaMatch[1].trim().toLowerCase() : null;
+}
+
+function parseUserCliArgs(argv) {
+  const byFolder = new Map();
+  let defaultUser = null;
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    let val = null;
+    if (arg === '--user' && i + 1 < argv.length) {
+      val = argv[++i];
+    } else if (arg.startsWith('--user=')) {
+      val = arg.slice('--user='.length);
+    }
+    if (!val) continue;
+    const eqIdx = val.indexOf('=');
+    if (eqIdx > 0) {
+      const folder = val.slice(0, eqIdx).trim().toLowerCase();
+      const user = val.slice(eqIdx + 1).trim().toLowerCase();
+      if (folder && user) byFolder.set(folder, user);
+    } else {
+      const user = val.trim().toLowerCase();
+      if (user) defaultUser = user;
+    }
+  }
+
+  return { byFolder, defaultUser };
+}
+
+function askQuestion(rl, question) {
+  return new Promise(resolve => rl.question(question, resolve));
+}
+
+async function assignMissingActivityUsers(activities, userConfigMap, cliUserOpts = { byFolder: new Map(), defaultUser: null }) {
+  const usersByTargetLang = new Map();
+  const allUsers = [];
+  for (const [user, cfg] of userConfigMap.entries()) {
+    allUsers.push(user);
+    if (!cfg || !cfg.targetLang) continue;
+    if (!usersByTargetLang.has(cfg.targetLang)) {
+      usersByTargetLang.set(cfg.targetLang, []);
+    }
+    usersByTargetLang.get(cfg.targetLang).push(user);
+  }
+
+  // Apply explicit per-folder CLI overrides first (e.g., --user bankerinbrazil=thalles or --user siliconvalleybug=none)
+  for (const act of activities) {
+    const override = cliUserOpts.byFolder.get(act.folderName.toLowerCase());
+    if (override) {
+      act.assignedUser = override;
+      console.log(`Assigned user ${override} to topics/${act.folderName} (from --user).`);
+    }
+  }
+
+  const needsPrompt = [];
+  for (const act of activities) {
+    if (act.assignedUser) continue;
+    const targetLang = String(act.lang || '').trim().toLowerCase();
+    const candidates = usersByTargetLang.get(targetLang) || [];
+
+    if (candidates.length === 1) {
+      act.assignedUser = candidates[0];
+      console.log(`Assigned user ${candidates[0]} to topics/${act.folderName}.`);
+    } else if (cliUserOpts.defaultUser) {
+      act.assignedUser = cliUserOpts.defaultUser;
+      console.log(`Assigned user ${cliUserOpts.defaultUser} to topics/${act.folderName} (from --user).`);
+    } else {
+      needsPrompt.push({ act, targetLang, candidates });
+    }
+  }
+
+  if (needsPrompt.length === 0) return;
+
+  if (!process.stdin.isTTY || !process.stdout.isTTY) {
+    for (const { act, targetLang, candidates } of needsPrompt) {
+      const candText = candidates.length > 0 ? `candidates: ${candidates.join(', ')}` : 'no configured users for language';
+      console.warn(`Warning: topics/${act.folderName} (${targetLang || 'unknown'}) has no assigned user (${candText}). Pass --user ${act.folderName}=<user|none> or run interactively.`);
+    }
+    return;
+  }
+
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    for (const { act, targetLang, candidates } of needsPrompt) {
+      const options = candidates.length > 0 ? candidates : allUsers;
+      console.log(`\nActivity "topics/${act.folderName}" ("${act.title}", lang: ${targetLang || 'unknown'}) needs a user:`);
+      options.forEach((u, idx) => console.log(`  ${idx + 1}) ${u}`));
+      console.log('  0) none (no user — do not ask again)');
+      console.log('  Enter) skip for now');
+
+      let resolved = false;
+      while (!resolved) {
+        const rawAnswer = (await askQuestion(rl, 'Choose user number, username, "none", or press Enter to skip: ')).trim().toLowerCase();
+        if (!rawAnswer || rawAnswer === 'skip') {
+          console.log(`Skipped user assignment for topics/${act.folderName}.`);
+          resolved = true;
+        } else if (rawAnswer === '0' || rawAnswer === 'none' || rawAnswer === 'null') {
+          act.assignedUser = 'none';
+          console.log(`Marked topics/${act.folderName} as unassigned (none).`);
+          resolved = true;
+        } else if (/^\d+$/.test(rawAnswer)) {
+          const idx = parseInt(rawAnswer, 10) - 1;
+          if (idx >= 0 && idx < options.length) {
+            act.assignedUser = options[idx];
+            console.log(`Assigned user ${options[idx]} to topics/${act.folderName}.`);
+            resolved = true;
+          } else {
+            console.log(`Invalid choice "${rawAnswer}". Please enter 0-${options.length} or a username.`);
+          }
+        } else if (userConfigMap.has(rawAnswer)) {
+          act.assignedUser = rawAnswer;
+          console.log(`Assigned user ${rawAnswer} to topics/${act.folderName}.`);
+          resolved = true;
+        } else {
+          console.log(`Unknown user "${rawAnswer}". Configured users: ${allUsers.join(', ')}.`);
+        }
+      }
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 function assignMissingActivityDates(activities) {
   let latestDate = null;
   for (const act of activities) {
@@ -628,6 +756,7 @@ function loadActivities() {
     const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
     const title = h1Match ? stripTags(h1Match[1]) : folderName;
     const createdDate = extractCreatedDateFromHtml(html);
+    const assignedUser = extractActivityUserFromHtml(html);
 
     const folderStat = fs.statSync(folderPath);
     const indexStat = fs.statSync(indexPath);
@@ -676,7 +805,8 @@ function loadActivities() {
       recordedTitles,
       recordedImageOrder,
       hasCustomImageOrder,
-      createdDate
+      createdDate,
+      assignedUser
     });
   }
 
@@ -2603,7 +2733,110 @@ function normalizePunctuationSpacesInHtml(html) {
   return html.slice(0, bodyStart) + normalizedBody + html.slice(bodyEnd);
 }
 
-function updateActivityHtml(activity, rawQuestions, imageFiles) {
+const CREATED_FOR_LABELS = {
+  en: 'created for',
+  es: 'creado para',
+  it: 'creato per',
+  fr: 'créé pour',
+  de: 'erstellt für',
+  nl: 'gemaakt voor',
+  pl: 'utworzone dla',
+  ru: 'создано для',
+  el: 'δημιουργήθηκε για',
+  is: 'búið til fyrir',
+  da: 'oprettet til'
+};
+
+const ACTIVITY_CREATED_FOR_CSS = `    /* Activity Created For (Subtle) */
+    .activity-created-for {
+      margin: 5px 0 0 0;
+      text-align: right;
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      opacity: 0.72;
+    }
+    .activity-created-for a {
+      color: inherit;
+      font-style: italic;
+      text-decoration: underline;
+      text-decoration-color: var(--ink-border);
+      text-underline-offset: 2px;
+      transition: color 0.14s ease, opacity 0.14s ease;
+    }
+    .activity-created-for a:hover {
+      color: var(--ink-main);
+      opacity: 1;
+    }
+    @media (max-width: 680px) {
+      .activity-created-for {
+        text-align: center;
+      }
+    }
+    @media print {
+      .activity-created-for {
+        display: none !important;
+      }
+    }`;
+
+function syncActivityUser(html, activity, notesUsersSet) {
+  let out = html;
+  const assignedUser = activity.assignedUser ? String(activity.assignedUser).trim().toLowerCase() : '';
+
+  if (assignedUser) {
+    const metaTag = `<meta name="activity-user" content="${escapeHtmlAttr(assignedUser)}">`;
+    if (/<meta\s+(?:name=["']activity-user["'][^>]*|content=["'][^"']*["']\s+name=["']activity-user["'][^>]*)>/i.test(out)) {
+      out = out.replace(
+        /<meta\s+(?:name=["']activity-user["'][^>]*|content=["'][^"']*["']\s+name=["']activity-user["'][^>]*)>/i,
+        metaTag
+      );
+    } else if (/<meta\s+name=["']activity-created["'][^>]*>/i.test(out)) {
+      out = out.replace(/(<meta\s+name=["']activity-created["'][^>]*>)/i, `$1\n  ${metaTag}`);
+    } else if (/<meta\s+name=["']description["'][^>]*>/i.test(out)) {
+      out = out.replace(/(<meta\s+name=["']description["'][^>]*>)/i, `$1\n  ${metaTag}`);
+    } else if (/<\/title>/i.test(out)) {
+      out = out.replace(/(<\/title>)/i, `$1\n  ${metaTag}`);
+    }
+  }
+
+  const hasNotesForUser = Boolean(assignedUser && assignedUser !== 'none' && notesUsersSet && notesUsersSet.has(assignedUser));
+  const cssRegex = /[ \t]*\/\* Activity Created For \(Subtle\) \*\/[\s\S]*?\.activity-created-for\s*\{\s*display:\s*none\s*!important;\s*\}\s*\}/;
+  const existingElRegex = /\r?\n?[ \t]*<div\s+class=["']activity-created-for["'][^>]*>[\s\S]*?<\/div>/i;
+
+  if (!hasNotesForUser) {
+    out = out.replace(existingElRegex, '');
+    return out;
+  }
+
+  if (cssRegex.test(out)) {
+    out = out.replace(cssRegex, ACTIVITY_CREATED_FOR_CSS);
+  } else {
+    out = out.replace(/<\/style>/i, `\n${ACTIVITY_CREATED_FOR_CSS}\n  </style>`);
+  }
+
+  const langCode = String(activity.lang || 'en').trim().toLowerCase();
+  const label = CREATED_FOR_LABELS[langCode] || CREATED_FOR_LABELS.en;
+  const encodedUser = encodeURIComponent(assignedUser);
+  const creditEl = `<div class="activity-created-for">${label} <a href="../../notes/${encodedUser}" onclick="if(window.location.protocol==='file:'){this.href='../../notes/${encodedUser}/index.html';}">${escapeHtmlAttr(assignedUser)}</a></div>`;
+
+  if (/<div\s+class=["']activity-created-for["'][^>]*>[\s\S]*?<\/div>/i.test(out)) {
+    out = out.replace(/<div\s+class=["']activity-created-for["'][^>]*>[\s\S]*?<\/div>/i, creditEl);
+  } else {
+    out = out.replace(
+      /([ \t]*<(p|div)\s+class=["']handout-subtitle["'][^>]*>[\s\S]*?<\/\2>)/i,
+      (match) => {
+        const indentMatch = match.match(/^([ \t]*)/);
+        const indent = indentMatch ? indentMatch[1] : '      ';
+        return `${match}\n${indent}${creditEl}`;
+      }
+    );
+  }
+
+  return out;
+}
+
+function updateActivityHtml(activity, rawQuestions, imageFiles, { userConfigMap = new Map(), notesUsersSet = new Set() } = {}) {
   const originalHtml = fs.readFileSync(activity.indexPath, 'utf8');
   let html = originalHtml;
 
@@ -2942,18 +3175,26 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
     ar: 'Arabic'
   };
   const targetLangCode = String(activity.lang || 'es').trim().toLowerCase();
-  const targetLangName = ACTIVITY_LANG_NAMES[targetLangCode] || 'Spanish';
+  const userLangCfg = (activity.assignedUser && userConfigMap) ? userConfigMap.get(activity.assignedUser) : null;
+  const effectiveTargetCode = (userLangCfg && userLangCfg.targetLang) ? userLangCfg.targetLang : targetLangCode;
+  const targetLangName = ACTIVITY_LANG_NAMES[effectiveTargetCode] || ACTIVITY_LANG_NAMES[targetLangCode] || 'Spanish';
+  const linkedSourceCode = (userLangCfg && userLangCfg.nativeLang) ? userLangCfg.nativeLang : '';
+  const linkedSourceName = linkedSourceCode ? (ACTIVITY_LANG_NAMES[linkedSourceCode] || '') : '';
   const syncedGoogleFn = `// BEGIN GOOGLE_SEARCH_URL
     function getGoogleSearchUrl(word) {
       const langNames = ${JSON.stringify(ACTIVITY_LANG_NAMES)};
       const targetLang = ${JSON.stringify(targetLangName)};
-      let sourceCode = '';
-      try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
-      if (!sourceCode && typeof navigator !== 'undefined') {
-        const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
-        sourceCode = navLang.split('-')[0];
+      const linkedSourceLang = ${JSON.stringify(linkedSourceName)};
+      let sourceLang = linkedSourceLang;
+      if (!sourceLang) {
+        let sourceCode = '';
+        try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
+        if (!sourceCode && typeof navigator !== 'undefined') {
+          const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
+          sourceCode = navLang.split('-')[0];
+        }
+        sourceLang = langNames[sourceCode] || 'English';
       }
-      const sourceLang = langNames[sourceCode] || 'English';
       const query = (sourceLang && sourceLang !== targetLang)
         ? \`give me 3 example sentences with "\${word}", for each example, once in \${targetLang} and once in \${sourceLang}\`
         : \`give me 3 example sentences with "\${word}" in \${targetLang}\`;
@@ -3302,6 +3543,7 @@ function updateActivityHtml(activity, rawQuestions, imageFiles) {
   html = html.replace(/[ \t]*initImageLabelsGame\(\);\r?\n?/g, '');
 
   html = syncActivityCreatedDate(html, activity);
+  html = syncActivityUser(html, activity, notesUsersSet);
   html = syncActivityNotesLink(html);
   html = syncActivitySeoAndFavicon(html, activity);
   html = normalizePunctuationSpacesInHtml(html);
@@ -3805,10 +4047,36 @@ function buildDateDescription(userObj, dateObj) {
   return `${parts.join(', ')} — review and practice notes for ${userObj.user}${langName} on ${dateObj.date}.`;
 }
 
-function syncNotesPages() {
+function syncNotesPages(activities = []) {
   if (!fs.existsSync(NOTES_HTML_PATH)) return;
 
   const data = parseNotesData();
+
+  // Attach linked activities (sorted newest-first by createdDate) to each notes user
+  const userActivitiesMap = new Map();
+  for (const act of activities) {
+    if (!act.assignedUser) continue;
+    const u = String(act.assignedUser).trim().toLowerCase();
+    if (!u || u === 'none') continue;
+    if (!userActivitiesMap.has(u)) {
+      userActivitiesMap.set(u, []);
+    }
+    userActivitiesMap.get(u).push({
+      folderName: act.folderName,
+      title: act.title,
+      createdDate: act.createdDate || '',
+      lang: act.lang || ''
+    });
+  }
+  for (const list of userActivitiesMap.values()) {
+    list.sort((a, b) => {
+      if (b.createdDate !== a.createdDate) return b.createdDate.localeCompare(a.createdDate);
+      return a.title.localeCompare(b.title);
+    });
+  }
+  for (const userObj of data) {
+    userObj.activities = userActivitiesMap.get(userObj.user) || [];
+  }
   const originalHtml = fs.readFileSync(NOTES_HTML_PATH, 'utf8');
   const markerRegex = /(\/\/\s*BEGIN NOTES_DATA[^\r\n]*\r?\n)([\s\S]*?)(\r?\n[ \t]*\/\/\s*END NOTES_DATA)/;
 
@@ -3904,12 +4172,17 @@ function syncNotesPages() {
   console.log(`Synced notes pages (${generatedPages} HTML files) for ${data.length} user(s) and ${sessionCount} session(s).`);
 }
 
-function main() {
+async function main() {
   ensureNoHyphenTopicDirs();
   ensureImportImagesDir();
 
+  const cliUserOpts = parseUserCliArgs(process.argv.slice(2));
+  const userConfigMap = parseNotesConfig();
+  const notesUsersSet = new Set(parseNotesData().map(u => u.user));
+
   const activities = loadActivities();
   assignMissingActivityDates(activities);
+  await assignMissingActivityUsers(activities, userConfigMap, cliUserOpts);
   processImportImagesFolder(activities);
 
   const topicQuestions = parseAndSyncImportTextDpod(activities);
@@ -3917,11 +4190,14 @@ function main() {
   for (const activity of activities) {
     const imageFiles = getTopicImageFiles(activity);
     const questions = topicQuestions[activity.folderName] || [];
-    updateActivityHtml(activity, questions, imageFiles);
+    updateActivityHtml(activity, questions, imageFiles, { userConfigMap, notesUsersSet });
   }
 
   updateCatalogHtmlForIcons(activities);
-  syncNotesPages();
+  syncNotesPages(activities);
 }
 
-main();
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});

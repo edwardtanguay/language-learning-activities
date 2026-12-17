@@ -1,6 +1,10 @@
 # users
 edwardit:en->it
+edwardes: en->es
+edwardfr: en->fr
+edwardnl: en->nl
 khe:de->en
 kathrin:de->en
 thalles:pt->en
 anita:pl->en
+marco:de->en

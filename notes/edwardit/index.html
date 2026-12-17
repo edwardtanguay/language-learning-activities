@@ -1095,9 +1095,97 @@
       border-color: color-mix(in srgb, var(--recent-progress-yellow) 45%, #474139);
     }
 
+    /* User Page Activities */
+    .user-activities-wrap {
+      margin-top: 20px;
+      margin-bottom: 12px;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .user-activities-primary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .user-activities-label {
+      font-family: var(--font-typewriter);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .user-activity-link {
+      color: var(--ink-main);
+      font-style: italic;
+      text-decoration: underline;
+      text-decoration-color: var(--ink-border);
+      text-underline-offset: 2px;
+      padding: 1px 4px;
+      margin: 0 -4px;
+      border-radius: 3px;
+      transition: background-color 0.14s ease;
+    }
+
+    .user-activity-link:hover {
+      background-color: color-mix(in srgb, var(--ink-main) 6%, transparent);
+    }
+
+    .user-activities-toggle {
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: none;
+      border: none;
+      padding: 0;
+      margin-left: 4px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color 0.14s ease;
+    }
+
+    .user-activities-toggle:hover {
+      color: var(--ink-main);
+    }
+
+    .user-activities-toggle:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .user-activities-extra {
+      display: none;
+      list-style: none;
+      margin: 6px 0 0 0;
+      padding: 0 0 0 12px;
+      border-left: 2px solid var(--ink-rule);
+    }
+
+    .user-activities-extra.is-open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .user-activities-extra li {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
     /* User Page Search */
     .user-search-wrap {
+      margin-top: 20px;
       margin-bottom: 16px;
+    }
+
+    .user-activities-wrap + .user-search-wrap {
+      margin-top: 10px;
     }
 
     .user-search-bar {
@@ -1282,6 +1370,14 @@
       border-top: 1px solid var(--ink-rule);
     }
 
+    .top-learned-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
     .top-learned-heading {
       font-family: var(--font-typewriter);
       font-size: 13.5px;
@@ -1289,7 +1385,31 @@
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: var(--ink-main);
-      margin-bottom: 10px;
+      margin-bottom: 0;
+    }
+
+    .top-learned-randomize-btn {
+      font-family: var(--font-typewriter);
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      flex-shrink: 0;
+      transition: color 0.14s ease;
+    }
+
+    .top-learned-randomize-btn:hover {
+      color: var(--ink-main);
+    }
+
+    .top-learned-randomize-btn:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
+      border-radius: 2px;
     }
 
     .top-learned-list {
@@ -1319,9 +1439,39 @@
       background-color: var(--card-hover);
     }
 
+    .top-learned-card.is-revealed {
+      background-color: color-mix(in srgb, var(--correct-green) 9%, var(--card-bg));
+    }
+
+    .top-learned-card.is-revealed:hover {
+      background-color: color-mix(in srgb, var(--correct-green) 13%, var(--card-bg));
+    }
+
     .top-learned-card:focus-visible {
       outline: 2px solid var(--item-lang-color, var(--stamp-blue));
       outline-offset: 2px;
+    }
+
+    @keyframes topLearnedShuffleIn {
+      0% {
+        opacity: 0;
+        transform: translateX(var(--shuffle-x, -6px)) translateY(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+      }
+    }
+
+    .top-learned-card.is-shuffling {
+      animation: topLearnedShuffleIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--shuffle-i, 0) * 18ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .top-learned-card.is-shuffling {
+        animation: none;
+      }
     }
 
     .top-learned-blank {
@@ -1337,37 +1487,8 @@
 
     .top-learned-blank.is-revealed {
       color: var(--correct-green);
-      background-color: color-mix(in srgb, var(--correct-green) 6%, transparent);
+      background-color: transparent;
       user-select: text;
-    }
-
-    .top-learned-more-wrap {
-      margin-top: 12px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .top-learned-more-btn {
-      font-family: var(--font-typewriter);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-main);
-      background-color: var(--pill-bg);
-      border: 1px solid var(--ink-border);
-      border-radius: 3px;
-      padding: 6px 14px;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .top-learned-more-btn:hover {
-      background-color: var(--pill-active-bg);
-      border-color: var(--ink-muted);
-    }
-
-    .top-learned-more-btn:focus-visible {
-      outline: 2px solid var(--stamp-blue);
-      outline-offset: 2px;
     }
 
     .nav-pill-progress-stat {
@@ -3370,6 +3491,14 @@
           }
         ]
       }
+    ],
+    "activities": [
+      {
+        "folderName": "newyorktodenver",
+        "title": "From New York to Denver",
+        "createdDate": "2026-12-07",
+        "lang": "en"
+      }
     ]
   },
   {
@@ -4164,6 +4293,122 @@
           }
         ]
       }
+    ],
+    "activities": [
+      {
+        "folderName": "viaggioabruzzo",
+        "title": "Dall'Aquila al mare: Un giorno in Abruzzo",
+        "createdDate": "2026-12-16",
+        "lang": "it"
+      },
+      {
+        "folderName": "maratonaliguriaumbria",
+        "title": "Dalla Liguria all'Umbria: Correre verso la maratona",
+        "createdDate": "2026-12-14",
+        "lang": "it"
+      },
+      {
+        "folderName": "viaggiopuglia",
+        "title": "Da Bari a Lecce: Il quaderno della nonna",
+        "createdDate": "2026-12-12",
+        "lang": "it"
+      },
+      {
+        "folderName": "veronadublino",
+        "title": "Messaggi tra Verona e Dublino",
+        "createdDate": "2026-12-11",
+        "lang": "it"
+      },
+      {
+        "folderName": "fratellitorino",
+        "title": "Cinque biglietti per Torino",
+        "createdDate": "2026-12-10",
+        "lang": "it"
+      },
+      {
+        "folderName": "palermonapoli",
+        "title": "Da Palermo a Napoli: il processo a Jurassic Park",
+        "createdDate": "2026-12-08",
+        "lang": "it"
+      },
+      {
+        "folderName": "misteromilano",
+        "title": "Errore 503 a Milano",
+        "createdDate": "2026-12-06",
+        "lang": "it"
+      },
+      {
+        "folderName": "cinemavalledaosta",
+        "title": "Cinema francese in Valle d'Aosta",
+        "createdDate": "2026-12-05",
+        "lang": "it"
+      },
+      {
+        "folderName": "parkouritalia",
+        "title": "La storia del parkour in Italia: i verbi con «ci»",
+        "createdDate": "2026-12-03",
+        "lang": "it"
+      },
+      {
+        "folderName": "italianiinfluenti",
+        "title": "Dieci italiani influenti dell'Ottocento e del Novecento",
+        "createdDate": "2026-12-01",
+        "lang": "it"
+      },
+      {
+        "folderName": "cinelo",
+        "title": "Da Torino a Trieste: i segreti di «ci», «ne» e «lo»",
+        "createdDate": "2026-11-30",
+        "lang": "it"
+      },
+      {
+        "folderName": "sardegnadieda",
+        "title": "In viaggio per la Sardegna: «di» e «da» con mamma Grazia",
+        "createdDate": "2026-11-29",
+        "lang": "it"
+      },
+      {
+        "folderName": "diariobiologomarino",
+        "title": "Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi",
+        "createdDate": "2026-11-28",
+        "lang": "it"
+      },
+      {
+        "folderName": "scatoladilatta",
+        "title": "La scatola di latta sui Navigli: Un racconto al passato remoto",
+        "createdDate": "2026-11-27",
+        "lang": "it"
+      },
+      {
+        "folderName": "passatoremoto",
+        "title": "Da Bergamo alle isole: Come e dove si usa il passato remoto",
+        "createdDate": "2026-11-26",
+        "lang": "it"
+      },
+      {
+        "folderName": "passeggiataancona",
+        "title": "Una passeggiata ad Ancona: Le frasi per imparare parlando",
+        "createdDate": "2026-11-25",
+        "lang": "it"
+      },
+      {
+        "folderName": "dubbiabologna",
+        "title": "Cinque dubbi di italiano sotto i portici di Bologna",
+        "createdDate": "2026-11-24",
+        "lang": "it"
+      },
+      {
+        "folderName": "verbiitaliani",
+        "title": "Una mattina a Lucca: Come coniugare i verbi italiani",
+        "createdDate": "2026-11-23",
+        "lang": "it"
+      },
+      {
+        "folderName": "regioniditalia",
+        "title": "Le venti regioni d'Italia: Storia, dialetti e carattere",
+        "createdDate": "2026-11-22",
+        "lang": "it"
+      }
     ]
   },
   {
@@ -4244,6 +4489,14 @@
             "back": "[mun/th/s] not [munz]"
           }
         ]
+      }
+    ],
+    "activities": [
+      {
+        "folderName": "weightlifterhalfmarathon",
+        "title": "A Weightlifter's Half Marathon",
+        "createdDate": "2026-12-15",
+        "lang": "en"
       }
     ]
   },
@@ -4915,7 +5168,8 @@
           }
         ]
       }
-    ]
+    ],
+    "activities": []
   },
   {
     "user": "thalles",
@@ -4954,6 +5208,14 @@
             "back": "[SEER-eez] / [SEER-ee-us]"
           }
         ]
+      }
+    ],
+    "activities": [
+      {
+        "folderName": "bankerinbrazil",
+        "title": "Five Deals in Brazil: An Investment Banker's Week",
+        "createdDate": "2026-12-18",
+        "lang": "en"
       }
     ]
   }
@@ -6163,6 +6425,7 @@
         function toggleBlank() {
           if (!blankEl) return;
           const revealed = blankEl.classList.toggle('is-revealed');
+          card.classList.toggle('is-revealed', revealed);
           card.setAttribute('aria-pressed', revealed ? 'true' : 'false');
         }
 
@@ -6327,9 +6590,6 @@
           searchInput.focus();
         });
 
-        viewContainerEl.appendChild(searchWrap);
-        viewContainerEl.appendChild(belowSearchWrap);
-
         const list = document.createElement('div');
         list.className = 'nav-pill-list';
 
@@ -6479,7 +6739,76 @@
           list.appendChild(link);
         });
 
-        belowSearchWrap.appendChild(list);
+        viewContainerEl.appendChild(list);
+
+        // User's linked activities (above search bar)
+        function buildActivityHref(folderName) {
+          if (isHttpProtocol()) {
+            return '/topics/' + encodeURIComponent(folderName);
+          }
+          const rawBack = (backLink && backLink.getAttribute('href')) || '../';
+          const rootRel = rawBack.replace(/index\.html$/i, '');
+          const normalizedRoot = rootRel.endsWith('/') ? rootRel : (rootRel + '/');
+          return normalizedRoot + 'topics/' + encodeURIComponent(folderName) + '/index.html';
+        }
+
+        const userActivities = Array.isArray(userObj.activities) ? userObj.activities : [];
+        if (userActivities.length > 0) {
+          const activitiesWrap = document.createElement('div');
+          activitiesWrap.className = 'user-activities-wrap';
+          applyLangStyle(activitiesWrap, userObj.targetLang, 'has-lang');
+
+          const primaryRow = document.createElement('div');
+          primaryRow.className = 'user-activities-primary';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'user-activities-label';
+          labelSpan.textContent = userActivities.length === 1 ? 'Activities:' : 'Latest activity:';
+          primaryRow.appendChild(labelSpan);
+
+          const firstAct = userActivities[0];
+          const firstLink = document.createElement('a');
+          firstLink.className = 'user-activity-link';
+          firstLink.href = buildActivityHref(firstAct.folderName);
+          firstLink.textContent = firstAct.title;
+          primaryRow.appendChild(firstLink);
+
+          activitiesWrap.appendChild(primaryRow);
+
+          if (userActivities.length > 1) {
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'user-activities-toggle';
+            toggleBtn.textContent = 'show all';
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            primaryRow.appendChild(toggleBtn);
+
+            const extraList = document.createElement('ul');
+            extraList.className = 'user-activities-extra';
+            for (let i = 1; i < userActivities.length; i++) {
+              const act = userActivities[i];
+              const li = document.createElement('li');
+              const link = document.createElement('a');
+              link.className = 'user-activity-link';
+              link.href = buildActivityHref(act.folderName);
+              link.textContent = act.title;
+              li.appendChild(link);
+              extraList.appendChild(li);
+            }
+            activitiesWrap.appendChild(extraList);
+
+            toggleBtn.addEventListener('click', function() {
+              const isOpen = extraList.classList.toggle('is-open');
+              toggleBtn.textContent = isOpen ? 'hide' : 'show all';
+              toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+          }
+
+          viewContainerEl.appendChild(activitiesWrap);
+        }
+
+        viewContainerEl.appendChild(searchWrap);
+        viewContainerEl.appendChild(belowSearchWrap);
 
         if (waitingPillUpdaters.length > 0) {
           activeWaitInterval = setInterval(function() {
@@ -6506,51 +6835,84 @@
           return matches ? matches.length : 0;
         }
 
-        // Top Learned Phrases (only phrases with 3 or more words)
+        // Learned Phrases Review (only phrases with 3 or more words)
+        function orderLearnedReviewEntries(entries) {
+          const arr = entries.slice();
+          if (arr.length <= 50) {
+            for (let i = arr.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              const tmp = arr[i];
+              arr[i] = arr[j];
+              arr[j] = tmp;
+            }
+            return arr;
+          }
+          // Weighted random shuffle without replacement (Efraimidis-Spirakis):
+          // favors higher-ranked phrases when there are more than 50 phrases.
+          return arr
+            .map(function(item) {
+              const rank = Number.isFinite(item.rank) ? Math.max(0, item.rank) : DEFAULT_USEFUL_RANK;
+              const weight = Math.pow(rank + 0.5, 2);
+              const u = Math.max(1e-12, Math.random());
+              return { item: item, key: Math.pow(u, 1 / weight) };
+            })
+            .sort(function(a, b) { return b.key - a.key; })
+            .map(function(entry) { return entry.item; });
+        }
+
         const learnedEntries = allEntries.filter(function(entry) { return entry.isLearned; });
-        const topLearnedEntries = learnedEntries.filter(function(entry) {
+        const topLearnedPool = learnedEntries.filter(function(entry) {
           return countPhraseWords(entry.correctText) >= 3;
         });
-        if (topLearnedEntries.length >= 1) {
-          topLearnedEntries.sort(function(a, b) {
-            if (b.rank !== a.rank) return b.rank - a.rank;
-            if (b.date !== a.date) return b.date.localeCompare(a.date);
-            return 0;
-          });
+        if (topLearnedPool.length >= 1) {
+          let topLearnedEntries = orderLearnedReviewEntries(topLearnedPool);
 
           const topSection = document.createElement('section');
           topSection.className = 'top-learned-section';
 
+          const headerRow = document.createElement('div');
+          headerRow.className = 'top-learned-header';
+
           const heading = document.createElement('h2');
           heading.className = 'top-learned-heading';
-          heading.textContent = 'Top Learned Phrases';
-          topSection.appendChild(heading);
+          heading.textContent = 'Learned Phrases Review';
+          headerRow.appendChild(heading);
+
+          if (topLearnedPool.length > 1) {
+            const shuffleBtn = document.createElement('button');
+            shuffleBtn.type = 'button';
+            shuffleBtn.className = 'top-learned-randomize-btn';
+            shuffleBtn.textContent = 'shuffle';
+            headerRow.appendChild(shuffleBtn);
+
+            shuffleBtn.addEventListener('click', function() {
+              topLearnedEntries = orderLearnedReviewEntries(topLearnedPool);
+              renderTopLearnedBatch(true);
+            });
+          }
+
+          topSection.appendChild(headerRow);
 
           const topList = document.createElement('div');
           topList.className = 'top-learned-list';
           topSection.appendChild(topList);
 
-          const moreWrap = document.createElement('div');
-          moreWrap.className = 'top-learned-more-wrap';
-          const moreBtn = document.createElement('button');
-          moreBtn.type = 'button';
-          moreBtn.className = 'top-learned-more-btn';
-          moreBtn.textContent = 'Next 10';
-          moreWrap.appendChild(moreBtn);
-          topSection.appendChild(moreWrap);
-
-          let shownCount = 0;
-          function appendNextBatch() {
-            const end = Math.min(topLearnedEntries.length, shownCount + 10);
-            for (let i = shownCount; i < end; i++) {
-              topList.appendChild(createTopLearnedPhraseCard(topLearnedEntries[i], userObj.targetLang));
+          const TOP_LEARNED_VISIBLE_COUNT = 5;
+          function renderTopLearnedBatch(animate) {
+            topList.innerHTML = '';
+            const count = Math.min(topLearnedEntries.length, TOP_LEARNED_VISIBLE_COUNT);
+            for (let i = 0; i < count; i++) {
+              const card = createTopLearnedPhraseCard(topLearnedEntries[i], userObj.targetLang);
+              if (animate) {
+                card.style.setProperty('--shuffle-i', String(i));
+                card.style.setProperty('--shuffle-x', i % 2 === 0 ? '-6px' : '6px');
+                card.classList.add('is-shuffling');
+              }
+              topList.appendChild(card);
             }
-            shownCount = end;
-            moreWrap.style.display = shownCount < topLearnedEntries.length ? 'flex' : 'none';
           }
 
-          moreBtn.addEventListener('click', appendNextBatch);
-          appendNextBatch();
+          renderTopLearnedBatch(false);
           belowSearchWrap.appendChild(topSection);
         }
 
@@ -7351,14 +7713,14 @@
             function markAsLearned(triggerEvent) {
               if (isFreezing) return;
               if (learnedSet.has(itemId)) {
+                recordCardCollapse(triggerEvent);
                 learnedSet.delete(itemId);
                 saveLearnedSet(userObj.user, dateObj.date, learnedSet);
                 lockedCardIds.delete(itemId);
-                card.classList.remove('is-learned', 'is-peeking');
-                cardRow.classList.remove('is-learned');
-                card.classList.add('is-revealed');
-                cardRow.classList.add('is-flipped');
-                card.setAttribute('aria-expanded', 'true');
+                setCardOpenPersisted(itemId, false);
+                card.classList.remove('is-learned', 'is-peeking', 'is-revealed');
+                cardRow.classList.remove('is-learned', 'is-flipped');
+                card.setAttribute('aria-expanded', 'false');
                 syncCardStatusButtons();
                 cancelPendingCompletion();
                 updateCategoryProgress(false);

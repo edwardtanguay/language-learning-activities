@@ -48,6 +48,7 @@
   <title>Les dimanches aux lisières de Paris : verbes suivis de à ou de | Activité de Français B2</title>
   <meta name="description" content="Dialogue entre deux amis sexagénaires qui explorent chaque dimanche les quartiers méconnus des lisières de Paris sans téléphone, autour de vingt verbes construits avec à ou de (niveau B2).">
   <meta name="activity-created" content="2026-12-09">
+  <meta name="activity-user" content="edwardfr">
   <link rel="canonical" href="https://language-learning-activities.vercel.app/topics/dimanchesaparis">
   <link rel="icon" type="image/jpeg" href="icon-dimanchesaparis.jpg?v=7f17e6a3">
   <meta property="og:type" content="article">
@@ -4191,13 +4192,17 @@
     function getGoogleSearchUrl(word) {
       const langNames = {"en":"English","de":"German","fr":"French","es":"Spanish","it":"Italian","pt":"Portuguese","nl":"Dutch","pl":"Polish","ru":"Russian","el":"Greek","is":"Icelandic","da":"Danish","sv":"Swedish","no":"Norwegian","fi":"Finnish","cs":"Czech","ro":"Romanian","hu":"Hungarian","uk":"Ukrainian","tr":"Turkish","ja":"Japanese","zh":"Chinese","ko":"Korean","ar":"Arabic"};
       const targetLang = "French";
-      let sourceCode = '';
-      try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
-      if (!sourceCode && typeof navigator !== 'undefined') {
-        const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
-        sourceCode = navLang.split('-')[0];
+      const linkedSourceLang = "English";
+      let sourceLang = linkedSourceLang;
+      if (!sourceLang) {
+        let sourceCode = '';
+        try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
+        if (!sourceCode && typeof navigator !== 'undefined') {
+          const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
+          sourceCode = navLang.split('-')[0];
+        }
+        sourceLang = langNames[sourceCode] || 'English';
       }
-      const sourceLang = langNames[sourceCode] || 'English';
       const query = (sourceLang && sourceLang !== targetLang)
         ? `give me 3 example sentences with "${word}", for each example, once in ${targetLang} and once in ${sourceLang}`
         : `give me 3 example sentences with "${word}" in ${targetLang}`;

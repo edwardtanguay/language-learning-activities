@@ -48,6 +48,7 @@
   <title>Cinque biglietti per Torino — Italiano B1</title>
   <meta name="description" content="Due fratelli separati da bambini tra Napoli e Amburgo si ritrovano ogni anno per scambiarsi lingua e cultura: stavolta, a Torino, una caccia ai biglietti in rima tra portici, musei e piazze sabaude conduce a una sorpresa finale e a tutte le 35 preposizioni articolate.">
   <meta name="activity-created" content="2026-12-10">
+  <meta name="activity-user" content="edwardit">
   <link rel="canonical" href="https://language-learning-activities.vercel.app/topics/fratellitorino">
   <link rel="icon" type="image/jpeg" href="icon-fratellitorino.jpg?v=dd5dfc4a">
   <meta property="og:type" content="article">
@@ -3543,6 +3544,39 @@
       background-color: #1c1a18;
       border-left-color: #5ca85c;
     }
+  
+    /* Activity Created For (Subtle) */
+    .activity-created-for {
+      margin: 5px 0 0 0;
+      text-align: right;
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      opacity: 0.72;
+    }
+    .activity-created-for a {
+      color: inherit;
+      font-style: italic;
+      text-decoration: underline;
+      text-decoration-color: var(--ink-border);
+      text-underline-offset: 2px;
+      transition: color 0.14s ease, opacity 0.14s ease;
+    }
+    .activity-created-for a:hover {
+      color: var(--ink-main);
+      opacity: 1;
+    }
+    @media (max-width: 680px) {
+      .activity-created-for {
+        text-align: center;
+      }
+    }
+    @media print {
+      .activity-created-for {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -3594,6 +3628,7 @@
         <div class="stamp-badge">Italiano B1</div>
       </div>
       <p class="handout-subtitle">Due fratelli separati da bambini tra Napoli e Amburgo si ritrovano ogni anno per scambiarsi lingua e cultura: stavolta, a Torino, una caccia ai biglietti in rima tra portici, musei e piazze sabaude conduce a una sorpresa finale e a tutte le 35 preposizioni articolate.</p>
+      <div class="activity-created-for">creato per <a href="../../notes/edwardit" onclick="if(window.location.protocol==='file:'){this.href='../../notes/edwardit/index.html';}">edwardit</a></div>
 
       <!-- Section Jump Navigation -->
       <nav class="jump-nav" aria-label="Navegación de secciones">
@@ -4682,13 +4717,17 @@
     function getGoogleSearchUrl(word) {
       const langNames = {"en":"English","de":"German","fr":"French","es":"Spanish","it":"Italian","pt":"Portuguese","nl":"Dutch","pl":"Polish","ru":"Russian","el":"Greek","is":"Icelandic","da":"Danish","sv":"Swedish","no":"Norwegian","fi":"Finnish","cs":"Czech","ro":"Romanian","hu":"Hungarian","uk":"Ukrainian","tr":"Turkish","ja":"Japanese","zh":"Chinese","ko":"Korean","ar":"Arabic"};
       const targetLang = "Italian";
-      let sourceCode = '';
-      try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
-      if (!sourceCode && typeof navigator !== 'undefined') {
-        const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
-        sourceCode = navLang.split('-')[0];
+      const linkedSourceLang = "English";
+      let sourceLang = linkedSourceLang;
+      if (!sourceLang) {
+        let sourceCode = '';
+        try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
+        if (!sourceCode && typeof navigator !== 'undefined') {
+          const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
+          sourceCode = navLang.split('-')[0];
+        }
+        sourceLang = langNames[sourceCode] || 'English';
       }
-      const sourceLang = langNames[sourceCode] || 'English';
       const query = (sourceLang && sourceLang !== targetLang)
         ? `give me 3 example sentences with "${word}", for each example, once in ${targetLang} and once in ${sourceLang}`
         : `give me 3 example sentences with "${word}" in ${targetLang}`;

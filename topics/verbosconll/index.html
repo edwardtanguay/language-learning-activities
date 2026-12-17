@@ -48,6 +48,7 @@
   <title>Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover | Actividad de Español B1</title>
   <meta name="description" content="Actividad interactiva de español nivel B1: clase universitaria sobre el significado y el uso cotidiano de seis verbos que empiezan por ll: llegar, llevar, llamar, llenar, llorar y llover.">
   <meta name="activity-created" content="2026-11-18">
+  <meta name="activity-user" content="edwardes">
   <link rel="canonical" href="https://language-learning-activities.vercel.app/topics/verbosconll">
   <link rel="icon" type="image/jpeg" href="icon-verbosconll.jpg?v=3895c4d5">
   <meta property="og:type" content="article">
@@ -4409,13 +4410,17 @@
     function getGoogleSearchUrl(word) {
       const langNames = {"en":"English","de":"German","fr":"French","es":"Spanish","it":"Italian","pt":"Portuguese","nl":"Dutch","pl":"Polish","ru":"Russian","el":"Greek","is":"Icelandic","da":"Danish","sv":"Swedish","no":"Norwegian","fi":"Finnish","cs":"Czech","ro":"Romanian","hu":"Hungarian","uk":"Ukrainian","tr":"Turkish","ja":"Japanese","zh":"Chinese","ko":"Korean","ar":"Arabic"};
       const targetLang = "Spanish";
-      let sourceCode = '';
-      try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
-      if (!sourceCode && typeof navigator !== 'undefined') {
-        const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
-        sourceCode = navLang.split('-')[0];
+      const linkedSourceLang = "English";
+      let sourceLang = linkedSourceLang;
+      if (!sourceLang) {
+        let sourceCode = '';
+        try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
+        if (!sourceCode && typeof navigator !== 'undefined') {
+          const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
+          sourceCode = navLang.split('-')[0];
+        }
+        sourceLang = langNames[sourceCode] || 'English';
       }
-      const sourceLang = langNames[sourceCode] || 'English';
       const query = (sourceLang && sourceLang !== targetLang)
         ? `give me 3 example sentences with "${word}", for each example, once in ${targetLang} and once in ${sourceLang}`
         : `give me 3 example sentences with "${word}" in ${targetLang}`;
