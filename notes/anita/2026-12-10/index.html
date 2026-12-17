@@ -748,6 +748,21 @@
       display: block;
     }
 
+    .breadcrumb-waiting {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -1px;
+      flex-shrink: 0;
+      color: var(--recent-progress-yellow);
+    }
+
+    .breadcrumb-waiting .status-icon-clock-wait {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .breadcrumb-medal .status-icon-medal,
       .breadcrumb-medal.is-celebrating .status-icon-medal {
@@ -1033,6 +1048,326 @@
       width: 19px;
       height: 19px;
       display: block;
+    }
+
+    .nav-pill-date-right {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill-wait-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.4px;
+      line-height: 1;
+      color: #b45309;
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .nav-pill-wait-countdown {
+      color: #fde047;
+    }
+
+    .nav-pill-date.is-most-recent .nav-pill-wait-countdown {
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-pill-date.is-waiting .nav-pill-date-icon,
+    .nav-pill-date.is-waiting .nav-pill-recent-icon {
+      color: var(--recent-progress-yellow);
+    }
+
+    .nav-pill-date.is-waiting {
+      border-color: color-mix(in srgb, var(--recent-progress-yellow) 52%, var(--ink-border));
+    }
+
+    html[data-theme="dark"] .nav-pill-date.is-waiting {
+      border-color: color-mix(in srgb, var(--recent-progress-yellow) 45%, #474139);
+    }
+
+    /* User Page Search */
+    .user-search-wrap {
+      margin-bottom: 16px;
+    }
+
+    .user-search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .user-search-icon {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .user-search-input {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--ink-main);
+      background-color: var(--card-bg);
+      border: 1px solid var(--ink-border);
+      border-radius: 3px;
+      outline: none;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .user-search-input::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.78;
+    }
+
+    .user-search-input:focus {
+      border-color: var(--stamp-blue);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--stamp-blue) 18%, transparent);
+    }
+
+    .user-search-clear {
+      position: absolute;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0;
+    }
+
+    .user-search-clear.is-visible {
+      display: inline-flex;
+    }
+
+    .user-search-clear:hover {
+      color: var(--ink-main);
+      background-color: var(--pill-bg);
+    }
+
+    .user-search-clear svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .user-search-results {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .user-search-results.is-visible {
+      display: flex;
+    }
+
+    .user-search-meta {
+      font-family: var(--font-typewriter);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.25px;
+      margin-bottom: 2px;
+    }
+
+    .user-search-empty {
+      font-family: var(--font-typewriter);
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 12px 14px;
+      border: 1px dashed var(--ink-border);
+      border-radius: 3px;
+      text-align: center;
+    }
+
+    /* User Search Bullet List */
+    .user-search-list {
+      list-style: disc;
+      margin: 2px 0 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .user-search-item {
+      font-family: var(--font-ui);
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-main);
+    }
+
+    html[data-theme="dark"] .user-search-item {
+      color: #ffffff;
+    }
+
+    .user-search-hl {
+      background-color: rgba(25, 25, 24, 0.13);
+      color: inherit;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
+    html[data-theme="dark"] .user-search-hl {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .user-search-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 7px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .user-search-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-muted);
+      opacity: 0.42;
+      cursor: pointer;
+      transition: opacity 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .user-search-action-btn:hover,
+    .user-search-action-btn:focus-visible {
+      opacity: 0.95;
+      color: var(--ink-main);
+      background-color: var(--pill-bg);
+    }
+
+    .user-search-action-btn:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 1px;
+    }
+
+    .user-search-action-btn svg {
+      width: 13.5px;
+      height: 13.5px;
+      display: block;
+    }
+
+    /* Top Learned Phrases Section on User Page */
+    .top-learned-section {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--ink-rule);
+    }
+
+    .top-learned-heading {
+      font-family: var(--font-typewriter);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .top-learned-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-learned-card {
+      width: 100%;
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--item-lang-color, var(--ink-border));
+      border-radius: 4px;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-ui);
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--correct-green);
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .top-learned-card:hover {
+      background-color: var(--card-hover);
+    }
+
+    .top-learned-card:focus-visible {
+      outline: 2px solid var(--item-lang-color, var(--stamp-blue));
+      outline-offset: 2px;
+    }
+
+    .top-learned-blank {
+      display: inline;
+      padding: 0;
+      border: none;
+      border-radius: 2px;
+      background-color: color-mix(in srgb, var(--correct-green) 11%, transparent);
+      color: transparent;
+      user-select: none;
+      transition: color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .top-learned-blank.is-revealed {
+      color: var(--correct-green);
+      background-color: color-mix(in srgb, var(--correct-green) 6%, transparent);
+      user-select: text;
+    }
+
+    .top-learned-more-wrap {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .top-learned-more-btn {
+      font-family: var(--font-typewriter);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      background-color: var(--pill-bg);
+      border: 1px solid var(--ink-border);
+      border-radius: 3px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .top-learned-more-btn:hover {
+      background-color: var(--pill-active-bg);
+      border-color: var(--ink-muted);
+    }
+
+    .top-learned-more-btn:focus-visible {
+      outline: 2px solid var(--stamp-blue);
+      outline-offset: 2px;
     }
 
     .nav-pill-progress-stat {
@@ -1322,7 +1657,7 @@
       justify-content: center;
       min-width: 82px;
       height: 22px;
-      padding: 1px 10px 0 10px;
+      padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--ink-border);
       background-color: var(--paper-sheet);
@@ -1379,8 +1714,9 @@
 
     .category-progress-text {
       position: relative;
-      top: 1px;
       z-index: 1;
+      display: inline-flex;
+      align-items: center;
       font-size: 11.5px;
       font-weight: 700;
       line-height: 1;
@@ -2009,6 +2345,14 @@
       gap: 10px;
     }
 
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
     .reset-progress-btn {
       background-color: #7f1d1d;
       border: 1px solid #631515;
@@ -2019,10 +2363,10 @@
       font-weight: 700;
       color: #fef2f2;
       cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
 
-    .reset-progress-btn:hover {
+    .reset-progress-btn:hover:not(:disabled) {
       background-color: #991b1b;
       border-color: #7f1d1d;
       color: #ffffff;
@@ -2034,15 +2378,139 @@
       color: #fde8e8;
     }
 
-    html[data-theme="dark"] .reset-progress-btn:hover {
+    html[data-theme="dark"] .reset-progress-btn:hover:not(:disabled) {
       background-color: #841c1c;
       border-color: #b02e2e;
       color: #ffffff;
     }
 
-    .reset-progress-btn:focus-visible {
+    .reset-progress-btn:disabled,
+    .set-all-learned-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .reset-progress-btn:focus-visible,
+    .set-all-learned-btn:focus-visible {
       outline: 2px solid var(--stamp-blue);
       outline-offset: 2px;
+    }
+
+    .set-all-learned-btn {
+      background-color: var(--action-learned-bg);
+      border: 1px solid var(--action-learned-border);
+      border-radius: 3px;
+      padding: 6px 14px;
+      font-family: var(--font-typewriter);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--action-learned-ink);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .set-all-learned-btn:hover:not(:disabled) {
+      background-color: var(--action-learned-hover);
+      border-color: var(--correct-green);
+    }
+
+    /* Subtle Secondary Useful Rank Slider on Open Cards */
+    .note-rank-row {
+      display: none;
+      align-items: center;
+      margin-top: 8px;
+      padding: 4px 0 2px 0;
+      border-top: 1px dotted color-mix(in srgb, var(--ink-rule) 65%, transparent);
+      opacity: 0.42;
+      transition: opacity 0.18s ease;
+    }
+
+    .note-card.is-revealed .note-rank-row,
+    .note-card.is-peeking .note-rank-row {
+      display: flex;
+    }
+
+    .note-rank-row.is-customized {
+      opacity: 0.62;
+    }
+
+    .note-rank-row:hover,
+    .note-rank-row:focus-within {
+      opacity: 0.96;
+    }
+
+    .note-rank-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      flex: 1 1 100%;
+      height: 26px;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .note-rank-slider::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #dc2626 0%, #eab308 50%, #16a34a 100%);
+    }
+
+    html[data-theme="dark"] .note-rank-slider::-webkit-slider-runnable-track {
+      background: linear-gradient(to right, #ef4444 0%, #facc15 50%, #22c55e 100%);
+    }
+
+    .note-rank-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background-color: var(--paper-sheet);
+      border: 1.5px solid var(--ink-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .note-rank-slider:hover::-webkit-slider-thumb,
+    .note-rank-slider:focus-visible::-webkit-slider-thumb {
+      transform: scale(1.12);
+    }
+
+    .note-rank-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--paper-sheet);
+      border: 1.5px solid var(--ink-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .note-rank-slider::-moz-range-track {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #dc2626 0%, #eab308 50%, #16a34a 100%);
+    }
+
+    html[data-theme="dark"] .note-rank-slider::-moz-range-track {
+      background: linear-gradient(to right, #ef4444 0%, #facc15 50%, #22c55e 100%);
+    }
+
+    .note-rank-value {
+      font-family: var(--font-typewriter);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      min-width: 24px;
+      text-align: right;
+      user-select: none;
     }
 
     /* Custom Confirmation Modal */
@@ -2157,6 +2625,22 @@
     }
 
     html[data-theme="dark"] .confirm-modal-confirm:hover {
+      color: #161514;
+    }
+
+    .confirm-modal-confirm.is-positive {
+      background-color: var(--action-learned-bg);
+      border-color: var(--action-learned-border);
+      color: var(--action-learned-ink);
+    }
+
+    .confirm-modal-confirm.is-positive:hover {
+      background-color: var(--correct-green);
+      border-color: var(--correct-green);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .confirm-modal-confirm.is-positive:hover {
       color: #161514;
     }
 
@@ -2778,7 +3262,10 @@
     <div id="view-container"></div>
 
     <footer class="handout-footer" id="handout-footer" style="display: none;">
-      <button type="button" class="reset-progress-btn" id="reset-progress-btn" style="display: none;">Reset progress</button>
+      <div class="footer-actions">
+        <button type="button" class="reset-progress-btn" id="reset-progress-btn">Clear all</button>
+        <button type="button" class="set-all-learned-btn" id="set-all-learned-btn">Set all to learned</button>
+      </div>
     </footer>
   </main>
 
@@ -3766,6 +4253,75 @@
     "targetLang": "en",
     "dates": [
       {
+        "date": "2026-12-16",
+        "rawText": "==CORRECTIONS\n\nthe only town which not had surrendered\nthe only town which had not surrendered\n\nwe made a vacation center of it\nwe made a vacation center out of it\n\nI didn't understand nothing\nI didn't understand anything\n\nwe wanted to make holidays together\nwe wanted to go on vacation together\n\nwe were the second group only\nwe were only the second group\n\nthe houses were destroyed in part\nthe houses were destroyed partially\n\nthere was no ceilings in the houses\nthere were no ceilings in the houses\n\nit was rather cold in the night\nit was rather cold at night\n\ntwo young women made the kitchen\ntwo young women worked in the kitchen\n\nback then I have been a teacher\nback then I was a teacher\n\nhow did you get around? / all in hitch-hiking\nhow did you get around? / always by hitch-hiking\n\n==VOCABULARY\n\nwir mussten die Baustelle Baureif machen\nwe had to get the construction site ready for building\n\ner war Maurer\nhe was a bricklayer\n\nBesonderheit\nparticularity\n\nvertreiben\ndrive out\n\n==PRONUCIATION\n\nwe were there (sounds like \"we where there\")\n[wur]\n\nwe were the second group (sounds like \"we where the second group\")\n[wur]",
+        "corrections": [
+          {
+            "front": "the only town which not had surrendered",
+            "back": "the only town which had not surrendered"
+          },
+          {
+            "front": "we made a vacation center of it",
+            "back": "we made a vacation center out of it"
+          },
+          {
+            "front": "I didn't understand nothing",
+            "back": "I didn't understand anything"
+          },
+          {
+            "front": "we wanted to make holidays together",
+            "back": "we wanted to go on vacation together"
+          },
+          {
+            "front": "we were the second group only",
+            "back": "we were only the second group"
+          },
+          {
+            "front": "the houses were destroyed in part",
+            "back": "the houses were destroyed partially"
+          },
+          {
+            "front": "there was no ceilings in the houses",
+            "back": "there were no ceilings in the houses"
+          },
+          {
+            "front": "it was rather cold in the night",
+            "back": "it was rather cold at night"
+          },
+          {
+            "front": "two young women made the kitchen",
+            "back": "two young women worked in the kitchen"
+          },
+          {
+            "front": "back then I have been a teacher",
+            "back": "back then I was a teacher"
+          },
+          {
+            "front": "how did you get around? / all in hitch-hiking",
+            "back": "how did you get around? / always by hitch-hiking"
+          }
+        ],
+        "vocabulary": [
+          {
+            "front": "wir mussten die Baustelle Baureif machen",
+            "back": "we had to get the construction site ready for building"
+          },
+          {
+            "front": "er war Maurer",
+            "back": "he was a bricklayer"
+          },
+          {
+            "front": "Besonderheit",
+            "back": "particularity"
+          },
+          {
+            "front": "vertreiben",
+            "back": "drive out"
+          }
+        ],
+        "pronunciation": []
+      },
+      {
         "date": "2026-12-09",
         "rawText": "== CORRECTIONS\n\nit was a good travel\nit was a good trip\n\nmany people discuss over the five members who were elected\nmany people discuss the five members who were elected\n\nif you think that someone else will make something against you\nif you think that someone else will do something to you\n\nit's not only an ethic problem\nit's not only an ethical problem\n\nthey shortened the funds\nthey reduced the funding\n\nthey have competence to change the private sector\nthey have jurisdiction to change the private sector\n\nthe boss of a theater\nthe director of a theater\n\nand not only at midday\nand not only at noon\n\n== VOCABULARY\n\nprivatisieren\nprivatize\n\neine Kaution\na deposit\n\nStraflosigkeit\nimpunity\n\nwegschicken\ndeport\n\nBehörde\nauthority\n\nTankstellen\ngas stations\n\n== PRONUNCIATION\n\nthey can do it / they can't do it\n[kandoo-it] / [CANT-doo-it]\n\nthe Nazi period\n[NOT-see]",
         "corrections": [
@@ -4421,7 +4977,10 @@
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
       const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
       const CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>';
+      const CLOCK_WAIT_SVG = '<svg class="status-icon-clock-wait" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#facc15" stroke="#a16207" stroke-width="1.5"></circle><circle cx="12" cy="12" r="7.2" fill="#fef08a" opacity="0.55"></circle><polyline points="12 7 12 12.2 15.8 14.3" stroke="#713f12" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="12" cy="12.2" r="1.2" fill="#713f12"></circle></svg>';
+      const SEARCH_SVG = '<svg class="user-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
       const WAIT_DURATION_MS = 5 * 60 * 1000;
+      const DEFAULT_USEFUL_RANK = 2.5;
       const MEDAL_SVG = '<svg class="status-icon-medal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 1.5h4.2l2.9 7.8h-3.1L5.5 1.5z" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.5 1.5h-4.2l-2.9 7.8h3.1l4-7.8z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="0.9" stroke-linejoin="round"></path><rect x="9.6" y="8.4" width="4.8" height="2" rx="0.9" fill="#d97706" stroke="#92400e" stroke-width="0.8"></rect><circle cx="12" cy="15.9" r="6.7" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"></circle><circle cx="12" cy="15.9" r="5" fill="#fbbf24" stroke="#fde68a" stroke-width="0.8"></circle><path d="M12 12.2l1.08 2.19 2.42.35-1.75 1.71.41 2.41L12 17.72l-2.16 1.14.41-2.41-1.75-1.71 2.42-.35L12 12.2z" fill="#fffbeb" stroke="#b45309" stroke-width="0.6" stroke-linejoin="round"></path></svg>';
       const HAMMER_SVG = '<svg class="status-icon-hammer" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.7" y="10.0" width="2.6" height="16.2" rx="1.25" fill="#d97706" stroke="#78350f" stroke-width="1.05"></rect><line x1="11.6" y1="11.6" x2="11.6" y2="24.8" stroke="#fbbf24" stroke-width="0.8" stroke-linecap="round" opacity="0.65"></line><path d="M6.0 3.8H18.0L19.4 5.2V9.4L18.0 10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#7c8ea4" stroke="#1e293b" stroke-width="1.15" stroke-linejoin="round"></path><path d="M6.0 3.8H7.2V10.8H6.0L4.6 9.4V5.2L6.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><path d="M18.0 3.8H16.8V10.8H18.0L19.4 9.4V5.2L18.0 3.8Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"></path><line x1="8.4" y1="5.6" x2="15.6" y2="5.6" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round"></line></g></svg>';
       const PAGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>';
@@ -4429,23 +4988,22 @@
       const USERS_SVG = '<svg class="breadcrumb-users-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
 
       function buildExampleLangSuffix(targetLangName, nativeLangName) {
-        let suffix = '';
-        if (targetLangName) suffix += ' in ' + targetLangName;
-        if (nativeLangName && nativeLangName !== targetLangName) {
-          suffix += ' with ' + nativeLangName + ' translations';
+        if (targetLangName && nativeLangName && nativeLangName !== targetLangName) {
+          return ', for each example, once in ' + targetLangName + ' and once in ' + nativeLangName;
         }
-        return suffix;
+        if (targetLangName) return ' in ' + targetLangName;
+        return '';
       }
 
       const EXAMPLE_PROMPT_BUILDERS = [
-        function(phrase, targetLangName, nativeLangName) { return 'give me 3 examples of "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
-        function(phrase, targetLangName, nativeLangName) { return 'produce 3 natural examples of "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
-        function(phrase, targetLangName, nativeLangName) { return 'create 3 serious examples using "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
+        function(phrase, targetLangName, nativeLangName) { return 'give me 3 example sentences with "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
+        function(phrase, targetLangName, nativeLangName) { return 'produce 3 natural example sentences using "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
+        function(phrase, targetLangName, nativeLangName) { return 'create 3 clear example sentences using "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
         function(phrase, targetLangName, nativeLangName) { return 'write 3 everyday example sentences with "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); },
-        function(phrase, targetLangName, nativeLangName) { return 'show me 3 practical examples of "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); }
+        function(phrase, targetLangName, nativeLangName) { return 'show me 3 practical example sentences with "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); }
       ];
 
-      // Fix site nav links for local file:/// viewing
+      // Fix site nav links: root-relative on http(s) so SPA depth changes never break them, relative index.html on file:///
       const backLink = document.getElementById('back-link');
       const notesNavLink = document.getElementById('notes-nav-link');
       if (window.location.protocol === 'file:') {
@@ -4456,6 +5014,9 @@
             link.setAttribute('href', href.replace(/\/?$/, '/index.html'));
           }
         });
+      } else {
+        if (backLink) backLink.setAttribute('href', '/');
+        if (notesNavLink) notesNavLink.setAttribute('href', '/notes');
       }
 
       // Theme toggle (persisted in site_theme)
@@ -4520,10 +5081,12 @@
       const viewContainerEl = document.getElementById('view-container');
       const footerEl = document.getElementById('handout-footer');
       const resetProgressBtn = document.getElementById('reset-progress-btn');
+      const setAllLearnedBtn = document.getElementById('set-all-learned-btn');
       const permalinkBtn = document.getElementById('activity-permalink-btn');
       const permalinkContent = document.getElementById('activity-permalink-content');
       const confirmModalOverlay = document.getElementById('confirm-modal-overlay');
       const confirmModalBox = confirmModalOverlay ? confirmModalOverlay.querySelector('.confirm-modal') : null;
+      const confirmModalTitle = document.getElementById('confirm-modal-title');
       const confirmModalBody = document.getElementById('confirm-modal-body');
       const confirmModalCancelBtn = document.getElementById('confirm-modal-cancel');
       const confirmModalConfirmBtn = document.getElementById('confirm-modal-confirm');
@@ -4536,7 +5099,9 @@
       let currentRoute = { user: null, date: null };
       let permalinkTimers = [];
       let resetProgressHandler = null;
+      let setAllLearnedHandler = null;
       let pendingConfirmAction = null;
+      let confirmModalReturnFocusEl = null;
       let confirmModalOpenedAt = 0;
       let currentRawNotesText = '';
       let rawNotesReturnFocusEl = null;
@@ -4573,8 +5138,10 @@
           confirmModalBox.style.top = '';
         }
         pendingConfirmAction = null;
-        if (restoreFocus && resetProgressBtn && resetProgressBtn.style.display !== 'none') {
-          resetProgressBtn.focus();
+        const returnEl = confirmModalReturnFocusEl || resetProgressBtn;
+        confirmModalReturnFocusEl = null;
+        if (restoreFocus && returnEl && returnEl.isConnected && !returnEl.disabled && returnEl.style.display !== 'none') {
+          returnEl.focus();
         }
       }
 
@@ -4599,9 +5166,20 @@
         return null;
       }
 
-      function openConfirmModal(message, onConfirm, triggerEvent) {
+      function openConfirmModal(config, onConfirm, triggerEvent) {
         if (!confirmModalOverlay) return;
-        confirmModalBody.textContent = message;
+        const opts = (typeof config === 'string')
+          ? { title: 'Are you sure?', message: config, confirmLabel: 'Confirm', confirmVariant: 'danger' }
+          : (config || {});
+        if (confirmModalTitle) {
+          confirmModalTitle.textContent = opts.title || 'Are you sure?';
+        }
+        confirmModalBody.textContent = opts.message || '';
+        if (confirmModalConfirmBtn) {
+          confirmModalConfirmBtn.textContent = opts.confirmLabel || 'Confirm';
+          confirmModalConfirmBtn.classList.toggle('is-positive', opts.confirmVariant === 'positive');
+        }
+        confirmModalReturnFocusEl = (triggerEvent && triggerEvent.currentTarget) ? triggerEvent.currentTarget : null;
         pendingConfirmAction = onConfirm;
         confirmModalOpenedAt = Date.now();
         const anchor = getConfirmModalAnchor(triggerEvent);
@@ -4789,6 +5367,14 @@
         });
       }
 
+      if (setAllLearnedBtn) {
+        setAllLearnedBtn.addEventListener('click', function(e) {
+          if (typeof setAllLearnedHandler === 'function') {
+            setAllLearnedHandler(e);
+          }
+        });
+      }
+
       function getCardLookupPhrase(item, categoryKey) {
         if (categoryKey === 'pronunciation') {
           return String(item.front || '').trim();
@@ -4933,6 +5519,55 @@
 
       function getOpenCardsStorageKey(user, date) {
         return 'notes_open_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
+      }
+
+      function getUsefulRanksStorageKey(user, date) {
+        return 'notes_ranks_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
+      }
+
+      function normalizeUsefulRank(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return DEFAULT_USEFUL_RANK;
+        const clamped = Math.max(0, Math.min(5, num));
+        return Math.round(clamped * 10) / 10;
+      }
+
+      function loadUsefulRanks(user, date) {
+        const ranks = Object.create(null);
+        try {
+          const raw = localStorage.getItem(getUsefulRanksStorageKey(user, date));
+          if (!raw) return ranks;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            Object.keys(parsed).forEach(function(k) {
+              const num = Number(parsed[k]);
+              if (Number.isFinite(num)) {
+                ranks[k] = normalizeUsefulRank(num);
+              }
+            });
+          }
+        } catch (e) {}
+        return ranks;
+      }
+
+      function saveUsefulRanks(user, date, ranks) {
+        try {
+          const key = getUsefulRanksStorageKey(user, date);
+          const clean = {};
+          let hasAny = false;
+          Object.keys(ranks).forEach(function(k) {
+            const num = Number(ranks[k]);
+            if (Number.isFinite(num)) {
+              clean[k] = normalizeUsefulRank(num);
+              hasAny = true;
+            }
+          });
+          if (!hasAny) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, JSON.stringify(clean));
+          }
+        } catch (e) {}
       }
 
       function loadOpenCardsSet(user, date) {
@@ -5113,12 +5748,25 @@
         fr: 'French',
         es: 'Spanish',
         it: 'Italian',
+        pt: 'Portuguese',
         nl: 'Dutch',
         pl: 'Polish',
         ru: 'Russian',
         el: 'Greek',
         is: 'Icelandic',
-        da: 'Danish'
+        da: 'Danish',
+        sv: 'Swedish',
+        no: 'Norwegian',
+        fi: 'Finnish',
+        cs: 'Czech',
+        ro: 'Romanian',
+        hu: 'Hungarian',
+        uk: 'Ukrainian',
+        tr: 'Turkish',
+        ja: 'Japanese',
+        zh: 'Chinese',
+        ko: 'Korean',
+        ar: 'Arabic'
       };
       const VALID_LANG_CODES = new Set(Object.keys(LANG_NAMES));
 
@@ -5164,7 +5812,7 @@
           const pctEl = document.createElement('span');
           pctEl.className = 'breadcrumb-progress';
           breadcrumbProgressEl = pctEl;
-          updateBreadcrumbProgress(progress.learned, progress.total);
+          updateBreadcrumbProgress(progress.learned, progress.total, { isWaiting: Boolean(progress.isWaiting) });
           track.appendChild(pctEl);
         } else {
           track.setAttribute('aria-hidden', 'true');
@@ -5188,11 +5836,14 @@
         const deferCompletion = Boolean(options && options.deferCompletion);
         const celebrateMedal = Boolean(options && options.celebrateMedal);
         const showCompleteUi = isComplete && !deferCompletion;
+        const isWaiting = Boolean(!showCompleteUi && options && options.isWaiting);
         const greenRatio = showCompleteUi ? 1 : getGreenRampRatio(pct);
         const isRamping = !showCompleteUi && greenRatio > 0;
         if (showCompleteUi) {
           const medalClass = celebrateMedal ? 'breadcrumb-medal is-celebrating' : 'breadcrumb-medal';
           breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="' + medalClass + '" aria-hidden="true">' + MEDAL_SVG + '</span>';
+        } else if (isWaiting) {
+          breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="breadcrumb-waiting" aria-hidden="true">' + CLOCK_WAIT_SVG + '</span>';
         } else {
           breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="breadcrumb-working" aria-hidden="true">' + HAMMER_SVG + '</span>';
         }
@@ -5272,6 +5923,8 @@
       function renderUsersView() {
         document.title = PAGE_BASE_TITLE;
         footerEl.style.display = 'none';
+        resetProgressHandler = null;
+        setAllLearnedHandler = null;
         viewContainerEl.innerHTML = '';
 
         if (!Array.isArray(NOTES_DATA) || NOTES_DATA.length === 0) {
@@ -5331,8 +5984,12 @@
 
       function getDateProgress(user, dateObj) {
         const learnedSet = loadLearnedSet(user, dateObj.date);
+        const waitMap = loadWaitMap(user, dateObj.date);
+        const now = Date.now();
         let total = 0;
         let learned = 0;
+        let waitingCount = 0;
+        let minWaitRemainingMs = Infinity;
         CATEGORIES.forEach(function(cat) {
           const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
           const seenFrontCounts = Object.create(null);
@@ -5342,10 +5999,30 @@
             seenFrontCounts[frontKey] = dupIndex + 1;
             const itemId = cat.key + '::' + frontKey + '::' + dupIndex;
             total++;
-            if (learnedSet.has(itemId)) learned++;
+            if (learnedSet.has(itemId)) {
+              learned++;
+            } else {
+              const expiresAt = Number(waitMap[itemId]);
+              if (Number.isFinite(expiresAt) && expiresAt > now) {
+                waitingCount++;
+                const rem = expiresAt - now;
+                if (rem < minWaitRemainingMs) {
+                  minWaitRemainingMs = rem;
+                }
+              }
+            }
           });
         });
-        return { learned: learned, total: total };
+        const testableCount = Math.max(0, total - learned - waitingCount);
+        const isWaiting = total > 0 && learned < total && testableCount === 0 && waitingCount > 0;
+        return {
+          learned: learned,
+          total: total,
+          waitingCount: waitingCount,
+          testableCount: testableCount,
+          isWaiting: isWaiting,
+          minWaitRemainingMs: isWaiting ? minWaitRemainingMs : 0
+        };
       }
 
       function formatFullEnglishDate(isoDate) {
@@ -5360,15 +6037,298 @@
         }
       }
 
+      function normalizeSearchText(str) {
+        try {
+          return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        } catch (e) {
+          return String(str || '').toLowerCase();
+        }
+      }
+
+      function collectUserFlashcards(userObj) {
+        const entries = [];
+        if (!userObj || !Array.isArray(userObj.dates)) return entries;
+        userObj.dates.forEach(function(dateObj) {
+          const learnedSet = loadLearnedSet(userObj.user, dateObj.date);
+          const usefulRanks = loadUsefulRanks(userObj.user, dateObj.date);
+          CATEGORIES.forEach(function(cat) {
+            const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
+            const seenFrontCounts = Object.create(null);
+            items.forEach(function(item) {
+              const frontKey = String(item.front || '');
+              const dupIndex = seenFrontCounts[frontKey] || 0;
+              seenFrontCounts[frontKey] = dupIndex + 1;
+              const itemId = cat.key + '::' + frontKey + '::' + dupIndex;
+              const rank = Object.prototype.hasOwnProperty.call(usefulRanks, itemId)
+                ? normalizeUsefulRank(usefulRanks[itemId])
+                : DEFAULT_USEFUL_RANK;
+              const correctText = getCardLookupPhrase(item, cat.key);
+              entries.push({
+                date: String(dateObj.date || '').trim(),
+                categoryKey: cat.key,
+                itemId: itemId,
+                front: frontKey,
+                back: String(item.back || ''),
+                correctText: correctText,
+                isLearned: learnedSet.has(itemId),
+                rank: rank,
+                searchHaystack: normalizeSearchText(correctText)
+              });
+            });
+          });
+        });
+        return entries;
+      }
+
+      function highlightSearchMatchHtml(text, rawQuery) {
+        const source = String(text || '');
+        const needle = normalizeSearchText(rawQuery);
+        if (!needle) return escapeHtml(source);
+        const normChars = [];
+        const indexMap = [];
+        for (let i = 0; i < source.length; i++) {
+          const normChar = normalizeSearchText(source[i]);
+          for (let j = 0; j < normChar.length; j++) {
+            normChars.push(normChar[j]);
+            indexMap.push(i);
+          }
+        }
+        const normText = normChars.join('');
+        const ranges = [];
+        let searchFrom = 0;
+        while (searchFrom <= normText.length - needle.length) {
+          const foundAt = normText.indexOf(needle, searchFrom);
+          if (foundAt === -1) break;
+          const origStart = indexMap[foundAt];
+          const origEnd = indexMap[foundAt + needle.length - 1] + 1;
+          if (ranges.length > 0 && origStart <= ranges[ranges.length - 1][1]) {
+            ranges[ranges.length - 1][1] = Math.max(ranges[ranges.length - 1][1], origEnd);
+          } else {
+            ranges.push([origStart, origEnd]);
+          }
+          searchFrom = foundAt + needle.length;
+        }
+        if (ranges.length === 0) return escapeHtml(source);
+        let out = '';
+        let cursor = 0;
+        ranges.forEach(function(r) {
+          if (r[0] > cursor) {
+            out += escapeHtml(source.slice(cursor, r[0]));
+          }
+          out += '<mark class="user-search-hl">' + escapeHtml(source.slice(r[0], r[1])) + '</mark>';
+          cursor = r[1];
+        });
+        if (cursor < source.length) {
+          out += escapeHtml(source.slice(cursor));
+        }
+        return out;
+      }
+
+      function createTopLearnedPhraseCard(entry, targetLang) {
+        const phrase = String(entry.correctText || '').trim();
+        const card = document.createElement('div');
+        card.className = 'top-learned-card';
+        applyLangStyle(card, targetLang, 'has-lang');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-pressed', 'false');
+
+        const wordMatches = [];
+        let wordRegex;
+        try {
+          wordRegex = new RegExp("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*", 'gu');
+        } catch (e) {
+          wordRegex = /[A-Za-z0-9À-ÖØ-öø-ÿ]+(?:['’\-][A-Za-z0-9À-ÖØ-öø-ÿ]+)*/g;
+        }
+        let m;
+        while ((m = wordRegex.exec(phrase)) !== null) {
+          wordMatches.push({ start: m.index, end: m.index + m[0].length, text: m[0] });
+        }
+
+        let blankEl = null;
+        if (wordMatches.length > 0) {
+          const picked = wordMatches[Math.floor(Math.random() * wordMatches.length)];
+          const before = phrase.slice(0, picked.start);
+          const after = phrase.slice(picked.end);
+          if (before) card.appendChild(document.createTextNode(before));
+          blankEl = document.createElement('span');
+          blankEl.className = 'top-learned-blank';
+          blankEl.textContent = picked.text;
+          card.appendChild(blankEl);
+          if (after) card.appendChild(document.createTextNode(after));
+        } else {
+          card.textContent = phrase;
+        }
+
+        function toggleBlank() {
+          if (!blankEl) return;
+          const revealed = blankEl.classList.toggle('is-revealed');
+          card.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+        }
+
+        card.addEventListener('click', function() {
+          const selection = window.getSelection && window.getSelection().toString();
+          if (selection && selection.length > 0) return;
+          toggleBlank();
+        });
+
+        card.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleBlank();
+          }
+        });
+
+        return card;
+      }
+
       function renderDatesView(userObj) {
         document.title = userObj.user + ' — ' + PAGE_BASE_TITLE;
         footerEl.style.display = 'none';
+        resetProgressHandler = null;
+        setAllLearnedHandler = null;
         viewContainerEl.innerHTML = '';
 
         if (!Array.isArray(userObj.dates) || userObj.dates.length === 0) {
           viewContainerEl.innerHTML = '<div class="empty-state">No dates found for this user yet.</div>';
           return;
         }
+
+        const allEntries = collectUserFlashcards(userObj);
+
+        // Search bar
+        const searchWrap = document.createElement('div');
+        searchWrap.className = 'user-search-wrap';
+        searchWrap.innerHTML =
+          '<div class="user-search-bar">' +
+            SEARCH_SVG +
+            '<input type="search" class="user-search-input" placeholder="Search phrases..." aria-label="Search flashcards">' +
+            '<button type="button" class="user-search-clear" aria-label="Clear search">' + CLOSE_SVG + '</button>' +
+          '</div>' +
+          '<div class="user-search-results" aria-live="polite"></div>';
+
+        const searchInput = searchWrap.querySelector('.user-search-input');
+        const searchClearBtn = searchWrap.querySelector('.user-search-clear');
+        const searchResultsEl = searchWrap.querySelector('.user-search-results');
+        const belowSearchWrap = document.createElement('div');
+        belowSearchWrap.className = 'user-below-search';
+        let footerDefaultDisplay = 'none';
+
+        function setSearchActiveUi(isSearching) {
+          belowSearchWrap.style.display = isSearching ? 'none' : '';
+          footerEl.style.display = isSearching ? 'none' : footerDefaultDisplay;
+        }
+
+        function renderSearchResults() {
+          const rawQuery = searchInput.value.trim();
+          const isSearching = rawQuery.length > 0;
+          searchClearBtn.classList.toggle('is-visible', isSearching);
+          setSearchActiveUi(isSearching);
+          if (!isSearching) {
+            searchResultsEl.classList.remove('is-visible');
+            searchResultsEl.innerHTML = '';
+            return;
+          }
+          const needle = normalizeSearchText(rawQuery);
+          const matches = allEntries.filter(function(entry) {
+            return entry.searchHaystack.indexOf(needle) !== -1;
+          });
+          searchResultsEl.innerHTML = '';
+          searchResultsEl.classList.add('is-visible');
+
+          if (matches.length === 0) {
+            searchResultsEl.innerHTML = '<div class="user-search-empty">No matching flashcards found.</div>';
+            return;
+          }
+
+          const meta = document.createElement('div');
+          meta.className = 'user-search-meta';
+          meta.textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
+          searchResultsEl.appendChild(meta);
+
+          const targetLangCode = userObj.targetLang ? String(userObj.targetLang).trim().toLowerCase() : '';
+          const nativeLangCodeRaw = userObj.nativeLang ? String(userObj.nativeLang).trim().toLowerCase() : '';
+          const nativeLangCode = nativeLangCodeRaw || 'en';
+          const targetLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, targetLangCode) ? LANG_NAMES[targetLangCode] : '';
+          const nativeLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, nativeLangCodeRaw) ? LANG_NAMES[nativeLangCodeRaw] : '';
+
+          const ul = document.createElement('ul');
+          ul.className = 'user-search-list';
+          matches.forEach(function(entry) {
+            const li = document.createElement('li');
+            li.className = 'user-search-item';
+
+            const textSpan = document.createElement('span');
+            textSpan.className = 'user-search-text';
+            textSpan.innerHTML = highlightSearchMatchHtml(entry.correctText, rawQuery);
+            li.appendChild(textSpan);
+
+            const phrase = String(entry.correctText || '').trim();
+            if (phrase) {
+              const actionsSpan = document.createElement('span');
+              actionsSpan.className = 'user-search-actions';
+
+              const examplesBtn = document.createElement('button');
+              examplesBtn.type = 'button';
+              examplesBtn.className = 'user-search-action-btn';
+              examplesBtn.title = '3 examples on Google';
+              examplesBtn.setAttribute('aria-label', '3 examples on Google');
+              examplesBtn.innerHTML = EXAMPLES_SVG;
+              let lastPromptIdx = -1;
+              examplesBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                let idx = Math.floor(Math.random() * EXAMPLE_PROMPT_BUILDERS.length);
+                if (idx === lastPromptIdx && EXAMPLE_PROMPT_BUILDERS.length > 1) {
+                  idx = (idx + 1 + Math.floor(Math.random() * (EXAMPLE_PROMPT_BUILDERS.length - 1))) % EXAMPLE_PROMPT_BUILDERS.length;
+                }
+                lastPromptIdx = idx;
+                const prompt = EXAMPLE_PROMPT_BUILDERS[idx](phrase, targetLangName, nativeLangName);
+                window.open('https://www.google.com/search?q=' + encodeURIComponent(prompt), '_blank', 'noopener,noreferrer');
+              });
+
+              const translateBtn = document.createElement('button');
+              translateBtn.type = 'button';
+              translateBtn.className = 'user-search-action-btn';
+              translateBtn.title = 'Open in Google Translate';
+              translateBtn.setAttribute('aria-label', 'Open in Google Translate');
+              translateBtn.innerHTML = GOOGLE_SVG;
+              translateBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const sl = targetLangCode || 'auto';
+                const tl = nativeLangCode || 'en';
+                const translateUrl = 'https://translate.google.com/?sl=' + encodeURIComponent(sl) +
+                  '&tl=' + encodeURIComponent(tl) +
+                  '&text=' + encodeURIComponent(phrase) +
+                  '&op=translate';
+                window.open(translateUrl, '_blank', 'noopener,noreferrer');
+              });
+
+              actionsSpan.appendChild(examplesBtn);
+              actionsSpan.appendChild(translateBtn);
+              li.appendChild(actionsSpan);
+            }
+
+            ul.appendChild(li);
+          });
+          searchResultsEl.appendChild(ul);
+        }
+
+        searchInput.addEventListener('input', renderSearchResults);
+        searchInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && searchInput.value.length > 0) {
+            e.preventDefault();
+            searchInput.value = '';
+            renderSearchResults();
+          }
+        });
+        searchClearBtn.addEventListener('click', function() {
+          searchInput.value = '';
+          renderSearchResults();
+          searchInput.focus();
+        });
+
+        viewContainerEl.appendChild(searchWrap);
+        viewContainerEl.appendChild(belowSearchWrap);
 
         const list = document.createElement('div');
         list.className = 'nav-pill-list';
@@ -5381,15 +6341,18 @@
           }
         });
 
+        const waitingPillUpdaters = [];
+
         userObj.dates.forEach(function(dateObj) {
           const progress = getDateProgress(userObj.user, dateObj);
           const pct = progress.total > 0 ? Math.round((progress.learned / progress.total) * 100) : 0;
           const isComplete = progress.total > 0 && progress.learned === progress.total;
+          const isWaiting = progress.isWaiting;
           const trimmedDate = String(dateObj.date || '').trim();
           const isMostRecent = Boolean(mostRecentDate && trimmedDate === mostRecentDate);
 
           const link = document.createElement('a');
-          link.className = 'nav-pill nav-pill-date' + (isComplete ? ' is-complete' : '') + (isMostRecent ? ' is-most-recent' : '');
+          link.className = 'nav-pill nav-pill-date' + (isComplete ? ' is-complete' : '') + (isWaiting ? ' is-waiting' : '') + (isMostRecent ? ' is-most-recent' : '');
           applyLangStyle(link, userObj.targetLang, 'has-lang');
           link.href = buildHref(userObj.user, dateObj.date);
           if (progress.total > 0) {
@@ -5426,6 +6389,9 @@
           link.appendChild(fill);
           link.appendChild(label);
 
+          let iconEl = null;
+          let waitCountdownEl = null;
+
           if (isMostRecent) {
             const recentRight = document.createElement('span');
             recentRight.className = 'nav-pill-recent-right';
@@ -5451,18 +6417,58 @@
             stat.appendChild(captionSpan);
             recentRight.appendChild(stat);
 
+            waitCountdownEl = document.createElement('span');
+            waitCountdownEl.className = 'nav-pill-wait-countdown';
+            if (isWaiting) {
+              waitCountdownEl.textContent = formatWaitCountdown(progress.minWaitRemainingMs);
+            } else {
+              waitCountdownEl.style.display = 'none';
+            }
+            recentRight.appendChild(waitCountdownEl);
+
             const recentIcon = document.createElement('span');
             recentIcon.className = 'nav-pill-recent-icon';
-            recentIcon.innerHTML = isComplete ? MEDAL_SVG : HAMMER_SVG;
+            recentIcon.innerHTML = isComplete ? MEDAL_SVG : (isWaiting ? CLOCK_WAIT_SVG : HAMMER_SVG);
+            iconEl = recentIcon;
             recentRight.appendChild(recentIcon);
 
             link.appendChild(recentRight);
           } else {
+            const dateRight = document.createElement('span');
+            dateRight.className = 'nav-pill-date-right';
+            dateRight.setAttribute('aria-hidden', 'true');
+
+            waitCountdownEl = document.createElement('span');
+            waitCountdownEl.className = 'nav-pill-wait-countdown';
+            if (isWaiting) {
+              waitCountdownEl.textContent = formatWaitCountdown(progress.minWaitRemainingMs);
+            } else {
+              waitCountdownEl.style.display = 'none';
+            }
+            dateRight.appendChild(waitCountdownEl);
+
             const dateIcon = document.createElement('span');
             dateIcon.className = 'nav-pill-date-icon';
-            dateIcon.setAttribute('aria-hidden', 'true');
-            dateIcon.innerHTML = isComplete ? MEDAL_SVG : HAMMER_SVG;
-            link.appendChild(dateIcon);
+            dateIcon.innerHTML = isComplete ? MEDAL_SVG : (isWaiting ? CLOCK_WAIT_SVG : HAMMER_SVG);
+            iconEl = dateIcon;
+            dateRight.appendChild(dateIcon);
+
+            link.appendChild(dateRight);
+          }
+
+          if (isWaiting) {
+            waitingPillUpdaters.push(function() {
+              const latest = getDateProgress(userObj.user, dateObj);
+              if (latest.isWaiting) {
+                waitCountdownEl.style.display = '';
+                waitCountdownEl.textContent = formatWaitCountdown(latest.minWaitRemainingMs);
+                return true;
+              }
+              link.classList.remove('is-waiting');
+              waitCountdownEl.style.display = 'none';
+              iconEl.innerHTML = (latest.total > 0 && latest.learned === latest.total) ? MEDAL_SVG : HAMMER_SVG;
+              return false;
+            });
           }
 
           link.addEventListener('click', function(e) {
@@ -5473,7 +6479,160 @@
           list.appendChild(link);
         });
 
-        viewContainerEl.appendChild(list);
+        belowSearchWrap.appendChild(list);
+
+        if (waitingPillUpdaters.length > 0) {
+          activeWaitInterval = setInterval(function() {
+            let stillWaiting = false;
+            waitingPillUpdaters.forEach(function(fn) {
+              if (fn()) stillWaiting = true;
+            });
+            if (!stillWaiting) {
+              clearActiveWaitInterval();
+            }
+          }, 500);
+        }
+
+        function countPhraseWords(text) {
+          const phrase = String(text || '').trim();
+          if (!phrase) return 0;
+          let wordRegex;
+          try {
+            wordRegex = new RegExp("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*", 'gu');
+          } catch (e) {
+            wordRegex = /[A-Za-z0-9À-ÖØ-öø-ÿ]+(?:['’\-][A-Za-z0-9À-ÖØ-öø-ÿ]+)*/g;
+          }
+          const matches = phrase.match(wordRegex);
+          return matches ? matches.length : 0;
+        }
+
+        // Top Learned Phrases (only phrases with 3 or more words)
+        const learnedEntries = allEntries.filter(function(entry) { return entry.isLearned; });
+        const topLearnedEntries = learnedEntries.filter(function(entry) {
+          return countPhraseWords(entry.correctText) >= 3;
+        });
+        if (topLearnedEntries.length >= 1) {
+          topLearnedEntries.sort(function(a, b) {
+            if (b.rank !== a.rank) return b.rank - a.rank;
+            if (b.date !== a.date) return b.date.localeCompare(a.date);
+            return 0;
+          });
+
+          const topSection = document.createElement('section');
+          topSection.className = 'top-learned-section';
+
+          const heading = document.createElement('h2');
+          heading.className = 'top-learned-heading';
+          heading.textContent = 'Top Learned Phrases';
+          topSection.appendChild(heading);
+
+          const topList = document.createElement('div');
+          topList.className = 'top-learned-list';
+          topSection.appendChild(topList);
+
+          const moreWrap = document.createElement('div');
+          moreWrap.className = 'top-learned-more-wrap';
+          const moreBtn = document.createElement('button');
+          moreBtn.type = 'button';
+          moreBtn.className = 'top-learned-more-btn';
+          moreBtn.textContent = 'Next 10';
+          moreWrap.appendChild(moreBtn);
+          topSection.appendChild(moreWrap);
+
+          let shownCount = 0;
+          function appendNextBatch() {
+            const end = Math.min(topLearnedEntries.length, shownCount + 10);
+            for (let i = shownCount; i < end; i++) {
+              topList.appendChild(createTopLearnedPhraseCard(topLearnedEntries[i], userObj.targetLang));
+            }
+            shownCount = end;
+            moreWrap.style.display = shownCount < topLearnedEntries.length ? 'flex' : 'none';
+          }
+
+          moreBtn.addEventListener('click', appendNextBatch);
+          appendNextBatch();
+          belowSearchWrap.appendChild(topSection);
+        }
+
+        // Footer Clear all / Set all to learned for this user across all dates
+        const totalCardsCount = allEntries.length;
+        const learnedCardsCount = learnedEntries.length;
+        let hasAnyUserProgress = learnedCardsCount > 0;
+        if (!hasAnyUserProgress) {
+          for (let i = 0; i < userObj.dates.length; i++) {
+            const d = userObj.dates[i].date;
+            const counts = loadTestCounts(userObj.user, d);
+            const waits = loadWaitMap(userObj.user, d);
+            const openSet = loadOpenCardsSet(userObj.user, d);
+            if (Object.keys(counts).length > 0 || Object.keys(waits).length > 0 || openSet.size > 0) {
+              hasAnyUserProgress = true;
+              break;
+            }
+          }
+        }
+
+        if (totalCardsCount > 0) {
+          footerDefaultDisplay = 'flex';
+          footerEl.style.display = 'flex';
+          if (resetProgressBtn) {
+            resetProgressBtn.style.display = '';
+            resetProgressBtn.disabled = !hasAnyUserProgress;
+          }
+          if (setAllLearnedBtn) {
+            setAllLearnedBtn.style.display = '';
+            setAllLearnedBtn.disabled = learnedCardsCount >= totalCardsCount;
+          }
+
+          resetProgressHandler = function(triggerEvent) {
+            if (!hasAnyUserProgress) return;
+            openConfirmModal({
+              title: 'Clear all progress?',
+              message: 'This will clear all learned marks, wait timers, test counts, and open cards across all ' + userObj.dates.length + ' days for ' + userObj.user + '. Your useful ranks will be kept. Are you sure?',
+              confirmLabel: 'Clear all',
+              confirmVariant: 'danger'
+            }, function() {
+              clearActiveWaitInterval();
+              userObj.dates.forEach(function(dateObj) {
+                saveLearnedSet(userObj.user, dateObj.date, new Set());
+                saveTestCounts(userObj.user, dateObj.date, {});
+                saveWaitMap(userObj.user, dateObj.date, {});
+                saveOpenCardsSet(userObj.user, dateObj.date, new Set());
+              });
+              renderRoute({ user: userObj.user, date: null });
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, triggerEvent);
+          };
+
+          setAllLearnedHandler = function(triggerEvent) {
+            if (learnedCardsCount >= totalCardsCount) return;
+            openConfirmModal({
+              title: 'Set all to learned?',
+              message: 'This will mark all ' + totalCardsCount + ' flashcards across all ' + userObj.dates.length + ' days for ' + userObj.user + ' as learned and clear any active wait timers. Are you sure?',
+              confirmLabel: 'Set all to learned',
+              confirmVariant: 'positive'
+            }, function() {
+              clearActiveWaitInterval();
+              userObj.dates.forEach(function(dateObj) {
+                const allIds = new Set();
+                CATEGORIES.forEach(function(cat) {
+                  const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
+                  const seenFrontCounts = Object.create(null);
+                  items.forEach(function(item) {
+                    const fk = String(item.front || '');
+                    const di = seenFrontCounts[fk] || 0;
+                    seenFrontCounts[fk] = di + 1;
+                    allIds.add(cat.key + '::' + fk + '::' + di);
+                  });
+                });
+                saveLearnedSet(userObj.user, dateObj.date, allIds);
+                saveWaitMap(userObj.user, dateObj.date, {});
+                saveOpenCardsSet(userObj.user, dateObj.date, new Set());
+              });
+              renderRoute({ user: userObj.user, date: null });
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, triggerEvent);
+          };
+        }
       }
 
       function renderDateDetailView(userObj, dateObj) {
@@ -5483,18 +6642,10 @@
         const learnedSet = loadLearnedSet(userObj.user, dateObj.date);
         const testCounts = loadTestCounts(userObj.user, dateObj.date);
         const waitMap = loadWaitMap(userObj.user, dateObj.date);
-        const openCardsSet = loadOpenCardsSet(userObj.user, dateObj.date);
-        function setCardOpenPersisted(id, isOpen) {
-          if (isOpen) {
-            if (!openCardsSet.has(id)) {
-              openCardsSet.add(id);
-              saveOpenCardsSet(userObj.user, dateObj.date, openCardsSet);
-            }
-          } else if (openCardsSet.has(id)) {
-            openCardsSet.delete(id);
-            saveOpenCardsSet(userObj.user, dateObj.date, openCardsSet);
-          }
-        }
+        const usefulRanks = loadUsefulRanks(userObj.user, dateObj.date);
+        // Always start with all cards closed on page visit/return; clear any legacy persisted open cards
+        saveOpenCardsSet(userObj.user, dateObj.date, new Set());
+        function setCardOpenPersisted() {}
         const lockedCardIds = new Set();
         const waitCardSyncers = new Map();
         const categoryUpdaters = [];
@@ -5556,11 +6707,17 @@
 
         function updateResetButtonVisibility() {
           const hasProgress = learnedSet.size > 0 || hasAnyTestCounts() || hasAnyWaitTimers();
-          if (resetProgressBtn) {
-            resetProgressBtn.style.display = hasProgress ? '' : 'none';
-          }
+          const allDone = isAllLearned();
           if (footerEl) {
-            footerEl.style.display = hasProgress ? 'flex' : 'none';
+            footerEl.style.display = totalItems > 0 ? 'flex' : 'none';
+          }
+          if (resetProgressBtn) {
+            resetProgressBtn.style.display = '';
+            resetProgressBtn.disabled = !hasProgress;
+          }
+          if (setAllLearnedBtn) {
+            setAllLearnedBtn.style.display = '';
+            setAllLearnedBtn.disabled = totalItems === 0 || allDone;
           }
         }
 
@@ -5611,6 +6768,7 @@
           }
           if (storageDirty) {
             saveWaitMap(userObj.user, dateObj.date, waitMap);
+            updateDateBreadcrumbProgress();
             updateResetButtonVisibility();
           }
           if (!anyActive) {
@@ -5639,10 +6797,19 @@
 
         function updateDateBreadcrumbProgress(options) {
           let learnedCount = 0;
+          let waitingCount = 0;
           for (let i = 0; i < allItemIds.length; i++) {
-            if (learnedSet.has(allItemIds[i])) learnedCount++;
+            const id = allItemIds[i];
+            if (learnedSet.has(id)) {
+              learnedCount++;
+            } else if (isCardWaiting(id)) {
+              waitingCount++;
+            }
           }
-          updateBreadcrumbProgress(learnedCount, totalItems, options);
+          const testableCount = Math.max(0, totalItems - learnedCount - waitingCount);
+          const isWaiting = totalItems > 0 && learnedCount < totalItems && testableCount === 0 && waitingCount > 0;
+          const mergedOptions = Object.assign({}, options || {}, { isWaiting: isWaiting });
+          updateBreadcrumbProgress(learnedCount, totalItems, mergedOptions);
         }
 
         function openNextTestableCategory(completedIndex) {
@@ -5672,21 +6839,17 @@
 
           const preSeenFrontCounts = Object.create(null);
           let initialTestableCount = 0;
-          let initialHasOpenCard = false;
           items.forEach(function(item) {
             const fk = String(item.front || '');
             const di = preSeenFrontCounts[fk] || 0;
             preSeenFrontCounts[fk] = di + 1;
             const id = cat.key + '::' + fk + '::' + di;
-            if (openCardsSet.has(id)) {
-              initialHasOpenCard = true;
-            }
             if (!learnedSet.has(id) && !isCardWaiting(id)) {
               initialTestableCount++;
             }
           });
           const isInitiallyZeroTestable = initialTestableCount === 0 && items.length > 0;
-          const shouldOpenByDefault = initialHasOpenCard || (!isInitiallyZeroTestable && !openedFirstTestableCategory);
+          const shouldOpenByDefault = !isInitiallyZeroTestable && !openedFirstTestableCategory;
           if (shouldOpenByDefault) {
             openedFirstTestableCategory = true;
           }
@@ -6014,6 +7177,9 @@
                     '<span class="note-action-label">Learned</span>' +
                   '</button>' +
                 '</div>' +
+              '</div>' +
+              '<div class="note-rank-row">' +
+                '<input type="range" class="note-rank-slider" min="0" max="5" step="0.1" value="' + DEFAULT_USEFUL_RANK.toFixed(1) + '" aria-label="Useful rank from 0 to 5">' +
               '</div>';
 
             const actionsEl = card.querySelector('.note-actions');
@@ -6023,7 +7189,34 @@
             const retryBtn = card.querySelector('.note-retry-btn');
             const retryLabelEl = retryBtn.querySelector('.note-action-label');
             const waitInlineCountdownEl = card.querySelector('.note-wait-inline-countdown');
+            const rankRowEl = card.querySelector('.note-rank-row');
+            const rankSliderEl = card.querySelector('.note-rank-slider');
             let lastPromptIdx = -1;
+
+            const hasSavedRank = Object.prototype.hasOwnProperty.call(usefulRanks, itemId);
+            const initialRank = hasSavedRank ? normalizeUsefulRank(usefulRanks[itemId]) : DEFAULT_USEFUL_RANK;
+            rankSliderEl.value = initialRank.toFixed(1);
+            if (hasSavedRank) {
+              rankRowEl.classList.add('is-customized');
+            }
+
+            ['click', 'pointerdown', 'mousedown', 'touchstart'].forEach(function(evtName) {
+              rankRowEl.addEventListener(evtName, function(e) {
+                e.stopPropagation();
+              });
+            });
+
+            rankSliderEl.addEventListener('keydown', function(e) {
+              e.stopPropagation();
+            });
+
+            rankSliderEl.addEventListener('input', function(e) {
+              e.stopPropagation();
+              const val = normalizeUsefulRank(rankSliderEl.value);
+              usefulRanks[itemId] = val;
+              rankRowEl.classList.add('is-customized');
+              saveUsefulRanks(userObj.user, dateObj.date, usefulRanks);
+            });
 
             actionsEl.addEventListener('click', function(e) {
               e.stopPropagation();
@@ -6118,16 +7311,6 @@
               syncCardLearnedUi(true);
             } else {
               syncCardStatusButtons();
-            }
-
-            if (openCardsSet.has(itemId)) {
-              if (card.classList.contains('is-learned')) {
-                card.classList.add('is-peeking');
-              } else {
-                card.classList.add('is-revealed');
-              }
-              cardRow.classList.add('is-flipped');
-              card.setAttribute('aria-expanded', 'true');
             }
 
             cardResetters.push(function() {
@@ -6226,6 +7409,7 @@
                 if (!hasAnyWaitTimers()) {
                   clearActiveWaitInterval();
                 }
+                updateDateBreadcrumbProgress();
                 updateResetButtonVisibility();
                 return;
               }
@@ -6253,6 +7437,7 @@
                 });
               }
               ensureWaitInterval();
+              updateDateBreadcrumbProgress();
               updateResetButtonVisibility();
             }
 
@@ -6275,7 +7460,7 @@
             });
 
             card.addEventListener('keydown', function(e) {
-              if (e.target && e.target.closest && e.target.closest('.note-actions')) return;
+              if (e.target && e.target.closest && (e.target.closest('.note-actions') || e.target.closest('.note-rank-row'))) return;
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 if (isFreezing) return;
@@ -6303,13 +7488,19 @@
         if (totalItems === 0) {
           footerEl.style.display = 'none';
           resetProgressHandler = null;
+          setAllLearnedHandler = null;
           viewContainerEl.innerHTML = '<div class="empty-state">No notes recorded for this date.</div>';
           return;
         }
 
         resetProgressHandler = function(triggerEvent) {
           if (learnedSet.size === 0 && !hasAnyTestCounts() && !hasAnyWaitTimers()) return;
-          openConfirmModal('Are you sure you want to clear all learned marks and test counts for ' + dateObj.date + '?', function() {
+          openConfirmModal({
+            title: 'Clear all progress?',
+            message: 'This will clear all learned marks, wait timers, test counts, and open cards for ' + dateObj.date + '. Your useful ranks will be kept. Are you sure?',
+            confirmLabel: 'Clear all',
+            confirmVariant: 'danger'
+          }, function() {
             cancelPendingCompletion();
             clearActiveWaitInterval();
             learnedSet.clear();
@@ -6319,14 +7510,32 @@
             saveTestCounts(userObj.user, dateObj.date, testCounts);
             Object.keys(waitMap).forEach(function(k) { delete waitMap[k]; });
             saveWaitMap(userObj.user, dateObj.date, waitMap);
-            openCardsSet.clear();
-            saveOpenCardsSet(userObj.user, dateObj.date, openCardsSet);
+            saveOpenCardsSet(userObj.user, dateObj.date, new Set());
             cardResetters.forEach(function(fn) { fn(); });
             categoryUpdaters.forEach(function(fn) { fn(); });
             categoryResetters.forEach(function(fn, idx) { fn(idx === 0); });
             updateDateBreadcrumbProgress();
             updateResetButtonVisibility();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, triggerEvent);
+        };
+
+        setAllLearnedHandler = function(triggerEvent) {
+          if (totalItems === 0 || isAllLearned()) return;
+          openConfirmModal({
+            title: 'Set all to learned?',
+            message: 'This will mark all ' + totalItems + ' flashcards for ' + dateObj.date + ' as learned and clear any active wait timers. Are you sure?',
+            confirmLabel: 'Set all to learned',
+            confirmVariant: 'positive'
+          }, function() {
+            cancelPendingCompletion();
+            clearActiveWaitInterval();
+            allItemIds.forEach(function(id) { learnedSet.add(id); });
+            saveLearnedSet(userObj.user, dateObj.date, learnedSet);
+            Object.keys(waitMap).forEach(function(k) { delete waitMap[k]; });
+            saveWaitMap(userObj.user, dateObj.date, waitMap);
+            saveOpenCardsSet(userObj.user, dateObj.date, new Set());
+            renderRoute({ user: userObj.user, date: dateObj.date });
           }, triggerEvent);
         };
 
@@ -6366,6 +7575,12 @@
         const userObj = getUserData(route.user);
         const dateObj = userObj ? getDateData(userObj, route.date) : null;
 
+        if (userObj && userObj.nativeLang) {
+          try {
+            localStorage.setItem('site_native_lang', String(userObj.nativeLang).trim().toLowerCase());
+          } catch (e) {}
+        }
+
         currentRoute = {
           user: userObj ? userObj.user : null,
           date: dateObj ? dateObj.date : null
@@ -6384,6 +7599,17 @@
 
       window.addEventListener('popstate', function() {
         renderRoute(getRouteFromLocation());
+      });
+
+      window.addEventListener('pageshow', function(e) {
+        if (e.persisted) {
+          document.querySelectorAll('.note-card.is-revealed, .note-card.is-peeking').forEach(function(card) {
+            card.classList.remove('is-revealed', 'is-peeking');
+            card.setAttribute('aria-expanded', 'false');
+            const row = card.closest('.note-card-row');
+            if (row) row.classList.remove('is-flipped');
+          });
+        }
       });
 
       // Normalize invalid URL params on initial load without adding a history entry

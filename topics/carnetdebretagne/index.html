@@ -4940,10 +4940,23 @@
     let activePlacedWordKey = null;
     let activeModalCard = null;
 
+    // BEGIN GOOGLE_SEARCH_URL
     function getGoogleSearchUrl(word) {
-      const query = `give me the definition of the word "${word}" in French, and the translation of the word in English, and then three example sentences with that word, for each example, once in French and once in English`;
+      const langNames = {"en":"English","de":"German","fr":"French","es":"Spanish","it":"Italian","pt":"Portuguese","nl":"Dutch","pl":"Polish","ru":"Russian","el":"Greek","is":"Icelandic","da":"Danish","sv":"Swedish","no":"Norwegian","fi":"Finnish","cs":"Czech","ro":"Romanian","hu":"Hungarian","uk":"Ukrainian","tr":"Turkish","ja":"Japanese","zh":"Chinese","ko":"Korean","ar":"Arabic"};
+      const targetLang = "French";
+      let sourceCode = '';
+      try { sourceCode = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase(); } catch (e) {}
+      if (!sourceCode && typeof navigator !== 'undefined') {
+        const navLang = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase();
+        sourceCode = navLang.split('-')[0];
+      }
+      const sourceLang = langNames[sourceCode] || 'English';
+      const query = (sourceLang && sourceLang !== targetLang)
+        ? `give me 3 example sentences with "${word}", for each example, once in ${targetLang} and once in ${sourceLang}`
+        : `give me 3 example sentences with "${word}" in ${targetLang}`;
       return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
     }
+    // END GOOGLE_SEARCH_URL
 
     function formatWrongDef(def) {
       let text = def.trim();
@@ -7818,6 +7831,166 @@
     }
 
     syncThemeToggleLabel();
+  
+    // BEGIN VOCAB_MODAL_DISMISS
+    (function setupVocabModalDismiss() {
+      if (window.__vocabModalDismissSetup) return;
+      window.__vocabModalDismissSetup = true;
+
+      let lastVocabTriggerEl = null;
+      let lastVocabTriggerTime = 0;
+
+      function recordVocabTrigger(e) {
+        const target = e && e.target;
+        if (!target || !target.closest) return;
+        const trigger = target.closest('.vocab-in-text, .grammar-in-text, .vocab-chip');
+        if (trigger) {
+          lastVocabTriggerEl = trigger;
+          lastVocabTriggerTime = Date.now();
+        }
+      }
+
+      document.addEventListener('pointerdown', recordVocabTrigger, true);
+      document.addEventListener('click', recordVocabTrigger, true);
+
+      function positionModalNearTrigger(modal) {
+        if (!modal || !modal.isConnected) return;
+        if (!lastVocabTriggerEl || !lastVocabTriggerEl.isConnected) return;
+        if (Date.now() - lastVocabTriggerTime > 1200) return;
+
+        const anchorRect = lastVocabTriggerEl.getBoundingClientRect();
+        if (!anchorRect || (anchorRect.width === 0 && anchorRect.height === 0)) return;
+
+        const vw = window.innerWidth || document.documentElement.clientWidth || 0;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        if (vw <= 0 || vh <= 0) return;
+
+        const pad = 12;
+        const gap = 10;
+
+        modal.style.transform = 'none';
+        modal.style.margin = '0';
+        modal.style.right = 'auto';
+        modal.style.bottom = 'auto';
+
+        const modalRect = modal.getBoundingClientRect();
+        const modalW = modalRect.width || Math.min(520, vw - pad * 2);
+        const modalH = modalRect.height || 140;
+
+        let left = anchorRect.left + (anchorRect.width / 2) - (modalW / 2);
+        left = Math.max(pad, Math.min(left, Math.max(pad, vw - modalW - pad)));
+
+        const spaceBelow = vh - anchorRect.bottom - gap - pad;
+        const spaceAbove = anchorRect.top - gap - pad;
+        let top;
+        if (spaceBelow >= modalH) {
+          top = anchorRect.bottom + gap;
+        } else if (spaceAbove >= modalH) {
+          top = anchorRect.top - modalH - gap;
+        } else if (spaceBelow >= spaceAbove) {
+          top = Math.min(anchorRect.bottom + gap, Math.max(pad, vh - modalH - pad));
+        } else {
+          top = Math.max(pad, anchorRect.top - modalH - gap);
+        }
+
+        modal.style.left = Math.round(left) + 'px';
+        modal.style.top = Math.round(top) + 'px';
+      }
+
+      if (typeof MutationObserver === 'function' && document.body) {
+        const modalPosObserver = new MutationObserver((mutations) => {
+          for (const m of mutations) {
+            for (const node of m.addedNodes) {
+              if (node && node.nodeType === 1 && (node.id === 'active-hint-modal' || (node.classList && node.classList.contains('vocab-hint-modal')))) {
+                positionModalNearTrigger(node);
+                requestAnimationFrame(() => positionModalNearTrigger(node));
+              }
+            }
+          }
+        });
+        modalPosObserver.observe(document.body, { childList: true });
+      }
+
+      function dismissAllVocabModals() {
+        let dismissed = false;
+        const overlayModal = document.querySelector('.vocab-modal-overlay');
+        if (overlayModal) {
+          overlayModal.remove();
+          dismissed = true;
+        }
+        if (typeof dismissActiveVocabModal === 'function' && dismissActiveVocabModal()) {
+          dismissed = true;
+        }
+        const existingHint = document.getElementById('active-hint-modal');
+        if (existingHint) {
+          if (typeof hideModal === 'function') hideModal();
+          else existingHint.remove();
+          dismissed = true;
+        }
+        const detailArea = document.getElementById('vocab-completed-detail');
+        if (detailArea && (detailArea.getAttribute('data-active-word') || detailArea.innerHTML.trim())) {
+          detailArea.innerHTML = '';
+          detailArea.removeAttribute('data-active-word');
+          dismissed = true;
+        }
+        const vocabOverlay = document.getElementById('vocab-overlay');
+        if (vocabOverlay && vocabOverlay.classList.contains('active')) {
+          if (typeof hideOverlay === 'function') hideOverlay();
+          else vocabOverlay.classList.remove('active');
+          dismissed = true;
+        }
+        return dismissed;
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' && e.key !== 'Esc') return;
+        const lightbox = document.getElementById('image-lightbox');
+        if (lightbox && lightbox.classList.contains('active')) return;
+        if (dismissAllVocabModals()) {
+          e.preventDefault();
+        }
+      }, true);
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented) return;
+        const target = e.target;
+        if (!target || !target.closest) return;
+
+        // 1. Floating hint modal (#active-hint-modal)
+        const hintModal = document.getElementById('active-hint-modal');
+        if (hintModal && !hintModal.contains(target) && !target.closest('.vocab-in-text') && !target.closest('.grammar-in-text') && !target.closest('.vocab-chip')) {
+          if (typeof hideModal === 'function') hideModal();
+          else hintModal.remove();
+          return;
+        }
+
+        // 2. Completed word detail card (#vocab-completed-detail)
+        const detailArea = document.getElementById('vocab-completed-detail');
+        if (detailArea && detailArea.getAttribute('data-active-word')) {
+          if (!detailArea.contains(target) && !target.closest('.vocab-completed-pill')) {
+            detailArea.innerHTML = '';
+            detailArea.removeAttribute('data-active-word');
+            return;
+          }
+        }
+
+        // 3. Wrong/correct drop modal card (activeModalCard)
+        if (typeof activeModalCard !== 'undefined' && activeModalCard && activeModalCard.isConnected) {
+          if (!activeModalCard.contains(target) && !target.closest('.vocab-in-text') && !target.closest('.grammar-in-text') && !target.closest('.vocab-chip')) {
+            if (typeof dismissActiveVocabModal === 'function') dismissActiveVocabModal();
+            else if (typeof hideModal === 'function') hideModal();
+            return;
+          }
+        }
+
+        // 4. Generic .vocab-modal-overlay
+        const overlayModal = document.querySelector('.vocab-modal-overlay');
+        if (overlayModal && target === overlayModal) {
+          overlayModal.remove();
+        }
+      });
+    })();
+    // END VOCAB_MODAL_DISMISS
   </script>
 </body>
 </html>

@@ -555,8 +555,7 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
-      transform: translateY(0);
-      transition: opacity 0.14s ease, transform 0.12s ease;
+      transition: opacity 0.14s ease;
     }
 
     .radio-chip:not(.is-selected) {
@@ -571,7 +570,6 @@
     .radio-chip.is-selected {
       opacity: 1;
       z-index: 3;
-      transform: translateY(-1px);
     }
 
     .radio-chip:focus {
@@ -634,7 +632,6 @@
       html[data-theme="dark"] .radio-chip:not(.is-selected):hover,
       :host([data-theme="dark"]) .radio-chip:not(.is-selected):hover {
         opacity: 1;
-        transform: translateY(-1px);
       }
       .radio-chip:not(.is-selected):hover .radio-chip-label {
         background-color: var(--chip-hover-bg);
@@ -643,9 +640,6 @@
       html[data-theme="dark"] .radio-chip:not(.is-selected):hover .radio-chip-label,
       :host([data-theme="dark"]) .radio-chip:not(.is-selected):hover .radio-chip-label {
         box-shadow: 0 2px 7px rgba(0, 0, 0, 0.42);
-      }
-      .radio-chip.is-selected:hover {
-        transform: translateY(-2px);
       }
       .radio-chip.is-selected:hover .radio-chip-label {
         background-color: color-mix(in srgb, var(--chip-fill-bg) 88%, #ffffff);
