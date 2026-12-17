@@ -1,3 +1,9 @@
+## qualitadellavitalecco
+
+[Lecco (Wikipedia)](https://it.wikipedia.org/wiki/Lecco) - Storia, geografia e curiosità sul capoluogo lombardo affacciato sul ramo orientale del Lago di Como ai piedi del Monte Resegone
+[Lago di Como (Wikipedia)](https://it.wikipedia.org/wiki/Lago_di_Como) - Guida al Lario, ai suoi tre rami e alle località celebri lungo le rive tra Lecco, Varenna, Bellagio e Como
+[Verbi irregolari (Treccani)](https://www.treccani.it/enciclopedia/verbi-irregolari_(La-grammatica-italiana)/) - Approfondimento della grammatica italiana Treccani sui verbi irregolari, le alternanze della radice e i participi passati
+
 ## bankerinbrazil
 
 [São Paulo (Wikipedia)](https://en.wikipedia.org/wiki/S%C3%A3o_Paulo) - Overview of São Paulo, Brazil's financial center, major industries, and urban economy
