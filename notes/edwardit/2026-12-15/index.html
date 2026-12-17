@@ -6835,7 +6835,7 @@
           return matches ? matches.length : 0;
         }
 
-        // Learned Phrases Review (only phrases with 3 or more words)
+        // Reinforce learned phrases (only phrases with 3 or more words)
         function orderLearnedReviewEntries(entries) {
           const arr = entries.slice();
           if (arr.length <= 50) {
@@ -6875,7 +6875,7 @@
 
           const heading = document.createElement('h2');
           heading.className = 'top-learned-heading';
-          heading.textContent = 'Learned Phrases Review';
+          heading.textContent = 'Reinforce learned phrases';
           headerRow.appendChild(heading);
 
           if (topLearnedPool.length > 1) {

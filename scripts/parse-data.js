@@ -2460,17 +2460,44 @@ function ensureLightboxAssets(html) {
     out = out.replace('</style>', `${SECTION_IMAGES_CSS}  </style>`);
   }
 
-  // 3. Ensure HTML lightbox overlay (and strip any legacy #image-lightbox-overlay duplicate)
-  out = out.replace(/[ \t]*<!-- Fullscreen Lightbox Overlay -->\s*<div class="image-lightbox-overlay" id="image-lightbox-overlay"[^>]*>[\s\S]*?id="image-lightbox-caption"><\/div>\s*<\/div>\s*<\/div>\s*/g, '');
-  const lightboxHtmlRegex = /(?:[ \t]*<!-- Fullscreen Image Lightbox -->\s*)+<div class="image-lightbox-overlay" id="image-lightbox"[\s\S]*?id="image-lightbox-caption"><\/div>\s*<\/div>\s*<\/div>(?:\s*<\/div>)?/;
-  if (lightboxHtmlRegex.test(out)) {
-    out = out.replace(lightboxHtmlRegex, SECTION_LIGHTBOX_HTML.trim());
-  } else if (out.includes('id="image-lightbox"')) {
-    out = out.replace(
-      /<div class="image-lightbox-overlay" id="image-lightbox"[^>]*>[\s\S]*?id="image-lightbox-caption"><\/div>\s*<\/div>\s*<\/div>(?:\s*<\/div>)?/,
-      SECTION_LIGHTBOX_HTML.trim()
-    );
-  } else if (/(<div class="(?:vocab-overlay|vocab-dim-overlay)"[^>]*><\/div>)/.test(out)) {
+  // 3. Ensure HTML lightbox overlay (strip any existing/legacy #image-lightbox* block anywhere in the page, then insert canonical markup at top of <body>)
+  const stripOverlayDivById = (src, targetId) => {
+    let cur = src;
+    const openRe = new RegExp(`(?:[ \\t]*<!--\\s*(?:Fullscreen Image Lightbox|Fullscreen Lightbox Overlay|Lightbox Modal)\\s*-->[ \\t]*\\r?\\n)*[ \\t]*<div\\b[^>]*\\bid="${targetId}"[^>]*>`, 'g');
+    let match;
+    while ((match = openRe.exec(cur)) !== null) {
+      const startIdx = match.index;
+      let pos = openRe.lastIndex;
+      let depth = 1;
+      const divTokenRe = /<div\b[^>]*>|<\/div>/gi;
+      divTokenRe.lastIndex = pos;
+      let tok;
+      while ((tok = divTokenRe.exec(cur)) !== null) {
+        if (tok[0].toLowerCase().startsWith('</div')) {
+          depth--;
+          if (depth === 0) {
+            pos = divTokenRe.lastIndex;
+            break;
+          }
+        } else {
+          depth++;
+        }
+      }
+      if (depth !== 0) break;
+      let endIdx = pos;
+      const trailingNl = cur.slice(endIdx).match(/^[ \t]*(?:\r?\n){1,2}/);
+      if (trailingNl) endIdx += trailingNl[0].length;
+      cur = cur.slice(0, startIdx) + cur.slice(endIdx);
+      openRe.lastIndex = startIdx;
+    }
+    return cur;
+  };
+  out = stripOverlayDivById(out, 'image-lightbox-overlay');
+  out = stripOverlayDivById(out, 'image-lightbox');
+
+  const mainIdx = out.search(/<main\b/i);
+  const vocabOverlayMatch = out.match(/<div class="(?:vocab-overlay|vocab-dim-overlay)"[^>]*><\/div>/);
+  if (vocabOverlayMatch && (mainIdx === -1 || vocabOverlayMatch.index < mainIdx)) {
     out = out.replace(
       /(<div class="(?:vocab-overlay|vocab-dim-overlay)"[^>]*><\/div>)/,
       `$1\n${SECTION_LIGHTBOX_HTML}`
@@ -2491,6 +2518,8 @@ function ensureLightboxAssets(html) {
   out = out.replace(/[ \t]*\/\/ Fullscreen Lightbox logic\s*function openImageLightbox\(src,\s*caption\)\s*\{[\s\S]*?function closeImageLightbox\(e\)\s*\{[\s\S]*?\n    \}\s*/g, '');
   const anyLightboxJsRegex = /\/\/\s*=========================================================\s*\r?\n\s*\/\/\s*(?:SECTION \d+:\s*)?IMAGE LIGHTBOX[\s\S]*?(?:(?:initImageLabelsGame\(\);|syncWorksheetImages\(false\);)\s*\}\);(?:\s*window\.addEventListener\('pageshow',\s*\(\)\s*=>\s*\{\s*syncWorksheetImages\(true\);\s*\}\);)?|setupLightboxTouchZoom\(\);\s*\}\)\(\);?)/gi;
   out = out.replace(anyLightboxJsRegex, '');
+  // Strip any stray/duplicate setupLightboxTouchZoom IIFEs left outside SECTION_LIGHTBOX_JS
+  out = out.replace(/[ \t]*\(function setupLightboxTouchZoom\(\) \{[\s\S]*?\}\)\(\);[ \t]*\r?\n?/g, '');
 
   const anyDragDropJsRegex = /\/\/\s*=========================================================\s*\r?\n\s*\/\/\s*IMAGE LABELS DRAG & DROP GAME[\s\S]*?pool\.style\.display\s*=\s*\(validChips\.length\s*>\s*0\s*&&\s*remainingChips\.length\s*===\s*0\)\s*\?\s*'none'\s*:\s*'flex';\s*\}(?:\s*document\.addEventListener\('DOMContentLoaded',\s*\(\)\s*=>\s*\{\s*initImageLabelsGame\(\);\s*\}\);?)?/gi;
   out = out.replace(anyDragDropJsRegex, '');
