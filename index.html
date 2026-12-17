@@ -655,16 +655,17 @@
       position: absolute;
       right: -6px;
       bottom: -6px;
-      min-width: 14px;
-      height: 14px;
+      min-width: 15px;
+      height: 15px;
       padding: 0 3px;
       border-radius: 999px;
       background-color: #f8f9fb;
       border: 1px solid var(--chip-color, #52524f);
       color: var(--chip-color, #262624);
       font-family: var(--font-typewriter);
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       letter-spacing: 0;
       line-height: 1;
       display: inline-flex;
@@ -678,17 +679,10 @@
 
     .lang-count-num {
       display: block;
-      position: relative;
-      top: 0.16em;
-      left: -0.03em;
       line-height: 1;
       letter-spacing: 0;
-    }
-
-    @supports (-moz-appearance: none) {
-      .lang-count-num {
-        top: 0.09em;
-      }
+      text-box-trim: trim-both;
+      text-box-edge: cap alphabetic;
     }
 
     html[data-theme="dark"] .lang-count-badge,
