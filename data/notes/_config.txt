@@ -8,3 +8,4 @@ kathrin:de->en
 thalles:pt->en
 anita:pl->en
 marco:de->en
+laura:es->en
