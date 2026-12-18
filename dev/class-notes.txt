@@ -18,6 +18,17 @@ posso leggere il testo a voce alta
 è similar 
 è simile
 
+es 
+è
+
+como 
+come
+
+il y a
+c'è / ci sono
+
+y
+e
 
 == VOCABULARY
 
@@ -42,61 +53,106 @@ il contesto
 the contest 
 il concorso
 
+thanks / grace 
+grazie / grazia
 
-to read / two light feathers (plural) → lêggere / due piume leggêre
-to correct → corrêggere
-thanks / grace → grazie / grazia
-comma (,) → virgola
-quotations (“) → virgolette
-commuter (back and forth) → pendolare
-novel (i promessi sposi) → romanzo
-saw (resegone, resega) → sega
-leisure → svago
-student → studente
-at the same time → allo stesso tempo
+the comma / the quotation marks
+la virgola / le virgolette
 
-LITTLE MISTAKES FROM SPANISH/FRENCH:
+the commuter 
+il pendolare
 
-ES → E’
-COMO → COME
-IL Y A → C’e’ / Ci sono
-Y → E
+the novel 
+il romanzo
 
-PRONUNCIATIONS:
-MATTÊO
-REPORTAGE (french pron.)
-LÂSCIANO
-IRREGOLÂRI
-SÊTTE
-QUATTÔRDICI
-METRÔPOLI
-METROPÔLITANA
-CLASSÎFICA
-SCEGLIE (shêyyie)
-PERCHÉ
-CAPOLUÔGO
-CÎME
-SÂLGONO
-INCÔNTRANO
-SPLÊNDIDO
-GIÔVANI
-GIOVÂNNI (John)
-RIENTRARE / REGISTRARE / WORDS WITH R (roll the r) 
-CENTOSETTÊSIMO
-SQUILIBRIO
-MEDIE vs MEDIA 
-VOLTA 
-CÛI vs QUÎ
-SPIÊGANO
-DOCUMENTO
-ASSOLUTAMENTE
+a saw 
+una sega
 
-THEORY:
-Possessivi:
-In genere si utilizza l’articolo → Il mio libro, La mia macchina
+leisure
+svago
 
-ECCEZIONE: Nomi di Parentela (relatives) AL SINGOLARE
-Mia moglie, Mio fratello, Mio nonno
+the student
+lo studente
 
-If you “manipulate” the noun then you can use the article:
-Il mio fratellino, La mia zietta
+at the same time
+allo stesso tempo
+
+my book, my car, my wife, my grandfather
+il mio libro, la mia macchina, mia moglie, mio nonno
+
+my brother, my little brother
+mio fratello, il mio fratellino
+
+== PRONUNCIATION
+
+posso leggere un libro su due piume leggere
+[LEH-jeh-ray] [leh-JEH-ray]
+
+correggere
+[coh-REH-jer-eh]
+
+Matteo
+[mah-TAY-oh]
+
+reportage
+[reh-por-TAHZH]
+
+lasciano
+[LAH-sheh-noh]
+
+irregolari
+[ear-reh-goh-LAH-ree]
+
+sette
+[SEH-teh] not [SEH-tay]
+
+quattordici
+[kwa-TOR-dee-chee]
+
+metropoli
+[meh-TRA-poh-lee]
+
+metropolitana
+[meh-tro-poh-lee-TAH-nah]
+
+classifica
+[cla-SEE-fee-kah]
+
+sceglie
+[SHEH-ee-yeh]
+
+perché
+[PAIR-keh]
+
+capoluogo
+[cah-poh-loo-OH-goh]
+
+salgono
+[SAHL-goh-noh]
+
+incontrano
+[in-COHN-tra-noh]
+
+splendido
+[SPLEN-dee-doh]
+
+giovani / Giovanni
+[JOH-vah-nee] / [joh-VAH-nee]
+
+centosettesimo
+[CHEN-toh-seh-TEH-zee-moh]
+
+squilibrio
+[skee-LEE-bree-oh]
+
+cui / qui
+[KOO-ee] / [kwee]
+
+spiêgano
+[spee-EH-gah-noh]
+
+documento
+[doh-koo-MAIN-toh]
+
+assolutamente
+[ah-soh-loo-tah-MAIN-tay]
