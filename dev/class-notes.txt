@@ -15,6 +15,10 @@ e lungo questo percorso
 posso leggere il testo in voce alta
 posso leggere il testo a voce alta
 
+è similar 
+è simile
+
+
 == VOCABULARY
 
 the window
@@ -39,7 +43,6 @@ the contest
 il concorso
 
 
-similar → simile
 to read / two light feathers (plural) → lêggere / due piume leggêre
 to correct → corrêggere
 thanks / grace → grazie / grazia
