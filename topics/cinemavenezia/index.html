@@ -7025,7 +7025,7 @@
           e.stopPropagation();
           if (e.shiftKey) return;
           if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
-          const key = span.getAttribute('data-gkey') || span.textContent.trim().toLowerCase();
+          const key = span.getAttribute('data-grammar-key') || span.textContent.trim().toLowerCase();
           if (grammarExamplesData[key]) {
             showGrammarExamplesModal(key);
           }
