@@ -55,12 +55,6 @@ es un método eficaz
 
 ==PRONUNCIATION
 
-VOICED LETTERS
-d,g,b,z,v
-
-UNVOICED LETTERS
-t,k,p,s,f
-
 you have bad money
 not [bat money] but [badd money]
 
@@ -81,3 +75,9 @@ not [iss] but [izz]
 
 I can speak
 not [kana] but [kann]
+
+VOICED LETTERS
+d,g,b,z,v
+
+UNVOICED LETTERS
+t,k,p,s,f
