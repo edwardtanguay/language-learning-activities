@@ -12,3 +12,4 @@ laura:es->en
 salem:ar->en
 esteban:es->en
 torsten:de->en
+shuai:zh->en
