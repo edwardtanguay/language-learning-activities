@@ -3309,11 +3309,57 @@
     .grammar-in-text {
       border-bottom: 1.5px dotted rgba(94, 89, 83, 0.55);
       padding-bottom: 0;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-bottom-color 0.14s ease;
+    }
+
+    .grammar-in-text:hover {
+      background-color: rgba(147, 51, 234, 0.08);
+      border-bottom-color: var(--lang-color);
     }
 
     html[data-theme="dark"] .grammar-in-text,
     :host([data-theme="dark"]) .grammar-in-text {
       border-bottom-color: rgba(212, 204, 190, 0.48);
+    }
+
+    html[data-theme="dark"] .grammar-in-text:hover {
+      background-color: rgba(192, 132, 252, 0.14);
+      border-bottom-color: var(--lang-color);
+    }
+
+    .grammar-modal-gloss {
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .grammar-examples-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grammar-examples-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--ink-main);
+    }
+
+    .grammar-examples-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: var(--lang-color);
+      font-weight: 700;
     }
 
     /* Activity Created For (Subtle) */
@@ -3459,22 +3505,22 @@
 
       <h3>A Warning in Hamburg</h3>
       <p>
-        For ten years, Lukas <span class="grammar-in-text">lifted</span> heavy iron in a quiet basement gym near the Elbe in <strong>Hamburg</strong>. He <span class="grammar-in-text">competed</span> in regional contests and <span class="grammar-in-text">loved</span> the solid weight of a loaded <span class="vocab-in-text" data-key="barbell">barbell</span>. Last autumn, however, a routine medical checkup <span class="grammar-in-text">changed</span> his plans. His doctor <span class="grammar-in-text">reviewed</span> his blood pressure, cholesterol numbers, and resting heart rate, and <span class="grammar-in-text">delivered</span> clear health information: Lukas <span class="grammar-in-text">had</span> powerful muscles, but his cardiovascular <span class="vocab-in-text" data-key="endurance">endurance</span> <span class="grammar-in-text">was</span> dangerously low. Since that October appointment, Lukas <span class="grammar-in-text">has rebuilt</span> his entire routine. He <span class="grammar-in-text">has traded</span> late-night squats for morning runs along the Alster, and he <span class="grammar-in-text">has tracked</span> his sleep and heart-rate zones every week.
+        For ten years, Lukas <span class="grammar-in-text" data-grammar-key="lifted">lifted</span> heavy iron in a quiet basement gym near the Elbe in <strong>Hamburg</strong>. He <span class="grammar-in-text" data-grammar-key="competed">competed</span> in regional contests and <span class="grammar-in-text" data-grammar-key="loved">loved</span> the solid weight of a loaded <span class="vocab-in-text" data-key="barbell">barbell</span>. Last autumn, however, a routine medical checkup <span class="grammar-in-text" data-grammar-key="changed">changed</span> his plans. His doctor <span class="grammar-in-text" data-grammar-key="reviewed">reviewed</span> his blood pressure, cholesterol numbers, and resting heart rate, and <span class="grammar-in-text" data-grammar-key="delivered">delivered</span> clear health information: Lukas <span class="grammar-in-text" data-grammar-key="had">had</span> powerful muscles, but his cardiovascular <span class="vocab-in-text" data-key="endurance">endurance</span> <span class="grammar-in-text" data-grammar-key="was">was</span> dangerously low. Since that October appointment, Lukas <span class="grammar-in-text" data-grammar-key="has_rebuilt">has rebuilt</span> his entire routine. He <span class="grammar-in-text" data-grammar-key="has_traded">has traded</span> late-night squats for morning runs along the Alster, and he <span class="grammar-in-text" data-grammar-key="has_tracked">has tracked</span> his sleep and heart-rate zones every week.
       </p>
 
       <h3>Crossing the Atlantic to Ponta Delgada</h3>
       <p>
-        In March, Lukas and his friend Clara, a sports nurse, <span class="grammar-in-text">decided</span> to test his progress at a coastal half marathon in <strong>Ponta Delgada</strong>, on São Miguel Island in the Azores. They <span class="grammar-in-text">flew</span> from <strong>Hamburg</strong> to <strong>Lisbon</strong> on Thursday morning and <span class="grammar-in-text">caught</span> a connecting flight across the Atlantic. During the stopover, Clara <span class="grammar-in-text">checked</span> his training log. “You <span class="grammar-in-text">have already logged</span> four hundred kilometers this winter,” she <span class="grammar-in-text">said</span>. “<span class="grammar-in-text">Have</span> you ever <span class="grammar-in-text">run</span> in humid island wind before?” Lukas <span class="grammar-in-text">shook</span> his head. “No, I <span class="grammar-in-text">have never raced</span> outside northern Germany,” he <span class="grammar-in-text">replied</span>.
+        In March, Lukas and his friend Clara, a sports nurse, <span class="grammar-in-text" data-grammar-key="decided">decided</span> to test his progress at a coastal half marathon in <strong>Ponta Delgada</strong>, on São Miguel Island in the Azores. They <span class="grammar-in-text" data-grammar-key="flew">flew</span> from <strong>Hamburg</strong> to <strong>Lisbon</strong> on Thursday morning and <span class="grammar-in-text" data-grammar-key="caught">caught</span> a connecting flight across the Atlantic. During the stopover, Clara <span class="grammar-in-text" data-grammar-key="checked">checked</span> his training log. “You <span class="grammar-in-text" data-grammar-key="have_already_logged">have already logged</span> four hundred kilometers this winter,” she <span class="grammar-in-text" data-grammar-key="said">said</span>. “<span class="grammar-in-text" data-grammar-key="have_run">Have</span> you ever <span class="grammar-in-text" data-grammar-key="have_run">run</span> in humid island wind before?” Lukas <span class="grammar-in-text" data-grammar-key="shook">shook</span> his head. “No, I <span class="grammar-in-text" data-grammar-key="have_never_raced">have never raced</span> outside northern Germany,” he <span class="grammar-in-text" data-grammar-key="replied">replied</span>.
       </p>
 
       <h3>Fog Above Sete Cidades</h3>
       <p>
-        Two days before the race, they <span class="grammar-in-text">drove</span> west from <strong>Ponta Delgada</strong> to <strong>Sete Cidades</strong> for an easy shakeout jog above the famous twin volcanic <span class="vocab-in-text" data-key="crater">crater</span> lakes. Suddenly, thick Atlantic <span class="vocab-in-text" data-key="fog">fog</span> <span class="grammar-in-text">rolled</span> over the hills. On a <span class="vocab-in-text" data-key="steep">steep</span> climb, Lukas’s sports watch <span class="grammar-in-text">beeped</span> with a high heart-rate alert. Clara immediately <span class="grammar-in-text">stopped</span> him. “Your <span class="vocab-in-text" data-key="pulse">pulse</span> <span class="grammar-in-text">has jumped</span> too fast,” she <span class="grammar-in-text">warned</span>. “Respect the health data. Slow down and breathe.” They <span class="grammar-in-text">walked</span> to a small village café, <span class="grammar-in-text">drank</span> water with electrolytes, and <span class="grammar-in-text">waited</span> until the mist <span class="grammar-in-text">cleared</span>.
+        Two days before the race, they <span class="grammar-in-text" data-grammar-key="drove">drove</span> west from <strong>Ponta Delgada</strong> to <strong>Sete Cidades</strong> for an easy shakeout jog above the famous twin volcanic <span class="vocab-in-text" data-key="crater">crater</span> lakes. Suddenly, thick Atlantic <span class="vocab-in-text" data-key="fog">fog</span> <span class="grammar-in-text" data-grammar-key="rolled">rolled</span> over the hills. On a <span class="vocab-in-text" data-key="steep">steep</span> climb, Lukas’s sports watch <span class="grammar-in-text" data-grammar-key="beeped">beeped</span> with a high heart-rate alert. Clara immediately <span class="grammar-in-text" data-grammar-key="stopped">stopped</span> him. “Your <span class="vocab-in-text" data-key="pulse">pulse</span> <span class="grammar-in-text" data-grammar-key="has_jumped">has jumped</span> too fast,” she <span class="grammar-in-text" data-grammar-key="warned">warned</span>. “Respect the health data. Slow down and breathe.” They <span class="grammar-in-text" data-grammar-key="walked">walked</span> to a small village café, <span class="grammar-in-text" data-grammar-key="drank">drank</span> water with electrolytes, and <span class="grammar-in-text" data-grammar-key="waited">waited</span> until the mist <span class="grammar-in-text" data-grammar-key="cleared">cleared</span>.
       </p>
 
       <h3>Race Day, Furnas, and Home</h3>
       <p>
-        On Sunday morning, Lukas <span class="grammar-in-text">lined</span> up along the <span class="vocab-in-text" data-key="cobblestone">cobblestone</span> waterfront of <strong>Ponta Delgada</strong>. Remembering Clara’s advice, he <span class="grammar-in-text">kept</span> a steady <span class="vocab-in-text" data-key="pace">pace</span> and <span class="grammar-in-text">crossed</span> the 21.1-kilometer finish line in two hours and six minutes. That afternoon, they <span class="grammar-in-text">visited</span> <strong>Furnas</strong> and <span class="grammar-in-text">soaked</span> their tired legs in warm <span class="vocab-in-text" data-key="geothermal">geothermal</span> springs for gentle <span class="vocab-in-text" data-key="recovery">recovery</span>. On Tuesday, they <span class="grammar-in-text">returned</span> to <strong>Hamburg</strong>. So far, Lukas’s resting heart rate <span class="grammar-in-text">has dropped</span> by twelve beats per minute, and his blood pressure <span class="grammar-in-text">has stabilized</span>. He <span class="grammar-in-text">lifted</span> heavier weights years ago, yet he <span class="grammar-in-text">has never felt</span> stronger than he does today.
+        On Sunday morning, Lukas <span class="grammar-in-text" data-grammar-key="lined">lined</span> up along the <span class="vocab-in-text" data-key="cobblestone">cobblestone</span> waterfront of <strong>Ponta Delgada</strong>. Remembering Clara’s advice, he <span class="grammar-in-text" data-grammar-key="kept">kept</span> a steady <span class="vocab-in-text" data-key="pace">pace</span> and <span class="grammar-in-text" data-grammar-key="crossed">crossed</span> the 21.1-kilometer finish line in two hours and six minutes. That afternoon, they <span class="grammar-in-text" data-grammar-key="visited">visited</span> <strong>Furnas</strong> and <span class="grammar-in-text" data-grammar-key="soaked">soaked</span> their tired legs in warm <span class="vocab-in-text" data-key="geothermal">geothermal</span> springs for gentle <span class="vocab-in-text" data-key="recovery">recovery</span>. On Tuesday, they <span class="grammar-in-text" data-grammar-key="returned">returned</span> to <strong>Hamburg</strong>. So far, Lukas’s resting heart rate <span class="grammar-in-text" data-grammar-key="has_dropped">has dropped</span> by twelve beats per minute, and his blood pressure <span class="grammar-in-text" data-grammar-key="has_stabilized">has stabilized</span>. He <span class="grammar-in-text" data-grammar-key="lifted">lifted</span> heavier weights years ago, yet he <span class="grammar-in-text" data-grammar-key="has_never_felt">has never felt</span> stronger than he does today.
       </p>
 
       </article>
@@ -6076,6 +6122,403 @@
       }
     }
 
+    const grammarExamplesData = {
+      "lifted": {
+            "word": "lifted (Simple Past)",
+            "gloss": "Finished past action or earlier period — «for ten years» / «years ago».",
+            "examples": [
+                  "For ten years, Lukas <strong>lifted</strong> heavy weights in Hamburg.",
+                  "She <strong>lifted</strong> that box upstairs yesterday morning.",
+                  "They <strong>lifted</strong> the old record back in 2018."
+            ]
+      },
+      "competed": {
+            "word": "competed (Simple Past)",
+            "gloss": "Completed past events in a finished chapter of his life.",
+            "examples": [
+                  "He <strong>competed</strong> in regional contests before his checkup.",
+                  "My sister <strong>competed</strong> in two swimming meets last summer.",
+                  "Three teams from Lisbon <strong>competed</strong> in the final."
+            ]
+      },
+      "loved": {
+            "word": "loved (Simple Past)",
+            "gloss": "Past feeling tied to that earlier period in the basement gym.",
+            "examples": [
+                  "He <strong>loved</strong> the quiet rhythm of training alone.",
+                  "We <strong>loved</strong> the small bakery near our old apartment.",
+                  "As a kid, I <strong>loved</strong> riding my bike in the rain."
+            ]
+      },
+      "changed": {
+            "word": "changed (Simple Past)",
+            "gloss": "Single completed event at a specific past time («last autumn»).",
+            "examples": [
+                  "A routine checkup <strong>changed</strong> his plans last autumn.",
+                  "That phone call <strong>changed</strong> our entire schedule.",
+                  "She <strong>changed</strong> trains in Frankfurt on Friday."
+            ]
+      },
+      "reviewed": {
+            "word": "reviewed (Simple Past)",
+            "gloss": "Completed action during the doctor's appointment last autumn.",
+            "examples": [
+                  "His doctor <strong>reviewed</strong> his blood pressure and resting heart rate.",
+                  "We <strong>reviewed</strong> the notes before the meeting started.",
+                  "The coach <strong>reviewed</strong> every split time after the race."
+            ]
+      },
+      "delivered": {
+            "word": "delivered (Simple Past)",
+            "gloss": "Completed past action as part of that October appointment.",
+            "examples": [
+                  "The doctor <strong>delivered</strong> clear health advice.",
+                  "A courier <strong>delivered</strong> the new running shoes at noon.",
+                  "He <strong>delivered</strong> a short talk on sleep and recovery."
+            ]
+      },
+      "had": {
+            "word": "had (Simple Past)",
+            "gloss": "Past state described at the time of that checkup.",
+            "examples": [
+                  "Lukas <strong>had</strong> strong muscles but low endurance.",
+                  "They <strong>had</strong> plenty of time before the flight boarded.",
+                  "I <strong>had</strong> a cold last week, so I skipped my jog."
+            ]
+      },
+      "was": {
+            "word": "was (Simple Past)",
+            "gloss": "Past condition recorded during the finished checkup.",
+            "examples": [
+                  "His endurance <strong>was</strong> low in October.",
+                  "The wind <strong>was</strong> strong along the coast on Sunday.",
+                  "It <strong>was</strong> still dark when we left the hotel."
+            ]
+      },
+      "has_rebuilt": {
+            "word": "has rebuilt (Present Perfect)",
+            "gloss": "Past action connected to now — triggered by «since that October appointment».",
+            "examples": [
+                  "Since October, Lukas <strong>has rebuilt</strong> his entire routine.",
+                  "The city <strong>has rebuilt</strong> the old bridge over the river.",
+                  "She <strong>has rebuilt</strong> her confidence after the injury."
+            ]
+      },
+      "has_traded": {
+            "word": "has traded (Present Perfect)",
+            "gloss": "Ongoing change from October up to the present.",
+            "examples": [
+                  "He <strong>has traded</strong> late-night squats for morning runs.",
+                  "Since moving south, he <strong>has traded</strong> his coat for a light jacket.",
+                  "They <strong>have traded</strong> late-night TV for evening walks."
+            ]
+      },
+      "has_tracked": {
+            "word": "has tracked (Present Perfect)",
+            "gloss": "Repeated action continuing from October until now.",
+            "examples": [
+                  "He <strong>has tracked</strong> his sleep and heart-rate zones every week.",
+                  "She <strong>has tracked</strong> her daily steps since January.",
+                  "Our clinic <strong>has tracked</strong> these numbers for five years."
+            ]
+      },
+      "decided": {
+            "word": "decided (Simple Past)",
+            "gloss": "Completed decision at a specific past time («in March»).",
+            "examples": [
+                  "In March, they <strong>decided</strong> to run a half marathon in the Azores.",
+                  "We <strong>decided</strong> to take the early train yesterday.",
+                  "He <strong>decided</strong> to slow down after reading the alert."
+            ]
+      },
+      "flew": {
+            "word": "flew (Simple Past)",
+            "gloss": "Finished trip on a named day («on Thursday morning»).",
+            "examples": [
+                  "They <strong>flew</strong> from Hamburg to Lisbon on Thursday morning.",
+                  "We <strong>flew</strong> over the Atlantic for the first time in 2022.",
+                  "Birds <strong>flew</strong> low over the crater lake before the fog arrived."
+            ]
+      },
+      "caught": {
+            "word": "caught (Simple Past)",
+            "gloss": "Completed past action in the Thursday travel sequence.",
+            "examples": [
+                  "They <strong>caught</strong> a connecting flight across the Atlantic.",
+                  "I <strong>caught</strong> the 7:15 bus to work this morning.",
+                  "She <strong>caught</strong> a quick nap before boarding."
+            ]
+      },
+      "checked": {
+            "word": "checked (Simple Past)",
+            "gloss": "Completed past action during the Lisbon stopover.",
+            "examples": [
+                  "Clara <strong>checked</strong> his training log at the airport.",
+                  "He <strong>checked</strong> the weather forecast before stepping outside.",
+                  "We <strong>checked</strong> our bags an hour before takeoff."
+            ]
+      },
+      "have_already_logged": {
+            "word": "have already logged (Present Perfect)",
+            "gloss": "Completed up to now — «already» marks progress leading to the present.",
+            "examples": [
+                  "You <strong>have already logged</strong> four hundred kilometers this winter.",
+                  "I <strong>have already logged</strong> my morning walk in the app.",
+                  "They <strong>have already logged</strong> twenty hours of volunteer work."
+            ]
+      },
+      "said": {
+            "word": "said (Simple Past)",
+            "gloss": "Completed speech action in the past story sequence.",
+            "examples": [
+                  "Clara <strong>said</strong> his winter training looked steady.",
+                  "The nurse <strong>said</strong> to drink more water after the climb.",
+                  "He <strong>said</strong> nothing until the fog cleared."
+            ]
+      },
+      "have_run": {
+            "word": "Have you ever run? (Present Perfect)",
+            "gloss": "Life experience up to now — «ever» asks about any time before the present.",
+            "examples": [
+                  "<strong>Have</strong> you ever <strong>run</strong> in humid island wind before?",
+                  "<strong>Have</strong> they ever <strong>run</strong> a race along the coast?",
+                  "She <strong>has never run</strong> further than ten kilometers."
+            ]
+      },
+      "shook": {
+            "word": "shook (Simple Past)",
+            "gloss": "Single completed gesture replying to Clara's question.",
+            "examples": [
+                  "Lukas <strong>shook</strong> his head quietly.",
+                  "He <strong>shook</strong> the rainwater off his jacket.",
+                  "She <strong>shook</strong> her coach's hand after crossing the line."
+            ]
+      },
+      "have_never_raced": {
+            "word": "have never raced (Present Perfect)",
+            "gloss": "Life experience up to now — «never» means at no time before today.",
+            "examples": [
+                  "I <strong>have never raced</strong> outside northern Germany.",
+                  "We <strong>have never raced</strong> in such thick fog.",
+                  "He <strong>has never raced</strong> on cobblestone streets before."
+            ]
+      },
+      "replied": {
+            "word": "replied (Simple Past)",
+            "gloss": "Completed speech action in the past conversation.",
+            "examples": [
+                  "He <strong>replied</strong> that he only raced near home.",
+                  "Clara <strong>replied</strong> within five minutes to my message.",
+                  "Nobody <strong>replied</strong> when the phone rang twice."
+            ]
+      },
+      "drove": {
+            "word": "drove (Simple Past)",
+            "gloss": "Finished drive at a specific time («two days before the race»).",
+            "examples": [
+                  "They <strong>drove</strong> west from Ponta Delgada to Sete Cidades.",
+                  "We <strong>drove</strong> along the coast last Sunday afternoon.",
+                  "He <strong>drove</strong> slowly because the fog was thick."
+            ]
+      },
+      "rolled": {
+            "word": "rolled (Simple Past)",
+            "gloss": "Completed event during the jog near Sete Cidades.",
+            "examples": [
+                  "Thick Atlantic fog <strong>rolled</strong> over the hills.",
+                  "Dark clouds <strong>rolled</strong> in just before sunset.",
+                  "The ball <strong>rolled</strong> down the steep street."
+            ]
+      },
+      "beeped": {
+            "word": "beeped (Simple Past)",
+            "gloss": "Single completed event on the steep climb.",
+            "examples": [
+                  "His sports watch <strong>beeped</strong> with a high heart-rate alert.",
+                  "The oven timer <strong>beeped</strong> twenty minutes ago.",
+                  "My phone <strong>beeped</strong> right as I started stretching."
+            ]
+      },
+      "stopped": {
+            "word": "stopped (Simple Past)",
+            "gloss": "Immediate completed action after the watch alert.",
+            "examples": [
+                  "Clara immediately <strong>stopped</strong> him on the hill.",
+                  "We <strong>stopped</strong> at a small café to rest.",
+                  "The rain <strong>stopped</strong> ten minutes before the start."
+            ]
+      },
+      "has_jumped": {
+            "word": "has jumped (Present Perfect)",
+            "gloss": "Very recent change with an immediate result right now.",
+            "examples": [
+                  "Your pulse <strong>has jumped</strong> too fast — slow down.",
+                  "The temperature <strong>has jumped</strong> since this morning.",
+                  "My heart rate <strong>has jumped</strong> after that steep climb."
+            ]
+      },
+      "warned": {
+            "word": "warned (Simple Past)",
+            "gloss": "Completed speech action during that moment in the story.",
+            "examples": [
+                  "Clara <strong>warned</strong> him to respect the health data.",
+                  "The sign <strong>warned</strong> drivers about fog ahead.",
+                  "Our guide <strong>warned</strong> us to wear sturdy shoes."
+            ]
+      },
+      "walked": {
+            "word": "walked (Simple Past)",
+            "gloss": "Finished action in the sequence after stopping.",
+            "examples": [
+                  "They <strong>walked</strong> to a small village café.",
+                  "I <strong>walked</strong> home from the park yesterday evening.",
+                  "She <strong>walked</strong> the last hill instead of pushing hard."
+            ]
+      },
+      "drank": {
+            "word": "drank (Simple Past)",
+            "gloss": "Finished action at the village café.",
+            "examples": [
+                  "They <strong>drank</strong> water with electrolytes at the café.",
+                  "He <strong>drank</strong> a warm cup of tea after his run.",
+                  "We <strong>drank</strong> plenty of water during the trip."
+            ]
+      },
+      "waited": {
+            "word": "waited (Simple Past)",
+            "gloss": "Finished action while the mist cleared.",
+            "examples": [
+                  "They <strong>waited</strong> until the mist cleared.",
+                  "We <strong>waited</strong> at the bus stop for fifteen minutes.",
+                  "He <strong>waited</strong> by the finish line for his friend."
+            ]
+      },
+      "cleared": {
+            "word": "cleared (Simple Past)",
+            "gloss": "Completed past event ending their wait at the café.",
+            "examples": [
+                  "They stayed inside until the mist <strong>cleared</strong>.",
+                  "The sky finally <strong>cleared</strong> around three o'clock.",
+                  "Traffic <strong>cleared</strong> quickly after the race finished."
+            ]
+      },
+      "lined": {
+            "word": "lined up (Simple Past)",
+            "gloss": "Finished action at a definite time («on Sunday morning»).",
+            "examples": [
+                  "On Sunday morning, Lukas <strong>lined</strong> up on the waterfront.",
+                  "Runners <strong>lined</strong> up ten minutes before the horn.",
+                  "Students <strong>lined</strong> up outside the library before opening."
+            ]
+      },
+      "kept": {
+            "word": "kept (Simple Past)",
+            "gloss": "Completed action during Sunday's race.",
+            "examples": [
+                  "He <strong>kept</strong> a steady pace throughout the half marathon.",
+                  "She <strong>kept</strong> her breathing calm on the hills.",
+                  "We <strong>kept</strong> the receipt inside the travel folder."
+            ]
+      },
+      "crossed": {
+            "word": "crossed (Simple Past)",
+            "gloss": "Completed past event finishing Sunday's race.",
+            "examples": [
+                  "He <strong>crossed</strong> the finish line in two hours and six minutes.",
+                  "We <strong>crossed</strong> the bridge right as the sun came out.",
+                  "She <strong>crossed</strong> the street to reach the café."
+            ]
+      },
+      "visited": {
+            "word": "visited (Simple Past)",
+            "gloss": "Finished trip at a named time («that afternoon»).",
+            "examples": [
+                  "That afternoon, they <strong>visited</strong> Furnas.",
+                  "We <strong>visited</strong> the botanical garden last weekend.",
+                  "He <strong>visited</strong> his doctor again a month later."
+            ]
+      },
+      "soaked": {
+            "word": "soaked (Simple Past)",
+            "gloss": "Completed recovery activity during Sunday afternoon in Furnas.",
+            "examples": [
+                  "They <strong>soaked</strong> their tired legs in warm geothermal springs.",
+                  "I <strong>soaked</strong> my sore feet in warm water after the hike.",
+                  "She <strong>soaked</strong> the beans overnight before cooking."
+            ]
+      },
+      "returned": {
+            "word": "returned (Simple Past)",
+            "gloss": "Finished travel event on a named day («on Tuesday»).",
+            "examples": [
+                  "On Tuesday, they <strong>returned</strong> to Hamburg.",
+                  "My brother <strong>returned</strong> from Lisbon last night.",
+                  "They <strong>returned</strong> the keys to the reception desk."
+            ]
+      },
+      "has_dropped": {
+            "word": "has dropped (Present Perfect)",
+            "gloss": "Change up to the present — signaled by «so far».",
+            "examples": [
+                  "So far, his resting heart rate <strong>has dropped</strong> by twelve beats.",
+                  "The temperature <strong>has dropped</strong> noticeably since Friday.",
+                  "Our electricity use <strong>has dropped</strong> this winter."
+            ]
+      },
+      "has_stabilized": {
+            "word": "has stabilized (Present Perfect)",
+            "gloss": "Result continuing into the present — signaled by «so far».",
+            "examples": [
+                  "His blood pressure <strong>has stabilized</strong> since the training shift.",
+                  "Her sleep schedule <strong>has stabilized</strong> over the past month.",
+                  "Prices at the local market <strong>have stabilized</strong> recently."
+            ]
+      },
+      "has_never_felt": {
+            "word": "has never felt (Present Perfect)",
+            "gloss": "Life experience up to today — «never» links past and present.",
+            "examples": [
+                  "He <strong>has never felt</strong> stronger than he does today.",
+                  "I <strong>have never felt</strong> so calm before a race.",
+                  "She <strong>has never felt</strong> happier with her morning routine."
+            ]
+      }
+};
+
+    function showGrammarExamplesModal(grammarKey) {
+      const item = grammarExamplesData[grammarKey];
+      if (!item) return;
+
+      hideModal();
+
+      const examplesHtml = item.examples.map(ex => `<li>${ex}</li>`).join('');
+      const modal = document.createElement('div');
+      modal.className = 'vocab-hint-modal';
+      modal.id = 'active-hint-modal';
+      modal.innerHTML = `
+        <div class="dict-header" style="border-bottom: 1px solid var(--ink-rule); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="dict-word" style="color: var(--lang-color); font-size: 19px; font-weight: 700;">${item.word}</span>
+            <a href="${getGoogleSearchUrl(item.word)}" target="_blank" rel="noopener noreferrer" class="lookup-btn" title="Search on Google" aria-label="Search on Google" onclick="event.stopPropagation()">
+              <svg class="lookup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px;"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </a>
+          </div>
+        </div>
+        <div class="grammar-modal-gloss">${item.gloss}</div>
+        <ul class="grammar-examples-list">${examplesHtml}</ul>
+      `;
+
+      modal.addEventListener('click', (e) => {
+        if (e.target.closest('.lookup-btn')) return;
+        if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+        hideModal();
+      });
+
+      document.body.appendChild(modal);
+      activeModalCard = modal;
+      showOverlay();
+    }
+
     function showWordHintModal(wordKey) {
       const item = vocabData[wordKey];
       if (!item) return;
@@ -7195,6 +7638,19 @@
           const key = span.getAttribute('data-key') || span.textContent.trim().toLowerCase();
           if (vocabData[key]) {
             showWordHintModal(key);
+          }
+        });
+      });
+
+      // Click on highlighted grammar words in reading text opens 3-example modal
+      document.querySelectorAll('.grammar-in-text').forEach(span => {
+        span.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (e.shiftKey) return;
+          if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+          const key = span.getAttribute('data-grammar-key') || span.textContent.trim().toLowerCase();
+          if (grammarExamplesData[key]) {
+            showGrammarExamplesModal(key);
           }
         });
       });
