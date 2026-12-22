@@ -3,6 +3,9 @@
 [Estaca de Bares (Wikipedia)](https://es.wikipedia.org/wiki/Estaca_de_Bares) - Información geográfica e histórica sobre el cabo más septentrional de la península ibérica en Galicia
 [Gijón (Wikipedia)](https://es.wikipedia.org/wiki/Gij%C3%B3n) - Contexto sobre la ciudad portuaria asturiana y su relación histórica con el mar Cantábrico
 [Biblioteca ELE (Centro Virtual Cervantes)](https://cvc.cervantes.es/ensenanza/biblioteca_ele/) - Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto
+[Estaca de Bares (Wikipedia)](https://es.wikipedia.org/wiki/Estaca_de_Bares) - Información geográfica e histórica sobre el cabo más septentrional de la península ibérica en Galicia
+[Gijón (Wikipedia)](https://es.wikipedia.org/wiki/Gij%C3%B3n) - Contexto sobre la ciudad portuaria asturiana y su relación histórica con el mar Cantábrico
+[Biblioteca ELE (Centro Virtual Cervantes)](https://cvc.cervantes.es/ensenanza/biblioteca_ele/) - Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto
 
 ## hamburgsportsweek
 
@@ -48,12 +51,6 @@
 [Elecciones generales de España de 2026 (Wikipedia)](https://es.wikipedia.org/wiki/Elecciones_generales_de_Espa%C3%B1a_de_2026) - Contexto, participación y resultados de las elecciones generales anticipadas del 29 de noviembre de 2026 en España
 [España vaciada (Wikipedia)](https://es.wikipedia.org/wiki/Espa%C3%B1a_vaciada) - Panorama demográfico y social de las provincias del interior afectadas por la despoblación rural
 [Verbo copulativo (Wikipedia)](https://es.wikipedia.org/wiki/Verbo_copulativo) - Explicación gramatical clara sobre los verbos ser y estar, sus diferencias de significado y sus usos principales en español
-
-## borrascadiane
-
-[Estaca de Bares (Wikipedia)](https://es.wikipedia.org/wiki/Estaca_de_Bares) - Información geográfica e histórica sobre el cabo más septentrional de la península ibérica en Galicia
-[Gijón (Wikipedia)](https://es.wikipedia.org/wiki/Gij%C3%B3n) - Contexto sobre la ciudad portuaria asturiana y su relación histórica con el mar Cantábrico
-[Biblioteca ELE (Centro Virtual Cervantes)](https://cvc.cervantes.es/ensenanza/biblioteca_ele/) - Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto
 
 ## cinemavenezia
 

@@ -3722,21 +3722,20 @@
       <span class="section-action-hint">leer en voz alta</span>
     </h2>
     <div class="lectura-section-body">
-      <div class="lectura-audio-player" id="lectura-audio-player">
+      <div class="lectura-audio-player" id="lectura-audio-player" aria-label="Reproductor de audio de la lectura">
         <audio id="lectura-audio" preload="metadata" src="audio/lectura-borrascadiane.mp3"></audio>
-        <button type="button" class="lectura-audio-play" id="lectura-audio-play" aria-label="Reproducir lectura" title="Reproducir lectura">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        <button type="button" class="lectura-audio-btn" id="lectura-play-btn" aria-label="Escuchar la lectura" title="Escuchar la lectura">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 14,8 4,14"></polygon></svg>
         </button>
-        <input type="range" class="lectura-audio-range" id="lectura-audio-range" min="0" max="100" step="0.1" value="0" aria-label="Posición del audio">
+        <input type="range" class="lectura-audio-range" id="lectura-audio-range" min="0" max="100" step="0.1" value="0" aria-label="Progreso del audio" />
         <span class="lectura-audio-time" id="lectura-audio-time">0:00 / 0:00</span>
-        <button type="button" class="lectura-audio-speed" id="lectura-audio-speed" aria-label="Cambiar velocidad de reproducción" title="Velocidad de reproducción">1×</button>
+        <button type="button" class="lectura-audio-speed" id="lectura-speed-btn" aria-label="Velocidad de reproducción" title="Velocidad de reproducción">1×</button>
         <div class="lectura-audio-seek-group">
-          <button type="button" class="lectura-audio-seek" id="lectura-audio-back" aria-label="Retroceder 5 segundos" title="Retroceder 5 segundos (Ctrl+←)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+          <button type="button" class="lectura-audio-seek" id="lectura-rewind-btn" aria-label="Retroceder 5 segundos" title="Retroceder 5 segundos (Ctrl+←)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 3.5 3 8 7.5 12.5"></polyline><polyline points="13 3.5 8.5 8 13 12.5"></polyline></svg>
           </button>
-          <button type="button" class="lectura-audio-seek" id="lectura-audio-forward" aria-label="Avanzar 5 segundos" title="Avanzar 5 segundos (Ctrl+→)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+          <button type="button" class="lectura-audio-seek" id="lectura-forward-btn" aria-label="Avanzar 5 segundos" title="Avanzar 5 segundos (Ctrl+→)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 3.5 7.5 8 3 12.5"></polyline><polyline points="8.5 3.5 13 8 8.5 12.5"></polyline></svg>
           </button>
         </div>
       </div>
@@ -3763,6 +3762,7 @@
     </div>
 
     <!-- SECTION 4: DEEP COMPREHENSION -->
+
     <!-- SECTION 3: QUICK COMPREHENSION -->
     <h2 class="section-title" id="seccion-3">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio"><span class="section-num">3</span> Comprensión rápida</a>
@@ -4942,7 +4942,7 @@
     </section>
 
     <!-- Bottom Navigation & Reset Bar -->
-        <!-- SECTION 8: RELATED LINKS -->
+    <!-- SECTION 8: RELATED LINKS -->
     <h2 class="section-title" id="seccion-8" data-section-type="related-links">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">
         <span class="section-num">8</span> Enlaces relacionados
@@ -4952,6 +4952,9 @@
 
     <section class="related-links-section" id="related-links-section">
       <ul class="related-links-list">
+        <li><a href="https://es.wikipedia.org/wiki/Estaca_de_Bares" target="_blank" rel="noopener noreferrer" class="related-link-anchor">Estaca de Bares (Wikipedia)</a> — Información geográfica e histórica sobre el cabo más septentrional de la península ibérica en Galicia</li>
+        <li><a href="https://es.wikipedia.org/wiki/Gij%C3%B3n" target="_blank" rel="noopener noreferrer" class="related-link-anchor">Gijón (Wikipedia)</a> — Contexto sobre la ciudad portuaria asturiana y su relación histórica con el mar Cantábrico</li>
+        <li><a href="https://cvc.cervantes.es/ensenanza/biblioteca_ele/" target="_blank" rel="noopener noreferrer" class="related-link-anchor">Biblioteca ELE (Centro Virtual Cervantes)</a> — Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto</li>
         <li><a href="https://es.wikipedia.org/wiki/Estaca_de_Bares" target="_blank" rel="noopener noreferrer" class="related-link-anchor">Estaca de Bares (Wikipedia)</a> — Información geográfica e histórica sobre el cabo más septentrional de la península ibérica en Galicia</li>
         <li><a href="https://es.wikipedia.org/wiki/Gij%C3%B3n" target="_blank" rel="noopener noreferrer" class="related-link-anchor">Gijón (Wikipedia)</a> — Contexto sobre la ciudad portuaria asturiana y su relación histórica con el mar Cantábrico</li>
         <li><a href="https://cvc.cervantes.es/ensenanza/biblioteca_ele/" target="_blank" rel="noopener noreferrer" class="related-link-anchor">Biblioteca ELE (Centro Virtual Cervantes)</a> — Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto</li>
@@ -7618,7 +7621,7 @@
       function setPlayingState(playing) {
         playBtn.classList.toggle('is-playing', playing);
         playBtn.innerHTML = playing ? pauseIcon : playIcon;
-        const label = playing ? 'Mettre en pause' : 'Escuchar la lectura';
+        const label = playing ? 'Pausar la lectura' : 'Escuchar la lectura';
         playBtn.setAttribute('aria-label', label);
         playBtn.setAttribute('title', label);
       }
