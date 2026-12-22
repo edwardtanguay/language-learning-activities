@@ -3757,7 +3757,6 @@
     </div>
 
     <!-- SECTION 4: DEEP COMPREHENSION -->
-
     <!-- SECTION 3: QUICK COMPREHENSION -->
     <h2 class="section-title" id="seccion-3">
       <a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Back to top"><span class="section-num">3</span> Quick Comprehension</a>
@@ -4686,6 +4685,11 @@
     ]
   }
 };
+
+    let completedVocab = [];
+    let draggedWordKey = null;
+    let activePlacedWordKey = null;
+    let activeModalCard = null;
 
     // BEGIN GOOGLE_SEARCH_URL
     function getGoogleSearchUrl(word) {
