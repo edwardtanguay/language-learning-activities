@@ -332,3 +332,24 @@ Immediately after creating the activity directory and updating the catalog:
    - **Verify Every URL**: Always verify each URL via web search before writing it into `import-text/import.dpod.txt` — never invent or guess URLs.
 2. **Run `npm run pd`** in your terminal:
    - This parses any matching images or icons in `import-images/`, injects the localized Related Links section (e.g., *Link correlati* / *Enlaces relacionados* / *Liens associés* / *Related Links*) from `import-text/import.dpod.txt`, updates section numbering and jump nav, assigns/syncs the creation date, and syncs all current topics in `import-text/import.dpod.txt`.
+
+---
+
+## 7. Mandatory Runtime & In-Text Link Verification (Do NOT Skip)
+
+**Never declare an activity finished without running a real runtime check on the final `topics/<foldername>/index.html` (after `npm run pd`).**
+
+When copying CSS/JS from an existing activity template, it is easy to accidentally omit a top-level variable or helper (such as `completedVocab`, `vocabOrder`, `activeModalCard`, `getGoogleSearchUrl`, `formatWrongDef`, `renderQuickQuestion`, `explanations`, or `grammarExamplesData`), which throws inside `loadSavedState()` / `DOMContentLoaded` and silently prevents click listeners from being attached to `.vocab-in-text` and `.grammar-in-text` spans.
+
+Before reporting completion, **MUST** verify ALL of the following (in Chrome via the browser tool if remote debugging is available, OR via a Node `vm` + DOM harness script if Chrome is unavailable):
+1. **Zero syntax or top-level runtime errors** across every `<script>` block in the final `index.html`.
+2. **Every `DOMContentLoaded` handler completes with zero errors** (both on a clean `localStorage` and when saved answers exist).
+3. **Every `.vocab-in-text` link opens `#active-hint-modal` on click** (verify every `data-key` exists in `vocabData`, and clicking actually appends the modal with the word, hint, and Google lookup link).
+4. **Every `.grammar-in-text` link (when present) opens `#active-hint-modal` on click** (verify every `data-gkey` exists in `grammarExamplesData`, and clicking actually appends the modal with the title, gloss, and examples).
+5. **Every inline `onclick="..."` handler in the HTML resolves to a defined function** on `window`.
+6. **Sticky jump navigation (`#sticky-jump-nav`) exists and works**: verify `<nav class="sticky-jump-nav" id="sticky-jump-nav" aria-label="Quick section navigation"></nav>` is present in `<body>`, `.jump-nav` is present in `<header>`, and `setupStickyJumpNav()` populates `#sticky-jump-nav` with a **1:1 match** of every numbered section button (`1`–`N`) and adds `.visible` once the stationary `.jump-nav` scrolls out of view.
+7. **Quick Comprehension, Deep Comprehension, and Grammar Quiz options MUST all work on click**: verify every feedback box ID matches the exact ID queried in JS — `quick-feedback-<N>` for Quick Comprehension, `feedback-<N>-<A|B|C|D>` for Deep Comprehension, and `g-feedback-<N>-<A|B|C|D>` for Grammar Quiz — and test clicking an option in **each** section to confirm the `.show` class and pastel green (`.correct-text` / `.is-correct`) or pastel red (`.wrong-text` / `.is-wrong`) feedback box actually renders with non-empty text.
+8. **Zero leftover template text** (e.g., names, cities, `STORAGE_KEY`, or wrong-language `title` attributes from the source template).
+
+If **any** check fails, fix it, re-run `npm run pd` if HTML structure/links changed, and **re-run the verification** until every check passes with zero errors.
+
