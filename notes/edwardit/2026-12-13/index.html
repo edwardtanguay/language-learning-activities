@@ -1408,31 +1408,45 @@
 
     .top-learned-header-links {
       display: inline-flex;
-      align-items: baseline;
-      gap: 10px;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 6px;
+      background-color: var(--action-neutral-bg);
+      border: 1px solid var(--action-neutral-border);
       flex-shrink: 0;
     }
 
     .top-learned-randomize-btn {
       font-family: var(--font-typewriter);
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 400;
       color: var(--ink-muted);
-      background: none;
-      border: none;
-      padding: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 3px 9px;
+      line-height: 1.2;
       cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 2px;
+      text-decoration: none;
       flex-shrink: 0;
-      transition: color 0.14s ease;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .top-learned-randomize-btn.is-active {
       color: var(--ink-main);
       font-weight: 700;
-      text-decoration: none;
+      background-color: var(--paper-sheet);
+      border-color: var(--ink-border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-learned-randomize-btn.is-active.is-best {
       cursor: default;
-      pointer-events: none;
+    }
+
+    .top-learned-randomize-btn.is-active.is-shuffle {
+      cursor: pointer;
     }
 
     .top-learned-randomize-btn:focus-visible {
@@ -8281,12 +8295,28 @@
             .map(function(entry) { return entry.item; });
         }
 
+        const REINFORCE_MODE_KEY = 'notes_reinforce_mode';
         const learnedEntries = allEntries.filter(function(entry) { return entry.isLearned; });
         const topLearnedPool = learnedEntries.filter(function(entry) {
           return countPhraseWords(entry.correctText) >= 3;
         });
-        if (topLearnedPool.length >= 1) {
-          let topLearnedEntries = orderLearnedReviewEntries(topLearnedPool);
+        const bestLearnedEntries = allEntries
+          .filter(function(entry) {
+            return Number.isFinite(entry.rank) && entry.rank > DEFAULT_USEFUL_RANK && countPhraseWords(entry.correctText) >= 3;
+          })
+          .sort(function(a, b) {
+            return b.rank - a.rank;
+          });
+        if (topLearnedPool.length >= 1 || bestLearnedEntries.length >= 1) {
+          let savedMode = 'shuffle';
+          try {
+            const rawMode = localStorage.getItem(REINFORCE_MODE_KEY);
+            if (rawMode === 'best' || rawMode === 'shuffle') savedMode = rawMode;
+          } catch (e) {}
+          const hasBest = bestLearnedEntries.length > 0;
+          const hasShuffle = topLearnedPool.length > 0;
+          let isBestMode = (savedMode === 'best' && hasBest) || (!hasShuffle && hasBest);
+          let topLearnedEntries = isBestMode ? bestLearnedEntries.slice() : orderLearnedReviewEntries(topLearnedPool);
 
           const topSection = document.createElement('section');
           topSection.className = 'top-learned-section';
@@ -8299,70 +8329,60 @@
           heading.textContent = 'Reinforce learned phrases';
           headerRow.appendChild(heading);
 
-          const bestLearnedEntries = topLearnedPool
-            .filter(function(entry) {
-              return Number.isFinite(entry.rank) && entry.rank > DEFAULT_USEFUL_RANK;
-            })
-            .sort(function(a, b) {
-              return b.rank - a.rank;
-            });
-          let isBestMode = false;
-
-          if (topLearnedPool.length > 1 || bestLearnedEntries.length > 0) {
+          if (hasBest || hasShuffle) {
             const headerLinks = document.createElement('div');
             headerLinks.className = 'top-learned-header-links';
+            headerLinks.setAttribute('role', 'group');
+            headerLinks.setAttribute('aria-label', 'Phrase list mode');
 
             let bestBtn = null;
             let shuffleBtn = null;
 
-            if (bestLearnedEntries.length > 0) {
+            function syncReinforceToggle() {
+              if (bestBtn) {
+                bestBtn.classList.toggle('is-active', isBestMode);
+                bestBtn.setAttribute('aria-pressed', isBestMode ? 'true' : 'false');
+              }
+              if (shuffleBtn) {
+                shuffleBtn.classList.toggle('is-active', !isBestMode);
+                shuffleBtn.setAttribute('aria-pressed', !isBestMode ? 'true' : 'false');
+              }
+            }
+
+            if (hasBest) {
               bestBtn = document.createElement('button');
               bestBtn.type = 'button';
-              bestBtn.className = 'top-learned-randomize-btn';
+              bestBtn.className = 'top-learned-randomize-btn is-best';
               bestBtn.textContent = 'best';
               headerLinks.appendChild(bestBtn);
 
               bestBtn.addEventListener('click', function() {
                 if (isBestMode) return;
                 isBestMode = true;
+                try { localStorage.setItem(REINFORCE_MODE_KEY, 'best'); } catch (e) {}
                 topLearnedEntries = bestLearnedEntries.slice();
-                bestBtn.classList.add('is-active');
-                bestBtn.setAttribute('aria-current', 'true');
-                bestBtn.tabIndex = -1;
-                if (shuffleBtn) {
-                  shuffleBtn.classList.remove('is-active');
-                  shuffleBtn.removeAttribute('aria-current');
-                  shuffleBtn.tabIndex = 0;
-                }
+                syncReinforceToggle();
                 renderTopLearnedBatch(true);
               });
             }
 
-            if (topLearnedPool.length > 1) {
+            if (hasShuffle) {
               shuffleBtn = document.createElement('button');
               shuffleBtn.type = 'button';
-              shuffleBtn.className = 'top-learned-randomize-btn is-active';
+              shuffleBtn.className = 'top-learned-randomize-btn is-shuffle';
               shuffleBtn.textContent = 'shuffle';
-              shuffleBtn.setAttribute('aria-current', 'true');
-              shuffleBtn.tabIndex = -1;
               headerLinks.appendChild(shuffleBtn);
 
               shuffleBtn.addEventListener('click', function() {
-                if (!isBestMode) return;
                 isBestMode = false;
+                try { localStorage.setItem(REINFORCE_MODE_KEY, 'shuffle'); } catch (e) {}
                 topLearnedEntries = orderLearnedReviewEntries(topLearnedPool);
-                shuffleBtn.classList.add('is-active');
-                shuffleBtn.setAttribute('aria-current', 'true');
-                shuffleBtn.tabIndex = -1;
-                if (bestBtn) {
-                  bestBtn.classList.remove('is-active');
-                  bestBtn.removeAttribute('aria-current');
-                  bestBtn.tabIndex = 0;
-                }
+                syncReinforceToggle();
                 renderTopLearnedBatch(true);
               });
             }
 
+            syncReinforceToggle();
             headerRow.appendChild(headerLinks);
           }
 
