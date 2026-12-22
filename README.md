@@ -4,11 +4,12 @@ Worksheets created with AI for self-study, tandem meetups, and online language c
 
 ## How to Use
 1. Use an AI coding tool with your own AI account (e.g., Claude Code, Cursor, GitHub Copilot, or Google Antigravity — I use Google Antigravity with the **"Google AI Pro"** account for 22 euros per month).
-2. Clone this repo, open the folder in your AI tool, and run `/create-activity`, here are some examples:
-   - **Italian:** `/create-activity B1 Italian, a story about a German business man who visits Milano for an IT conference, use a deep Italian male voice for the audio, create a map that shows every place mentioned in the story`
-   - **Spanish:** `/create-activity B1 Spanish, a story about two friends hiking around the volcanoes near Quito in Ecuador, use a Latin American female voice for the audio, create a map that shows every place mentioned in the story`
-   - **French:** `/create-activity B1 French, a story about an exchange student spending a rainy weekend in Lyon, use a clear French male voice for the audio, create a map that shows every place mentioned in the story`
-3. Open `index.html` locally in your browser or push your repo to GitHub/Vercel to publish online for free.
+2. Clone this repo, open the folder in your AI tool, and run `/generate-activity-prompt` with a CEFR level and target language (plus any extra preferences):
+   - **Italian:** `/generate-activity-prompt B1 Italian`
+   - **French:** `/generate-activity-prompt A2 French`
+   - **With custom details:** `/generate-activity-prompt B1 Italian; the difference between cui, qui, ciò, chi, qua; topic about recent Italian sports news`
+3. Review the draft prompt it produces (story route, grammar focus, image ideas, and audio direction), ask for any changes you want, and then tell it to go ahead and build the activity.
+4. Open `index.html` locally in your browser or push your repo to GitHub/Vercel to publish online for free.
 
 ## Made by
 The project was created by Edward Tanguay. See more projects by [Edward](https://tanguay.info).
