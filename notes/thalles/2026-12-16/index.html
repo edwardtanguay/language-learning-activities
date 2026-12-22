@@ -1422,10 +1422,9 @@
     .top-learned-randomize-btn.is-active {
       color: var(--ink-main);
       font-weight: 700;
-    }
-
-    .top-learned-randomize-btn:hover {
-      color: var(--ink-main);
+      text-decoration: none;
+      cursor: default;
+      pointer-events: none;
     }
 
     .top-learned-randomize-btn:focus-visible {
@@ -6589,7 +6588,7 @@
       const _rootHrefBase = (_rootHrefEl && _rootHrefEl.getAttribute('href') || '../').replace(/index\.html$/i, '').replace(/\/?$/, '/');
       const THINKING_ICON_SRC = (window.location.protocol === 'file:') ? (_rootHrefBase + 'images/icon-thinking.png') : '/images/icon-thinking.png';
       const THINKING_SVG = '<img class="status-icon-thinking" src="' + THINKING_ICON_SRC + '" alt="" aria-hidden="true">';
-      const MORE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>';
+      const MORE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>';
       const STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
       const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
       const CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>';
@@ -8307,10 +8306,17 @@
               headerLinks.appendChild(bestBtn);
 
               bestBtn.addEventListener('click', function() {
+                if (isBestMode) return;
                 isBestMode = true;
                 topLearnedEntries = bestLearnedEntries.slice();
                 bestBtn.classList.add('is-active');
-                if (shuffleBtn) shuffleBtn.classList.remove('is-active');
+                bestBtn.setAttribute('aria-current', 'true');
+                bestBtn.tabIndex = -1;
+                if (shuffleBtn) {
+                  shuffleBtn.classList.remove('is-active');
+                  shuffleBtn.removeAttribute('aria-current');
+                  shuffleBtn.tabIndex = 0;
+                }
                 renderTopLearnedBatch(true);
               });
             }
@@ -8318,14 +8324,24 @@
             if (topLearnedPool.length > 1) {
               shuffleBtn = document.createElement('button');
               shuffleBtn.type = 'button';
-              shuffleBtn.className = 'top-learned-randomize-btn';
+              shuffleBtn.className = 'top-learned-randomize-btn is-active';
               shuffleBtn.textContent = 'shuffle';
+              shuffleBtn.setAttribute('aria-current', 'true');
+              shuffleBtn.tabIndex = -1;
               headerLinks.appendChild(shuffleBtn);
 
               shuffleBtn.addEventListener('click', function() {
+                if (!isBestMode) return;
                 isBestMode = false;
                 topLearnedEntries = orderLearnedReviewEntries(topLearnedPool);
-                if (bestBtn) bestBtn.classList.remove('is-active');
+                shuffleBtn.classList.add('is-active');
+                shuffleBtn.setAttribute('aria-current', 'true');
+                shuffleBtn.tabIndex = -1;
+                if (bestBtn) {
+                  bestBtn.classList.remove('is-active');
+                  bestBtn.removeAttribute('aria-current');
+                  bestBtn.tabIndex = 0;
+                }
                 renderTopLearnedBatch(true);
               });
             }
@@ -8980,9 +8996,9 @@
               '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '<div class="note-actions">' +
                 '<div class="note-actions-group note-actions-study">' +
-                  '<button type="button" class="note-action-btn note-more-btn" aria-expanded="false" aria-label="More options">' +
+                  '<button type="button" class="note-action-btn note-more-btn" aria-expanded="false" aria-label="Examples">' +
                     MORE_SVG +
-                    '<span class="note-action-label">More</span>' +
+                    '<span class="note-action-label">Examples</span>' +
                   '</button>' +
                   '<button type="button" class="note-action-btn note-google-btn" aria-label="Open in Google Translate">' +
                     GOOGLE_SVG +
