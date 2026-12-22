@@ -2167,6 +2167,11 @@
       grid-column: 1 / -1;
       grid-row: 1;
       color: var(--ink-muted);
+      opacity: 0.6;
+    }
+
+    .note-card.is-learned.is-peeking .note-front .note-front-mark img {
+      filter: grayscale(100%);
     }
 
     .note-card.is-learned.is-peeking .note-back {
@@ -2488,6 +2493,7 @@
 
     .note-front-mark-clock {
       color: var(--recent-progress-yellow);
+      transform: translateY(-1px);
     }
 
     .note-card.is-waiting .note-front-mark-think,
@@ -2522,8 +2528,8 @@
 
     .category-corrections .note-card.is-learned.is-peeking .note-front {
       display: flex;
-      color: var(--correction-wrong-text);
-      opacity: 1;
+      color: var(--ink-muted);
+      opacity: 0.6;
     }
 
     .category-corrections .note-back {
