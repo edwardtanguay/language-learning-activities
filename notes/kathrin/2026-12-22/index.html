@@ -80,6 +80,10 @@
       --action-retry-hover: #f7e49e;
       --action-retry-border: #d6b24c;
       --action-retry-ink: #7c5206;
+      --action-delete-bg: #fce8e8;
+      --action-delete-hover: #f9d2d2;
+      --action-delete-border: #e08282;
+      --action-delete-ink: #b91c1c;
       --recent-progress-yellow: #c48a04;
       --wait-bg: #fcf3c7;
       --wait-hover: #f8eaab;
@@ -154,6 +158,10 @@
       --action-retry-hover: #4c3f1b;
       --action-retry-border: #856b24;
       --action-retry-ink: #fcd34d;
+      --action-delete-bg: #3a1d20;
+      --action-delete-hover: #4a2428;
+      --action-delete-border: #8f3038;
+      --action-delete-ink: #ff6b6b;
       --recent-progress-yellow: #facc15;
       --wait-bg: #3b3218;
       --wait-hover: #473c1c;
@@ -2409,10 +2417,19 @@
       fill: currentColor;
     }
 
+    .note-delete-btn {
+      flex: 0 0 32px;
+      width: 32px;
+      padding: 0;
+      background-color: var(--action-delete-bg);
+      border-color: var(--action-delete-border);
+      color: var(--action-delete-ink);
+    }
+
     .note-delete-btn:hover:not(:disabled) {
-      color: var(--wrong-red);
-      border-color: var(--wrong-red);
-      background-color: var(--wrong-bg);
+      color: var(--action-delete-ink);
+      border-color: var(--action-delete-ink);
+      background-color: var(--action-delete-hover);
     }
 
     .note-favorite-badge {
@@ -8996,7 +9013,7 @@
               '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '<div class="note-actions">' +
                 '<div class="note-actions-group note-actions-study">' +
-                  '<button type="button" class="note-action-btn note-more-btn" aria-expanded="false" aria-label="Examples">' +
+                  '<button type="button" class="note-action-btn note-examples-btn" aria-label="Examples on Google">' +
                     MORE_SVG +
                     '<span class="note-action-label">Examples</span>' +
                   '</button>' +
@@ -9005,6 +9022,9 @@
                     '<span class="note-action-label">Translate</span>' +
                   '</button>' +
                 '</div>' +
+                '<button type="button" class="note-action-btn note-delete-btn" title="Delete" aria-label="Delete flashcard">' +
+                  TRASH_SVG +
+                '</button>' +
                 '<div class="note-actions-group note-actions-status">' +
                   '<button type="button" class="note-action-btn note-retry-btn" aria-label="Review again in 5 minutes">' +
                     CLOCK_SVG +
@@ -9017,29 +9037,12 @@
                   '</button>' +
                 '</div>' +
               '</div>' +
-              '<div class="note-actions-extra">' +
-                '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google">' +
-                  EXAMPLES_SVG +
-                  '<span class="note-action-label">3 examples</span>' +
-                '</button>' +
-                '<button type="button" class="note-action-btn note-favorite-btn' + (isFavorite ? ' is-favorite' : '') + '" aria-pressed="' + (isFavorite ? 'true' : 'false') + '" aria-label="Toggle favorite">' +
-                  STAR_SVG +
-                  '<span class="note-action-label">Favorite</span>' +
-                '</button>' +
-                '<button type="button" class="note-action-btn note-delete-btn" aria-label="Delete flashcard">' +
-                  TRASH_SVG +
-                  '<span class="note-action-label">Delete</span>' +
-                '</button>' +
-              '</div>' +
               '<div class="note-rank-row">' +
                 '<input type="range" class="note-rank-slider" min="0" max="5" step="0.1" value="' + DEFAULT_USEFUL_RANK.toFixed(1) + '" aria-label="Useful rank from 0 to 5">' +
               '</div>';
 
             const actionsEl = card.querySelector('.note-actions');
-            const actionsExtraEl = card.querySelector('.note-actions-extra');
-            const moreBtn = card.querySelector('.note-more-btn');
             const examplesBtn = card.querySelector('.note-examples-btn');
-            const favoriteBtn = card.querySelector('.note-favorite-btn');
             const deleteBtn = card.querySelector('.note-delete-btn');
             const googleBtn = card.querySelector('.note-google-btn');
             const learnedBtn = card.querySelector('.note-learned-btn');
@@ -9079,29 +9082,6 @@
               e.stopPropagation();
             });
 
-            actionsExtraEl.addEventListener('click', function(e) {
-              e.stopPropagation();
-            });
-
-            moreBtn.addEventListener('click', function(e) {
-              e.stopPropagation();
-              const isOpen = card.classList.toggle('is-more-open');
-              moreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            });
-
-            favoriteBtn.addEventListener('click', function(e) {
-              e.stopPropagation();
-              const nowFav = !favoritesSet.has(itemId);
-              if (nowFav) {
-                favoritesSet.add(itemId);
-              } else {
-                favoritesSet.delete(itemId);
-              }
-              saveFavoritesSet(userObj.user, dateObj.date, favoritesSet);
-              card.classList.toggle('is-favorite', nowFav);
-              favoriteBtn.classList.toggle('is-favorite', nowFav);
-              favoriteBtn.setAttribute('aria-pressed', nowFav ? 'true' : 'false');
-            });
 
             deleteBtn.addEventListener('click', function(e) {
               e.stopPropagation();
