@@ -6866,6 +6866,15 @@
       });
     })();
     // END VOCAB_MODAL_DISMISS
-  </script>
+  
+    function scrollToTop(e) {
+      if (e) e.preventDefault();
+      if (typeof snappyScrollTo === 'function') {
+        snappyScrollTo(0, 280);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+</script>
 </body>
 </html>
