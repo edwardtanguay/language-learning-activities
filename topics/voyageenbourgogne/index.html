@@ -3266,6 +3266,37 @@
         display: none !important;
       }
     }
+  
+    /* BEGIN READING_LINK_ENHANCEMENTS */
+    .vocab-in-text.is-visited,
+    .grammar-in-text.is-visited {
+      background-color: rgba(34, 197, 94, 0.25) !important;
+      color: inherit;
+    }
+
+    html[data-theme="dark"] .vocab-in-text.is-visited,
+    html[data-theme="dark"] .grammar-in-text.is-visited,
+    :host([data-theme="dark"]) .vocab-in-text.is-visited,
+    :host([data-theme="dark"]) .grammar-in-text.is-visited {
+      background-color: rgba(74, 222, 128, 0.28) !important;
+    }
+
+    .option-item,
+    .option-item span,
+    .option-item .option-text,
+    .option-item .option-letter {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .option-item {
+      cursor: pointer;
+    }
+
+    .option-item .option-text {
+      cursor: text;
+    }
+    /* END READING_LINK_ENHANCEMENTS */
   </style>
 </head>
 <body>
@@ -6906,6 +6937,171 @@
       });
     })();
     // END VOCAB_MODAL_DISMISS
+    // BEGIN READING_LINK_ENHANCEMENTS
+    (function() {
+      if (window.__readingLinkEnhancementsSetup) return;
+      window.__readingLinkEnhancementsSetup = true;
+
+      const BASE_KEY = (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY)
+        ? String(STORAGE_KEY)
+        : ('activity_' + (window.location.pathname || 'page'));
+      const VISITED_KEY = BASE_KEY + '_visited_links';
+
+      function getVisitedSet() {
+        try {
+          const raw = localStorage.getItem(VISITED_KEY);
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr.map(String));
+        } catch (e) {}
+        return new Set();
+      }
+
+      function saveVisitedSet(set) {
+        try {
+          if (!set || set.size === 0) {
+            localStorage.removeItem(VISITED_KEY);
+          } else {
+            localStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(set)));
+          }
+        } catch (e) {}
+      }
+
+      function getLinkId(el) {
+        const key = el.getAttribute('data-key') || el.getAttribute('data-grammar') || el.textContent || '';
+        const norm = key.trim().toLowerCase().replace(/s+/g, ' ');
+        const all = Array.prototype.slice.call(document.querySelectorAll('.vocab-in-text, .grammar-in-text'));
+        const idx = all.indexOf(el);
+        return (el.classList.contains('grammar-in-text') ? 'g:' : 'v:') + norm + ':' + idx;
+      }
+
+      // Apply persisted visited tint on load
+      const visitedSet = getVisitedSet();
+      if (visitedSet.size > 0) {
+        document.querySelectorAll('.vocab-in-text, .grammar-in-text').forEach((el) => {
+          if (visitedSet.has(getLinkId(el))) {
+            el.classList.add('is-visited');
+          }
+        });
+      }
+
+      // Clear visited links whenever the activity's localStorage is reset
+      try {
+        const origRemoveItem = localStorage.removeItem.bind(localStorage);
+        localStorage.removeItem = function(k) {
+          if (k === BASE_KEY) {
+            try { origRemoveItem(VISITED_KEY); } catch (e) {}
+          }
+          return origRemoveItem(k);
+        };
+      } catch (e) {}
+
+      // Track open vocab/grammar modal trigger for click-to-toggle
+      let currentOpenTrigger = null;
+
+      function isAnyVocabModalOpen() {
+        const hintModal = document.getElementById('active-hint-modal');
+        if (hintModal && hintModal.isConnected) return true;
+        if (typeof activeModalCard !== 'undefined' && activeModalCard && activeModalCard.isConnected) return true;
+        const overlayModal = document.querySelector('.vocab-modal-overlay');
+        if (overlayModal && overlayModal.isConnected) return true;
+        const vocabOverlay = document.getElementById('vocab-overlay');
+        if (vocabOverlay && vocabOverlay.classList.contains('active')) return true;
+        return false;
+      }
+
+      function closeOpenVocabModal() {
+        const hintModal = document.getElementById('active-hint-modal');
+        if (hintModal) {
+          if (typeof hideModal === 'function') hideModal();
+          else hintModal.remove();
+        }
+        if (typeof activeModalCard !== 'undefined' && activeModalCard && activeModalCard.isConnected) {
+          if (typeof dismissActiveVocabModal === 'function') dismissActiveVocabModal();
+          else if (typeof hideModal === 'function') hideModal();
+        }
+        const overlayModal = document.querySelector('.vocab-modal-overlay');
+        if (overlayModal) overlayModal.remove();
+        const vocabOverlay = document.getElementById('vocab-overlay');
+        if (vocabOverlay && vocabOverlay.classList.contains('active')) {
+          if (typeof hideOverlay === 'function') hideOverlay();
+          else vocabOverlay.classList.remove('active');
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!target || !target.closest) return;
+        const link = target.closest('.vocab-in-text, .grammar-in-text');
+        if (!link) {
+          if (!target.closest('#active-hint-modal, .vocab-modal-overlay, #vocab-overlay')) {
+            currentOpenTrigger = null;
+          }
+          return;
+        }
+        if (e.shiftKey) return;
+
+        // If this exact link's modal is currently open, toggle it closed
+        if (currentOpenTrigger === link && isAnyVocabModalOpen()) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeOpenVocabModal();
+          currentOpenTrigger = null;
+          return;
+        }
+
+        // Otherwise mark visited and remember as active trigger
+        link.classList.add('is-visited');
+        const id = getLinkId(link);
+        if (!visitedSet.has(id)) {
+          visitedSet.add(id);
+          saveVisitedSet(visitedSet);
+        }
+        currentOpenTrigger = link;
+      }, true);
+
+      // Clear toggle tracker when modal is dismissed via Escape or close button
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          currentOpenTrigger = null;
+        }
+      }, true);
+
+      // Allow selecting and copying text inside quiz options without triggering selection
+      let quizPointerDown = null;
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target;
+        if (!target || !target.closest || !target.closest('.option-item')) {
+          quizPointerDown = null;
+          return;
+        }
+        quizPointerDown = { x: e.clientX, y: e.clientY };
+      }, true);
+
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!target || !target.closest) return;
+        const opt = target.closest('.option-item');
+        if (!opt) return;
+
+        const sel = window.getSelection && window.getSelection().toString();
+        if (sel && sel.trim().length > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        if (quizPointerDown) {
+          const dx = e.clientX - quizPointerDown.x;
+          const dy = e.clientY - quizPointerDown.y;
+          quizPointerDown = null;
+          if ((dx * dx + dy * dy) > 25) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }
+      }, true);
+    })();
+    // END READING_LINK_ENHANCEMENTS
   </script>
 </body>
 </html>

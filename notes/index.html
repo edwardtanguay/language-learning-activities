@@ -651,6 +651,16 @@
       animation: breadcrumbBackPulse 2.8s ease-in-out infinite;
     }
 
+    .breadcrumb-user-back.is-waiting:not(.is-complete) .breadcrumb-back-indicator {
+      display: block;
+      border-bottom-color: var(--recent-progress-yellow);
+      animation: breadcrumbBackPulse 1.6s ease-in-out infinite;
+    }
+
+    html[data-theme="dark"] .breadcrumb-user-back.is-waiting:not(.is-complete) .breadcrumb-back-indicator {
+      border-bottom-color: #facc15;
+    }
+
     @keyframes breadcrumbBackPulse {
       0%, 100% {
         opacity: 0.32;
@@ -1388,6 +1398,13 @@
       margin-bottom: 0;
     }
 
+    .top-learned-header-links {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .top-learned-randomize-btn {
       font-family: var(--font-typewriter);
       font-size: 12px;
@@ -1400,6 +1417,11 @@
       text-underline-offset: 2px;
       flex-shrink: 0;
       transition: color 0.14s ease;
+    }
+
+    .top-learned-randomize-btn.is-active {
+      color: var(--ink-main);
+      font-weight: 700;
     }
 
     .top-learned-randomize-btn:hover {
@@ -2343,6 +2365,143 @@
     .note-tagged-text {
       flex: 1;
       min-width: 0;
+    }
+
+    .note-actions-extra {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      display: none;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+      margin-top: 6px;
+      cursor: default;
+    }
+
+    .note-card.is-more-open.is-revealed .note-actions-extra,
+    .note-card.is-more-open.is-learned.is-peeking .note-actions-extra {
+      display: flex;
+    }
+
+    .note-card.is-more-open .note-more-btn {
+      background-color: var(--action-neutral-hover);
+      border-color: var(--ink-muted);
+      color: var(--ink-main);
+    }
+
+    .note-favorite-btn.is-favorite {
+      color: #b45309;
+      border-color: #d6b24c;
+      background-color: #fcf1c7;
+    }
+
+    html[data-theme="dark"] .note-favorite-btn.is-favorite {
+      color: #facc15;
+      border-color: #8a6d1b;
+      background-color: #362e14;
+    }
+
+    .note-favorite-btn.is-favorite svg {
+      fill: currentColor;
+    }
+
+    .note-delete-btn:hover:not(:disabled) {
+      color: var(--wrong-red);
+      border-color: var(--wrong-red);
+      background-color: var(--wrong-bg);
+    }
+
+    .note-favorite-badge {
+      display: none;
+      width: 13px;
+      height: 13px;
+      color: #d97706;
+      flex-shrink: 0;
+      align-self: center;
+      margin-left: auto;
+    }
+
+    html[data-theme="dark"] .note-favorite-badge {
+      color: #facc15;
+    }
+
+    .note-card.is-favorite .note-favorite-badge {
+      display: inline-flex;
+    }
+
+    .note-favorite-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .note-card .note-rank-row {
+      grid-row: 5;
+    }
+
+    .note-front.has-front-mark {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .note-front-mark {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-front-mark svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .note-front-mark-think,
+    .note-front-mark-check,
+    .note-front-mark-clock {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-front-mark-check,
+    .note-front-mark-clock {
+      display: none;
+    }
+
+    .note-front-mark-check {
+      color: var(--correction-right-mark);
+    }
+
+    .note-front-mark-clock {
+      color: var(--recent-progress-yellow);
+    }
+
+    .note-card.is-waiting .note-front-mark-think,
+    .note-card.is-waiting .note-front-mark-check {
+      display: none;
+    }
+
+    .note-card.is-waiting .note-front-mark-clock {
+      display: inline-flex;
+    }
+
+    .note-card.is-learned .note-front-mark-think,
+    .note-card.is-learned .note-front-mark-clock,
+    .note-card.is-revealed .note-front-mark-think,
+    .note-card.is-revealed .note-front-mark-clock {
+      display: none;
+    }
+
+    .note-card.is-learned .note-front-mark-check,
+    .note-card.is-revealed .note-front-mark-check {
+      display: inline-flex;
     }
 
     /* Corrections Wrong / Right Indicators */
@@ -6216,7 +6375,11 @@
       const WRONG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
-      const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+      const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>';
+      const THINKING_SVG = '<svg class="status-icon-thinking" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="17.5" r="15" fill="#FFCB4C" stroke="#E0A526" stroke-width="1"></circle><ellipse cx="12.5" cy="14" rx="2.1" ry="2.6" fill="#3B2F2F"></ellipse><ellipse cx="22.8" cy="15.2" rx="2.1" ry="2.1" fill="#3B2F2F"></ellipse><path d="M9 10.6c1.8-1.8 4.4-2.1 6.4-.8" fill="none" stroke="#664500" stroke-width="1.6" stroke-linecap="round"></path><path d="M20.2 11.4c1.6.4 3.1 1.2 4.3 2.4" fill="none" stroke="#664500" stroke-width="1.6" stroke-linecap="round"></path><path d="M14.2 21.8c1.6-.9 3.6-1 5.4-.3" fill="none" stroke="#664500" stroke-width="1.7" stroke-linecap="round"></path><path d="M10.2 23.2c0-.9.8-1.6 1.7-1.5l4.4.6c1.1.1 1.7 1.1 1.4 2.1l-1.3 4.2c-.3 1-1.2 1.7-2.2 1.7h-.7l-.3 2.2c-.1.9-.9 1.5-1.8 1.4-.8-.1-1.4-.8-1.4-1.6l.3-2.6-1.4-.3c-.9-.2-1.4-1.1-1.2-2l.6-2.4c.2-.6.8-1 1.4-1 .2-1 .5-1.8.5-.8z" fill="#F4900C" stroke="#C87206" stroke-width="0.9" stroke-linejoin="round"></path><path d="M15.8 23.8l4.8-1.4c.8-.2 1.6.3 1.8 1.1.2.7-.2 1.5-.9 1.7l-4.5 1.3" fill="#F4900C" stroke="#C87206" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+      const MORE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>';
+      const STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+      const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
       const CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>';
       const CLOCK_WAIT_SVG = '<svg class="status-icon-clock-wait" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#facc15" stroke="#a16207" stroke-width="1.5"></circle><circle cx="12" cy="12" r="7.2" fill="#fef08a" opacity="0.55"></circle><polyline points="12 7 12 12.2 15.8 14.3" stroke="#713f12" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="12" cy="12.2" r="1.2" fill="#713f12"></circle></svg>';
       const SEARCH_SVG = '<svg class="user-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
@@ -6766,6 +6929,56 @@
         return 'notes_ranks_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
       }
 
+      function getHiddenCardsStorageKey(user, date) {
+        return 'notes_hidden_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
+      }
+
+      function getFavoritesStorageKey(user, date) {
+        return 'notes_favorites_' + String(user || '').trim().toLowerCase() + '_' + String(date || '').trim();
+      }
+
+      function loadHiddenSet(user, date) {
+        try {
+          const raw = localStorage.getItem(getHiddenCardsStorageKey(user, date));
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr.map(String));
+        } catch (e) {}
+        return new Set();
+      }
+
+      function saveHiddenSet(user, date, hiddenSet) {
+        try {
+          const key = getHiddenCardsStorageKey(user, date);
+          if (!hiddenSet || hiddenSet.size === 0) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, JSON.stringify(Array.from(hiddenSet)));
+          }
+        } catch (e) {}
+      }
+
+      function loadFavoritesSet(user, date) {
+        try {
+          const raw = localStorage.getItem(getFavoritesStorageKey(user, date));
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr.map(String));
+        } catch (e) {}
+        return new Set();
+      }
+
+      function saveFavoritesSet(user, date, favSet) {
+        try {
+          const key = getFavoritesStorageKey(user, date);
+          if (!favSet || favSet.size === 0) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, JSON.stringify(Array.from(favSet)));
+          }
+        } catch (e) {}
+      }
+
       function normalizeUsefulRank(val) {
         const num = Number(val);
         if (!Number.isFinite(num)) return DEFAULT_USEFUL_RANK;
@@ -7105,6 +7318,7 @@
         }
         if (breadcrumbUserLinkEl) {
           breadcrumbUserLinkEl.classList.toggle('is-complete', showCompleteUi);
+          breadcrumbUserLinkEl.classList.toggle('is-waiting', isWaiting);
         }
       }
 
@@ -7226,6 +7440,7 @@
       function getDateProgress(user, dateObj) {
         const learnedSet = loadLearnedSet(user, dateObj.date);
         const waitMap = loadWaitMap(user, dateObj.date);
+        const hiddenSet = loadHiddenSet(user, dateObj.date);
         const now = Date.now();
         let total = 0;
         let learned = 0;
@@ -7239,6 +7454,7 @@
             const dupIndex = seenFrontCounts[frontKey] || 0;
             seenFrontCounts[frontKey] = dupIndex + 1;
             const itemId = cat.key + '::' + frontKey + '::' + dupIndex;
+            if (hiddenSet.has(itemId)) return;
             total++;
             if (learnedSet.has(itemId)) {
               learned++;
@@ -7292,6 +7508,7 @@
         userObj.dates.forEach(function(dateObj) {
           const learnedSet = loadLearnedSet(userObj.user, dateObj.date);
           const usefulRanks = loadUsefulRanks(userObj.user, dateObj.date);
+          const hiddenSet = loadHiddenSet(userObj.user, dateObj.date);
           CATEGORIES.forEach(function(cat) {
             const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
             const seenFrontCounts = Object.create(null);
@@ -7300,6 +7517,7 @@
               const dupIndex = seenFrontCounts[frontKey] || 0;
               seenFrontCounts[frontKey] = dupIndex + 1;
               const itemId = cat.key + '::' + frontKey + '::' + dupIndex;
+              if (hiddenSet.has(itemId)) return;
               const rank = Object.prototype.hasOwnProperty.call(usefulRanks, itemId)
                 ? normalizeUsefulRank(usefulRanks[itemId])
                 : DEFAULT_USEFUL_RANK;
@@ -7857,17 +8075,54 @@
           heading.textContent = 'Reinforce learned phrases';
           headerRow.appendChild(heading);
 
-          if (topLearnedPool.length > 1) {
-            const shuffleBtn = document.createElement('button');
-            shuffleBtn.type = 'button';
-            shuffleBtn.className = 'top-learned-randomize-btn';
-            shuffleBtn.textContent = 'shuffle';
-            headerRow.appendChild(shuffleBtn);
-
-            shuffleBtn.addEventListener('click', function() {
-              topLearnedEntries = orderLearnedReviewEntries(topLearnedPool);
-              renderTopLearnedBatch(true);
+          const bestLearnedEntries = topLearnedPool
+            .filter(function(entry) {
+              return Number.isFinite(entry.rank) && entry.rank > DEFAULT_USEFUL_RANK;
+            })
+            .sort(function(a, b) {
+              return b.rank - a.rank;
             });
+          let isBestMode = false;
+
+          if (topLearnedPool.length > 1 || bestLearnedEntries.length > 0) {
+            const headerLinks = document.createElement('div');
+            headerLinks.className = 'top-learned-header-links';
+
+            let bestBtn = null;
+            let shuffleBtn = null;
+
+            if (bestLearnedEntries.length > 0) {
+              bestBtn = document.createElement('button');
+              bestBtn.type = 'button';
+              bestBtn.className = 'top-learned-randomize-btn';
+              bestBtn.textContent = 'best';
+              headerLinks.appendChild(bestBtn);
+
+              bestBtn.addEventListener('click', function() {
+                isBestMode = true;
+                topLearnedEntries = bestLearnedEntries.slice();
+                bestBtn.classList.add('is-active');
+                if (shuffleBtn) shuffleBtn.classList.remove('is-active');
+                renderTopLearnedBatch(true);
+              });
+            }
+
+            if (topLearnedPool.length > 1) {
+              shuffleBtn = document.createElement('button');
+              shuffleBtn.type = 'button';
+              shuffleBtn.className = 'top-learned-randomize-btn';
+              shuffleBtn.textContent = 'shuffle';
+              headerLinks.appendChild(shuffleBtn);
+
+              shuffleBtn.addEventListener('click', function() {
+                isBestMode = false;
+                topLearnedEntries = orderLearnedReviewEntries(topLearnedPool);
+                if (bestBtn) bestBtn.classList.remove('is-active');
+                renderTopLearnedBatch(true);
+              });
+            }
+
+            headerRow.appendChild(headerLinks);
           }
 
           topSection.appendChild(headerRow);
@@ -7879,7 +8134,9 @@
           const TOP_LEARNED_VISIBLE_COUNT = 5;
           function renderTopLearnedBatch(animate) {
             topList.innerHTML = '';
-            const count = Math.min(topLearnedEntries.length, TOP_LEARNED_VISIBLE_COUNT);
+            const count = isBestMode
+              ? topLearnedEntries.length
+              : Math.min(topLearnedEntries.length, TOP_LEARNED_VISIBLE_COUNT);
             for (let i = 0; i < count; i++) {
               const card = createTopLearnedPhraseCard(topLearnedEntries[i], userObj.targetLang);
               if (animate) {
@@ -7905,7 +8162,8 @@
             const counts = loadTestCounts(userObj.user, d);
             const waits = loadWaitMap(userObj.user, d);
             const openSet = loadOpenCardsSet(userObj.user, d);
-            if (Object.keys(counts).length > 0 || Object.keys(waits).length > 0 || openSet.size > 0) {
+            const hiddenSetCheck = loadHiddenSet(userObj.user, d);
+            if (Object.keys(counts).length > 0 || Object.keys(waits).length > 0 || openSet.size > 0 || hiddenSetCheck.size > 0) {
               hasAnyUserProgress = true;
               break;
             }
@@ -7938,6 +8196,7 @@
                 saveTestCounts(userObj.user, dateObj.date, {});
                 saveWaitMap(userObj.user, dateObj.date, {});
                 saveOpenCardsSet(userObj.user, dateObj.date, new Set());
+                saveHiddenSet(userObj.user, dateObj.date, new Set());
               });
               renderRoute({ user: userObj.user, date: null });
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7984,6 +8243,8 @@
         const testCounts = loadTestCounts(userObj.user, dateObj.date);
         const waitMap = loadWaitMap(userObj.user, dateObj.date);
         const usefulRanks = loadUsefulRanks(userObj.user, dateObj.date);
+        const hiddenSet = loadHiddenSet(userObj.user, dateObj.date);
+        const favoritesSet = loadFavoritesSet(userObj.user, dateObj.date);
         // Always start with all cards closed on page visit/return; clear any legacy persisted open cards
         saveOpenCardsSet(userObj.user, dateObj.date, new Set());
         function setCardOpenPersisted() {}
@@ -8047,7 +8308,7 @@
         }
 
         function updateResetButtonVisibility() {
-          const hasProgress = learnedSet.size > 0 || hasAnyTestCounts() || hasAnyWaitTimers();
+          const hasProgress = learnedSet.size > 0 || hasAnyTestCounts() || hasAnyWaitTimers() || hiddenSet.size > 0;
           const allDone = isAllLearned();
           if (footerEl) {
             footerEl.style.display = totalItems > 0 ? 'flex' : 'none';
@@ -8175,20 +8436,25 @@
         let defaultOpenedController = null;
 
         CATEGORIES.forEach(function(cat) {
-          const items = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
-          if (items.length === 0) return;
+          const rawItems = Array.isArray(dateObj[cat.key]) ? dateObj[cat.key] : [];
+          if (rawItems.length === 0) return;
 
+          const itemsWithIds = [];
           const preSeenFrontCounts = Object.create(null);
           let initialTestableCount = 0;
-          items.forEach(function(item) {
+          rawItems.forEach(function(item) {
             const fk = String(item.front || '');
             const di = preSeenFrontCounts[fk] || 0;
             preSeenFrontCounts[fk] = di + 1;
             const id = cat.key + '::' + fk + '::' + di;
+            if (hiddenSet.has(id)) return;
+            itemsWithIds.push({ item: item, itemId: id });
             if (!learnedSet.has(id) && !isCardWaiting(id)) {
               initialTestableCount++;
             }
           });
+          if (itemsWithIds.length === 0) return;
+          const items = itemsWithIds;
           const isInitiallyZeroTestable = initialTestableCount === 0 && items.length > 0;
           const shouldOpenByDefault = !isInitiallyZeroTestable && !openedFirstTestableCategory;
           if (shouldOpenByDefault) {
@@ -8463,11 +8729,9 @@
             return scheduledAutoClose;
           }
 
-          items.forEach(function(item) {
-            const frontKey = String(item.front || '');
-            const dupIndex = seenFrontCounts[frontKey] || 0;
-            seenFrontCounts[frontKey] = dupIndex + 1;
-            const itemId = cat.key + '::' + frontKey + '::' + dupIndex;
+          items.forEach(function(entryObj) {
+            const item = entryObj.item;
+            const itemId = entryObj.itemId;
             catItemIds.push(itemId);
             allItemIds.push(itemId);
 
@@ -8479,11 +8743,21 @@
             card.setAttribute('role', 'button');
             card.setAttribute('tabindex', '0');
             card.setAttribute('aria-expanded', 'false');
+            const isFavorite = favoritesSet.has(itemId);
+            if (isFavorite) {
+              card.classList.add('is-favorite');
+            }
 
             const isCorrection = cat.key === 'corrections';
-            const frontHtml = isCorrection
-              ? '<span class="correction-mark correction-mark-wrong" aria-label="Incorrect" title="Incorrect"><span class="correction-mark-wrong-x" aria-hidden="true">' + WRONG_SVG + '</span><span class="correction-mark-wait-clock" aria-hidden="true">' + CLOCK_SVG + '</span></span><span class="correction-text">' + escapeHtml(item.front) + '</span>'
-              : escapeHtml(item.front);
+            const frontMarkHtml =
+              '<span class="note-front-mark" aria-hidden="true">' +
+                '<span class="note-front-mark-think">' + THINKING_SVG + '</span>' +
+                '<span class="note-front-mark-check">' + RIGHT_SVG + '</span>' +
+                '<span class="note-front-mark-clock">' + CLOCK_SVG + '</span>' +
+              '</span>';
+            const frontHtml = frontMarkHtml +
+              '<span class="correction-text">' + escapeHtml(item.front) + '</span>' +
+              '<span class="note-favorite-badge" aria-label="Favorite" title="Favorite">' + STAR_SVG + '</span>';
 
             const lookupPhrase = getCardLookupPhrase(item, cat.key);
             const targetLangCode = userObj.targetLang ? String(userObj.targetLang).trim().toLowerCase() : '';
@@ -8493,14 +8767,14 @@
             const nativeLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, nativeLangCodeRaw) ? LANG_NAMES[nativeLangCodeRaw] : '';
 
             card.innerHTML =
-              '<div class="note-front">' + frontHtml + '</div>' +
+              '<div class="note-front has-front-mark">' + frontHtml + '</div>' +
               '<span class="note-wait-inline-countdown" aria-hidden="true">05:00</span>' +
               '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
               '<div class="note-actions">' +
                 '<div class="note-actions-group note-actions-study">' +
-                  '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google">' +
-                    EXAMPLES_SVG +
-                    '<span class="note-action-label">Examples</span>' +
+                  '<button type="button" class="note-action-btn note-more-btn" aria-expanded="false" aria-label="More options">' +
+                    MORE_SVG +
+                    '<span class="note-action-label">More</span>' +
                   '</button>' +
                   '<button type="button" class="note-action-btn note-google-btn" aria-label="Open in Google Translate">' +
                     GOOGLE_SVG +
@@ -8519,12 +8793,30 @@
                   '</button>' +
                 '</div>' +
               '</div>' +
+              '<div class="note-actions-extra">' +
+                '<button type="button" class="note-action-btn note-examples-btn" aria-label="3 examples on Google">' +
+                  EXAMPLES_SVG +
+                  '<span class="note-action-label">3 examples</span>' +
+                '</button>' +
+                '<button type="button" class="note-action-btn note-favorite-btn' + (isFavorite ? ' is-favorite' : '') + '" aria-pressed="' + (isFavorite ? 'true' : 'false') + '" aria-label="Toggle favorite">' +
+                  STAR_SVG +
+                  '<span class="note-action-label">Favorite</span>' +
+                '</button>' +
+                '<button type="button" class="note-action-btn note-delete-btn" aria-label="Delete flashcard">' +
+                  TRASH_SVG +
+                  '<span class="note-action-label">Delete</span>' +
+                '</button>' +
+              '</div>' +
               '<div class="note-rank-row">' +
                 '<input type="range" class="note-rank-slider" min="0" max="5" step="0.1" value="' + DEFAULT_USEFUL_RANK.toFixed(1) + '" aria-label="Useful rank from 0 to 5">' +
               '</div>';
 
             const actionsEl = card.querySelector('.note-actions');
+            const actionsExtraEl = card.querySelector('.note-actions-extra');
+            const moreBtn = card.querySelector('.note-more-btn');
             const examplesBtn = card.querySelector('.note-examples-btn');
+            const favoriteBtn = card.querySelector('.note-favorite-btn');
+            const deleteBtn = card.querySelector('.note-delete-btn');
             const googleBtn = card.querySelector('.note-google-btn');
             const learnedBtn = card.querySelector('.note-learned-btn');
             const retryBtn = card.querySelector('.note-retry-btn');
@@ -8561,6 +8853,52 @@
 
             actionsEl.addEventListener('click', function(e) {
               e.stopPropagation();
+            });
+
+            actionsExtraEl.addEventListener('click', function(e) {
+              e.stopPropagation();
+            });
+
+            moreBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              const isOpen = card.classList.toggle('is-more-open');
+              moreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            favoriteBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              const nowFav = !favoritesSet.has(itemId);
+              if (nowFav) {
+                favoritesSet.add(itemId);
+              } else {
+                favoritesSet.delete(itemId);
+              }
+              saveFavoritesSet(userObj.user, dateObj.date, favoritesSet);
+              card.classList.toggle('is-favorite', nowFav);
+              favoriteBtn.classList.toggle('is-favorite', nowFav);
+              favoriteBtn.setAttribute('aria-pressed', nowFav ? 'true' : 'false');
+            });
+
+            deleteBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              openConfirmModal({
+                title: 'Delete flashcard?',
+                message: 'Hide this flashcard from your progress, counts, and Reinforce list? Clicking "Clear all" will restore hidden cards.',
+                confirmLabel: 'Delete',
+                confirmVariant: 'danger'
+              }, function() {
+                hiddenSet.add(itemId);
+                saveHiddenSet(userObj.user, dateObj.date, hiddenSet);
+                if (learnedSet.has(itemId)) {
+                  learnedSet.delete(itemId);
+                  saveLearnedSet(userObj.user, dateObj.date, learnedSet);
+                }
+                if (waitMap[itemId]) {
+                  delete waitMap[itemId];
+                  saveWaitMap(userObj.user, dateObj.date, waitMap);
+                }
+                renderRoute({ user: userObj.user, date: dateObj.date });
+              }, e);
             });
 
             examplesBtn.addEventListener('click', function(e) {
@@ -8851,7 +9189,13 @@
             saveTestCounts(userObj.user, dateObj.date, testCounts);
             Object.keys(waitMap).forEach(function(k) { delete waitMap[k]; });
             saveWaitMap(userObj.user, dateObj.date, waitMap);
+            const hadHidden = hiddenSet.size > 0;
             saveOpenCardsSet(userObj.user, dateObj.date, new Set());
+            saveHiddenSet(userObj.user, dateObj.date, new Set());
+            if (hadHidden) {
+              renderRoute({ user: userObj.user, date: dateObj.date });
+              return;
+            }
             cardResetters.forEach(function(fn) { fn(); });
             categoryUpdaters.forEach(function(fn) { fn(); });
             categoryResetters.forEach(function(fn, idx) { fn(idx === 0); });
