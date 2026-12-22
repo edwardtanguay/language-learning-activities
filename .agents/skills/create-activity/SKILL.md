@@ -310,7 +310,7 @@ After creating `topics/<topic-slug>/index.html`:
    - Mobile view (`max-width: 680px`): reduced card padding, slightly smaller description font.
    - Catalog dropdown filter controls use the modern sans-serif UI font (`var(--font-ui)`). On mobile (`max-width: 680px`), "Idioma:" and "Nivel:" labels are removed, dropdowns sit centered together on one line (50%/50%) with smaller font (`font-size: 12.5px; padding: 5px 4px;`) so full labels like "Todos los idiomas" fit completely, and the search bar extends across full width with a clear ("X") button on the far right when text is present.
    - Catalog footer displays: `<a href="https://github.com/edwardtanguay/language-learning-activities">Crea tus propias actividades</a> • See more projects by <a href="https://tanguay.info" target="_blank" rel="noopener noreferrer">Edward</a>` (without arrows).
-3. Maintain tidy chronological or categorical sorting.
+3. **Always place the new activity card at the very TOP of `#activities-list`** (newest first, immediately after `<section class="activities-list" id="activities-list">`, without `loading="lazy"` on its icon since it appears above the fold).
 
 ---
 
@@ -337,19 +337,25 @@ Immediately after creating the activity directory and updating the catalog:
 
 ## 7. Mandatory Runtime & In-Text Link Verification (Do NOT Skip)
 
-**Never declare an activity finished without running a real runtime check on the final `topics/<foldername>/index.html` (after `npm run pd`).**
+**Never declare an activity finished without ACTUALLY EXECUTING the final `topics/<foldername>/index.html` scripts (after `npm run pd`).**
 
-When copying CSS/JS from an existing activity template, it is easy to accidentally omit a top-level variable or helper (such as `completedVocab`, `vocabOrder`, `activeModalCard`, `getGoogleSearchUrl`, `formatWrongDef`, `renderQuickQuestion`, `explanations`, or `grammarExamplesData`), which throws inside `loadSavedState()` / `DOMContentLoaded` and silently prevents click listeners from being attached to `.vocab-in-text` and `.grammar-in-text` spans.
+A syntax-only check (`new vm.Script(code)`) is **NOT** sufficient — it will NOT catch missing top-level globals or mismatched card attributes that silently break the entire page on `DOMContentLoaded`.
 
-Before reporting completion, **MUST** verify ALL of the following (in Chrome via the browser tool if remote debugging is available, OR via a Node `vm` + DOM harness script if Chrome is unavailable):
-1. **Zero syntax or top-level runtime errors** across every `<script>` block in the final `index.html`.
-2. **Every `DOMContentLoaded` handler completes with zero errors** (both on a clean `localStorage` and when saved answers exist).
-3. **Every `.vocab-in-text` link opens `#active-hint-modal` on click** (verify every `data-key` exists in `vocabData`, and clicking actually appends the modal with the word, hint, and Google lookup link).
-4. **Every `.grammar-in-text` link (when present) opens `#active-hint-modal` on click** (verify every `data-gkey` exists in `grammarExamplesData`, and clicking actually appends the modal with the title, gloss, and examples).
-5. **Every inline `onclick="..."` handler in the HTML resolves to a defined function** on `window`.
-6. **Sticky jump navigation (`#sticky-jump-nav`) exists and works**: verify `<nav class="sticky-jump-nav" id="sticky-jump-nav" aria-label="Quick section navigation"></nav>` is present in `<body>`, `.jump-nav` is present in `<header>`, and `setupStickyJumpNav()` populates `#sticky-jump-nav` with a **1:1 match** of every numbered section button (`1`–`N`) and adds `.visible` once the stationary `.jump-nav` scrolls out of view.
-7. **Quick Comprehension, Deep Comprehension, and Grammar Quiz options MUST all work on click**: verify every feedback box ID matches the exact ID queried in JS — `quick-feedback-<N>` for Quick Comprehension, `feedback-<N>-<A|B|C|D>` for Deep Comprehension, and `g-feedback-<N>-<A|B|C|D>` for Grammar Quiz — and test clicking an option in **each** section to confirm the `.show` class and pastel green (`.correct-text` / `.is-correct`) or pastel red (`.wrong-text` / `.is-wrong`) feedback box actually renders with non-empty text.
-8. **Zero leftover template text** (e.g., names, cities, `STORAGE_KEY`, or wrong-language `title` attributes from the source template).
+When copying CSS/JS from an existing activity template, it is easy to accidentally omit a top-level variable or helper (especially `completedVocab`, `draggedWordKey`, `activePlacedWordKey`, `activeModalCard`, `vocabOrder`, `getGoogleSearchUrl`, `formatWrongDef`, `renderQuickQuestion`, `explanations`, or `grammarExamplesData`), or mismatch HTML card selectors (`data-opt` vs `data-val`, `.grammar-q-card[data-gq="N"]` vs `.question-card[data-q="N"]`), which throws inside `loadSavedState()` / `DOMContentLoaded` and silently prevents `#sticky-jump-nav`, `.vocab-in-text`, `.grammar-in-text`, and quiz options from working.
 
-If **any** check fails, fix it, re-run `npm run pd` if HTML structure/links changed, and **re-run the verification** until every check passes with zero errors.
+Before reporting completion, you **MUST** actually execute the page (in Chrome via the browser tool if available, **AND/OR** via a Node `vm` + mock DOM harness that fires `DOMContentLoaded` and invokes the click handlers — **never** syntax-only) and verify ALL of the following:
+1. **Zero syntax errors AND zero top-level runtime errors** across every `<script>` block in the final `index.html`.
+2. **Template declaration parity check**: diff all top-level `let`/`const`/`var`/`function` declarations in the source template's main `<script>` against the new activity's main `<script>` and confirm **0 accidentally dropped declarations** (especially `completedVocab`, `draggedWordKey`, `activePlacedWordKey`, `activeModalCard`).
+3. **Every `DOMContentLoaded` handler EXECUTES to completion with zero thrown errors** (both on a clean `localStorage` and when saved answers exist).
+4. **Every `.vocab-in-text` link opens `#active-hint-modal` on click** (verify every `data-key` exists in `vocabData`, all 10 vocab words appear in the reading text, and invoking `showWordHintModal(key)` / clicking actually displays the word, hint, and Google lookup link).
+5. **Every `.grammar-in-text` link (when present) opens `#active-hint-modal` on click** (verify every `data-gkey` exists in `grammarExamplesData`, and clicking actually displays the title, gloss, and examples).
+6. **Every inline `onclick="..."` handler in the HTML resolves to a defined function** on `window`.
+7. **Sticky jump navigation (`#sticky-jump-nav`) exists AND is populated at runtime**: verify `<nav class="sticky-jump-nav" id="sticky-jump-nav" ...></nav>` is present in `<body>`, `.jump-nav` is present in `<header>`, and after `DOMContentLoaded` runs, `setupStickyJumpNav()` actually populates `#sticky-jump-nav` with a **1:1 match** of every numbered section button (`1`–`N`) and adds `.visible` once the stationary `.jump-nav` scrolls out of view.
+8. **Quick Comprehension, Deep Comprehension, and Grammar Quiz options MUST ALL BE INVOKED AND VERIFIED to render feedback**:
+   - **Quick Comprehension**: cards use `.quick-q-card[data-qq="N"]`, buttons use `data-opt="A|B|C|D"` (matching `renderQuickQuestion`'s selector!), feedback uses `#quick-feedback-N`, and calling `selectQuickOption(1, correctLetter)` sets `quick-feedback-box show is-correct` with non-empty verbatim quote text.
+   - **Deep Comprehension**: cards use `.question-card[data-q="N"]`, feedback uses `#feedback-N-A|B|C|D`, and calling `selectOption(1, correctLetter)` sets `feedback-box show correct-text` with non-empty explanation text.
+   - **Grammar Quiz (when present)**: cards use `.question-card.grammar-q-card[data-gq="N"]` (matching `applyGrammarFeedback`'s selector `.grammar-q-card[data-gq="${qNum}"]`!), feedback uses `#g-feedback-N-A|B|C|D`, and calling `selectGrammarOption(1, correctLetter)` sets `feedback-box show correct-text` with non-empty explanation text.
+9. **Zero leftover template text** (e.g., names, cities, `STORAGE_KEY`, or wrong-language `title` attributes from the source template).
+
+If **any** check fails, fix it, re-run `npm run pd` if HTML structure/links changed, and **re-run the real runtime verification** until every check passes with zero errors.
 

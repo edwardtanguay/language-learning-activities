@@ -21,58 +21,127 @@ tutte le cose della storia sono reali
 comincio con la leggere
 comincio con la lettura / comincio a leggere
 
-Il mia connessione era sbagliato.
-Ho perso la connessione.
+il mia connessione era sbagliato
+ho perso la connessione
 
-Una domanda di me.
-Ho una domanda / Una mia domanda / Una domanda da parte mia (on my behalf).
+una domanda di me
+ho una domanda / una mia domanda / una domanda da parte mia (on my behalf)
 
-Hai ragiono.
-Hai ragione.
+hai ragiono
+hai ragione
 
-Qui è la città Pisa.
-Qui è la città di Pisa.
+qui è la città Pisa
+qui è la città di Pisa
 
-VOCABULARY/PRONUNCIATION:
+==VOCABULARY
 
-HOW THEY FEEL → COME SI SENTONO
-EVERYWHERE → DAPPERTUTTO/OVUNQUE
-COOL → FORTE
-HE DID THAT → LO HA FATTO
-TAKE PLACE → AVERE LUOGO 
-YEARLY → ANNUALMENTE
-UNION → UNIONE
-I READ (past) → HO LETTO
-I WOULD SAY → DIREI
-PERCENT → PERCENTO 
-PERCENTAGE → PERCENTUALE
-IN THE CITY OF TRENTO → A TRENTO
-FACTS → FATTI
-TO CHOOSE → SCEGLIERE 
-SEGUONO → THEY FOLLOW
-RIPORTARE → TO BRING BACK
-SMARRITO → LOST
-RESEARCH → RICERCA
-PARTICIPATED → HA PARTECIPATO
-TO PARTICIPATE → PARTECIPARE
-CORREVANO
-RISCALDAMENTO 
-MYSTERY → MISTERO
-JUDGE → GIUDICE
-CONSISTENCY → COERENZA
-ACCORDING TO → SECONDO
-THE ONLY →  L’UNICO / IL SOLO
-LOCKER ROOM (sport) → SPOGLIATOIO
-CHANGING ROOM (shop) → CAMERINO
-SPEEDWALKING → MARCIA
-PROFESSIONAL (person) → PROFESSIONISTA
-PROFESSIONAL (adverb) → PROFESSIONALE
-MARATHON RUNNER → MARATONETA
-ATHLETE → ATLETA
-RUNNER → CORRIDORE
-AS IS WRITTEN HERE → …
-TRIP (vi…) → VIAGGIO
-TRAIN (verb) → ALLENARSI
-TRAINING → ALLENAMENTO
-NEW → NUOVO
-BOTH → ENTRAMBI
+how they feel
+come si sentono
+
+everywhere
+dappertutto/ovunque
+
+cool
+forte
+
+he did that
+lo ha fatto
+
+take place
+avere luogo 
+
+yearly
+annualmente
+
+union
+unione
+
+I read (past)
+ho letto
+
+I would say
+direi
+
+percent
+percento 
+
+the percentage of women
+la percentuale di donne
+
+in the city of Trento
+a Trento
+
+facts
+fatti
+
+to choose
+scegliere 
+
+they follow
+seguono
+
+riportare
+to bring back
+
+to report
+segnalare
+
+he was lost
+era smarrito
+
+research
+ricerca
+
+participated
+ha partecipato
+
+to participate
+partecipare
+
+mystery
+mistero
+
+the judge
+il giudice
+
+consistency
+coerenza
+
+according to
+secondo
+
+the only
+l'unico / il solo
+
+locker room (sport)
+spogliatoio
+
+changing room (shop)
+camerino
+
+professional (person)
+professionista
+
+professional (adverb)
+professionale
+
+I am a marathon runner
+sono un maratoneta
+
+athlete
+atleta
+
+runner
+corridore
+
+to train
+allenarsi
+
+training
+allenamento
+
+new
+nuovo
+
+both
+entrambi
