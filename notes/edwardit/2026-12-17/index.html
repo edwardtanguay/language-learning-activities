@@ -2448,9 +2448,9 @@
 
     .note-front-mark {
       flex-shrink: 0;
-      width: 16px;
-      height: 16px;
-      margin-top: 3px;
+      width: 19px;
+      height: 19px;
+      margin-top: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2460,6 +2460,13 @@
       width: 15px;
       height: 15px;
       display: block;
+    }
+
+    .note-front-mark img {
+      width: 19px;
+      height: 19px;
+      display: block;
+      object-fit: contain;
     }
 
     .note-front-mark-think,
@@ -2492,17 +2499,6 @@
       display: inline-flex;
     }
 
-    .note-card.is-learned .note-front-mark-think,
-    .note-card.is-learned .note-front-mark-clock,
-    .note-card.is-revealed .note-front-mark-think,
-    .note-card.is-revealed .note-front-mark-clock {
-      display: none;
-    }
-
-    .note-card.is-learned .note-front-mark-check,
-    .note-card.is-revealed .note-front-mark-check {
-      display: inline-flex;
-    }
 
     /* Corrections Wrong / Right Indicators */
     .category-corrections .note-front {
@@ -2538,20 +2534,20 @@
       color: var(--correction-right-text);
     }
 
-    .category-corrections .note-back-main {
+    .note-back-main {
       display: flex;
       align-items: flex-start;
       gap: 7px;
     }
 
-    .category-corrections .note-back-extra {
-      padding-left: 22px;
+    .note-back-extra {
+      padding-left: 26px;
     }
 
     .correction-mark {
       flex-shrink: 0;
-      width: 15px;
-      height: 15px;
+      width: 19px;
+      height: 19px;
       margin-top: 4px;
       display: inline-flex;
       align-items: center;
@@ -3452,13 +3448,13 @@
         font-size: 15px;
       }
 
-      .category-corrections .note-back-extra {
-        padding-left: 20px;
+      .note-back-extra {
+        padding-left: 26px;
       }
 
       .correction-mark {
-        width: 14px;
-        height: 14px;
+        width: 19px;
+        height: 19px;
       }
 
       .correction-mark-wrong {
@@ -6583,7 +6579,10 @@
       const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
       const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>';
-      const THINKING_SVG = '<svg class="status-icon-thinking" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="17.5" r="15" fill="#FFCB4C" stroke="#E0A526" stroke-width="1"></circle><ellipse cx="12.5" cy="14" rx="2.1" ry="2.6" fill="#3B2F2F"></ellipse><ellipse cx="22.8" cy="15.2" rx="2.1" ry="2.1" fill="#3B2F2F"></ellipse><path d="M9 10.6c1.8-1.8 4.4-2.1 6.4-.8" fill="none" stroke="#664500" stroke-width="1.6" stroke-linecap="round"></path><path d="M20.2 11.4c1.6.4 3.1 1.2 4.3 2.4" fill="none" stroke="#664500" stroke-width="1.6" stroke-linecap="round"></path><path d="M14.2 21.8c1.6-.9 3.6-1 5.4-.3" fill="none" stroke="#664500" stroke-width="1.7" stroke-linecap="round"></path><path d="M10.2 23.2c0-.9.8-1.6 1.7-1.5l4.4.6c1.1.1 1.7 1.1 1.4 2.1l-1.3 4.2c-.3 1-1.2 1.7-2.2 1.7h-.7l-.3 2.2c-.1.9-.9 1.5-1.8 1.4-.8-.1-1.4-.8-1.4-1.6l.3-2.6-1.4-.3c-.9-.2-1.4-1.1-1.2-2l.6-2.4c.2-.6.8-1 1.4-1 .2-1 .5-1.8.5-.8z" fill="#F4900C" stroke="#C87206" stroke-width="0.9" stroke-linejoin="round"></path><path d="M15.8 23.8l4.8-1.4c.8-.2 1.6.3 1.8 1.1.2.7-.2 1.5-.9 1.7l-4.5 1.3" fill="#F4900C" stroke="#C87206" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+      const _rootHrefEl = document.getElementById('back-link');
+      const _rootHrefBase = (_rootHrefEl && _rootHrefEl.getAttribute('href') || '../').replace(/index\.html$/i, '').replace(/\/?$/, '/');
+      const THINKING_ICON_SRC = (window.location.protocol === 'file:') ? (_rootHrefBase + 'images/icon-thinking.png') : '/images/icon-thinking.png';
+      const THINKING_SVG = '<img class="status-icon-thinking" src="' + THINKING_ICON_SRC + '" alt="" aria-hidden="true">';
       const MORE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>';
       const STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
       const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
@@ -6676,11 +6675,7 @@
         const lines = String(backText || '').split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
         if (lines.length === 0) return '';
         let html = '';
-        if (isCorrection) {
-          html += '<div class="note-back-main"><span class="correction-mark correction-mark-right" aria-label="Correct" title="Correct">' + RIGHT_SVG + '</span><span class="correction-text">' + formatTaggedLine(lines[0]) + '</span></div>';
-        } else {
-          html += '<div class="note-back-main">' + formatTaggedLine(lines[0]) + '</div>';
-        }
+        html += '<div class="note-back-main"><span class="correction-mark correction-mark-right" aria-label="Correct" title="Correct">' + RIGHT_SVG + '</span><span class="correction-text">' + formatTaggedLine(lines[0]) + '</span></div>';
         for (let i = 1; i < lines.length; i++) {
           html += '<div class="note-back-extra">' + formatTaggedLine(lines[i]) + '</div>';
         }
