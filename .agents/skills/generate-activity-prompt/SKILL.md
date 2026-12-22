@@ -16,11 +16,11 @@ This skill creates a detailed, engaging prompt designed to be fed into the `crea
   - `/generate-activity-prompt B2 Spanish`
 - If the user omits either the level or the target language, **ask for the missing parameter(s)** before generating the prompt.
 
-## 2. Avoid Repeating Existing Topics or Grammar Concepts
+## 2. Choose a Fresh Topic (No Grammar History Check Required)
 
 Before inventing the story and grammar focus:
-1. Quickly check existing activities for that target language (e.g., scan `index.html` cards or `topics/` folders for that language).
-2. Choose a **fresh geographical region/route** and a **fresh grammar concept** that haven't already been covered in recent activities for that language.
+1. You may briefly scan existing activities for that target language (e.g., `index.html` cards or `topics/` folders) to pick a fresh geographical region/route if helpful.
+2. **You do not have to check whether a certain grammar topic has already been done** in existing activities — repeating or revisiting a grammar concept is completely fine.
 
 ## 3. Build an Interesting Prompt for `create-activity`
 
