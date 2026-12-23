@@ -22,6 +22,12 @@
 		- mica
 	- places
 	- plots
+- spanish
+	- por vs. para
+	- qué vs cuál
+	- llegar
+	- acabo de
+	- tú vs tu, él vs el, sí vs si
 - french
 	- grammar
 		- ne explétif: It is not a real negation: Avant que tu ne juges trop vite

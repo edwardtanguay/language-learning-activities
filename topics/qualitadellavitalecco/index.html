@@ -8444,16 +8444,35 @@
         });
       }
 
-      // Clear visited links whenever the activity's localStorage is reset
-      try {
-        const origRemoveItem = localStorage.removeItem.bind(localStorage);
-        localStorage.removeItem = function(k) {
-          if (k === BASE_KEY) {
-            try { origRemoveItem(VISITED_KEY); } catch (e) {}
-          }
-          return origRemoveItem(k);
+      function clearVisitedLinks() {
+        visitedSet.clear();
+        try {
+          localStorage.removeItem(VISITED_KEY);
+        } catch (e) {}
+        document.querySelectorAll('.vocab-in-text.is-visited, .grammar-in-text.is-visited').forEach((el) => {
+          el.classList.remove('is-visited');
+        });
+      }
+
+      // Clear visited links whenever the activity's reset runs
+      if (typeof window.executeReset === 'function' && !window.executeReset.__clearsVisitedLinks) {
+        const origExecuteReset = window.executeReset;
+        const wrappedExecuteReset = function() {
+          clearVisitedLinks();
+          return origExecuteReset.apply(this, arguments);
         };
-      } catch (e) {}
+        wrappedExecuteReset.__clearsVisitedLinks = true;
+        window.executeReset = wrappedExecuteReset;
+      }
+      if (typeof window.confirmReset === 'function' && !window.confirmReset.__clearsVisitedLinks) {
+        const origConfirmReset = window.confirmReset;
+        const wrappedConfirmReset = function() {
+          clearVisitedLinks();
+          return origConfirmReset.apply(this, arguments);
+        };
+        wrappedConfirmReset.__clearsVisitedLinks = true;
+        window.confirmReset = wrappedConfirmReset;
+      }
 
       // Track open vocab/grammar modal trigger for click-to-toggle
       let currentOpenTrigger = null;
