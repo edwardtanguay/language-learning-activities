@@ -24,6 +24,7 @@
 	- plots
 - spanish
 	- por vs. para
+	- the six ll words: llegar, llevo, usw.
 	- qué vs cuál
 	- llegar
 	- acabo de
