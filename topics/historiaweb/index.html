@@ -7250,31 +7250,58 @@
       const BASE_KEY = (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY)
         ? String(STORAGE_KEY)
         : ('activity_' + (window.location.pathname || 'page'));
-      const VISITED_KEY = BASE_KEY + '_visited_links';
+      const LEGACY_VISITED_KEY = BASE_KEY + '_visited_links';
+
+      // Clear legacy separate visited-links key so resetting STORAGE_KEY always resets completely
+      try {
+        localStorage.removeItem(LEGACY_VISITED_KEY);
+      } catch (e) {}
+
+      function readBaseState() {
+        try {
+          const raw = localStorage.getItem(BASE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            return parsed;
+          }
+        } catch (e) {}
+        return null;
+      }
 
       function getVisitedSet() {
-        try {
-          const raw = localStorage.getItem(VISITED_KEY);
-          if (!raw) return new Set();
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) return new Set(arr.map(String));
-        } catch (e) {}
+        const parsed = readBaseState();
+        if (parsed && Array.isArray(parsed.visitedLinks)) {
+          return new Set(parsed.visitedLinks.map(String));
+        }
         return new Set();
       }
 
       function saveVisitedSet(set) {
         try {
-          if (!set || set.size === 0) {
-            localStorage.removeItem(VISITED_KEY);
-          } else {
-            localStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(set)));
+          const arr = set ? Array.from(set) : [];
+          const existing = readBaseState();
+          if (arr.length === 0) {
+            if (existing && 'visitedLinks' in existing) {
+              delete existing.visitedLinks;
+              localStorage.setItem(BASE_KEY, JSON.stringify(existing));
+            }
+            localStorage.removeItem(LEGACY_VISITED_KEY);
+            return;
           }
+          const next = existing ? Object.assign({}, existing) : {};
+          if (!next.mc && !next.quickMc && !next.grammarMc && !next.vocab && !next.bookmarks) {
+            next.mc = {};
+          }
+          next.visitedLinks = arr;
+          localStorage.setItem(BASE_KEY, JSON.stringify(next));
+          localStorage.removeItem(LEGACY_VISITED_KEY);
         } catch (e) {}
       }
 
       function getLinkId(el) {
         const key = el.getAttribute('data-key') || el.getAttribute('data-grammar') || el.textContent || '';
-        const norm = key.trim().toLowerCase().replace(/s+/g, ' ');
+        const norm = key.trim().toLowerCase().replace(/\s+/g, ' ');
         const all = Array.prototype.slice.call(document.querySelectorAll('.vocab-in-text, .grammar-in-text'));
         const idx = all.indexOf(el);
         return (el.classList.contains('grammar-in-text') ? 'g:' : 'v:') + norm + ':' + idx;
@@ -7293,11 +7320,35 @@
       function clearVisitedLinks() {
         visitedSet.clear();
         try {
-          localStorage.removeItem(VISITED_KEY);
+          localStorage.removeItem(LEGACY_VISITED_KEY);
+          const existing = readBaseState();
+          if (existing && 'visitedLinks' in existing) {
+            delete existing.visitedLinks;
+            const remainingKeys = Object.keys(existing);
+            if (remainingKeys.length === 0) {
+              localStorage.removeItem(BASE_KEY);
+            } else {
+              localStorage.setItem(BASE_KEY, JSON.stringify(existing));
+            }
+          }
         } catch (e) {}
         document.querySelectorAll('.vocab-in-text.is-visited, .grammar-in-text.is-visited').forEach((el) => {
           el.classList.remove('is-visited');
         });
+      }
+
+      // Preserve visitedLinks whenever saveState() writes STORAGE_KEY
+      if (typeof window.saveState === 'function' && !window.saveState.__preservesVisitedLinks) {
+        const origSaveState = window.saveState;
+        const wrappedSaveState = function() {
+          const result = origSaveState.apply(this, arguments);
+          if (visitedSet.size > 0) {
+            saveVisitedSet(visitedSet);
+          }
+          return result;
+        };
+        wrappedSaveState.__preservesVisitedLinks = true;
+        window.saveState = wrappedSaveState;
       }
 
       // Clear visited links whenever the activity's reset runs
