@@ -1,3 +1,9 @@
+## islasallimite
+
+[Islas Baleares (Wikipedia)](https://es.wikipedia.org/wiki/Islas_Baleares) - Geografía, idiomas oficiales e información general sobre Mallorca, Menorca, Ibiza y Formentera
+[Canarias (Wikipedia)](https://es.wikipedia.org/wiki/Canarias) - Guía enciclopédica sobre el archipiélago canario, sus islas volcánicas, población y entorno natural
+[Por y para (Lingolia Español)](https://espanol.lingolia.com/es/gramatica/preposiciones/por-para) - Explicación clara y práctica sobre cuándo usar «por» y cuándo usar «para» en español
+
 ## borrascadiane
 
 [Estaca de Bares (Wikipedia)](https://es.wikipedia.org/wiki/Estaca_de_Bares) - Información geográfica e histórica sobre el cabo más septentrional de la península ibérica en Galicia
