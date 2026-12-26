@@ -549,7 +549,7 @@ window.ACTIVITY_DATA = {
   "deepQuiz": [
     {
       "num": 1,
-      "question": "",
+      "question": "¿Qué idea principal conecta el viaje de Lucía y Mateo por los dos archipiélagos?",
       "options": {
         "A": "Que todas las islas españolas han decidido cerrar sus aeropuertos al turismo.",
         "B": "Que cada isla afronta a su manera el reto de equilibrar turismo, vivienda, clima y servicios públicos.",
@@ -566,7 +566,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "",
+      "question": "¿En qué se diferencia el sistema de Ibiza Circular del sistema Formentera.eco descrito en la lectura?",
       "options": {
         "A": "Ibiza no permite ningún coche en la isla y Formentera no cobra ninguna tasa.",
         "B": "Formentera solo regula los barcos de pesca mientras que Ibiza regula los autobuses.",
@@ -583,7 +583,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "",
+      "question": "¿Por qué menciona la lectura la lista de Fodor’s junto con las marchas de Canarias tiene un límite?",
       "options": {
         "A": "Para mostrar que la presión turística sobre la vivienda y los recursos se ha convertido en un debate internacional.",
         "B": "Para demostrar que los turistas extranjeros han dejado de visitar Tenerife.",
@@ -600,7 +600,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "",
+      "question": "¿Qué causa directa explica el retraso de los periodistas al viajar por las islas verdes?",
       "options": {
         "A": "Una avería eléctrica en el muelle de El Hierro.",
         "B": "Una protesta de taxistas en el aeropuerto de Lanzarote.",
@@ -617,7 +617,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "",
+      "question": "¿Por qué el texto habla de una «doble cara» al llegar a El Hierro?",
       "options": {
         "A": "Porque allí no se usa ni energía renovable ni vigilancia sísmica.",
         "B": "Porque combina avances de autosuficiencia energética y vigilancia sísmica con la atención humanitaria por la llegada de cayucos.",
@@ -636,7 +636,7 @@ window.ACTIVITY_DATA = {
   "grammarQuiz": [
     {
       "num": 1,
-      "question": "",
+      "question": "Tenían un plazo muy corto ____ entregar el reportaje antes del cierre.",
       "options": {
         "A": "para",
         "B": "por",
@@ -653,7 +653,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "",
+      "question": "Miles de vecinos protestaron en Palma ____ la crisis del alquiler.",
       "options": {
         "A": "para",
         "B": "hacia",
@@ -670,7 +670,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "",
+      "question": "El barco de la tarde sale ____ El Hierro a las cinco.",
       "options": {
         "A": "por",
         "B": "para",
@@ -687,7 +687,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "",
+      "question": "En Ibiza pagaron un euro ____ día dentro del sistema Ibiza Circular.",
       "options": {
         "A": "para",
         "B": "a",
@@ -704,7 +704,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "",
+      "question": "El reportaje completo debe estar listo ____ el viernes.",
       "options": {
         "A": "para",
         "B": "por",
@@ -721,7 +721,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 6,
-      "question": "",
+      "question": "Los dos periodistas cruzaron a Formentera ____ ferry.",
       "options": {
         "A": "para",
         "B": "al",
@@ -738,7 +738,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 7,
-      "question": "",
+      "question": "____ una isla tan pequeña, diez mil vehículos ya es una cifra muy alta.",
       "options": {
         "A": "Por",
         "B": "Para",
@@ -755,7 +755,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 8,
-      "question": "",
+      "question": "Recorrieron las once islas ____ una semana entera sin descansar.",
       "options": {
         "A": "para",
         "B": "hacia",
@@ -772,7 +772,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 9,
-      "question": "",
+      "question": "El avión no pudo despegar a tiempo ____ la intensa calima.",
       "options": {
         "A": "por",
         "B": "para",
@@ -789,7 +789,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 10,
-      "question": "",
+      "question": "El cabildo aprobó más servicios públicos ____ los residentes de la isla.",
       "options": {
         "A": "por",
         "B": "desde",

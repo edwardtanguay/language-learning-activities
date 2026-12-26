@@ -118,7 +118,7 @@
     bulb: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>',
     lookup: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
     bookmark: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path></svg>',
-    play: '<svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 14,8 4,14"></polygon></svg>',
+    play: '<svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="5,2 14,8 5,14"></polygon></svg>',
     pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.8" height="12" rx="1"></rect><rect x="9.2" y="2" width="3.8" height="12" rx="1"></rect></svg>',
     rewind: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 3.5 3 8 7.5 12.5"></polyline><polyline points="13 3.5 8.5 8 13 12.5"></polyline></svg>',
     forward: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 3.5 7.5 8 3 12.5"></polyline><polyline points="8.5 3.5 13 8 8.5 12.5"></polyline></svg>',
@@ -253,6 +253,7 @@
     var completedVocab = [];
     var readingBookmarks = [];
     var visitedGrammar = {};
+    var visitedVocab = {};
     var extraStateFields = {};
 
     function loadSavedState() {
@@ -261,7 +262,7 @@
         if (!raw) return;
         var parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return;
-        if (parsed.mc || parsed.quickMc || parsed.grammarMc || parsed.vocab || parsed.bookmarks || parsed.visitedGrammar || parsed.visitedLinks) {
+        if (parsed.mc || parsed.quickMc || parsed.grammarMc || parsed.vocab || parsed.bookmarks || parsed.visitedGrammar || parsed.visitedVocab || parsed.visitedLinks) {
           userAnswers = parsed.mc || {};
           quickAnswers = parsed.quickMc || {};
           grammarAnswers = parsed.grammarMc || {};
@@ -272,8 +273,9 @@
             ? parsed.bookmarks.filter(function (idx) { return Number.isInteger(idx) && idx >= 0; })
             : [];
           visitedGrammar = parsed.visitedGrammar || {};
+          visitedVocab = parsed.visitedVocab || {};
           Object.keys(parsed).forEach(function (k) {
-            if (['mc', 'quickMc', 'grammarMc', 'vocab', 'bookmarks', 'visitedGrammar'].indexOf(k) === -1) {
+            if (['mc', 'quickMc', 'grammarMc', 'vocab', 'bookmarks', 'visitedGrammar', 'visitedVocab'].indexOf(k) === -1) {
               extraStateFields[k] = parsed[k];
             }
           });
@@ -291,7 +293,8 @@
           grammarMc: grammarAnswers,
           vocab: completedVocab,
           bookmarks: readingBookmarks,
-          visitedGrammar: visitedGrammar
+          visitedGrammar: visitedGrammar,
+          visitedVocab: visitedVocab
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
       } catch (e) {}
@@ -493,15 +496,17 @@
         var cardExtraClass = sec.key === 'grammarQuiz' ? ' grammar-q-card' : '';
         var dqHtml = list.map(function (q) {
           var opts = ['A', 'B', 'C', 'D'].map(function (letter) {
-            return '<div class="option-item" data-' + attrPrefix + '="' + q.num + '" data-opt="' + letter + '">' +
-              '<span class="opt-letter">' + letter + ')</span>' +
-              '<span class="opt-text">' + escapeHtml(q.options[letter] || '') + '</span>' +
+            return '<div class="option-wrapper" data-' + attrPrefix + '="' + q.num + '" data-opt="' + letter + '">' +
+              '<div class="option-item" data-' + attrPrefix + '="' + q.num + '" data-opt="' + letter + '">' +
+                '<span class="opt-letter">' + letter + ')</span>' +
+                '<span class="opt-text">' + escapeHtml(q.options[letter] || '') + '</span>' +
+              '</div>' +
+              '<div class="feedback-box" id="' + attrPrefix + '-fb-' + q.num + '-' + letter + '"></div>' +
             '</div>';
           }).join('');
           return '<div class="question-card' + cardExtraClass + '" data-' + attrPrefix + '="' + q.num + '">' +
             '<div class="question-text"><span class="q-num">' + q.num + '.</span> ' + escapeHtml(q.question) + '</div>' +
             '<div class="options-list">' + opts + '</div>' +
-            '<div class="feedback-box" id="' + attrPrefix + '-fb-' + q.num + '"></div>' +
           '</div>';
         }).join('');
         bodyParts.push('<div class="quiz-container" id="' + containerId + '">' + dqHtml + '</div>');
@@ -509,7 +514,6 @@
         var targetsHtml = data.vocab.map(function (item) {
           return '<div class="vocab-target-card" data-target-key="' + escapeHtml(item.key) + '">' +
             '<div class="vocab-target-def">' + escapeHtml(item.def) + '</div>' +
-            '<div class="vocab-target-pos">' + escapeHtml(item.pos || '') + '</div>' +
           '</div>';
         }).join('');
         bodyParts.push(
@@ -757,6 +761,7 @@
     var lbTx = 0;
     var lbTy = 0;
     var lbDragging = false;
+    var lbMoved = false;
     var lbStartX = 0;
     var lbStartY = 0;
 
@@ -801,6 +806,17 @@
     lightbox.addEventListener('click', function (e) {
       if (e.target === lightbox || e.target.id === 'image-lightbox-stage') {
         closeLightbox();
+        return;
+      }
+      if (lbMoved) {
+        lbMoved = false;
+        return;
+      }
+      if (e.target.closest && e.target.closest('#image-lightbox-questions')) {
+        return;
+      }
+      if (lbScale <= 1 && (e.target === lbImg || e.target === lbImgWrap || e.target === lbCaption)) {
+        closeLightbox();
       }
     });
 
@@ -814,6 +830,7 @@
     }, { passive: false });
 
     lbImg.addEventListener('pointerdown', function (e) {
+      lbMoved = false;
       if (lbScale <= 1) return;
       lbDragging = true;
       lbStartX = e.clientX - lbTx;
@@ -821,8 +838,11 @@
     });
     window.addEventListener('pointermove', function (e) {
       if (!lbDragging) return;
-      lbTx = e.clientX - lbStartX;
-      lbTy = e.clientY - lbStartY;
+      var nx = e.clientX - lbStartX;
+      var ny = e.clientY - lbStartY;
+      if (Math.abs(nx - lbTx) > 3 || Math.abs(ny - lbTy) > 3) lbMoved = true;
+      lbTx = nx;
+      lbTy = ny;
       applyLbTransform();
     });
     window.addEventListener('pointerup', function () { lbDragging = false; });
@@ -1004,26 +1024,33 @@
         var q = map[qNum];
         if (!q) return;
         var card = sheet.querySelector('.question-card[data-' + attrPrefix + '="' + qNum + '"]');
-        var fb = document.getElementById(attrPrefix + '-fb-' + qNum);
-        if (!card || !fb) return;
+        if (!card) return;
+
+        card.querySelectorAll('.option-wrapper').forEach(function (wrap) {
+          wrap.classList.remove('has-feedback', 'is-correct-wrap', 'is-wrong-wrap');
+        });
+
+        card.querySelectorAll('.feedback-box').forEach(function (fb) {
+          fb.className = 'feedback-box';
+          fb.innerHTML = '';
+        });
 
         card.querySelectorAll('.option-item').forEach(function (optEl) {
           var opt = optEl.getAttribute('data-opt');
           optEl.classList.remove('selected', 'correct-option', 'wrong-option');
           if (opt === chosenOpt) {
-            optEl.classList.add('selected', opt === q.correct ? 'correct-option' : 'wrong-option');
+            var isOptCorrect = opt === q.correct;
+            optEl.classList.add('selected', isOptCorrect ? 'correct-option' : 'wrong-option');
+            var wrap = optEl.closest('.option-wrapper');
+            var fb = document.getElementById(attrPrefix + '-fb-' + qNum + '-' + opt);
+            var text = (q.explanations && q.explanations[chosenOpt]) || '';
+            if (wrap && fb && text) {
+              wrap.classList.add('has-feedback', isOptCorrect ? 'is-correct-wrap' : 'is-wrong-wrap');
+              fb.className = 'feedback-box show ' + (isOptCorrect ? 'correct-text' : 'wrong-text');
+              fb.innerHTML = '<div class="feedback-content">' + escapeHtml(text) + '</div>';
+            }
           }
         });
-
-        if (!chosenOpt) {
-          fb.className = 'feedback-box';
-          fb.innerHTML = '';
-          return;
-        }
-        var isRight = chosenOpt === q.correct;
-        var text = (q.explanations && q.explanations[chosenOpt]) || '';
-        fb.className = 'feedback-box show ' + (isRight ? 'correct-text' : 'wrong-text');
-        fb.innerHTML = '<span class="feedback-icon">' + (isRight ? SVG.check : SVG.cross) + '</span><div class="feedback-content">' + escapeHtml(text) + '</div>';
       }
 
       sheet.querySelectorAll('.option-item[data-' + attrPrefix + ']').forEach(function (optEl) {
@@ -1165,14 +1192,17 @@
       if (done.length > 0) {
         vocabCompletedArea.style.display = '';
         vocabCompletedPool.innerHTML = '';
+        var completedRow = document.createElement('div');
+        completedRow.className = 'vocab-completed-row';
         done.forEach(function (item) {
           var pill = document.createElement('button');
           pill.type = 'button';
           pill.className = 'vocab-completed-pill';
           pill.textContent = item.word;
           pill.addEventListener('click', function () { openDictModal(item, false); });
-          vocabCompletedPool.appendChild(pill);
+          completedRow.appendChild(pill);
         });
+        vocabCompletedPool.appendChild(completedRow);
       } else {
         vocabCompletedArea.style.display = 'none';
         vocabCompletedPool.innerHTML = '';
@@ -1209,9 +1239,11 @@
       chip.addEventListener('dragstart', function (e) {
         didDrag = true;
         draggedKey = item.key;
-        chip.classList.add('dragging');
         if (vocabTargets) vocabTargets.classList.add('vocab-dragging-active');
         try { e.dataTransfer.setData('text/plain', item.key); } catch (err) {}
+        requestAnimationFrame(function () {
+          if (draggedKey === item.key) chip.classList.add('dragging');
+        });
       });
       chip.addEventListener('dragend', function () {
         chip.classList.remove('dragging');
@@ -1251,6 +1283,7 @@
           avatar.style.zIndex = '9999';
           avatar.style.pointerEvents = 'none';
           document.body.appendChild(avatar);
+          chip.classList.add('dragging');
           if (vocabTargets) vocabTargets.classList.add('vocab-dragging-active');
         }
         if (touchDragging) {
@@ -1270,6 +1303,7 @@
         touchActive = false;
         if (touchDragging) {
           if (avatar) { avatar.remove(); avatar = null; }
+          chip.classList.remove('dragging');
           if (vocabTargets) vocabTargets.classList.remove('vocab-dragging-active');
           if (lastOverCard) {
             var targetKey = lastOverCard.getAttribute('data-target-key');
@@ -1305,11 +1339,17 @@
 
     // Clickable inline .vocab-in-text spans
     sheet.querySelectorAll('.vocab-in-text').forEach(function (span) {
+      var key = span.getAttribute('data-key');
+      if (key && (visitedVocab[key] || completedVocab.indexOf(key) !== -1)) {
+        span.classList.add('is-visited');
+      }
       span.addEventListener('click', function (e) {
         if (e.shiftKey || hasActiveSelection()) return;
-        var key = span.getAttribute('data-key');
         var item = vocabData[key];
         if (!item) return;
+        visitedVocab[key] = true;
+        span.classList.add('is-visited');
+        saveState();
         if (completedVocab.indexOf(key) !== -1) openDictModal(item, false);
         else openHintModal(item);
       });
