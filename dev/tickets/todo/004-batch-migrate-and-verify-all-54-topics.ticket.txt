@@ -1,0 +1,76 @@
+TICKET: 004
+TITLE: Batch-migrate all 54 topics to data.js and run automated parity audit
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: 003
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+Convert all 54 existing `topics/<slug>/index.html` files into clean, deterministic
+`topics/<slug>/data.js` files using a one-time Node extraction script, and prove 100%
+content parity via an automated verification script before any legacy HTML file is ever
+deleted.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Create one-time migration script `scripts/migrate-to-data.js`:
+   - Iterates over all 54 directories in `topics/` (and also reads existing `data-topic`
+     keywords from root `index.html` cards so search keywords are preserved).
+   - Extracts every activity-specific field from `topics/<slug>/index.html` into
+     `topics/<slug>/data.js` (`window.ACTIVITY_DATA = { ... };`):
+     * Metadata: `slug`, `lang`, `level`, `stamp`, `title`, `subtitle`, `created`, `user`,
+       `searchKeywords`.
+     * Media: `icon` (`file`, `width`, `height`, `hash` from filesystem/HTML), `audio`,
+       `images` (`id`, `file`, `title`, `width`, `height`, per-image `questions`).
+     * Optional sections: `teacherQuestions`, `grammarExamples`, `grammarQuiz`,
+       `relatedLinks`.
+     * Core sections: `readingHtml` (preserving inner markup including `.vocab-in-text`,
+       `.grammar-in-text`, `<h3>`, `<p>`, and `<table class="lecture-table">`),
+       `quickQuiz` (20 questions + quotes), `deepQuiz` (questions + per-option
+       explanations), `vocab` (10 items), `openQuestions` (plain question text, stripping
+       hardcoded Google lookup anchor wrappers since `assets/activity.js` generates them).
+   - Formats output deterministically (valid, readable JS, UTF-8, clean indentation).
+
+2. Create automated verification script `scripts/verify-migration.js`:
+   - Loads every generated `topics/<slug>/data.js` in a Node `vm` sandbox and compares it
+     against its source `topics/<slug>/index.html`:
+     * Valid JS syntax & `window.ACTIVITY_DATA.slug === slug`.
+     * Non-empty `lang`, `level`, `stamp`, `title`, `subtitle`, `created`, `user`.
+     * Exact count match for: `images`, `teacherQuestions`, `quickQuiz` (expected 20),
+       `deepQuiz`, `grammarQuiz`, `vocab` (expected 10), `openQuestions`, `relatedLinks`.
+     * Every `quickQuiz`, `deepQuiz`, and `grammarQuiz` question has valid `correct`
+       letter (`A`/`B`/`C`/`D`), all 4 options non-empty, and non-empty quote/explanations.
+     * Every `vocab` item has `key`, `word`, `pos`, `def`, `hint`, `sentence`.
+     * All 5 table topics (`diariobiologomarino`, `palermonapoli`, `passatoremoto`,
+       `passeggiataancona`, `scatoladilatta`) preserve `<table` in `readingHtml`.
+     * All 6 teacher-question topics preserve `teacherQuestions.length > 0`.
+     * All 20 grammar-quiz topics preserve `grammarQuiz.length > 0`.
+     * Every `data-gkey` in `readingHtml` has a matching entry in `grammarExamples` (when
+       `grammarExamples` existed in the source HTML).
+     * Every referenced `icon.file`, `audio`, and `images[].file` exists on disk.
+     * No lingering raw Google search `<a>` tags left inside `openQuestions[].text`.
+     * Exits non-zero if ANY of the 54 topics has a single error or mismatch.
+
+3. Run `node scripts/migrate-to-data.js` and `node scripts/verify-migration.js`, inspect
+   any warnings or edge cases across all 5 languages (`es`, `it`, `en`, `fr`, `nl`), fix
+   the extractor/data until verification passes 54/54 with 0 errors.
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Do NOT delete `topics/<slug>/index.html` yet (kept until Ticket 007).
+- Handle historical HTML variations across older vs. newer topics gracefully (for example,
+  slightly different class names, section IDs, or JS variable names across the 54 files —
+  log any topic that hits a fallback parser path so it can be spot-checked).
+- Spot-check at least 1 topic per language (`es`, `it`, `en`, `fr`, `nl`) plus an older
+  topic (e.g., `colombia` or `denhaag`) in the browser via `activity.html?topic=<slug>`.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] All 54 directories under `topics/` contain a valid `data.js`.
+- [ ] `node scripts/verify-migration.js` passes for all 54/54 topics with 0 errors.
+- [ ] Spot checks in browser via `activity.html?topic=<slug>` across all 5 active
+      languages (`es`, `it`, `en`, `fr`, `nl`) render cleanly with zero console errors.
+- [ ] All existing `topics/*/index.html` files remain intact until Ticket 007.

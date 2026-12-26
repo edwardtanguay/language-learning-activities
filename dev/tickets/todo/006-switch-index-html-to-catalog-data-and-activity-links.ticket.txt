@@ -1,0 +1,71 @@
+TICKET: 006
+TITLE: Switch root index.html to render dynamically from data/catalog.js and link to activity.html
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: 002, 005
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+Root `index.html` is currently ~214 KB with 54 hardcoded `<article class="activity-card">`
+blocks linking to `topics/<slug>`.
+
+Refactor `index.html` so it loads `data/catalog.js`, renders all activity cards
+dynamically with the exact same visual layout and features, and navigates to
+`activity.html?topic=<slug>`.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Update root `index.html` to load `<script src="data/catalog.js"></script>` and render
+   `#activities-list` dynamically from `window.CATALOG_DATA`:
+   - Preserve exact card markup, classes (`.activity-card`, `.has-icon`,
+     `.activity-card-icon-wrap`, `.profile-zoom-btn`, `.activity-card-stamp`,
+     `.activity-card-title`, `.activity-card-desc`, `.activity-card-date`), intrinsic
+     `width`/`height`, skeleton loading (`__markImgLoaded` / `__markImgError`), and
+     language color variables.
+   - Update card navigation (`openCard`) to open `activity.html?topic=<slug>` (working on
+     both `http(s)://` and `file:///`).
+   - Keep profile icon zoom button opening the existing `#image-lightbox` on `index.html`
+     with `topics/<slug>/<icon.file>`.
+
+2. Preserve all existing `index.html` behavior 1:1:
+   - Language radio filters (`#lang-radio-group`, `?lang=<code>` URL parameter & permalink
+     copy button — slashless root URL `https://language-learning-activities.vercel.app` or
+     `https://language-learning-activities.vercel.app?lang=it`).
+   - User filter mode (`?user=<name>`, if supported in current `index.html`).
+   - Existing `#search-input` + `#search-clear-btn` filtering over title, subtitle, and
+     `searchKeywords` (to be expanded further in Ticket 011).
+   - `#no-results` empty state when filters match zero cards.
+   - `#catchup-dots` private progress markers computed from `CATALOG_DATA` `created` dates.
+   - Site-wide Dark / Light mode toggle (`site_theme`, dark default).
+   - Top navigation (`activities` / `notes`).
+   - Bidirectional Mobile Page Whoosh Transitions (`max-width: 680px`):
+     * Forward: tapping a card on `index.html` slides `index.html` out left while
+       `activity.html?topic=<slug>` slides in from right at 100% opacity.
+     * Backward: tapping `activities` / back link on `activity.html?topic=<slug>` slides
+       `activity.html` out right while `index.html` slides in from left at 100% opacity.
+     * Update `pointerdown` prefetch to target `activity.html?topic=<slug>` (and
+       `topics/<slug>/data.js`).
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Visual appearance and interactive behavior of `index.html` must remain indistinguishable
+  from before on both desktop and mobile.
+- Ensure `index.html` shrinks substantially (~214 KB -> ~60 KB) now that the 54 hardcoded
+  HTML cards are removed.
+- Ensure cached icon images still get `is-cached` / instant display with zero skeleton
+  flash when returning from an activity page on mobile.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `index.html` renders all 54 cards from `data/catalog.js` with identical visual
+      styling in light and dark mode on desktop and mobile.
+- [ ] Clicking any card opens `activity.html?topic=<slug>` and loads the full activity
+      cleanly on both HTTP and `file:///`.
+- [ ] Clicking the back link / `activities` nav on `activity.html?topic=<slug>` returns
+      to `index.html` with working mobile whoosh transitions in both directions.
+- [ ] Language filters (`?lang=...`), `#search-input`, `#catchup-dots`, permalink copy,
+      and profile icon lightbox all work identically to before.
+- [ ] Zero console errors on desktop or mobile.

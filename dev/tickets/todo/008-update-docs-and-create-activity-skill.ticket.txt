@@ -1,0 +1,66 @@
+TICKET: 008
+TITLE: Update AGENTS.md, README.md, and create-activity skill for the shared activity.html + data.js architecture
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: 007
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+One of the primary goals of this refactoring is making new activities much faster and less
+error-prone to create. Right now, `AGENTS.md`, `README.md`, and
+`.agents/skills/create-activity/SKILL.md` still instruct contributors and AI agents to
+create a self-contained ~330 KB `topics/<foldername>/index.html` and register it manually
+in `index.html`.
+
+Update all documentation and skills so the documented architecture matches the new reality
+100% — creating a new activity now only requires writing `topics/<slug>/data.js` +
+`audio/lectura-<slug>.mp3` and running `npm run pd`.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Update `AGENTS.md`:
+   - Update Repository Structure (`activity.html`, `assets/activity.css`,
+     `assets/activity-i18n.js`, `assets/activity.js`, `data/catalog.js`,
+     `topics/<slug>/data.js`).
+   - Replace the old "Self-Contained File" rule with the new shared-engine architecture
+     (`activity.html?topic=<slug>` + `assets/` + `topics/<slug>/data.js`).
+   - Update URL/permalink documentation (`/activity.html?topic=<slug>` + `vercel.json`
+     legacy `/topics/:slug` redirects).
+   - Update `npm run pd` description (reads/updates `data.js` and generates
+     `data/catalog.js`; no HTML regex-patching).
+   - Keep all design, pedagogical, visual, accessibility, i18n, audio, vocab, quiz, and
+     content quality rules intact (e.g., ~400 words reading, 10 non-cognate unique vocab
+     words, 20 quick quiz questions, 4–6 deep quiz questions, dark-default theme,
+     1970s handout styling, etc.).
+
+2. Update `.agents/skills/create-activity/SKILL.md`:
+   - Rewrite file-creation instructions so `/create-activity` generates ONLY:
+     1. `topics/<slug>/data.js` matching the canonical `window.ACTIVITY_DATA` schema.
+     2. `topics/<slug>/audio/lectura-<slug>.mp3` via `edge-tts`.
+     3. Runs `npm run pd` to assign unique `created` date, `user`, icon/image dimensions,
+        and rebuild `data/catalog.js` (no manual editing of root `index.html` needed!).
+   - Keep the `/grill-me` interview, pedagogical quality rules, vocab uniqueness check
+     (now trivially checked across `topics/*/data.js`!), and voice/audio rules intact.
+
+3. Update `README.md`:
+   - Reflect the simplified workflow for adding or editing activities via `data.js` and
+     `npm run pd`.
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Do NOT change any runtime code in this ticket — documentation and skill instructions
+  only.
+- Ensure no stale references remain to creating `topics/<slug>/index.html` or manually
+  copy-pasting `<article class="activity-card">` HTML into `index.html`.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `AGENTS.md`, `README.md`, and `.agents/skills/create-activity/SKILL.md` accurately
+      document `activity.html?topic=<slug>`, `assets/`, `topics/<slug>/data.js`, and
+      `data/catalog.js`.
+- [ ] `/create-activity` instructions contain a clear `data.js` template/checklist and no
+      longer ask agents to generate 8,500-line standalone HTML files.
+- [ ] No stale instructions referencing `topics/<slug>/index.html` remain in those 3 files.

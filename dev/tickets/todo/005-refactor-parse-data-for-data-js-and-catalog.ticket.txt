@@ -1,0 +1,83 @@
+TICKET: 005
+TITLE: Refactor scripts/parse-data.js (npm run pd) to operate on data.js and emit data/catalog.js
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: 004
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+`scripts/parse-data.js` is currently ~4,531 lines because most of it parses and regex-
+patches 54 standalone HTML files and static `<article>` cards in `index.html`.
+
+Now that every activity's data lives in `topics/<slug>/data.js`, refactor `npm run pd`
+to load and update `data.js` files cleanly as JavaScript objects and generate a single
+`data/catalog.js` manifest for `index.html`. This dramatically shrinks and simplifies
+`parse-data.js` while preserving every existing `npm run pd` workflow.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Add clean `data.js` reader/writer helpers in `scripts/parse-data.js`:
+   - `readActivityData(slug)`: evaluates `topics/<slug>/data.js` in a Node `vm` sandbox
+     (`{ window: {} }`) and returns the `ACTIVITY_DATA` object.
+   - `writeActivityData(slug, data)`: writes `window.ACTIVITY_DATA = ...;\n` back to
+     `topics/<slug>/data.js` with clean, deterministic formatting.
+
+2. Update all activity-sync responsibilities in `scripts/parse-data.js` to operate on
+   `data.js` instead of `topics/<slug>/index.html`:
+   - Directory naming guard (`ensureNoHyphenTopicDirs`).
+   - Bulk image import (`import-images/` / legacy `imageparse/`): match, rename, move into
+     `topics/<slug>/images/`, detect/set topic icons (`icon-<slug>.<ext>`), compute
+     EXIF-aware intrinsic `width`/`height` and short file hashes, update `data.icon` and
+     `data.images` (preserving map-first sorting and titles).
+   - `import-text/import.dpod.txt` sync:
+     * Parse teacher questions, per-image questions (matched to `data.images`), and related
+       links per `## <slug>` section, writing them cleanly into `data.teacherQuestions`,
+       `data.images[].questions`, and `data.relatedLinks` (deduplicating repeated entries).
+   - Unique advancing `created` date assignment (`latestExistingDate + 1 day`, preventing
+     duplicates across all activities) written to `data.created`.
+   - `user` assignment (`--user=<name>` CLI flag + interactive prompt for missing users)
+     written to `data.user`.
+   - Non-breaking punctuation space normalization (`&nbsp;` before `:`, `;`, `!`, `?`, `%`,
+     `»` and after `«`) for French/spaced-punctuation activities inside `data.readingHtml`
+     and text fields.
+   - Remove obsolete HTML-patching functions (`updateActivityHtml`, `ensureLightboxAssets`,
+     `updateAllSectionHeadings`, `syncActivitySeoAndFavicon`, `buildSectionImagesHtml`,
+     `buildSectionQuestionsHtml`, `buildSectionRelatedLinksHtml`,
+     `syncActivityReadingEnhancements`, `syncActivityNotesLink`,
+     `updateCatalogHtmlForIcons`, etc.).
+
+3. Generate `data/catalog.js` during `npm run pd`:
+   - Outputs `window.CATALOG_DATA = [ ... ];` sorted newest-first (or matching existing
+     catalog ordering) containing every field `index.html` needs to render cards without
+     hardcoded HTML:
+     `{ slug, lang, level, stamp, title, subtitle, created, user, icon, searchKeywords }`.
+   - (Keep the structure easy to extend in Tickets 010 and 011 with `terms`, `vocab`, and
+     `images` search fields.)
+
+4. Preserve existing `notes/` syncing (`syncNotesPages` and `data/notes/` parsing) 100%
+   unchanged.
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Running `npm run pd` twice in a row must be strictly idempotent (zero diff on second run).
+- Running `npm run pd` must preserve all 54 existing `created` dates and `user` values
+  without mutating or shifting them.
+- Verify no duplicate related links (note: `import-text/import.dpod.txt` currently has a
+  couple of duplicated link lines under `borrascadiane` and `corsadicembre` — deduplicate
+  cleanly by URL).
+- Do NOT break `notes/index.html` generation.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `npm run pd` runs cleanly with exit code 0 across all 54 `topics/*/data.js` files.
+- [ ] Running `npm run pd` a second time produces zero file changes (idempotent).
+- [ ] `data/catalog.js` is generated, passes `node --check data/catalog.js`, and contains
+      all 54 activities with accurate `slug`, `lang`, `level`, `stamp`, `title`,
+      `subtitle`, `created`, `user`, `icon` (dimensions + hash), and `searchKeywords`.
+- [ ] All 54 existing `created` dates and `user` values match their pre-refactor values.
+- [ ] `notes/` generation remains unaffected.
+- [ ] `scripts/parse-data.js` is significantly smaller and free of activity HTML regex
+      patching.

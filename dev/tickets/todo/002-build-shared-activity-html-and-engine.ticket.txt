@@ -1,0 +1,125 @@
+TICKET: 002
+TITLE: Build shared root activity.html shell and assets/activity.js engine
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: 001
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+Create the single shared activity runtime (`/activity.html` + `assets/activity.js`) that
+renders any activity from `topics/<slug>/data.js` via `activity.html?topic=<slug>`.
+
+After this ticket, every piece of interactive functionality — vocabulary drag-and-drop,
+Google lookup URLs, quizzes, bookmarks, audio playback, lightbox zoom, dark mode, jump
+navigation, mobile whoosh transitions, and reset — lives in ONE place instead of being
+duplicated 54 times.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Create root `/activity.html`:
+   - Early inline `<head>` script:
+     * Reads `site_theme` from `localStorage` and applies `data-theme="dark"` before paint
+       whenever `localStorage.getItem('site_theme') !== 'light'`.
+     * Defines `window.__markImgLoaded` and `window.__markImgError` for immediate image
+       skeletons / fade-in / cached-instant display.
+     * Parses `?topic=<slug>` from `window.location.search` (sanitizing slug to
+       `/^[a-z0-9]+$/i`).
+     * Loads Google Fonts `Inter` and links `assets/activity.css`.
+     * Includes generic fallback favicon and OpenGraph meta tags for `activity.html`.
+   - Loads `assets/activity-i18n.js`, dynamically injects
+     `<script src="topics/<slug>/data.js">` (with `onerror` handler), and loads
+     `assets/activity.js` to bootstrap the page once `window.ACTIVITY_DATA` is ready.
+   - Provides a clean, styled fallback screen if `?topic=` is missing, invalid, or if
+     `topics/<slug>/data.js` fails to load, with a link back to `index.html`.
+   - Works identically over both `http(s)://` (Vercel / local server) and `file:///`.
+
+2. Create `assets/activity.js`:
+   - **Document Metadata & Paths**:
+     * Sets `<html lang>`, `document.title`, `--lang-color` (light & dark values from
+       `ACTIVITY_I18N`), and `<link rel="icon">` pointing to
+       `topics/<slug>/<icon.file>?v=<hash>` (when icon exists).
+     * Resolves all activity-local media relative to `topics/<slug>/` (icon, gallery
+       images, audio MP3) without needing a `<base>` tag hack.
+   - **Canonical Section Renderer & Dynamic Auto-Numbering**:
+     * Builds the entire `.handout-sheet` DOM from `window.ACTIVITY_DATA` +
+       `window.ACTIVITY_I18N`:
+       - Top utility bar (`.site-nav-menu` with `activities` -> `index.html` and `notes`
+         -> `notes`, plus `.activity-permalink-btn` copying clean URL
+         `https://language-learning-activities.vercel.app/activity.html?topic=<slug>`).
+       - Theme toggle button (`.theme-toggle-btn`) inside `<main class="handout-sheet">`.
+       - Header with optional topic icon (clicking opens fullscreen lightbox), `<h1>`,
+         `.stamp-badge`, `.handout-subtitle`.
+       - Stationary `.jump-nav` and `.sticky-jump-nav` generated dynamically from the
+         rendered sections (full 1:1 button parity + optional `.jump-bookmark-btn`).
+       - Canonical section ordering, auto-numbered `1..N`:
+         1. Images (`Imágenes` / etc.) — always rendered (shows localized empty-state note
+            if `images.length === 0`; stamps `width`, `height`, `--img-ratio` for CLS=0).
+         2. Teacher Questions — rendered only if `teacherQuestions.length > 0`.
+         3. Reading (`Lectura` / etc.) — includes `.lectura-audio-player` (when `audio`
+            exists) + `<article class="reading-content">` rendering `readingHtml`
+            (preserving `.vocab-in-text`, `.grammar-in-text`, and `<table class="lecture-table">`).
+         4. Quick Comprehension (2×2 grid of rapid-fire fact questions).
+         5. Deep Comprehension (analytical multiple-choice with per-option explanations).
+         6. Grammar Quiz — rendered only if `grammarQuiz.length > 0`.
+         7. Vocabulary (waiting chip pool, definition drop cards, completed pill pool).
+         8. Discussion Questions (`openQuestions`).
+         9. Related Links — rendered only if `relatedLinks.length > 0`.
+       - Bottom actions bar (`.back-link` on left, `.reset-container` + in-place
+         confirmation on right) and standardized footer with `.activity-created-date`.
+   - **Centralized External Link Builders (Single Source of Truth)**:
+     * `buildVocabLookupUrl(word, langName)` — builds the Google search URL for vocabulary
+       definition + English translation + 3 bilingual example sentences.
+     * `buildOpenQuestionLookupUrl(questionText, langName)` — builds the Google search URL
+       for the 3-sentence answer assuming the reader is from Germany.
+     * Changing either URL format now requires editing ONE line in `assets/activity.js`.
+   - **All Interactive Behaviors (1:1 Parity with Current Activities)**:
+     * `localStorage` persistence using `STORAGE_KEY = 'activity_' + data.slug` (exact same
+       key and state shape so existing learner progress, quiz answers, vocab completion,
+       visited highlights, and bookmarks are preserved seamlessly).
+     * Vocabulary drag-and-drop (desktop custom drag avatar + mobile touch drag with
+       `touch-action: none`, 8px threshold, 25ms haptic, edge auto-scroll, FLIP animation
+       on correct drop, instant 0ms modal dismissal, row balancing for waiting & completed
+       pools, clickable `.vocab-in-text` spans).
+     * Grammar highlight click popups (`data-gkey` using `data.grammarExamples` + visited
+       state tracking).
+     * Quick Comprehension, Deep Comprehension, and Grammar Quiz selection, feedback, and
+       state restoration.
+     * Shift + double-click Word Bookmarks across worksheet content (with selection
+       clearing, persistence, bookmark jump button cycling, and delete-on-click).
+     * Lectura Audio Player (play/pause, seek bar, time display, speed cycling
+       `1×/0.85×/0.75×/1.15×`, `-5s`/`+5s` seek buttons, `Ctrl+ArrowLeft`/`Ctrl+ArrowRight`
+       shortcuts, non-interfering sticky behavior during playback).
+     * Fullscreen Image Lightbox (desktop zoom/pan buttons + wheel/drag, mobile pinch-zoom,
+       caption, per-image discussion questions, keyboard Escape/Left/Right navigation).
+     * Section Jump Navigation (snappy ~280ms scroll, clicking `1` scrolls to pixel `0`,
+       other sections scroll with desktop 62px / mobile 66px offset, desktop
+       `ArrowLeft`/`ArrowRight` section navigation, strict sticky visibility trigger).
+     * Mobile Page Whoosh Transitions (`max-width: 680px`, `sessionStorage` snapshot +
+       Shadow DOM overlay for incoming forward slide and outgoing backward slide back to
+       `index.html`).
+     * Embedded in-place Reset confirmation (8s auto-revert, clears `STORAGE_KEY` only —
+       never touches `site_theme`, reloads scrolled to top).
+     * Site-wide Dark / Light Mode toggle (`site_theme` in `localStorage`).
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- All user-visible text on `activity.html` must come exclusively from `data.js` and
+  `ACTIVITY_I18N[data.lang]` (strict target language exclusivity).
+- All text across the worksheet must remain freely selectable/copyable; clicking modals
+  when text is selected must NOT dismiss the modal.
+- Do NOT break or modify any existing `topics/*/index.html` or `index.html` in this ticket.
+- Keep `assets/activity.js` cleanly organized into well-named sections/functions so bugs
+  are effortless to locate and fix.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `activity.html` and `assets/activity.js` exist and pass `node --check assets/activity.js`.
+- [ ] Opening `activity.html` with no `?topic=` or an invalid slug renders a clean error
+      state with a working link back to `index.html` (no uncaught console errors).
+- [ ] All interactive features listed above are implemented cleanly in `assets/activity.js`
+      using `STORAGE_KEY = 'activity_' + slug`.
+- [ ] Google lookup URL generation for both vocabulary words and discussion questions lives
+      in single centralized helper functions.

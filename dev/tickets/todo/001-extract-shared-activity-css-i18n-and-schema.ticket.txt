@@ -1,0 +1,117 @@
+TICKET: 001
+TITLE: Extract shared activity CSS, i18n dictionary, and canonical data.js schema
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: None
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+Currently, all 54 activities under `topics/<slug>/index.html` duplicate ~92 KB of CSS,
+~135 KB of JavaScript, and localized UI strings (~18 MB total across the repo). Fixing a
+single CSS or UI bug requires patching 54 separate HTML files and leads to drift between
+older and newer activities.
+
+This ticket establishes the shared foundation for the new single-engine architecture
+without changing any existing live pages yet:
+1. Shared stylesheet (`assets/activity.css`)
+2. Shared localization & language-color dictionary (`assets/activity-i18n.js`)
+3. Documented canonical `window.ACTIVITY_DATA` schema (`assets/activity-schema.md` or
+   comment header in `assets/activity-i18n.js`) that tickets 002–005 will implement.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Create `assets/activity.css`:
+   - Start from the most up-to-date activity CSS (e.g., `topics/islasallimite/index.html`).
+   - Audit and merge any variant-specific CSS rules that only exist in subsets of the 54
+     topics so NO visual styling is lost:
+     * Reading reference tables (`.lecture-table`, `.table-group-row`, responsive wrapper)
+       used in `diariobiologomarino`, `palermonapoli`, `passatoremoto`,
+       `passeggiataancona`, and `scatoladilatta`.
+     * Teacher Questions section styles (`#teacher-questions-section`, `.questions-list`)
+       used in `denhaag`, `dimanchesaparis`, `historiaweb`, `notresalut`,
+       `volcanesecuador`, and `voyageenbourgogne`.
+     * Grammar Quiz section styles (`.grammar-q-card`, `#grammar-quiz-container`,
+       `.grammar-in-text`).
+     * Related Links section styles (`#related-links-section`, `.related-links-list`).
+     * Full light + dark mode (`html[data-theme="dark"]`) tokens and brightened
+       `--lang-color` overrides for all 11 supported languages (`es`, `en`, `de`, `fr`,
+       `it`, `nl`, `pl`, `ru`, `el`, `is`, `da`).
+     * All desktop and mobile (`max-width: 680px`) rules: header/stamp alignment, full-width
+       mobile jump nav & sticky pill, sticky audio player, vocab chips/pills/avatars/modals,
+       skeleton sheen & image fade-in, fullscreen lightbox, mobile page whoosh transitions,
+       and bottom actions bar / embedded reset confirmation.
+
+2. Create `assets/activity-i18n.js`:
+   - Classic browser script (compatible with both HTTPS and `file:///`) exposing
+     `window.ACTIVITY_I18N`.
+   - Include complete language configuration for all 11 languages currently defined in
+     `scripts/parse-data.js` (`es`, `en`, `de`, `fr`, `it`, `nl`, `pl`, `ru`, `el`, `is`,
+     `da`):
+     * Language display name in English (for Google lookup prompts, e.g., `"Spanish"`,
+       `"Italian"`, `"French"`, `"English"`, `"Dutch"`, `"German"`, etc.) and native name.
+     * Light-mode and dark-mode `--lang-color` values matching `AGENTS.md`.
+     * Section titles, right-side action hints, jump-link tooltip templates (`{N}`), and
+       back-to-top tooltips for every section:
+       - Images (`images`) + localized empty-state text ("no images yet")
+       - Teacher Questions (`teacherQuestions`)
+       - Reading (`reading`)
+       - Quick Comprehension (`quickQuiz`)
+       - Deep Comprehension (`deepQuiz`)
+       - Grammar Quiz (`grammarQuiz`)
+       - Vocabulary (`vocab`)
+       - Discussion Questions (`openQuestions`, including mobile short label e.g.
+         `Preguntas` with `<span class="hide-mobile"> de debate</span>` / equivalent)
+       - Related Links (`relatedLinks`)
+     * UI control strings in each target language:
+       - Back link (`← Índice de Actividades`, etc.)
+       - Top nav labels (`activities`, `notes`)
+       - Theme toggle `title` / `aria-label` (light / dark)
+       - Permalink button idle & copied labels
+       - Audio player labels (`play`, `pause`, `speed`, `seekBack`, `seekForward`, progress)
+       - Vocab modal/tooltip strings (`viewHint`, `lookupWord`, `correctFeedback`,
+         `wrongFeedback`)
+       - Discussion question Google lookup tooltip/label
+       - Lightbox controls (`close`, `zoomIn`, `zoomOut`, `zoomReset`, `prev`, `next`,
+         `questionsHeading`)
+       - Reset button & embedded confirmation strings (`resetLabel`, `confirmPrompt`,
+         `cancel`, `confirmYes`)
+       - Error/fallback strings when `?topic=` is missing or fails to load.
+
+3. Document the canonical `window.ACTIVITY_DATA` contract (as a concise block comment at
+   the top of `assets/activity-i18n.js` or in `docs/activity-schema.md`):
+   - Required top-level fields:
+     `slug`, `lang`, `level`, `stamp`, `title`, `subtitle`, `created`, `user`, `icon`,
+     `audio`, `searchKeywords`, `images`, `teacherQuestions`, `readingHtml`,
+     `grammarExamples`, `quickQuiz`, `deepQuiz`, `grammarQuiz`, `vocab`, `openQuestions`,
+     `relatedLinks`.
+   - Specify exact shape of every nested object (e.g., `icon: { file, width, height, hash } | null`,
+     `images: [{ id, file, title, width, height, questions }]`,
+     `quickQuiz: [{ num, question, options: { A, B, C, D }, correct, quote }]`,
+     `deepQuiz` / `grammarQuiz: [{ num, question, options: { A, B, C, D }, correct, explanations: { A, B, C, D } }]`,
+     `vocab: [{ key, word, pos, def, hint, sentence }]`,
+     `openQuestions: [{ text }]`,
+     `relatedLinks: [{ title, url, description }]`).
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Do NOT modify or delete any existing `topics/*/index.html`, `index.html`, or
+  `scripts/parse-data.js` in this ticket.
+- Classic `<script>` and `<link>` loading only (no ES module `import`/`export`) so offline
+  `file:///` viewing continues to work with zero CORS issues.
+- Verify that every CSS rule in all 54 topics' `<style>` blocks is accounted for before
+  finalizing `assets/activity.css`.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `assets/activity.css` exists and contains complete light/dark, desktop/mobile, and
+      variant styles (reading tables, teacher questions, grammar quiz, related links,
+      lightbox, audio player, vocab DnD, jump navs, whoosh transitions).
+- [ ] `assets/activity-i18n.js` parses cleanly (`node --check assets/activity-i18n.js`) and
+      covers all 11 languages with zero missing keys for the 5 active languages
+      (`es`, `it`, `en`, `fr`, `nl`).
+- [ ] Canonical `window.ACTIVITY_DATA` schema is clearly documented and covers every
+      content field found across all 54 existing topics.
+- [ ] Existing site (`index.html` and all `topics/*/index.html`) remains 100% untouched.

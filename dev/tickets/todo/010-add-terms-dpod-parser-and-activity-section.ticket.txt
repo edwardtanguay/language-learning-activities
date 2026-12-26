@@ -1,0 +1,89 @@
+TICKET: 010
+TITLE: Add /data/terms.dpod.txt parser in npm run pd and Terms section on activity.html
+PHASE: Phase 2 — Follow-Up Features Enabled by the Refactor
+DEPENDS ON: 009
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+Build an organized encyclopedia of domain/cultural terms tied to each activity so learners
+can reference key organizations, cultural concepts, and real-world terms directly at the
+end of each activity (and search them from `index.html` in Ticket 011).
+
+Terms are authored in a simple human-friendly `/data/terms.dpod.txt` file, parsed by
+`npm run pd` into each activity's `activities/<slug>/data.js` and `data/catalog.js`, and
+displayed cleanly at the end of each activity right BEFORE the Related Links section.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Create `/data/terms.dpod.txt` seeded with the initial `borrascadiane` entries:
+   ```
+   - borrascadiane
+   	- DGT;un organismo autónomo[3] del Gobierno de España dependiente del Ministerio del Interior responsable de la ejecución de la política vial en las vías de titularidad estatal de España;https://es.wikipedia.org/wiki/Direcci%C3%B3n_General_de_Tr%C3%A1fico
+   	- AEMET;La Agencia Estatal de Meteorología, un organismo público español cuyo objetivo básico es la prestación de servicios meteorológicos que sean competencia del Estado;https://es.wikipedia.org/wiki/Agencia_Estatal_de_Meteorolog%C3%ADa
+   	- El Gordo; significa “The Fat One” o “The Big One”, es uno de los sorteos de lotería más importantes y populares que se celebra en España cada 22 de diciembre;https://es.wikipedia.org/wiki/Sorteo_Extraordinario_de_Navidad
+   ```
+
+2. Extend `scripts/parse-data.js` (`npm run pd`) to parse `/data/terms.dpod.txt`:
+   - Parser format rules:
+     * Top-level bullet (`- <slug>` at column 0) selects the target activity slug.
+     * Indented child bullets (tabs or spaces + `- <term>;<definition>;<url>` or
+       `- <term>;<definition>` if URL is omitted) define terms for that activity.
+     * Trim leading/trailing whitespace on `term`, `definition`, and `url`.
+     * Handle definitions that might contain semicolons gracefully if a trailing `http(s)://`
+       URL is present (split first `;` for `term`, last `;http...` for `url`, middle as
+       `definition`).
+     * Warn clearly in console if a `<slug>` in `terms.dpod.txt` does not match any
+       folder in `activities/`.
+   - Sync parsed terms into each matching `activities/<slug>/data.js` as:
+     `terms: [{ term: "DGT", definition: "...", url: "https://..." }, ...]`
+     (and set `terms: []` for activities not listed in `terms.dpod.txt` so removals from
+     `terms.dpod.txt` also sync cleanly).
+   - Include `terms` in `data/catalog.js` entries so Ticket 011 can search them.
+
+3. Add localized Terms section to `assets/activity-i18n.js`, `assets/activity.css`, and
+   `assets/activity.js`:
+   - Localization (`assets/activity-i18n.js`) for all 11 languages:
+     * Section title (e.g., `es`: `Términos`, `en`: `Terms`, `it`: `Termini`,
+       `fr`: `Termes`, `de`: `Begriffe`, `nl`: `Termen`, `pl`: `Terminy`,
+       `ru`: `Термины`, `el`: `Όροι`, `is`: `Hugtök`, `da`: `Begreber`).
+     * Right-side action hint (e.g., `es`: `glosario de referencia`, `en`: `reference glossary`,
+       `it`: `glossario di riferimento`, `fr`: `glossaire de référence`, etc.).
+     * Jump-link tooltip template (`Ir a Sección {N}: Términos`, etc.).
+   - Placement & Visibility (`assets/activity.js`):
+     * Rendered ONLY when `data.terms && data.terms.length > 0`.
+     * Placed in canonical section order **after Discussion Questions** and **immediately
+       before Related Links**.
+     * Automatically receives its section number badge (`<span class="section-num">N</span>`)
+       and appears in both stationary `.jump-nav` and `.sticky-jump-nav`.
+   - Styling (`assets/activity.css`):
+     * Clean, borderless 1970s school-handout style consistent with Related Links and
+       other sections (works cleanly in both light & dark mode, desktop & mobile).
+     * Each term shows bold term name (as a link opening `target="_blank" rel="noopener noreferrer"`
+       if `url` is present, or plain bold text if `url` is empty) followed by its
+       definition, with full text selection and Shift+double-click bookmark compatibility.
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Keep terms inside per-activity view + `data/catalog.js` (no standalone Terms page).
+- Cleanly preserve or sanitize wiki citation markers only if desired — preserve exact
+  authored text from `terms.dpod.txt` without silently mangling user content, while
+  properly HTML-escaping `<`, `>`, `&`, `"` when rendering to DOM.
+- Running `npm run pd` twice must remain strictly idempotent.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `data/terms.dpod.txt` exists with the exact 3 `borrascadiane` entries (`DGT`,
+      `AEMET`, `El Gordo`).
+- [ ] `npm run pd` parses `data/terms.dpod.txt`, writes `terms` into
+      `activities/borrascadiane/data.js`, sets `terms: []` elsewhere, and includes
+      `terms` in `data/catalog.js`.
+- [ ] Opening `activity.html?activity=borrascadiane` displays the localized **Términos**
+      section right after Discussion Questions and right before **Enlaces relacionados**,
+      with working external links and correct section numbering in both jump navs.
+- [ ] Opening an activity without terms (e.g. `islasallimite`) does NOT render an empty
+      Terms section and keeps its section numbering unaffected.
+- [ ] Light mode, dark mode, desktop, and mobile layouts all look clean.
