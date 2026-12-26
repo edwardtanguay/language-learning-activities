@@ -85,7 +85,11 @@ window.ACTIVITY_DATA = {
       "title": "Piazza Gae Aulenti",
       "width": 547,
       "height": 541,
-      "questions": []
+      "questions": [
+        "Mia figlia ed io abbiamo fatto un giro in questa zona. Mi ricorda Potsdamer Platz a Berlino.",
+        "Quando è stato costruito questo \"parco commerciale\"? Si può dire che sia un successo?",
+        "Alcune iniziative, come questo caso di successo (Potsdamer Platz), e altre meno (Dreilinden Europarc)."
+      ]
     },
     {
       "id": "viapaolosarpi",
@@ -163,7 +167,9 @@ window.ACTIVITY_DATA = {
       "title": "Esselunga Viale Papiniano",
       "width": 1354,
       "height": 888,
-      "questions": []
+      "questions": [
+        "Perché è stato scelto dall'intelligenza artificiale? Si tratta di una catena di supermercati \"famosa\"? Esistono punti vendita Esselunga in altre città italiane?"
+      ]
     },
     {
       "id": "darsena",

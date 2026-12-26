@@ -69,7 +69,10 @@ window.ACTIVITY_DATA = {
       "title": "Gli usi del verbo «riuscire»",
       "width": 1152,
       "height": 864,
-      "questions": []
+      "questions": [
+        "Il termine \"ri-uscire\" sembra fuori posto; dovrebbe essere la prima voce, giusto?",
+        "E senza il trattino."
+      ]
     },
     {
       "id": "belfast",

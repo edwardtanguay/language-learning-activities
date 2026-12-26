@@ -816,21 +816,6 @@ window.ACTIVITY_DATA = {
       "title": "Cui (Treccani - La grammatica italiana)",
       "url": "https://www.treccani.it/enciclopedia/cui_(La-grammatica-italiana)/",
       "description": "Spiegazione della grammatica italiana Treccani sugli usi del pronome relativo indiretto «cui» con le preposizioni"
-    },
-    {
-      "title": "Campaccio (Wikipedia)",
-      "url": "https://it.wikipedia.org/wiki/Campaccio",
-      "description": "Storia e profilo della corsa campestre internazionale che si tiene ogni gennaio a San Giorgio su Legnano"
-    },
-    {
-      "title": "Nadia Battocletti (Wikipedia)",
-      "url": "https://it.wikipedia.org/wiki/Nadia_Battocletti",
-      "description": "Biografia e principali risultati della mezzofondista trentina protagonista della corsa campestre italiana ed europea"
-    },
-    {
-      "title": "Cui (Treccani - La grammatica italiana)",
-      "url": "https://www.treccani.it/enciclopedia/cui_(La-grammatica-italiana)/",
-      "description": "Spiegazione della grammatica italiana Treccani sugli usi del pronome relativo indiretto «cui» con le preposizioni"
     }
   ]
 };

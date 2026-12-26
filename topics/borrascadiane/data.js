@@ -827,21 +827,6 @@ window.ACTIVITY_DATA = {
       "title": "Biblioteca ELE (Centro Virtual Cervantes)",
       "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/",
       "description": "Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto"
-    },
-    {
-      "title": "Estaca de Bares (Wikipedia)",
-      "url": "https://es.wikipedia.org/wiki/Estaca_de_Bares",
-      "description": "Información geográfica e histórica sobre el cabo más septentrional de la península ibérica en Galicia"
-    },
-    {
-      "title": "Gijón (Wikipedia)",
-      "url": "https://es.wikipedia.org/wiki/Gij%C3%B3n",
-      "description": "Contexto sobre la ciudad portuaria asturiana y su relación histórica con el mar Cantábrico"
-    },
-    {
-      "title": "Biblioteca ELE (Centro Virtual Cervantes)",
-      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/",
-      "description": "Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto"
     }
   ]
 };

@@ -526,7 +526,7 @@ window.ACTIVITY_DATA = {
     {
       "title": "Préposition (Wikipédia)",
       "url": "https://fr.wikipedia.org/wiki/Pr%C3%A9position",
-      "description": "Présentation grammaticale des prépositions en français, de leur rôle syntaxique et des constructions verbales avec « à » et « de »"
+      "description": "Présentation grammaticale des prépositions en français, de leur rôle syntaxique et des constructions verbales avec « à » et « de »"
     }
   ]
 };

@@ -78,7 +78,10 @@ window.ACTIVITY_DATA = {
       "title": "HTML, CSS y JavaScript",
       "width": 506,
       "height": 444,
-      "questions": []
+      "questions": [
+        "Recuerdo haber utilizado un software de hipervínculos en 1994 que no era muy bueno. Luego vi el HTML y la etiqueta `<a>`, y me quedé maravillado.",
+        "¿Dónde aprendiste HTML, CSS y JavaScript?"
+      ]
     },
     {
       "id": "inteligenciaartificial",
