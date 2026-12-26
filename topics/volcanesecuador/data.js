@@ -14,7 +14,24 @@ window.ACTIVITY_DATA = {
     "hash": "9364fbe9"
   },
   "audio": "audio/lectura-volcanesecuador.mp3",
-  "searchKeywords": [],
+  "searchKeywords": [
+    "volcanes",
+    "ecuador",
+    "andes",
+    "cotopaxi",
+    "chimborazo",
+    "pichincha",
+    "senderismo",
+    "hiking",
+    "montana",
+    "jerga",
+    "colombia",
+    "tungurahua",
+    "quilotoa",
+    "banos",
+    "pastaza",
+    "riobamba"
+  ],
   "images": [
     {
       "id": "quitoylosvolcanes",
@@ -151,7 +168,7 @@ window.ACTIVITY_DATA = {
   "quickQuiz": [
     {
       "num": 1,
-      "question": "1 ¿Qué mal de altura le recomendó evitar Mateo a Camilo?",
+      "question": "¿Qué mal de altura le recomendó evitar Mateo a Camilo?",
       "options": {
         "A": "Insolación",
         "B": "Soroche",
@@ -163,7 +180,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "2 ¿A qué altitud le faltaba el aliento a Camilo?",
+      "question": "¿A qué altitud le faltaba el aliento a Camilo?",
       "options": {
         "A": "2.000 metros",
         "B": "3.000 metros",
@@ -175,7 +192,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "3 ¿Qué ecosistema contemplaron desde la falda arenosa del volcán?",
+      "question": "¿Qué ecosistema contemplaron desde la falda arenosa del volcán?",
       "options": {
         "A": "El páramo andino",
         "B": "La selva amazónica",
@@ -187,7 +204,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "4 ¿Qué beben los excursionistas al llegar al albergue acogedor?",
+      "question": "¿Qué beben los excursionistas al llegar al albergue acogedor?",
       "options": {
         "A": "Agua helada",
         "B": "Jugo de coco",
@@ -199,7 +216,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "5 ¿A qué hora resulta indispensable madrugar para alcanzar el cono blanco?",
+      "question": "¿A qué hora resulta indispensable madrugar para alcanzar el cono blanco?",
       "options": {
         "A": "Al amanecer",
         "B": "A medianoche",
@@ -211,7 +228,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 6,
-      "question": "6 ¿Qué peligro profundo deben sortear con cautela en el glaciar?",
+      "question": "¿Qué peligro profundo deben sortear con cautela en el glaciar?",
       "options": {
         "A": "Ríos de lava",
         "B": "Cuevas oscuras",
@@ -223,7 +240,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 7,
-      "question": "7 ¿Qué volcán ecuatoriano tiene la cumbre más distante del centro de la Tierra?",
+      "question": "¿Qué volcán ecuatoriano tiene la cumbre más distante del centro de la Tierra?",
       "options": {
         "A": "Chimborazo",
         "B": "Cotopaxi",
@@ -235,7 +252,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 8,
-      "question": "8 ¿Qué río turbulento serpentea junto a la ladera del volcán Tungurahua?",
+      "question": "¿Qué río turbulento serpentea junto a la ladera del volcán Tungurahua?",
       "options": {
         "A": "Río Guayas",
         "B": "Río Napo",
@@ -247,7 +264,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 9,
-      "question": "9 ¿Qué suele despedir el volcán activo Tungurahua sobre las colinas boscosas?",
+      "question": "¿Qué suele despedir el volcán activo Tungurahua sobre las colinas boscosas?",
       "options": {
         "A": "Hielo y granizo",
         "B": "Ceniza y vapor",
@@ -259,7 +276,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 10,
-      "question": "10 ¿Qué fenómeno vespertino cubrió los miradores de piedra en los cañones?",
+      "question": "¿Qué fenómeno vespertino cubrió los miradores de piedra en los cañones?",
       "options": {
         "A": "Una tormenta eléctrica",
         "B": "Una nevada",
@@ -271,7 +288,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 11,
-      "question": "11 ¿Qué borraba con rapidez cada huella fresca sobre la nieve virgen?",
+      "question": "¿Qué borraba con rapidez cada huella fresca sobre la nieve virgen?",
       "options": {
         "A": "El viento polar",
         "B": "La lluvia cálida",
@@ -283,7 +300,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 12,
-      "question": "12 ¿Desde qué ciudad se pueden ver tanto el Chimborazo como El Altar?",
+      "question": "¿Desde qué ciudad se pueden ver tanto el Chimborazo como El Altar?",
       "options": {
         "A": "Guayaquil",
         "B": "Cuenca",
@@ -295,7 +312,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 13,
-      "question": "13 ¿Qué volcán se eleva directamente sobre la ciudad de Quito?",
+      "question": "¿Qué volcán se eleva directamente sobre la ciudad de Quito?",
       "options": {
         "A": "El Altar",
         "B": "Rucu Pichincha",
@@ -307,7 +324,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 14,
-      "question": "14 ¿Qué famosa laguna volcánica aparece en la galería de esta actividad?",
+      "question": "¿Qué famosa laguna volcánica aparece en la galería de esta actividad?",
       "options": {
         "A": "Lago Titicaca",
         "B": "Laguna Cuicocha",
@@ -319,7 +336,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 15,
-      "question": "15 ¿Qué localidad subtropical se encuentra cerca del Río Pastaza y el Tungurahua?",
+      "question": "¿Qué localidad subtropical se encuentra cerca del Río Pastaza y el Tungurahua?",
       "options": {
         "A": "Baños de Agua Santa",
         "B": "Salinas",
@@ -331,7 +348,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 16,
-      "question": "16 ¿Qué parque nacional de paisaje místico aparece en la galería?",
+      "question": "¿Qué parque nacional de paisaje místico aparece en la galería?",
       "options": {
         "A": "Parque Yasuní",
         "B": "Parque Machalilla",
@@ -343,7 +360,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 17,
-      "question": "17 ¿Entre qué materiales asciende el empinado sendero hacia el albergue?",
+      "question": "¿Entre qué materiales asciende el empinado sendero hacia el albergue?",
       "options": {
         "A": "Hierba y barro",
         "B": "Cenizas y rocas",
@@ -355,7 +372,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 18,
-      "question": "18 ¿A qué elemento deben asegurarse los montañistas antes de cruzar el glaciar?",
+      "question": "¿A qué elemento deben asegurarse los montañistas antes de cruzar el glaciar?",
       "options": {
         "A": "A un árbol",
         "B": "A una roca",
@@ -367,7 +384,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 19,
-      "question": "19 ¿Qué ritmo recomendó Mateo para subir sin sufrir mal de altura?",
+      "question": "¿Qué ritmo recomendó Mateo para subir sin sufrir mal de altura?",
       "options": {
         "A": "Paso firme y regular",
         "B": "Carrera rápida",
@@ -379,7 +396,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 20,
-      "question": "20 ¿Qué volcán ecuatoriano es famoso por su cono blanco casi simétrico?",
+      "question": "¿Qué volcán ecuatoriano es famoso por su cono blanco casi simétrico?",
       "options": {
         "A": "El Altar",
         "B": "Rucu Pichincha",

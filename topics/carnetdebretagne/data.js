@@ -14,7 +14,44 @@ window.ACTIVITY_DATA = {
     "hash": "d31bd614"
   },
   "audio": "audio/lectura-carnetdebretagne.mp3",
-  "searchKeywords": [],
+  "searchKeywords": [
+    "bretagne",
+    "dinan",
+    "paimpol",
+    "morlaix",
+    "quimper",
+    "pointe",
+    "du",
+    "raz",
+    "lorient",
+    "finistere",
+    "mer",
+    "iroise",
+    "atlantique",
+    "manche",
+    "carnet",
+    "de",
+    "bord",
+    "carte",
+    "marine",
+    "goelette",
+    "equipage",
+    "grenier",
+    "reliure",
+    "rature",
+    "epave",
+    "falaise",
+    "houle",
+    "ecueil",
+    "embrun",
+    "subjonctif",
+    "present",
+    "passe",
+    "indicatif",
+    "grammaire",
+    "infographie",
+    "dialogue"
+  ],
   "images": [
     {
       "id": "carte-bretagne",
@@ -247,7 +284,7 @@ window.ACTIVITY_DATA = {
   "quickQuiz": [
     {
       "num": 1,
-      "question": "1 Dans quelle ville Claire a-t-elle trouvé le carnet de bord ?",
+      "question": "Dans quelle ville Claire a-t-elle trouvé le carnet de bord ?",
       "options": {
         "A": "À Quimper",
         "B": "À Lorient",
@@ -259,7 +296,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "2 Où le carnet de bord était-il rangé chez leur grand-père ?",
+      "question": "Où le carnet de bord était-il rangé chez leur grand-père ?",
       "options": {
         "A": "Dans le grenier",
         "B": "Dans la cave",
@@ -271,7 +308,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "3 Par quelle ville Claire insiste-t-elle pour commencer le voyage ?",
+      "question": "Par quelle ville Claire insiste-t-elle pour commencer le voyage ?",
       "options": {
         "A": "Paimpol",
         "B": "Quimper",
@@ -283,7 +320,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "4 Dans quelle rue se trouve le libraire qui a écrit à Claire ?",
+      "question": "Dans quelle rue se trouve le libraire qui a écrit à Claire ?",
       "options": {
         "A": "Rue du Port",
         "B": "Rue de la Rance",
@@ -295,7 +332,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "5 De quelle année date le cachet de l'atelier sur la reliure ?",
+      "question": "De quelle année date le cachet de l'atelier sur la reliure ?",
       "options": {
         "A": "1914",
         "B": "1924",
@@ -307,7 +344,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 6,
-      "question": "6 Que doute Julien de pouvoir prouver avec un simple carnet ?",
+      "question": "Que doute Julien de pouvoir prouver avec un simple carnet ?",
       "options": {
         "A": "Une carte secrète",
         "B": "Un trésor d'or",
@@ -319,7 +356,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 7,
-      "question": "7 Combien de temps Julien craint-il de perdre sur cette piste ?",
+      "question": "Combien de temps Julien craint-il de perdre sur cette piste ?",
       "options": {
         "A": "Deux jours",
         "B": "Un mois",
@@ -331,7 +368,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 8,
-      "question": "8 Dans quel port consultent-ils les registres d'un navire disparu ?",
+      "question": "Dans quel port consultent-ils les registres d'un navire disparu ?",
       "options": {
         "A": "À Dinan",
         "B": "À Quimper",
@@ -343,7 +380,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 9,
-      "question": "9 Quel type de bateau a disparu en novembre 1924 ?",
+      "question": "Quel type de bateau a disparu en novembre 1924 ?",
       "options": {
         "A": "Un chalutier",
         "B": "Une goélette",
@@ -355,7 +392,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 10,
-      "question": "10 En quel mois de 1924 le navire a-t-il disparu ?",
+      "question": "En quel mois de 1924 le navire a-t-il disparu ?",
       "options": {
         "A": "En novembre",
         "B": "En octobre",
@@ -367,7 +404,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 11,
-      "question": "11 Où apparaît le nom du grand-père sur la liste d'équipage ?",
+      "question": "Où apparaît le nom du grand-père sur la liste d'équipage ?",
       "options": {
         "A": "Tout en haut",
         "B": "Dans la marge",
@@ -379,7 +416,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 12,
-      "question": "12 Sous quel monument se trouvent les archives visitées à Morlaix ?",
+      "question": "Sous quel monument se trouvent les archives visitées à Morlaix ?",
       "options": {
         "A": "Le château",
         "B": "La cathédrale",
@@ -391,7 +428,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 13,
-      "question": "13 De quel mois date la page que le conservateur leur a laissée consulter ?",
+      "question": "De quel mois date la page que le conservateur leur a laissée consulter ?",
       "options": {
         "A": "D'octobre",
         "B": "De décembre",
@@ -403,7 +440,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 14,
-      "question": "14 Que distingue Claire sous une épaisse rature ?",
+      "question": "Que distingue Claire sous une épaisse rature ?",
       "options": {
         "A": "Une signature",
         "B": "Un phare et une épave",
@@ -415,7 +452,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 15,
-      "question": "15 Quelles archives lèvent finalement le voile à Quimper ?",
+      "question": "Quelles archives lèvent finalement le voile à Quimper ?",
       "options": {
         "A": "Les archives navales",
         "B": "Les archives notariales",
@@ -427,7 +464,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 16,
-      "question": "16 À qui le grand-père avait-il réellement remis la carte ?",
+      "question": "À qui le grand-père avait-il réellement remis la carte ?",
       "options": {
         "A": "Au libraire",
         "B": "Au maire",
@@ -439,7 +476,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 17,
-      "question": "17 Qu'est-ce que le grand-père voulait éviter aux familles ?",
+      "question": "Qu'est-ce que le grand-père voulait éviter aux familles ?",
       "options": {
         "A": "Le scandale",
         "B": "Un procès",
@@ -451,7 +488,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 18,
-      "question": "18 Quel est le dernier lieu de leur itinéraire breton ?",
+      "question": "Quel est le dernier lieu de leur itinéraire breton ?",
       "options": {
         "A": "Quimper",
         "B": "La Pointe du Raz",
@@ -463,7 +500,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 19,
-      "question": "19 Quel temps fait-il sur la falaise à La Pointe du Raz ?",
+      "question": "Quel temps fait-il sur la falaise à La Pointe du Raz ?",
       "options": {
         "A": "Un soleil doux",
         "B": "Un brouillard calme",
@@ -475,7 +512,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 20,
-      "question": "20 De quelle mer monte l'embrun mentionné par Julien à la fin ?",
+      "question": "De quelle mer monte l'embrun mentionné par Julien à la fin ?",
       "options": {
         "A": "De la Manche",
         "B": "De la Méditerranée",
@@ -489,7 +526,7 @@ window.ACTIVITY_DATA = {
   "deepQuiz": [
     {
       "num": 1,
-      "question": "1 Comment évolue l'attitude de Julien entre le début du voyage et son arrivée à La Pointe du Raz ?",
+      "question": "Comment évolue l'attitude de Julien entre le début du voyage et son arrivée à La Pointe du Raz ?",
       "options": {
         "A": "Il reste convaincu jusqu'au bout que Claire a inventé toute cette histoire de carte marine.",
         "B": "Il est enthousiaste dès Dinan mais finit par regretter le voyage à cause du vent glacé.",
@@ -506,7 +543,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "2 Pourquoi l'étape de Morlaix éveille-t-elle les soupçons de Claire ?",
+      "question": "Pourquoi l'étape de Morlaix éveille-t-elle les soupçons de Claire ?",
       "options": {
         "A": "Le conservateur semble pressé de refermer le dossier, et une page d'octobre dissimule sous une rature un phare et une épave.",
         "B": "Les archives de Morlaix ont été entièrement détruites lors d'un incendie en 1924.",
@@ -523,7 +560,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "3 Quelle vérité les archives municipales de Quimper révèlent-elles sur le grand-père ?",
+      "question": "Quelle vérité les archives municipales de Quimper révèlent-elles sur le grand-père ?",
       "options": {
         "A": "Il avait volé la carte marine pour dissimuler sa propre erreur de navigation.",
         "B": "Il n'avait jamais embarqué sur la goélette disparue en novembre 1924.",
@@ -540,7 +577,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "4 Quel rôle joue l'itinéraire géographique dans la structure du récit ?",
+      "question": "Quel rôle joue l'itinéraire géographique dans la structure du récit ?",
       "options": {
         "A": "Il forme une boucle fermée qui ramène les deux personnages dans le grenier de Lorient.",
         "B": "Il progresse d'est en ouest à travers la Bretagne, chaque ville apportant un indice matériel jusqu'à la résolution face à l'océan.",
@@ -557,7 +594,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "5 Pourquoi Claire se sent-elle soulagée à La Pointe du Raz malgré les conditions météorologiques ?",
+      "question": "Pourquoi Claire se sent-elle soulagée à La Pointe du Raz malgré les conditions météorologiques ?",
       "options": {
         "A": "Parce qu'elle y retrouve physiquement la carte marine cachée dans un phare.",
         "B": "Parce que Julien accepte finalement de brûler le carnet de bord dans l'océan.",
@@ -576,7 +613,7 @@ window.ACTIVITY_DATA = {
   "grammarQuiz": [
     {
       "num": 1,
-      "question": "1 « Bien que tu ___ sceptique depuis le début, suis-moi à Dinan. » Quelle forme complète correctement cette phrase ?",
+      "question": "« Bien que tu ___ sceptique depuis le début, suis-moi à Dinan. » Quelle forme complète correctement cette phrase ?",
       "options": {
         "A": "es",
         "B": "sois",
@@ -593,7 +630,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "2 « Quoiqu'il ___ des coordonnées précises en 1924, Julien reste prudent. » Quel temps exprime ici une action antérieure au présent ?",
+      "question": "« Quoiqu'il ___ des coordonnées précises en 1924, Julien reste prudent. » Quel temps exprime ici une action antérieure au présent ?",
       "options": {
         "A": "note",
         "B": "a noté",
@@ -610,7 +647,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "3 « Je ne pense pas qu'un simple carnet ___ prouver l'existence de cette carte. » Quelle est la bonne forme du verbe « pouvoir » ?",
+      "question": "« Je ne pense pas qu'un simple carnet ___ prouver l'existence de cette carte. » Quelle est la bonne forme du verbe « pouvoir » ?",
       "options": {
         "A": "puisse",
         "B": "peut",
@@ -627,7 +664,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "4 « Il est essentiel que nous ___ à Quimper avant la fermeture des archives. » Quelle forme irrégulière d'« aller » convient ici ?",
+      "question": "« Il est essentiel que nous ___ à Quimper avant la fermeture des archives. » Quelle forme irrégulière d'« aller » convient ici ?",
       "options": {
         "A": "aillons",
         "B": "allons",
@@ -644,7 +681,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "5 « Nous resterons aux archives jusqu'à ce que nous ___ qui a signé ce rapport. » Choisissez la forme correcte de « savoir ».",
+      "question": "« Nous resterons aux archives jusqu'à ce que nous ___ qui a signé ce rapport. » Choisissez la forme correcte de « savoir ».",
       "options": {
         "A": "savons",
         "B": "sachions",
@@ -661,7 +698,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 6,
-      "question": "6 « Je regrette que notre grand-père ___ nous en parler de son vivant. » Comment forme-t-on le subjonctif passé négatif de « vouloir » ?",
+      "question": "« Je regrette que notre grand-père ___ nous en parler de son vivant. » Comment forme-t-on le subjonctif passé négatif de « vouloir » ?",
       "options": {
         "A": "ne veuille jamais",
         "B": "n'a jamais voulu",
@@ -678,7 +715,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 7,
-      "question": "7 « Je suis soulagée que nous ___ cet itinéraire jusqu'au bout. » Quelle forme de « suivre » exprime un fait déjà accompli ?",
+      "question": "« Je suis soulagée que nous ___ cet itinéraire jusqu'au bout. » Quelle forme de « suivre » exprime un fait déjà accompli ?",
       "options": {
         "A": "ayons suivi",
         "B": "avons suivi",
@@ -695,7 +732,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 8,
-      "question": "8 « À La Pointe du Raz, bien qu'il ___ un vent glacé, la vue sur la mer d'Iroise est saisissante. » Complétez avec « faire ».",
+      "question": "« À La Pointe du Raz, bien qu'il ___ un vent glacé, la vue sur la mer d'Iroise est saisissante. » Complétez avec « faire ».",
       "options": {
         "A": "fait",
         "B": "ferait",
@@ -712,7 +749,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 9,
-      "question": "9 Piège B2 : « Je pense que tu ___ raison depuis le départ. » Quel mode exige « penser que » à la forme affirmative ?",
+      "question": "Piège B2 : « Je pense que tu ___ raison depuis le départ. » Quel mode exige « penser que » à la forme affirmative ?",
       "options": {
         "A": "aies eu",
         "B": "avais",
@@ -729,7 +766,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 10,
-      "question": "10 Piège B2 : « ___ tout le monde croyait qu'il avait abandonné le navire, il protégeait en fait les familles. » Quelle conjonction se construit avec l'indicatif « croyait » ?",
+      "question": "Piège B2 : « ___ tout le monde croyait qu'il avait abandonné le navire, il protégeait en fait les familles. » Quelle conjonction se construit avec l'indicatif « croyait » ?",
       "options": {
         "A": "Alors que",
         "B": "Bien que",

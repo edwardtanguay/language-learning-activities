@@ -14,7 +14,47 @@ window.ACTIVITY_DATA = {
     "hash": "90146524"
   },
   "audio": "audio/lectura-passatoremoto.mp3",
-  "searchKeywords": [],
+  "searchKeywords": [
+    "passato",
+    "remoto",
+    "prossimo",
+    "verbi",
+    "italiani",
+    "grammatica",
+    "parlato",
+    "scritto",
+    "nord",
+    "sud",
+    "isole",
+    "bergamo",
+    "lombardia",
+    "alpi",
+    "pianura",
+    "padana",
+    "volterra",
+    "toscana",
+    "tirreno",
+    "matera",
+    "basilicata",
+    "sassi",
+    "appennini",
+    "ragusa",
+    "ibla",
+    "sicilia",
+    "etna",
+    "stretto",
+    "di",
+    "messina",
+    "alghero",
+    "sardegna",
+    "capo",
+    "caccia",
+    "dialogo",
+    "coppia",
+    "vacanza",
+    "escursione",
+    "ristorante"
+  ],
   "images": [
     {
       "id": "mappadelviaggioedelpassatoremoto",
@@ -29,7 +69,7 @@ window.ACTIVITY_DATA = {
   "quickQuiz": [
     {
       "num": 1,
-      "question": "1Da quale città del Nord parte il viaggio di Valeria e Lorenzo?",
+      "question": "Da quale città del Nord parte il viaggio di Valeria e Lorenzo?",
       "options": {
         "A": "Verona",
         "B": "Bergamo",
@@ -41,7 +81,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "2Quali mura storiche circondano Bergamo Alta?",
+      "question": "Quali mura storiche circondano Bergamo Alta?",
       "options": {
         "A": "Mura Spagnole",
         "B": "Mura Normanne",
@@ -53,7 +93,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "3Quale grande pianura si apre a sud dei colli di Bergamo?",
+      "question": "Quale grande pianura si apre a sud dei colli di Bergamo?",
       "options": {
         "A": "Pianura Padana",
         "B": "Tavoliere pugliese",
@@ -65,7 +105,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "4In quale regione italiana è cresciuta Valeria?",
+      "question": "In quale regione italiana è cresciuta Valeria?",
       "options": {
         "A": "Toscana",
         "B": "Veneto",
@@ -77,7 +117,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "5Quale tempo verbale si usa quasi sempre nel parlato del Nord Italia?",
+      "question": "Quale tempo verbale si usa quasi sempre nel parlato del Nord Italia?",
       "options": {
         "A": "Passato remoto",
         "B": "Passato prossimo",
@@ -89,7 +129,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 6,
-      "question": "6In quale anno nacque Dante secondo l'esempio scolastico citato da Valeria?",
+      "question": "In quale anno nacque Dante secondo l'esempio scolastico citato da Valeria?",
       "options": {
         "A": "Nel 1265",
         "B": "Nel 1321",
@@ -101,7 +141,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 7,
-      "question": "7In quale cittadina toscana si fermano a mangiare una zuppa?",
+      "question": "In quale cittadina toscana si fermano a mangiare una zuppa?",
       "options": {
         "A": "Pienza",
         "B": "Arezzo",
@@ -113,7 +153,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 8,
-      "question": "8Quale pietra lavorata fin dai tempi etruschi rende celebre Volterra?",
+      "question": "Quale pietra lavorata fin dai tempi etruschi rende celebre Volterra?",
       "options": {
         "A": "Il granito rosa",
         "B": "L'ardesia nera",
@@ -125,7 +165,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 9,
-      "question": "9Che cosa dice l'oste toscano per raccontare i lavori fatti tre anni prima?",
+      "question": "Che cosa dice l'oste toscano per raccontare i lavori fatti tre anni prima?",
       "options": {
         "A": "Ristrutturammo la sala",
         "B": "Ristrutturiamo la sala",
@@ -137,7 +177,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 10,
-      "question": "10In quale roccia sono scavati i celebri Sassi di Matera?",
+      "question": "In quale roccia sono scavati i celebri Sassi di Matera?",
       "options": {
         "A": "Marmo bianco",
         "B": "Tufo calcareo",
@@ -149,7 +189,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 11,
-      "question": "11Quale catena montuosa attraversa tutta la penisola italiana da nord a sud?",
+      "question": "Quale catena montuosa attraversa tutta la penisola italiana da nord a sud?",
       "options": {
         "A": "I Pirenei",
         "B": "Le Dolomiti",
@@ -161,7 +201,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 12,
-      "question": "12In quante persone grammaticali cambiano quasi tutti i verbi irregolari al passato remoto?",
+      "question": "In quante persone grammaticali cambiano quasi tutti i verbi irregolari al passato remoto?",
       "options": {
         "A": "In una sola",
         "B": "In due persone",
@@ -173,7 +213,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 13,
-      "question": "13Quanto è largo circa lo Stretto di Messina attraversato in traghetto?",
+      "question": "Quanto è largo circa lo Stretto di Messina attraversato in traghetto?",
       "options": {
         "A": "Tre chilometri",
         "B": "Quindici chilometri",
@@ -185,7 +225,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 14,
-      "question": "14Qual è il vulcano attivo più alto d'Europa citato arrivando in Sicilia?",
+      "question": "Qual è il vulcano attivo più alto d'Europa citato arrivando in Sicilia?",
       "options": {
         "A": "Il Vesuvio",
         "B": "Lo Stromboli",
@@ -197,7 +237,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 15,
-      "question": "15Qual è la città natale di Lorenzo ricostruita in stile barocco dopo il 1693?",
+      "question": "Qual è la città natale di Lorenzo ricostruita in stile barocco dopo il 1693?",
       "options": {
         "A": "Trapani",
         "B": "Ragusa",
@@ -209,7 +249,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 16,
-      "question": "16Che cosa ha sfornato poco prima il cameriere del ristorante di Ragusa?",
+      "question": "Che cosa ha sfornato poco prima il cameriere del ristorante di Ragusa?",
       "options": {
         "A": "Una crostata",
         "B": "I biscotti",
@@ -221,7 +261,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 17,
-      "question": "17Per quale motivo Lorenzo si trasferì in passato nel Nord Italia?",
+      "question": "Per quale motivo Lorenzo si trasferì in passato nel Nord Italia?",
       "options": {
         "A": "Per l'università",
         "B": "Per il servizio militare",
@@ -233,7 +273,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 18,
-      "question": "18In quale città sarda di tradizione catalana cenano sui bastioni sul mare?",
+      "question": "In quale città sarda di tradizione catalana cenano sui bastioni sul mare?",
       "options": {
         "A": "Oristano",
         "B": "Nuoro",
@@ -245,7 +285,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 19,
-      "question": "19Su quale promontorio roccioso fanno un'escursione prima della cena ad Alghero?",
+      "question": "Su quale promontorio roccioso fanno un'escursione prima della cena ad Alghero?",
       "options": {
         "A": "Capo Vaticano",
         "B": "Capo Caccia",
@@ -257,7 +297,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 20,
-      "question": "20Quale tempo passato domina sorprendentemente nell'italiano parlato in Sardegna?",
+      "question": "Quale tempo passato domina sorprendentemente nell'italiano parlato in Sardegna?",
       "options": {
         "A": "Il passato remoto",
         "B": "Il trapassato remoto",
@@ -271,7 +311,7 @@ window.ACTIVITY_DATA = {
   "deepQuiz": [
     {
       "num": 1,
-      "question": "1 Qual è la differenza fondamentale tra la regola grammaticale scolastica e l'uso parlato reale del passato nel Nord Italia?",
+      "question": "Qual è la differenza fondamentale tra la regola grammaticale scolastica e l'uso parlato reale del passato nel Nord Italia?",
       "options": {
         "A": "Al Nord il passato remoto si usa solo per le azioni di oggi, mentre il passato prossimo indica eventi storici lontani.",
         "B": "Nelle regioni settentrionali il passato remoto è vietato anche nei romanzi, nei giornali e nei libri di storia.",
@@ -288,7 +328,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 2,
-      "question": "2 Che cosa dimostra l'esempio dell'oste ascoltato da Valeria e Lorenzo nella trattoria di Volterra?",
+      "question": "Che cosa dimostra l'esempio dell'oste ascoltato da Valeria e Lorenzo nella trattoria di Volterra?",
       "options": {
         "A": "In Toscana i due passati convivono in modo equilibrato nel parlato: si usa il passato prossimo per ciò che riguarda l'oggi e il passato remoto per episodi conclusi anni prima.",
         "B": "In Toscana il passato prossimo è del tutto sconosciuto e si usa il passato remoto persino per azioni non ancora iniziate.",
@@ -305,7 +345,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 3,
-      "question": "3 Quale regola morfologica spiega Lorenzo a Matera per aiutare chi studia i numerosi verbi irregolari del passato remoto?",
+      "question": "Quale regola morfologica spiega Lorenzo a Matera per aiutare chi studia i numerosi verbi irregolari del passato remoto?",
       "options": {
         "A": "Tutti i verbi irregolari italiani hanno sei forme imprevedibili che non conservano mai alcuna lettera dell'infinito.",
         "B": "L'irregolarità compare soltanto nelle forme plurali, mentre tutte le persone singolari rimangono sempre regolari.",
@@ -322,7 +362,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 4,
-      "question": "4 Perché a Ragusa il cameriere dice «A che ora arrivaste stamattina?» e «Poco fa sfornai il pane caldo» invece di usare il passato prossimo?",
+      "question": "Perché a Ragusa il cameriere dice «A che ora arrivaste stamattina?» e «Poco fa sfornai il pane caldo» invece di usare il passato prossimo?",
       "options": {
         "A": "Perché in Sicilia il passato prossimo non esiste nemmeno nella grammatica scritta e nessuno conosce gli ausiliari.",
         "B": "Perché nell'italiano regionale siciliano qualsiasi azione percepita come completamente conclusa va al passato remoto, anche se è avvenuta poche ore prima.",
@@ -339,7 +379,7 @@ window.ACTIVITY_DATA = {
     },
     {
       "num": 5,
-      "question": "5 Quale insegnamento pratico complessivo emerge dal confronto finale ad Alghero tra la Sardegna, la Sicilia e il resto d'Italia?",
+      "question": "Quale insegnamento pratico complessivo emerge dal confronto finale ad Alghero tra la Sardegna, la Sicilia e il resto d'Italia?",
       "options": {
         "A": "Tutte le isole italiane usano il passato remoto allo stesso modo, quindi Sardegna e Sicilia coincidono perfettamente nel parlato.",
         "B": "Chi impara l'italiano può ignorare del tutto il passato remoto, dato che non compare più né nei libri né nelle conversazioni.",
