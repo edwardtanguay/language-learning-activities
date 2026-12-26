@@ -11,6 +11,21 @@
       "source": "/improve/:path*",
       "destination": "/notes",
       "permanent": true
+    },
+    {
+      "source": "/topics/:slug",
+      "destination": "/activity.html?topic=:slug",
+      "permanent": true
+    },
+    {
+      "source": "/topics/:slug/",
+      "destination": "/activity.html?topic=:slug",
+      "permanent": true
+    },
+    {
+      "source": "/topics/:slug/index.html",
+      "destination": "/activity.html?topic=:slug",
+      "permanent": true
     }
   ]
 }
