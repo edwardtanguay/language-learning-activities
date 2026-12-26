@@ -17,6 +17,7 @@
      subtitle          : string            // Subtitle under headline
      created           : string            // Unique ISO date "YYYY-MM-DD"
      user              : string | null     // Assigned learner profile slug (e.g. "edwardit"), or null
+     storageKey        : string | undefined // Optional override for localStorage key (defaults to "activity_<slug>")
      icon              : {                 // Topic profile icon metadata, or null
                            file: string,   // Relative filename, e.g. "icon-islasallimite.jpg"
                            width: number,  // Intrinsic pixel width
@@ -36,10 +37,14 @@
      teacherQuestions  : string[]          // Optional pre-reading questions for the teacher (omitted if empty)
      readingHtml       : string            // HTML inside <article class="reading-content"> (paragraphs, h3, dialogue, tables, .vocab-in-text, .grammar-in-text)
      grammarExamples   : Object.<string, { // Optional map of data-gkey -> popup hint info
+                           word?: string,
+                           gloss?: string,
+                           examples?: string[],
                            title?: string,
                            note?: string,
                            rule?: string
                          }>
+     grammarSectionTitle : string | undefined // Optional custom heading for the grammar quiz section
      quickQuiz         : Array<{
                            num: number,
                            question: string,

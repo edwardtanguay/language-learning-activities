@@ -746,6 +746,28 @@
 
     /* Correct Drop / Complete Dictionary Entry Card */
     .vocab-target-card.state-correct,
+    .vocab-modal-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 520px;
+      border-radius: 6px;
+      z-index: 100 !important;
+      cursor: pointer;
+    }
+
+    .vocab-dict-card.state-wrong {
+      background: #fef2f2 !important;
+      border-color: #f5c2c2 !important;
+    }
+
+    html[data-theme="dark"] .vocab-dict-card.state-wrong {
+      background: #3a1f1f !important;
+      border-color: #7a3b3b !important;
+    }
+
     .vocab-dict-card {
       background: #e3f5e5 !important;
       border: 1px solid #a3d9a8 !important;
