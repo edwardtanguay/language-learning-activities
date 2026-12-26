@@ -2,14 +2,22 @@
 
 Worksheets created with AI for self-study, tandem meetups, and online language classes — [use the live activities](https://language-learning-activities.vercel.app) or clone this repository to create your own.
 
+## How It Works
+- **`index.html`** renders the activity catalog dynamically from **`data/catalog.js`**.
+- **`activity.html?topic=<slug>`** loads the shared engine (`assets/activity.css`, `assets/activity-i18n.js`, `assets/activity.js`) and renders any activity from **`topics/<slug>/data.js`**.
+- **`npm run pd`** (`scripts/parse-data.js`) imports images/icons from `import-images/`, syncs `import-text/import.dpod.txt`, assigns unique creation dates, updates each `topics/<slug>/data.js`, regenerates `data/catalog.js`, and rebuilds `notes/`.
+
 ## How to Use
 1. Use an AI coding tool with your own AI account (e.g., Claude Code, Cursor, GitHub Copilot, or Google Antigravity — I use Google Antigravity with the **"Google AI Pro"** account for 22 euros per month).
 2. Clone this repo, open the folder in your AI tool, and run `/generate-activity-prompt` with a CEFR level and target language (plus any extra preferences):
    - **Italian:** `/generate-activity-prompt B1 Italian`
    - **French:** `/generate-activity-prompt A2 French`
    - **With custom details:** `/generate-activity-prompt B1 Italian; the difference between cui, qui, ciò, chi, qua; topic about recent Italian sports news`
-3. Review the draft prompt it produces (story route, grammar focus, image ideas, and audio direction), ask for any changes you want, and then tell it to go ahead and build the activity.
-4. Open `index.html` locally in your browser or push your repo to GitHub/Vercel to publish online for free.
+3. Review the draft prompt it produces (story route, grammar focus, image ideas, and audio direction), ask for any changes you want, and then tell it to go ahead and create the activity (`topics/<slug>/data.js`, audio MP3, and `npm run pd`).
+4. Open `index.html` locally in your browser (works offline via `file:///`) or push your repo to GitHub/Vercel to publish online for free.
+
+## Editing an Activity
+To edit reading text, quizzes, vocabulary, or links, edit only **`topics/<slug>/data.js`**. To add images, icons, teacher questions, or related links, drop assets into `import-images/` or `import-text/import.dpod.txt` and run `npm run pd`.
 
 ## Made by
 The project was created by Edward Tanguay. See more projects by [Edward](https://tanguay.info).
