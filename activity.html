@@ -22,7 +22,7 @@
 
       window.__markImgLoaded = function (img, isCached) {
         if (!img) return;
-        var wrap = img.parentElement;
+        var wrap = (img.closest && img.closest('.topic-header-icon-wrap, .image-thumb-wrap, .image-lightbox-img-wrap')) || img.parentElement;
         if (!wrap || wrap.classList.contains('is-loaded')) return;
         wrap.classList.remove('is-error');
         if (isCached) {
@@ -39,7 +39,7 @@
 
       window.__markImgError = function (img) {
         if (!img) return;
-        var wrap = img.parentElement;
+        var wrap = (img.closest && img.closest('.topic-header-icon-wrap, .image-thumb-wrap, .image-lightbox-img-wrap')) || img.parentElement;
         if (wrap && !wrap.classList.contains('is-loaded')) {
           wrap.classList.add('is-error');
         }

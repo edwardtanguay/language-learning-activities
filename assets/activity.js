@@ -15,14 +15,22 @@
   // =========================================================================
   // 1. CENTRALIZED EXTERNAL LINK BUILDERS (SINGLE SOURCE OF TRUTH)
   // =========================================================================
-  function buildVocabLookupUrl(word, langName) {
-    var targetLang = langName || 'English';
-    var sourceLang = 'English';
+  function getNativeLangCode() {
     try {
       var code = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase();
       if (!code && typeof navigator !== 'undefined') {
         code = (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]) || '').trim().toLowerCase().split('-')[0];
       }
+      if (/^[a-z]{2,3}$/.test(code)) return code;
+    } catch (e) {}
+    return 'en';
+  }
+
+  function buildVocabLookupUrl(word, langName) {
+    var targetLang = langName || 'English';
+    var sourceLang = 'English';
+    try {
+      var code = getNativeLangCode();
       var i18nMap = window.ACTIVITY_I18N || {};
       if (code && i18nMap[code] && i18nMap[code].name) sourceLang = i18nMap[code].name;
     } catch (e) {}
@@ -33,6 +41,15 @@
     return 'https://www.google.com/search?q=' + encodeURIComponent(query);
   }
 
+  function buildVocabTranslateUrl(word, targetLangCode) {
+    var sl = (targetLangCode || 'auto').trim().toLowerCase();
+    var tl = getNativeLangCode();
+    return 'https://translate.google.com/?sl=' + encodeURIComponent(sl) +
+      '&tl=' + encodeURIComponent(tl) +
+      '&text=' + encodeURIComponent(word || '') +
+      '&op=translate';
+  }
+
   function buildOpenQuestionLookupUrl(questionText, langName) {
     var targetLang = langName || 'English';
     var query = 'answer this question in three sentences in ' + targetLang + ', assume you are from Germany: "' + questionText + '"';
@@ -41,6 +58,7 @@
 
   // Expose helpers for debugging/testing if needed
   window.buildVocabLookupUrl = buildVocabLookupUrl;
+  window.buildVocabTranslateUrl = buildVocabTranslateUrl;
   window.buildOpenQuestionLookupUrl = buildOpenQuestionLookupUrl;
 
   // =========================================================================
@@ -117,6 +135,8 @@
     cross: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
     bulb: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>',
     lookup: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+    translate: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6"></path><path d="M4 14l6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="M22 22l-5-10-5 10"></path><path d="M14 18h6"></path></svg>',
+    zoom: '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>',
     bookmark: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path></svg>',
     play: '<svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="5,2 14,8 5,14"></polygon></svg>',
     pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.8" height="12" rx="1"></rect><rect x="9.2" y="2" width="3.8" height="12" rx="1"></rect></svg>',
@@ -385,13 +405,18 @@
     if (data.icon && data.icon.file) {
       var iconSrc = resolveMediaPath(slug, data.icon.file);
       iconBlock =
-        '<div class="topic-header-icon-wrap" id="topic-header-icon-wrap" title="' + escapeHtml(data.title) + '">' +
-          '<img src="' + escapeHtml(iconSrc) + '" alt="' + escapeHtml(data.title) + '"' +
-          (data.icon.width ? ' width="' + data.icon.width + '"' : '') +
-          (data.icon.height ? ' height="' + data.icon.height + '"' : '') +
-          ' class="topic-header-icon" decoding="async"' +
-          ' onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)"' +
-          ' onerror="window.__markImgError&&window.__markImgError(this)">' +
+        '<div class="topic-header-icon-wrap" id="topic-header-icon-wrap">' +
+          '<a href="index.html" class="topic-header-icon-link" id="topic-header-icon-link" title="' + escapeHtml(ui.backLink) + '" aria-label="' + escapeHtml(ui.backLink) + '">' +
+            '<img src="' + escapeHtml(iconSrc) + '" alt="' + escapeHtml(data.title) + '"' +
+            (data.icon.width ? ' width="' + data.icon.width + '"' : '') +
+            (data.icon.height ? ' height="' + data.icon.height + '"' : '') +
+            ' class="topic-header-icon" decoding="async"' +
+            ' onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)"' +
+            ' onerror="window.__markImgError&&window.__markImgError(this)">' +
+          '</a>' +
+          '<button type="button" class="profile-zoom-btn" id="topic-header-zoom-btn" title="' + escapeHtml(ui.lightboxZoomIn) + '" aria-label="' + escapeHtml(ui.lightboxZoomIn) + '">' +
+            SVG.zoom +
+          '</button>' +
         '</div>';
     }
 
@@ -415,7 +440,7 @@
         '<div class="header-top">' +
           iconBlock +
           '<div class="handout-title-group">' +
-            '<h1>' + escapeHtml(data.title) + '</h1>' +
+            '<h1><a href="index.html" class="handout-title-link" id="handout-title-link" title="' + escapeHtml(ui.backLink) + '">' + escapeHtml(data.title) + '</a></h1>' +
           '</div>' +
           '<div class="stamp-badge">' + escapeHtml(data.stamp || (i18n.nativeName.toUpperCase() + ' · ' + (data.level || ''))) + '</div>' +
         '</div>' +
@@ -882,9 +907,24 @@
       });
     });
 
-    var headerIconWrap = document.getElementById('topic-header-icon-wrap');
-    if (headerIconWrap && data.icon && data.icon.file) {
-      headerIconWrap.addEventListener('click', function () {
+    function bindMenuLink(el) {
+      if (!el) return;
+      el.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        handleBackNavigation(e, 'index.html');
+      });
+    }
+
+    var headerIconLink = document.getElementById('topic-header-icon-link');
+    var headerTitleLink = document.getElementById('handout-title-link');
+    bindMenuLink(headerIconLink);
+    bindMenuLink(headerTitleLink);
+
+    var headerZoomBtn = document.getElementById('topic-header-zoom-btn');
+    if (headerZoomBtn && data.icon && data.icon.file) {
+      headerZoomBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
         openLightbox(resolveMediaPath(slug, data.icon.file), data.title, [], -1);
       });
     }
@@ -1200,21 +1240,55 @@
         card.style.display = completedVocab.indexOf(key) === -1 ? '' : 'none';
       });
 
-      // Completed pills
+      // Completed vocabulary list (word | definition | 3 examples + Google Translate)
       if (done.length > 0) {
         vocabCompletedArea.style.display = '';
         vocabCompletedPool.innerHTML = '';
-        var completedRow = document.createElement('div');
-        completedRow.className = 'vocab-completed-row';
+        var completedList = document.createElement('div');
+        completedList.className = 'vocab-completed-list';
         done.forEach(function (item) {
-          var pill = document.createElement('button');
-          pill.type = 'button';
-          pill.className = 'vocab-completed-pill';
-          pill.textContent = item.word;
-          pill.addEventListener('click', function () { openDictModal(item, false); });
-          completedRow.appendChild(pill);
+          var itemRow = document.createElement('div');
+          itemRow.className = 'vocab-completed-item';
+
+          var wordEl = document.createElement('span');
+          wordEl.className = 'vocab-completed-word';
+          wordEl.textContent = item.word;
+
+          var defEl = document.createElement('span');
+          defEl.className = 'vocab-completed-def';
+          defEl.textContent = item.def || '';
+
+          var actionsEl = document.createElement('span');
+          actionsEl.className = 'vocab-completed-actions';
+
+          var examplesLabel = ui.vocabExamplesWord || ui.vocabLookupWord;
+          var examplesLink = document.createElement('a');
+          examplesLink.className = 'vocab-completed-btn';
+          examplesLink.href = buildVocabLookupUrl(item.word, i18n.name);
+          examplesLink.target = '_blank';
+          examplesLink.rel = 'noopener noreferrer';
+          examplesLink.title = examplesLabel;
+          examplesLink.setAttribute('aria-label', examplesLabel);
+          examplesLink.innerHTML = SVG.lookup;
+
+          var translateLabel = ui.vocabTranslateWord || 'Google Translate';
+          var translateLink = document.createElement('a');
+          translateLink.className = 'vocab-completed-btn';
+          translateLink.href = buildVocabTranslateUrl(item.word, lang);
+          translateLink.target = '_blank';
+          translateLink.rel = 'noopener noreferrer';
+          translateLink.title = translateLabel;
+          translateLink.setAttribute('aria-label', translateLabel);
+          translateLink.innerHTML = SVG.translate;
+
+          actionsEl.appendChild(examplesLink);
+          actionsEl.appendChild(translateLink);
+          itemRow.appendChild(wordEl);
+          itemRow.appendChild(defEl);
+          itemRow.appendChild(actionsEl);
+          completedList.appendChild(itemRow);
         });
-        vocabCompletedPool.appendChild(completedRow);
+        vocabCompletedPool.appendChild(completedList);
       } else {
         vocabCompletedArea.style.display = 'none';
         vocabCompletedPool.innerHTML = '';
