@@ -97,7 +97,8 @@ window.CATALOG_DATA = [
       "Barcelona",
       "Madrid",
       "Río Ebro",
-      "Zaragoza"
+      "Zaragoza",
+      "Barrio Gótico"
     ]
   },
   {
