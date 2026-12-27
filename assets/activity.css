@@ -550,9 +550,10 @@
 
     .vocab-pool-row {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
+      width: 100%;
     }
 
     .vocab-chip {
