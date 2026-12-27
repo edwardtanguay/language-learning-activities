@@ -1,0 +1,77 @@
+TICKET: 007
+TITLE: Add Vercel /topics/:slug redirects, remove legacy topics/*/index.html files, and run full smoke tests
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: 004, 005, 006
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+With `activity.html`, `assets/`, all 54 `topics/<slug>/data.js` files, `data/catalog.js`,
+refactored `npm run pd`, and dynamic `index.html` all working and verified, finalize the
+cutover by:
+1. Adding Vercel redirects so previously shared `/topics/<slug>` links continue to work.
+2. Deleting the 54 legacy `topics/<slug>/index.html` files and the temporary migration
+   scripts.
+3. Running full end-to-end smoke verification.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Update `vercel.json`:
+   - Add permanent redirects so legacy topic URLs continue to work seamlessly without 404s
+     while NOT interfering with static asset paths (`topics/<slug>/images/...`,
+     `topics/<slug>/audio/...`, `topics/<slug>/data.js`, `topics/<slug>/icon-...`):
+     * `{ "source": "/topics/:slug", "destination": "/activity.html?topic=:slug", "permanent": true }`
+     * `{ "source": "/topics/:slug/", "destination": "/activity.html?topic=:slug", "permanent": true }`
+     * `{ "source": "/topics/:slug/index.html", "destination": "/activity.html?topic=:slug", "permanent": true }`
+   - Keep existing `trailingSlash: false`, `outputDirectory: "."`, and `/improve` ->
+     `/notes` redirects untouched.
+
+2. Delete all 54 legacy `topics/<slug>/index.html` files:
+   - Verify no `topics/*/index.html` files remain anywhere under `topics/`.
+   - Confirm each `topics/<slug>/` folder now contains only `data.js`, optional
+     `icon-<slug>.<ext>`, `audio/`, and `images/`.
+
+3. Remove temporary one-time migration scripts:
+   - Delete `scripts/migrate-to-data.js` and `scripts/verify-migration.js` (and check if
+     root `check-syntax.js` is obsolete or should check `assets/*.js`, `scripts/*.js`,
+     `data/catalog.js`, and `topics/*/data.js`).
+
+4. Run end-to-end smoke tests:
+   - Run `npm run pd` and confirm clean exit 0 and idempotency.
+   - Verify in a live browser (desktop + mobile):
+     * `index.html` loads all 54 cards, language filters, catch-up dots, dark/light toggle.
+     * Opening multiple activities across all 5 languages (`es`, `it`, `en`, `fr`, `nl`),
+       including variants (reading table, teacher questions, grammar quiz, related links).
+     * Audio player playback + `-5s`/`+5s` + sticky behavior.
+     * Vocab drag-and-drop, hint modal, Google lookup link, FLIP animation, completed pills.
+     * Quick quiz, Deep quiz, Grammar quiz, `localStorage` reload persistence, and in-place
+       Reset confirmation.
+     * Shift+double-click bookmarks + bookmark jump button.
+     * Lightbox image zoom/pan + per-image questions.
+     * Mobile whoosh transitions (`index.html` <-> `activity.html?topic=<slug>`).
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- IMPORTANT for `vercel.json`: confirm that `/topics/:slug` only matches single-segment
+  topic URLs (e.g. `/topics/islasallimite`) and NEVER redirects multi-segment asset URLs
+  like `/topics/islasallimite/data.js`, `/topics/islasallimite/icon-islasallimite.jpg`,
+  `/topics/islasallimite/audio/lectura-islasallimite.mp3`, or
+  `/topics/islasallimite/images/...` (in Vercel routing, `:slug` matches a single path
+  segment without `/`, so `/topics/:slug` will NOT match `/topics/a/b`, and static files
+  take precedence unless overridden, but double-check that `/topics/:slug` does not match
+  any file extension).
+- Verify git diff looks clean: ~18 MB of duplicated HTML removed, zero media files lost.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] Zero `topics/*/index.html` files exist in the repository.
+- [ ] All 54 `topics/<slug>/data.js` files and all existing icons, images, and MP3 audio
+      files remain intact.
+- [ ] `vercel.json` is valid JSON with `/topics/:slug` -> `/activity.html?topic=:slug`
+      redirects that do not intercept asset requests.
+- [ ] `npm run pd` succeeds cleanly and is idempotent.
+- [ ] Full desktop + mobile browser smoke test passes with zero console errors and zero
+      visible regressions.

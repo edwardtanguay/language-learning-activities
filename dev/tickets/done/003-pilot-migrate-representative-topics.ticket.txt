@@ -1,0 +1,66 @@
+TICKET: 003
+TITLE: Pilot-migrate 4 representative topics to data.js and verify 1:1 parity
+PHASE: Phase 1 — Core Structural Refactor (Zero External Behavior Change)
+DEPENDS ON: 001, 002
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+Before automating extraction across all 54 topics, migrate 4 carefully chosen topics that
+cover every structural variant in the repository and compare `activity.html?topic=<slug>`
+side-by-side against the original `topics/<slug>/index.html`.
+
+This catches any schema gaps, CSS omissions, or interactive regressions early while the
+live site remains 100% untouched.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Create `data.js` for 4 representative pilot topics (keeping their existing `index.html`
+   files intact for side-by-side comparison):
+   - `topics/islasallimite/data.js`
+     * Spanish (`es`), B1, has icon, gallery images, audio, `grammarExamples` (`data-gkey`),
+       Quick Quiz (20), Deep Quiz, Grammar Quiz (10), Vocab (10), Discussion Questions,
+       Related Links.
+   - `topics/passatoremoto/data.js`
+     * Italian (`it`), has `<table class="lecture-table">` inside Reading, no Related Links.
+   - `topics/volcanesecuador/data.js`
+     * Spanish (`es`), has Teacher Questions section (optional section right after Images).
+   - `topics/carnetdebretagne/data.js`
+     * French (`fr`), has spaced punctuation (`&nbsp;` before `:`, `;`, `!`, `?`, `»`),
+       Grammar Quiz, and Related Links.
+
+2. Test every pilot topic via `activity.html?topic=<slug>` on BOTH:
+   - Local HTTP server (e.g., `npx serve .` or similar)
+   - Direct offline `file:///` protocol
+   - Desktop viewport (~1280px) AND mobile viewport (375px / 390px)
+
+3. Fix any visual, layout, i18n, or behavioral discrepancies discovered in
+   `assets/activity.css`, `assets/activity-i18n.js`, `activity.html`, or
+   `assets/activity.js` before proceeding to batch migration (Ticket 004).
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Keep existing `topics/<slug>/index.html` untouched during this ticket so side-by-side
+  comparison is effortless.
+- Verify `localStorage` interoperability: answering a quiz question or completing a vocab
+  word on the old `topics/islasallimite/index.html` must immediately appear restored when
+  opening `activity.html?topic=islasallimite` (and vice versa).
+- Check that image aspect ratios (`--img-ratio`), audio playback, lightbox zoom/pan,
+  vocab drag-and-drop (desktop + touch), `grammar-in-text` click popups, Shift+double-click
+  bookmarks, jump nav parity, dark/light toggle, and reset confirmation all match 1:1.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] All 4 pilot `data.js` files exist and pass `node --check`.
+- [ ] Side-by-side visual & functional check of all 4 pilots on desktop and mobile
+      confirms 1:1 parity with the original `topics/<slug>/index.html` pages.
+- [ ] Zero console errors or broken relative asset paths (icons, images, audio) on both
+      HTTP and `file:///`.
+- [ ] `localStorage` state (quizzes, vocab, bookmarks, visited highlights, `site_theme`)
+      transfers cleanly between the old HTML page and `activity.html?topic=<slug>`.
+- [ ] Reading table (`passatoremoto`), Teacher Questions (`volcanesecuador`), Grammar
+      Quiz + `grammarExamples` (`islasallimite`), and French punctuation
+      (`carnetdebretagne`) all render and behave identically to the originals.

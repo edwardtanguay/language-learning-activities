@@ -1,0 +1,75 @@
+TICKET: 009
+TITLE: Rename "topics" to "activities" across folders, URLs, scripts, and docs
+PHASE: Phase 2 — Follow-Up Features Enabled by the Refactor
+DEPENDS ON: 008
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+In the codebase, "topics" and "activities" refer to the exact same concept, which creates
+unnecessary naming friction (`topics/<slug>`, `?topic=<slug>`, `data-topic`, etc.). Now
+that the core structural refactor is complete and all runtime logic lives in one place,
+standardize terminology cleanly on `activities`.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Directory rename:
+   - Rename `topics/` -> `activities/` using `git mv topics activities` (preserving git
+     history for all 54 folders, `data.js`, icons, images, and audio files).
+
+2. URL & Runtime updates:
+   - `activity.html`:
+     * Primary query parameter: `?activity=<slug>` (e.g.
+       `activity.html?activity=islasallimite`).
+     * Backwards compatibility: if `?topic=<slug>` is passed instead of `?activity=`,
+       accept it seamlessly (and optionally normalize URL via `history.replaceState` to
+       `?activity=<slug>`).
+     * Load data from `activities/<slug>/data.js`.
+   - `assets/activity.js`:
+     * Resolve media base path as `activities/<slug>/`.
+     * Copy permalinks using
+       `https://language-learning-activities.vercel.app/activity.html?activity=<slug>`.
+     * Keep `STORAGE_KEY = 'activity_' + slug` unchanged (already uses `activity_`!).
+   - `index.html`:
+     * Load card icons from `activities/<slug>/<icon.file>`.
+     * Open cards via `activity.html?activity=<slug>` (including mobile whoosh & prefetch).
+
+3. `vercel.json` redirects:
+   - Update redirects so BOTH legacy `/topics/:slug` AND `/activities/:slug` resolve
+     cleanly to `/activity.html?activity=:slug`:
+     * `/topics/:slug`, `/topics/:slug/`, `/topics/:slug/index.html` ->
+       `/activity.html?activity=:slug`
+     * `/activities/:slug`, `/activities/:slug/` -> `/activity.html?activity=:slug`
+
+4. `scripts/parse-data.js` (`npm run pd`):
+   - Replace `TOPICS_DIR` (`topics/`) with `ACTIVITIES_DIR` (`activities/`).
+   - Update helper names (`ensureNoHyphenActivityDirs`, `getActivityImageFiles`, etc.) and
+     console log messages to say "activities" consistently.
+   - Regenerate `data/catalog.js` via `npm run pd`.
+
+5. Documentation & skills:
+   - Update `AGENTS.md`, `README.md`, and `.agents/skills/create-activity/SKILL.md` to use
+     `activities/<slug>/` and `activity.html?activity=<slug>`.
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Existing `localStorage` progress (`activity_<slug>`) MUST remain untouched.
+- Legacy links (`?topic=<slug>` and `/topics/<slug>`) MUST continue working so no
+  previously shared links break.
+- Check image filenames inside `activities/<slug>/images/` — keep existing filenames
+  (`<lang>-<slug>-<imagename>.<ext>`) intact since they don't contain the word `topics`.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `topics/` directory no longer exists; `activities/` contains all 54 activity folders.
+- [ ] `npm run pd` runs cleanly and regenerates `data/catalog.js`.
+- [ ] `index.html` renders all 54 cards with icons and links to
+      `activity.html?activity=<slug>`.
+- [ ] Both `activity.html?activity=islasallimite` AND legacy
+      `activity.html?topic=islasallimite` load the activity cleanly with all media working.
+- [ ] `vercel.json` redirects both `/topics/:slug` and `/activities/:slug` to
+      `/activity.html?activity=:slug`.
+- [ ] `AGENTS.md`, `README.md`, and `create-activity/SKILL.md` reflect `activities/`.

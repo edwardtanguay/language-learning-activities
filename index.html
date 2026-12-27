@@ -790,7 +790,7 @@
     }
 
     .search-input {
-      min-width: 200px;
+      min-width: 265px;
       padding-right: 28px;
     }
 
@@ -962,6 +962,62 @@
       line-height: 1;
       color: var(--ink-muted);
       opacity: 0.38;
+    }
+
+    .search-matches {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .search-match-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      max-width: 100%;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--ink-border);
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .search-match-kind {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .search-match-text {
+      color: var(--ink-main);
+    }
+
+    .search-match-def {
+      color: var(--ink-muted);
+    }
+
+    .search-match-pill mark {
+      background-color: var(--highlight);
+      color: var(--ink-main);
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .search-match-more {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 2px 4px;
     }
 
     /* Activity Cards with Topic Icon */
@@ -1648,7 +1704,7 @@
 
       <div class="filter-group filter-search-group">
         <div class="search-input-wrap">
-          <input type="text" id="search-input" class="search-input" placeholder="Search topics..." oninput="filterActivities()">
+          <input type="text" id="search-input" class="search-input" placeholder="Search activities, vocab, terms..." oninput="filterActivities()">
           <button type="button" class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" aria-label="Clear search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
@@ -1657,1334 +1713,8 @@
     </div>
 
     <!-- Activities Catalog List -->
-    <section class="activities-list" id="activities-list">
-      <!-- Topic: Las islas al límite: once paradas entre el Mediterráneo y el Atlántico -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="espana spain islas baleares canarias mallorca menorca ibiza formentera tenerife gran canaria lanzarote fuerteventura la palma la gomera el hierro turismo vivienda calima por para gramatica mapa infografia plazo alquiler freno cupo multa travesia escasez presupuesto muelle" data-created="2026-12-31" onclick="openCard('topics/islasallimite', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/islasallimite/icon-islasallimite.jpg" alt="Las islas al límite: once paradas entre el Mediterráneo y el Atlántico" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/islasallimite/icon-islasallimite.jpg', 'Las islas al límite: once paradas entre el Mediterráneo y el Atlántico');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/islasallimite">Las islas al límite: once paradas entre el Mediterráneo y el Atlántico</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Durante una semana decisiva en 2026, dos periodistas recorren las once islas principales de España para documentar los cambios en turismo, vivienda y clima, practicando el contraste entre por y para.
-          </p>
-          <div class="activity-card-date">2026-12-31</div>
-        </div>
-      </article>
-      <!-- Topic: La ruta de la borrasca Diane: seis paradas frente al Cantábrico -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="espana spain borrasca diane temporal norte cantabrico galicia asturias cantabria pais vasco a coruna estaca de bares gijon oviedo santander san sebastian el gordo renfe dgt preterito indefinido imperfecto gramatica mapa infografia madrugada rachas oleaje espigon desvio puestos pasarela averia estruendo" data-created="2026-12-30" onclick="openCard('topics/borrascadiane', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/borrascadiane/icon-borrascadiane.jpg" alt="La ruta de la borrasca Diane: seis paradas frente al Cantábrico" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/borrascadiane/icon-borrascadiane.jpg', 'La ruta de la borrasca Diane: seis paradas frente al Cantábrico');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/borrascadiane">La ruta de la borrasca Diane: seis paradas frente al Cantábrico</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Durante el temporal histórico de diciembre de 2026, dos compañeros recorren el norte de España — de A Coruña a San Sebastián — para entregar registros reales de la borrasca, practicando el contraste entre pretérito indefinido y pretérito imperfecto.
-          </p>
-          <div class="activity-card-date">2026-12-30</div>
-        </div>
-      </article>
-      <!-- Topic: A Sporty Christmas in Hamburg -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="B1" data-topic="hamburg germany christmas 2026 new years eve rathausmarkt jungfernstieg barclays arena bahrenfeld stellingen eidelstedt lake krupunder handball hsv hamburg basketball veolia towers alba berlin weightlifting hansa germania 1881 silvesterlauf 10k running spain spanish progressive tense continuous grammar map infographic" data-created="2026-12-29" onclick="openCard('topics/hamburgsportsweek', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/hamburgsportsweek/icon-hamburgsportsweek.jpg" alt="A Sporty Christmas in Hamburg" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/hamburgsportsweek/icon-hamburgsportsweek.jpg', 'A Sporty Christmas in Hamburg');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/hamburgsportsweek">A Sporty Christmas in Hamburg</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-en">English B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Follow Lena and her friend Mateo from Spain across Hamburg during Christmas week 2026 — handball, historic Olympic weightlifting, basketball, and a New Year’s Eve 10K — while practising the Progressive Tense.
-          </p>
-          <div class="activity-card-date">2026-12-29</div>
-        </div>
-      </article>
-
-      <!-- Topic: Corse di dicembre: cui, qui, ciò, chi e qua -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="corsa running maratona trento san giorgio su legnano reggio emilia lucca marina di pisa bocca d'arno campaccio yeman crippa nadia battocletti cui qui cio chi qua grammatica mappa infografica riscaldamento pettorale sterrato spogliatoio tracciato andatura ghiaia allenatore foce striscione dicembre 2026" data-created="2026-12-28" onclick="openCard('topics/corsadicembre', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/corsadicembre/icon-corsadicembre.jpg" alt="Corse di dicembre: cui, qui, ciò, chi e qua" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/corsadicembre/icon-corsadicembre.jpg', 'Corse di dicembre: cui, qui, ciò, chi e qua');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/corsadicembre">Corse di dicembre: cui, qui, ciò, chi e qua</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Elena e Davide seguono le gare di corsa di dicembre tra Trento, San Giorgio su Legnano, Reggio Emilia, Lucca e Marina di Pisa, per raccontare che cosa succede davvero e riportare un cronometro smarrito al suo allenatore.
-          </p>
-          <div class="activity-card-date">2026-12-28</div>
-        </div>
-      </article>
-      <!-- Topic: Across Western Canada: A Truck Driver's Log -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="A1" data-topic="canada western canada british columbia alberta saskatchewan vancouver kamloops banff rocky mountains calgary regina truck driver semi truck winter festival apples wool blanket highway storm brake engine prairie valley dawn border crate simple past present perfect grammar map infographic" data-created="2026-12-27" onclick="openCard('topics/canadatruckdriver', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/canadatruckdriver/icon-canadatruckdriver.jpg" alt="Across Western Canada: A Truck Driver's Log" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/canadatruckdriver/icon-canadatruckdriver.jpg', 'Across Western Canada: A Truck Driver\'s Log');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/canadatruckdriver">Across Western Canada: A Truck Driver's Log</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-en">English A1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Follow Mark from Vancouver to Regina across five stops in Western Canada as he delivers warm blankets and fresh apples — and practises Simple Past vs. Present Perfect.
-          </p>
-          <div class="activity-card-date">2026-12-27</div>
-        </div>
-      </article>
-
-      <!-- Topic: A Sales Week Across Southern Germany -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="A2" data-topic="germany southern germany stuttgart ulm augsburg munich nuremberg baden-württemberg bavaria danube mechanical engineer b2b sales hydraulic pump brochure valve packaging pressure quote reliable supplier maintenance warranty delay simple past present perfect grammar map infographic" data-created="2026-12-26" onclick="openCard('topics/salesweekgermany', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/salesweekgermany/icon-salesweekgermany.jpg" alt="A Sales Week Across Southern Germany" width="1024" height="1024" class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/salesweekgermany/icon-salesweekgermany.jpg', 'A Sales Week Across Southern Germany');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/salesweekgermany">A Sales Week Across Southern Germany</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-en">English A2</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Follow mechanical engineer and B2B salesperson Lukas Weber across five cities in southern Germany — Stuttgart, Ulm, Augsburg, Munich, and Nuremberg — as he presents a hydraulic pump and practises Simple Past versus Present Perfect.
-          </p>
-          <div class="activity-card-date">2026-12-26</div>
-        </div>
-      </article>
-
-      <!-- Topic: Following the Trail: A London Compliance Officer's Case -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="B1" data-topic="england uk london city of london canary wharf birmingham manchester northern quarter leeds bristol harbourside bank banking compliance financial crime money laundering investigation account transaction suspicious transfer branch invoice network evidence witness freeze simple past present perfect grammar map infographic" data-created="2026-12-25" onclick="openCard('topics/londonmoneytrail', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/londonmoneytrail/icon-londonmoneytrail.jpg" alt="Following the Trail: A London Compliance Officer's Case" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/londonmoneytrail/icon-londonmoneytrail.jpg', 'Following the Trail: A London Compliance Officer\'s Case');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/londonmoneytrail">Following the Trail: A London Compliance Officer's Case</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-en">English B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Follow London compliance officer Hannah Reid across five major English cities — London, Birmingham, Manchester, Leeds, and Bristol — as she tracks a money-laundering network and practises Simple Past versus Present Perfect.
-          </p>
-          <div class="activity-card-date">2026-12-25</div>
-        </div>
-      </article>
-      <!-- Topic: Five Stops in Florida: A Book Lover's Journey -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="A2" data-topic="florida abu dhabi united arab emirates uae st augustine orlando winter park fort lauderdale las olas miami coral gables books and books key west duval street hemingway whitehead reading books bookstore bookshop rare edition shelf whisper accent noisy idiom porch chapter clue breeze clarification phrases repeat slow down spell understand grammar map infographic" data-created="2026-12-24" onclick="openCard('topics/floridabooktrip', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/floridabooktrip/icon-floridabooktrip.jpg" alt="Five Stops in Florida: A Book Lover's Journey" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/floridabooktrip/icon-floridabooktrip.jpg', 'Five Stops in Florida: A Book Lover\'s Journey');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/floridabooktrip">Five Stops in Florida: A Book Lover's Journey</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-en">English A2</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Follow Layla from Abu Dhabi across five Florida cities — from St. Augustine to Key West — as she hunts for a rare book and practices 20 essential English phrases for when you don't understand.
-          </p>
-          <div class="activity-card-date">2026-12-24</div>
-        </div>
-      </article>
-      <!-- Topic: Crónica de una transición: cinco pueblos ante el cambio político -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="espana spain politica elecciones generales 2026 transicion siguenza albarracin requena almagro zafra espana vaciada guadalajara teruel aragon valencia ciudad real badajoz extremadura ser estar gramatica mapa infografia cronica periodismo escanos papeletas anden vivienda traspaso bodega incertidumbre sosiego arraigada alrededores" data-created="2026-12-23" onclick="openCard('topics/cronicatransicion', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/cronicatransicion/icon-cronicatransicion.jpg" alt="Crónica de una transición: cinco pueblos ante el cambio político" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/cronicatransicion/icon-cronicatransicion.jpg', 'Crónica de una transición: cinco pueblos ante el cambio político');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/cronicatransicion">Crónica de una transición: cinco pueblos ante el cambio político</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Tras las elecciones generales anticipadas del 29 de noviembre de 2026, una periodista recorre cinco pueblos poco conocidos de España — de Sigüenza a Zafra — para escuchar qué cambia y qué permanece, practicando el contraste entre ser y estar.
-          </p>
-          <div class="activity-card-date">2026-12-23</div>
-        </div>
-      </article>
-      <!-- Topic: Cinque film d'autore a Venezia: stare o essere? -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="venezia lido stazione santa lucia campo santa margherita ponte dell'accademia fondamenta delle zattere arsenale palazzo del cinema mostra del cinema 2026 film d'autore paolo strippoli l'estranea tommaso landucci i figli della scimmia andrea pallaoro the echo chamber bernardo bertolucci stare essere grammatica mappa infografica rassegna inquadratura sceneggiatura vicenda intreccio temporale sarto colpa crepa gabbia dialogo" data-created="2026-12-22" onclick="openCard('topics/cinemavenezia', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/cinemavenezia/icon-cinemavenezia.jpg" alt="Cinque film d'autore a Venezia: stare o essere?" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/cinemavenezia/icon-cinemavenezia.jpg', 'Cinque film d\'autore a Venezia: stare o essere?');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/cinemavenezia">Cinque film d'autore a Venezia: stare o essere?</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Camminando dalla Stazione Santa Lucia verso il Lido, Chiara chiede a Matteo i cinque film italiani più creativi del 2026: lui ne racconta tre opere d'autore indimenticabili mentre i due mettono alla prova la differenza tra «stare» ed «essere».
-          </p>
-          <div class="activity-card-date">2026-12-22</div>
-        </div>
-      </article>
-      <!-- Topic: Northern Spain Roadshow: A Marketing Director's Turnaround -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="B1" data-topic="northern spain green spain san sebastian bilbao santander oviedo santiago de compostela basque country cantabria asturias galicia marketing director brand turnaround roadshow campaign coastline headquarters strategist shipment retailer feedback pitch milestone simple past present perfect grammar map infographic" data-created="2026-12-21" onclick="openCard('topics/marketingnorthernspain', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/marketingnorthernspain/icon-marketingnorthernspain.jpg" alt="Northern Spain Roadshow: A Marketing Director's Turnaround" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/marketingnorthernspain/icon-marketingnorthernspain.jpg', 'Northern Spain Roadshow: A Marketing Director\'s Turnaround');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/marketingnorthernspain">Northern Spain Roadshow: A Marketing Director's Turnaround</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-en">English B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Follow Elena across five cities in Northern Spain — from San Sebastián to Santiago de Compostela — as she leads a brand turnaround and contrasts finished past milestones with ongoing results using Simple Past and Present Perfect.
-          </p>
-          <div class="activity-card-date">2026-12-21</div>
-        </div>
-      </article>
-      <!-- Topic: Sui binari della Val d'Orcia: Viaggio lento in Toscana -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="val d'orcia toscana siena asciano buonconvento montalcino chiusi crete senesi treno storico centoporte fondazione fs binari senza tempo turismo lento dicembre 2026 viaggiare italia borghi carrozza finestrino capotreno argilla brina casolare folla tratta lentezza locanda falsi amici contesto conveniente attualmente eventualmente pretendere sensibile annoiato camera parenti rumore confrontare magazzino grammatica mappa infografica dialogo" data-created="2026-12-20" onclick="openCard('topics/trenostoricovaldorcia', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/trenostoricovaldorcia/icon-trenostoricovaldorcia.jpg" alt="Sui binari della Val d&#x27;Orcia: Viaggio lento in Toscana" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/trenostoricovaldorcia/icon-trenostoricovaldorcia.jpg', 'Sui binari della Val d&#x27;Orcia: Viaggio lento in Toscana');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/trenostoricovaldorcia">Sui binari della Val d'Orcia: Viaggio lento in Toscana</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            A dicembre 2026 Silvia e Andrea salgono su un treno storico degli anni Trenta da Siena a Chiusi attraverso la Val d'Orcia, scoprendo il turismo lento in Italia e imparando a evitare i falsi amici tra italiano e inglese.
-          </p>
-          <div class="activity-card-date">2026-12-20</div>
-        </div>
-      </article>
-      <!-- Topic: Lecco prima in Italia: Qualità della vita sul Lago di Como -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="lecco lago di como milano monza brianza varenna bellagio como monte resegone reggio calabria bolzano trento qualita della vita sole 24 ore dicembre 2026 classifica attualita notizie podcast giornalisti pendolare affitto punteggio ricchezza svago riva riscontro imbarcadero battello squilibrio verbi irregolari presente indicativo participio passato futuro condizionale grammatica mappa infografica dialogo" data-created="2026-12-19" onclick="openCard('topics/qualitadellavitalecco', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/qualitadellavitalecco/icon-qualitadellavitalecco.jpg" alt="Lecco prima in Italia: Qualità della vita sul Lago di Como" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/qualitadellavitalecco/icon-qualitadellavitalecco.jpg', 'Lecco prima in Italia: Qualità della vita sul Lago di Como');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/qualitadellavitalecco">Lecco prima in Italia: Qualità della vita sul Lago di Como</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            A dicembre 2026 Giulia e Matteo lasciano Milano per un reportage lungo il Lago di Como, alla scoperta del sorprendente primato di Lecco nella classifica del Sole 24 Ore, praticando i verbi irregolari italiani.
-          </p>
-          <div class="activity-card-date">2026-12-19</div>
-        </div>
-      </article>
-      <!-- Topic: Five Deals in Brazil: An Investment Banker's Week -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="A2" data-topic="brazil sao paulo rio de janeiro belo horizonte salvador recife investment banker business negotiation customers deals briefcase fee loan trust budget risk warehouse profit deadline signature modal verbs can could must have to should might would grammar map infographic" data-created="2026-12-18" onclick="openCard('topics/bankerinbrazil', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/bankerinbrazil/icon-bankerinbrazil.jpg" alt="Five Deals in Brazil: An Investment Banker's Week" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/bankerinbrazil/icon-bankerinbrazil.jpg', 'Five Deals in Brazil: An Investment Banker\'s Week');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/bankerinbrazil">Five Deals in Brazil: An Investment Banker's Week</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-en">English A2</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Follow Daniel across five Brazilian cities — from São Paulo to Recife — as he meets five difficult customers, closes five deals, and uses key English modal verbs.
-          </p>
-          <div class="activity-card-date">2026-12-18</div>
-        </div>
-      </article>
-      <!-- Topic: Le carnet de Bretagne : la carte disparue -->
-      <article class="activity-card has-icon" data-lang="fr french français francés" data-level="B2" data-topic="bretagne dinan paimpol morlaix quimper pointe du raz lorient finistere mer iroise atlantique manche carnet de bord carte marine goelette equipage grenier reliure rature epave falaise houle ecueil embrun subjonctif present passe indicatif grammaire carte infographie dialogue" data-created="2026-12-17" onclick="openCard('topics/carnetdebretagne', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/carnetdebretagne/icon-carnetdebretagne.jpg" alt="Le carnet de Bretagne&nbsp;: la carte disparue" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/carnetdebretagne/icon-carnetdebretagne.jpg', 'Le carnet de Bretagne&nbsp;: la carte disparue');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/carnetdebretagne">Le carnet de Bretagne&nbsp;: la carte disparue</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-fr">Français B2</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            De Dinan à la Pointe du Raz, Claire et Julien suivent les indices d'un carnet de bord de 1924 à travers la Bretagne tout en pratiquant le subjonctif présent et passé.
-          </p>
-          <div class="activity-card-date">2026-12-17</div>
-        </div>
-      </article>
-      <!-- Topic: Dall'Aquila al mare: Un giorno in Abruzzo -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="abruzzo aquila santo stefano di sessanio rocca calascio sulmona scanno pescara gran sasso appennini mar adriatico lago confetti mandorla borghi fotografia autunno anziche mica anzi magari proprio bensi comunque piuttosto eppure nemmeno neanche siccome sicche connettivi grammatica mappa infografica dialogo" data-created="2026-12-16" onclick="openCard('topics/viaggioabruzzo', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/viaggioabruzzo/icon-viaggioabruzzo.jpg" alt="Dall'Aquila al mare: Un giorno in Abruzzo" width="974" height="973" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/viaggioabruzzo/icon-viaggioabruzzo.jpg', 'Dall\'Aquila al mare: Un giorno in Abruzzo');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/viaggioabruzzo">Dall'Aquila al mare: Un giorno in Abruzzo</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Davide e Chiara attraversano l'Abruzzo dagli Appennini al Mar Adriatico tra borghi di pietra, rocche medievali e laghi di montagna, usando tredici parole chiave dell'italiano.
-        </p>
-          <div class="activity-card-date">2026-12-16</div>
-        </div>
-      </article>
-      <!-- Topic: A Weightlifter's Half Marathon -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="B1" data-topic="hamburg ponta delgada lisbon sete cidades furnas azores sao miguel portugal germany weightlifter barbell half marathon running endurance health information heart rate blood pressure pulse crater fog steep pace cobblestone geothermal recovery simple past present perfect grammar map infographic" data-created="2026-12-15" onclick="openCard('topics/weightlifterhalfmarathon', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/weightlifterhalfmarathon/icon-weightlifterhalfmarathon.jpg" alt="A Weightlifter's Half Marathon" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/weightlifterhalfmarathon/icon-weightlifterhalfmarathon.jpg', 'A Weightlifter\'s Half Marathon');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/weightlifterhalfmarathon">A Weightlifter's Half Marathon</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-en">English B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          A former competitive weightlifter from Hamburg teams up with his friend Clara to run a half marathon in Ponta Delgada in the Azores, practicing Simple Past vs. Present Perfect through health information and race-day adventure.
-        </p>
-          <div class="activity-card-date">2026-12-15</div>
-        </div>
-      </article>
-      <!-- Topic: Dalla Liguria all'Umbria: Correre verso la maratona -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="liguria umbria genova camogli portovenere perugia assisi orvieto monte subasio mar ligure maratona corsa allenamento podisti sport salite pronomi relativi che cui il quale la quale i quali le quali chi grammatica mappa infografica dialogo" data-created="2026-12-14" onclick="openCard('topics/maratonaliguriaumbria', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/maratonaliguriaumbria/icon-maratonaliguriaumbria.jpg" alt="Dalla Liguria all'Umbria: Correre verso la maratona" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/maratonaliguriaumbria/icon-maratonaliguriaumbria.jpg', 'Dalla Liguria all\'Umbria: Correre verso la maratona');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/maratonaliguriaumbria">Dalla Liguria all'Umbria: Correre verso la maratona</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Lorenzo e Beatrice preparano una maratona autunnale attraversando sei località tra il mare della Liguria e le colline dell'Umbria, confrontando ritmi, salite e pronomi relativi.
-        </p>
-          <div class="activity-card-date">2026-12-14</div>
-        </div>
-      </article>
-      <!-- Topic: The Bug on the Train -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="A1" data-topic="silicon valley san francisco palo alto mountain view cupertino san jose caltrain train software programming programmer developer coding bug error laptop screen database loop symbol button server weather app prepositions in on at grammar map infographic" data-created="2026-12-13" onclick="openCard('topics/siliconvalleybug', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/siliconvalleybug/icon-siliconvalleybug.jpg" alt="The Bug on the Train" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/siliconvalleybug/icon-siliconvalleybug.jpg', 'The Bug on the Train');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/siliconvalleybug">The Bug on the Train</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-en">English A1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          A junior software programmer rides the train through Silicon Valley from San Francisco to San Jose to fix a bug before his 5:00 PM team demo, practicing prepositions of place, time, and tech (in, on, at).
-        </p>
-          <div class="activity-card-date">2026-12-13</div>
-        </div>
-      </article>
-      <!-- Topic: Da Bari a Lecce: Il quaderno della nonna -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="puglia bari polignano a mare alberobello ostuni lecce salento valle d'itria trulli focaccia barese olio frantoio famiglia nonna quaderno ricette pronomi combinati grammatica mappa infografica viaggio storia" data-created="2026-12-12" onclick="openCard('topics/viaggiopuglia', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/viaggiopuglia/icon-viaggiopuglia.jpg" alt="Da Bari a Lecce: Il quaderno della nonna" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/viaggiopuglia/icon-viaggiopuglia.jpg', 'Da Bari a Lecce: Il quaderno della nonna');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/viaggiopuglia">Da Bari a Lecce: Il quaderno della nonna</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Chiara e Matteo attraversano la Puglia in auto da Bari a Lecce per consegnare il quaderno di ricette della nonna e raccogliere le richieste dei parenti lungo la strada, tra telefonate, specialità locali e pronomi combinati.
-        </p>
-          <div class="activity-card-date">2026-12-12</div>
-        </div>
-      </article>
-      <!-- Topic: Messaggi tra Verona e Dublino -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="verona dublino irlanda irlanda del nord galway scogliere di moher belfast venezia bolzano trieste veneto trentino alto adige friuli venezia giulia scambio studenti messaggi riuscire grammatica verbi mappa storia" data-created="2026-12-11" onclick="openCard('topics/veronadublino', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/veronadublino/icon-veronadublino.jpg" alt="Messaggi tra Verona e Dublino" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/veronadublino/icon-veronadublino.jpg', 'Messaggi tra Verona e Dublino');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/veronadublino">Messaggi tra Verona e Dublino</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Lorenzo, studente veronese in scambio a Dublino, e Ciara, studentessa dublinese a Verona, si scrivono raccontando le loro gite tra Irlanda e Nord-Est d'Italia — usando il verbo «riuscire» in tutte le sue sfumature, con un'imprevista rottura della quarta parete.
-        </p>
-          <div class="activity-card-date">2026-12-11</div>
-        </div>
-      </article>
-      <!-- Topic: Cinque biglietti per Torino -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="torino piemonte fratelli napoli amburgo porta nuova piazza san carlo museo egizio piazza castello palazzo madama mole antonelliana caffe al bicerin preposizioni articolate grammatica rime indovinelli mappa storia" data-created="2026-12-10" onclick="openCard('topics/fratellitorino', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/fratellitorino/icon-fratellitorino.jpg" alt="Cinque biglietti per Torino" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/fratellitorino/icon-fratellitorino.jpg', 'Cinque biglietti per Torino');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/fratellitorino">Cinque biglietti per Torino</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Due fratelli separati da bambini tra Napoli e Amburgo si ritrovano ogni anno per scambiarsi lingua e cultura: stavolta, a Torino, una caccia ai biglietti in rima tra portici, musei e piazze sabaude conduce a una sorpresa finale e a tutte le 35 preposizioni articolate.
-        </p>
-          <div class="activity-card-date">2026-12-10</div>
-        </div>
-      </article>
-      <!-- Topic: Les dimanches aux lisières de Paris -->
-      <article class="activity-card has-icon" data-lang="fr french francés" data-level="B2" data-topic="paris dimanches lisieres mouzaia campagne a paris parc kellermann petite ceinture butte du chapeau rouge amis promenade dialogue livre ecriture silence prepositions verbes a de grammaire carte" data-created="2026-12-09" onclick="openCard('topics/dimanchesaparis', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/dimanchesaparis/icon-dimanchesaparis.jpg" alt="Les dimanches aux lisières de Paris" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/dimanchesaparis/icon-dimanchesaparis.jpg', 'Les dimanches aux lisières de Paris');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/dimanchesaparis">Les dimanches aux lisières de Paris</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-fr">Français B2</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Deux vieux amis sexagénaires explorent chaque dimanche les quartiers méconnus des lisières de Paris sans téléphone, brisant peu à peu vingt ans de silence autour de vingt verbes construits avec «&nbsp;à&nbsp;» ou «&nbsp;de&nbsp;».
-        </p>
-          <div class="activity-card-date">2026-12-09</div>
-        </div>
-      </article>
-      <!-- Topic: Da Palermo a Napoli: il processo a Jurassic Park -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="palermo napoli sicilia calabria campania jurassic park cinema steven spielberg michael crichton preposizioni articolate grammatica geografia cefalu messina stretto di messina scilla tropea costa degli dei cosenza sila salerno costiera amalfitana pompei vesuvio dialogo viaggio mappa" data-created="2026-12-08" onclick="openCard('topics/palermonapoli', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/palermonapoli/icon-palermonapoli.jpg" alt="Da Palermo a Napoli: il processo a Jurassic Park" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/palermonapoli/icon-palermonapoli.jpg', 'Da Palermo a Napoli: il processo a Jurassic Park');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/palermonapoli">Da Palermo a Napoli: il processo a Jurassic Park</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Due amici attraversano Sicilia, Calabria e Campania discutendo se Jurassic Park sia un capolavoro del cinema o uno spettacolo superficiale, tra geografia del Sud e tutte le 35 preposizioni articolate.
-        </p>
-          <div class="activity-card-date">2026-12-08</div>
-        </div>
-      </article>
-      <!-- Topic: From New York to Denver -->
-      <article class="activity-card has-icon" data-lang="en english" data-level="B1" data-topic="new york denver colorado usa united states poland krakow travel story teenagers statue of liberty wall street broadway play the met metropolitan museum of art central park union station red rocks amphitheatre rocky mountain national park emerald lake hiking map" data-created="2026-12-07" onclick="openCard('topics/newyorktodenver', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/newyorktodenver/icon-newyorktodenver.jpg" alt="From New York to Denver" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/newyorktodenver/icon-newyorktodenver.jpg', 'From New York to Denver');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/newyorktodenver">From New York to Denver</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-en">English B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Two eighteen-year-old friends from Poland spend two unforgettable weeks in the United States, moving from the busy streets of Manhattan to the quiet alpine trails of Colorado.
-        </p>
-          <div class="activity-card-date">2026-12-07</div>
-        </div>
-      </article>
-      <!-- Topic: Errore 503 a Milano -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="milano mistero giallo sviluppatori software developer informatica programmazione itanglese http ascii off by one git blame deploy rollback piazza gae aulenti via paolo sarpi stazione centrale piazza leonardo da vinci giardini montanelli duomo rotonda della besana parco sempione esselunga viale papiniano darsena mappa" data-created="2026-12-06" onclick="openCard('topics/misteromilano', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/misteromilano/icon-misteromilano.jpg" alt="Errore 503 a Milano" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/misteromilano/icon-misteromilano.jpg', 'Errore 503 a Milano');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/misteromilano">Errore 503 a Milano</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Una mattina di nebbia, un guasto in produzione e dieci tappe tra i quartieri di Milano per decifrare gli indizi lasciati da un collega scomparso.
-        </p>
-          <div class="activity-card-date">2026-12-06</div>
-        </div>
-      </article>
-      <!-- Topic: Cinema francese in Valle d'Aosta -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="valle d'aosta aosta courmayeur cogne forte di bard castello di fenis breuil cervinia monte bianco traforo francia bilinguismo patois cinema francese anatomia di una caduta ritratto della giovane in fiamme quasi amici la mia vita da zucchina ernest e celestine animazione mappa lessico" data-created="2026-12-05" onclick="openCard('topics/cinemavalledaosta', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/cinemavalledaosta/icon-cinemavalledaosta.jpg" alt="Cinema francese in Valle d'Aosta" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/cinemavalledaosta/icon-cinemavalledaosta.jpg', 'Cinema francese in Valle d\'Aosta');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/cinemavalledaosta">Cinema francese in Valle d'Aosta</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Un fine settimana itinerante dal Forte di Bard a Courmayeur con tre colleghi universitari, tra storia bilingue alpina e cinque grandi film francesi.
-        </p>
-          <div class="activity-card-date">2026-12-05</div>
-        </div>
-      </article>
-
-      <!-- Topic: Drie dagen in Den Haag: het bijvoeglijk naamwoord -->
-      <article class="activity-card has-icon" data-lang="nl dutch nederlands neerlandés" data-level="B1" data-topic="den haag the hague berlijn conferentie ai softwareontwikkeling world forum binnenhof hofvijver mauritshuis vredespaleis scheveningen kurhaus pier lange voorhout het plein bijvoeglijk naamwoord verbuiging grammatica kaart infografiek" data-created="2026-12-04" onclick="openCard('topics/denhaag', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/denhaag/icon-denhaag.jpg" alt="Drie dagen in Den Haag: het bijvoeglijk naamwoord" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/denhaag/icon-denhaag.jpg', 'Drie dagen in Den Haag: het bijvoeglijk naamwoord');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/denhaag">Drie dagen in Den Haag: het bijvoeglijk naamwoord</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-nl">Nederlands B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Lukas reist vanuit Berlijn naar Den Haag voor een conferentie over AI in softwareontwikkeling en ontdekt daarna de stad en de kust — een verhaal vol duidelijke voorbeelden van het bijvoeglijk naamwoord met en zonder -e.
-        </p>
-          <div class="activity-card-date">2026-12-04</div>
-        </div>
-      </article>
-
-      <!-- Topic: La storia del parkour in Italia: i verbi con «ci» -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="parkour italia storia sport urbano roma prato cremona milano torino uisp adapt fgi verbi procomplementari ci volerci metterci vederci sentirci starci entrarci tenerci riuscirci pensarci crederci grammatica infografica mappa" data-created="2026-12-03" onclick="openCard('topics/parkouritalia', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/parkouritalia/icon-parkouritalia.png" alt="La storia del parkour in Italia: i verbi con «ci»" width="512" height="512" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/parkouritalia/icon-parkouritalia.png', 'La storia del parkour in Italia: i verbi con «ci»');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/parkouritalia">La storia del parkour in Italia: i verbi con «ci»</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Dalle prime piazze di Roma, Prato e Cremona fino alle palestre di Milano e Torino: la storia del parkour in Italia raccontata attraverso dieci verbi procomplementari con «ci» a confronto con le loro forme di base.
-          </p>
-          <div class="activity-card-date">2026-12-03</div>
-        </div>
-      </article>
-
-      <!-- Topic: Deux semaines en Bourgogne : les prépositions en chemin -->
-      <article class="activity-card has-icon" data-lang="fr french francés" data-level="B2" data-topic="bourgogne toulouse voyage prepositions grammaire a de en dans sur chez depuis pendant pour penser a penser de jouer a jouer de manquer tenir auxerre vezelay morvan semur en auxois flavigny sur ozerain canal de bourgogne dijon cote de nuits beaune hospices cluny abbaye randonnee patrimoine carte" data-created="2026-12-02" onclick="openCard('topics/voyageenbourgogne', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/voyageenbourgogne/icon-voyageenbourgogne.jpg" alt="Deux semaines en Bourgogne&nbsp;: les prépositions en chemin" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/voyageenbourgogne/icon-voyageenbourgogne.jpg', 'Deux semaines en Bourgogne&nbsp;: les prépositions en chemin');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/voyageenbourgogne">Deux semaines en Bourgogne : les prépositions en chemin</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-fr">Français B2</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Partis de Toulouse pour quatorze jours en Bourgogne, Marc et Claire parcourent sept villes et villages — d'Auxerre et Dijon jusqu'à Cluny — entre randonnées et patrimoine, pour maîtriser les prépositions françaises et leurs nuances.
-          </p>
-          <div class="activity-card-date">2026-12-02</div>
-        </div>
-      </article>
-
-      <!-- Topic: Dieci italiani influenti dell'Ottocento e del Novecento -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="storia italia ottocento novecento personaggi influenti leopardi recanati verdi milano garibaldi marsala matilde serao napoli marconi bologna maria montessori roma grazia deledda nuoro rita levi montalcini torino gino bartali firenze margherita hack trieste nobel mappa passato remoto imperfetto" data-created="2026-12-01" onclick="openCard('topics/italianiinfluenti', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/italianiinfluenti/icon-italianiinfluenti.jpg" alt="Dieci italiani influenti dell'Ottocento e del Novecento" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/italianiinfluenti/icon-italianiinfluenti.jpg', 'Dieci italiani influenti dell\'Ottocento e del Novecento');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/italianiinfluenti">Dieci italiani influenti dell'Ottocento e del Novecento</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Da Recanati a Trieste, un viaggio nella storia italiana tra il 1819 e il 1964 attraverso dieci donne e uomini che hanno cambiato la letteratura, la musica, la scienza, la scuola e la società.
-        </p>
-          <div class="activity-card-date">2026-12-01</div>
-        </div>
-      </article>
-
-      <!-- Topic: Da Torino a Trieste: i segreti di «ci», «ne» e «lo» -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="ci ne lo pronomi particelle grammatica trucchi mnemonici professoresse docenti viaggio nord italia torino bergamo sirmione lago di garda verona padova caffe pedrocchi udine trieste convegno elena graziella" data-created="2026-11-30" onclick="openCard('topics/cinelo', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/cinelo/icon-cinelo.jpg" alt="Da Torino a Trieste: i segreti di «ci», «ne» e «lo»" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/cinelo/icon-cinelo.jpg', 'Da Torino a Trieste: i segreti di «ci», «ne» e «lo»');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/cinelo">Da Torino a Trieste: i segreti di «ci», «ne» e «lo»</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Due professoresse di italiano attraversano il Nord Italia da Torino a Trieste verso un convegno, condividendo metodi e trucchi mnemonici per insegnare «ci», «ne» e «lo» tra cinque soste lungo il percorso.
-        </p>
-          <div class="activity-card-date">2026-11-30</div>
-        </div>
-      </article>
-
-      <!-- Topic: In viaggio per la Sardegna: «di» e «da» con mamma Grazia -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="sardegna viaggio auto marco grazia madre figlio germania monaco preposizioni di da grammatica cagliari castello villasimius costa smeralda porto cervo orgosolo barbagia murales gennargentu fonni desulo pecorino famiglia ironia" data-created="2026-11-29" onclick="openCard('topics/sardegnadieda', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/sardegnadieda/icon-sardegnadieda.jpg" alt="In viaggio per la Sardegna: «di» e «da» con mamma Grazia" width="1024" height="1024" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/sardegnadieda/icon-sardegnadieda.jpg', 'In viaggio per la Sardegna: «di» e «da» con mamma Grazia');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/sardegnadieda">In viaggio per la Sardegna: «di» e «da» con mamma Grazia</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Dopo quindici anni in Germania, Marco torna in Sardegna per un viaggio in auto di due settimane con sua madre Grazia, maestra elementare in pensione. Tra mare, montagne e battute affettuose, la differenza tra «di» e «da» diventa il filo comico del loro ritrovarsi.
-        </p>
-          <div class="activity-card-date">2026-11-29</div>
-        </div>
-      </article>
-
-      <!-- Topic: Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="diario biologo marino genova viaggio giro del mondo animali acquatici delfino rosa rio delle amazzoni axolotl xochimilco drago marino fogliato kangaroo island polpo mimo lembeh nerpa lago bajkal imperfetto passato prossimo" data-created="2026-11-28" onclick="openCard('topics/diariobiologomarino', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/diariobiologomarino/icon-diariobiologomarino.jpg" alt="Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi" width="246" height="246" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/diariobiologomarino/icon-diariobiologomarino.jpg', 'Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/diariobiologomarino">Il diario di un biologo marino: Cinque creature straordinarie tra oceani, laghi e fiumi</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Un biologo marino di Genova parte per un giro del mondo e annota nel suo diario cinque animali sorprendenti tra fiumi, laghi e oceani, dal delfino rosa dell'Amazzonia alla foca d'acqua dolce del Bajkal.
-        </p>
-          <div class="activity-card-date">2026-11-28</div>
-        </div>
-      </article>
-
-      <!-- Topic: La scatola di latta sui Navigli: Un racconto al passato remoto -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="racconto scuola tema milano navigli naviglio grande via vigevano ripa di porta ticinese solaio scatola di latta lucchetto lettera 1946 orologio casa di ringhiera passato remoto imperfetto passato prossimo trapassato prossimo coniugazione verbi irregolari regola 1-3-3" data-created="2026-11-27" onclick="openCard('topics/scatoladilatta', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/scatoladilatta/icon-scatoladilatta.jpg" alt="La scatola di latta sui Navigli: Un racconto al passato remoto" width="353" height="353" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/scatoladilatta/icon-scatoladilatta.jpg', 'La scatola di latta sui Navigli: Un racconto al passato remoto');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/scatoladilatta">La scatola di latta sui Navigli: Un racconto al passato remoto</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Un racconto scolastico ambientato a Milano sui Navigli che alterna con naturalezza imperfetto, passato remoto e passato prossimo parlato, seguito da quattro regole pratiche per coniugare il passato remoto.
-        </p>
-          <div class="activity-card-date">2026-11-27</div>
-        </div>
-      </article>
-
-      <!-- Topic: Da Bergamo alle isole: Come e dove si usa il passato remoto -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="passato remoto passato prossimo verbi italiani grammatica parlato scritto nord sud isole bergamo lombardia alpi pianura padana volterra toscana tirreno matera basilicata sassi appennini ragusa ibla sicilia etna stretto di messina alghero sardegna capo caccia dialogo coppia vacanza escursione ristorante" data-created="2026-11-26" onclick="openCard('topics/passatoremoto', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/passatoremoto/icon-passatoremoto.jpg" alt="Da Bergamo alle isole: Come e dove si usa il passato remoto" width="291" height="291" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/passatoremoto/icon-passatoremoto.jpg', 'Da Bergamo alle isole: Come e dove si usa il passato remoto');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/passatoremoto">Da Bergamo alle isole: Come e dove si usa il passato remoto</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Durante una vacanza tra sentieri e ristoranti da Bergamo a Volterra, Matera, Ragusa e Alghero, marito e moglie — lei cresciuta al Nord, lui in Sicilia — scoprono dove e come vive davvero il passato remoto nell'italiano parlato.
-        </p>
-          <div class="activity-card-date">2026-11-26</div>
-        </div>
-      </article>
-
-      <!-- Topic: Una passeggiata ad Ancona: Le frasi per imparare parlando -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="ancona marche mappa simon aurora berlino liceo rinaldini passetto grotte scogliera piazza cavour chiosco corso garibaldi forno edicola piazza del plebiscito piazza del papa porto antico mole vanvitelliana arco di traiano colle guasco duomo san ciriaco gomito tramonto frasi chiarire dubbi imparare conversazione" data-created="2026-11-25" onclick="openCard('topics/passeggiataancona', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/passeggiataancona/icon-passeggiataancona.jpg" alt="Una passeggiata ad Ancona: Le frasi per imparare parlando" width="934" height="934" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/passeggiataancona/icon-passeggiataancona.jpg', 'Una passeggiata ad Ancona: Le frasi per imparare parlando');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/passeggiataancona">Una passeggiata ad Ancona: Le frasi per imparare parlando</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-it">Italiano B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Simon, appena arrivato da un liceo di Berlino senza quasi parlare italiano, cammina per Ancona con la compagna di classe Aurora usando le frasi chiave per chiarire i dubbi e imparare parole nuove.
-        </p>
-          <div class="activity-card-date">2026-11-25</div>
-        </div>
-      </article>
-
-      <!-- Topic: Cinque dubbi di italiano sotto i portici di Bologna -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="bologna emilia romagna mappa universita alma mater portici unesco due torri archiginnasio sala borsa via zamboni ma pero sapere conoscere perche siccome da per ci ne discorso indiretto grammatica dubbi studente tedesco" data-created="2026-11-24" onclick="openCard('topics/dubbiabologna', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/dubbiabologna/icon-dubbiabologna.jpg" alt="Cinque dubbi di italiano sotto i portici di Bologna" width="488" height="488" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/dubbiabologna/icon-dubbiabologna.jpg', 'Cinque dubbi di italiano sotto i portici di Bologna');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/dubbiabologna">Cinque dubbi di italiano sotto i portici di Bologna</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Due amici all'Università di Bologna — un'italiana e uno studente tedesco — chiariscono cinque dubbi essenziali della lingua quotidiana tra storia, portici e vita universitaria.
-          </p>
-          <div class="activity-card-date">2026-11-24</div>
-        </div>
-      </article>
-
-      <!-- Topic: Una mattina a Lucca: Come coniugare i verbi italiani -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="verbi italiani coniugazione regolare are ere ire lucca toscana mura torre guinigi via fillungo piazza anfiteatro scuola lingua insegnante presente imperfetto passato prossimo passato remoto futuro semplice condizionale congiuntivo imperativo gerundio radice desinenza" data-created="2026-11-23" onclick="openCard('topics/verbiitaliani', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/verbiitaliani/icon-verbiitaliani.jpg" alt="Una mattina a Lucca: Come coniugare i verbi italiani" width="519" height="519" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/verbiitaliani/icon-verbiitaliani.jpg', 'Una mattina a Lucca: Come coniugare i verbi italiani');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/verbiitaliani">Una mattina a Lucca: Come coniugare i verbi italiani</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Una docente di italiano a Lucca racconta la sua giornata in classe, accompagnando i suoi studenti stranieri attraverso le tre coniugazioni regolari e i dieci tempi fondamentali della lingua.
-          </p>
-          <div class="activity-card-date">2026-11-23</div>
-        </div>
-      </article>
-
-      <!-- Topic: Le venti regioni d'Italia -->
-      <article class="activity-card has-icon" data-lang="it italian italiano" data-level="B1" data-topic="regioni italia geografia storia dialetti cultura nord centro sud isole milano roma firenze napoli venezia palermo torino bologna stereotipi carattere" data-created="2026-11-22" onclick="openCard('topics/regioniditalia', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/regioniditalia/icon-regioniditalia.jpg" alt="Le venti regioni d'Italia: Storia, dialetti e carattere" width="400" height="400" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/regioniditalia/icon-regioniditalia.jpg', 'Le venti regioni d\'Italia: Storia, dialetti e carattere');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/regioniditalia">Le venti regioni d'Italia: Storia, dialetti e carattere</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-it">Italiano B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Un viaggio da nord a sud attraverso tutte le venti regioni italiane per scoprirne le città principali, la storia, le sfumature linguistiche e il carattere delle persone.
-          </p>
-          <div class="activity-card-date">2026-11-22</div>
-        </div>
-      </article>
-
-      <!-- Topic: El imperativo en español -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="imperativo verbos conjugacion gramatica profesor universidad clase afirmativo negativo pronombres tu usted nosotros vosotros ustedes irregulares trucos consejos instrucciones" data-created="2026-11-21" onclick="openCard('topics/imperativo', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/imperativo/icon-imperativo.jpg" alt="El imperativo en español: Formación, usos y trucos de conjugación" width="300" height="300" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/imperativo/icon-imperativo.jpg', 'El imperativo en español: Formación, usos y trucos de conjugación');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/imperativo">El imperativo en español: Formación, usos y trucos de conjugación</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Una clase universitaria sobre cómo formar el imperativo afirmativo y negativo en todas las personas, cuándo emplearlo con naturalidad y qué estrategias ayudan a conjugarlo sin dudas.
-          </p>
-          <div class="activity-card-date">2026-11-21</div>
-        </div>
-      </article>
-
-      <!-- Topic: Presente e imperfecto de subjuntivo -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="presente imperfecto subjuntivo gramatica profesor universidad clase correlacion tiempos condicionales si hipotetico cortesia quisiera pudiera como si conversacion" data-created="2026-11-20" onclick="openCard('topics/presenteeimperfecto', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/presenteeimperfecto/icon-presenteeimperfecto.jpg" alt="Presente e imperfecto de subjuntivo: Diferencias y usos cotidianos" width="300" height="300" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/presenteeimperfecto/icon-presenteeimperfecto.jpg', 'Presente e imperfecto de subjuntivo: Diferencias y usos cotidianos');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/presenteeimperfecto">Presente e imperfecto de subjuntivo: Diferencias y usos cotidianos</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Clase universitaria sobre la estructura gramatical y el uso práctico del presente y el imperfecto de subjuntivo en conversaciones diarias.
-        </p>
-          <div class="activity-card-date">2026-11-20</div>
-        </div>
-      </article>
-
-      <!-- Topic: Comprendre « Notre Salut » d'Emmanuel Marre -->
-      <article class="activity-card has-icon" data-lang="fr french francés" data-level="B2" data-topic="notre salut emmanuel marre cinema film vichy swann arlaud collaboration bureaucratie analyse universite professeur" data-created="2026-11-19" onclick="openCard('topics/notresalut', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/notresalut/icon-notresalut.jpg" alt="Comprendre «&nbsp;Notre Salut&nbsp;» d'Emmanuel Marre" width="247" height="247" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/notresalut/icon-notresalut.jpg', 'Comprendre «&nbsp;Notre Salut&nbsp;» d\'Emmanuel Marre');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/notresalut">Comprendre « Notre Salut » d'Emmanuel Marre</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-fr">Français B2</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Guide d'analyse thématique et formelle rédigé par un professeur de cinéma pour aider les étudiants à saisir les enjeux historiques, intimes et esthétiques du film.
-          </p>
-          <div class="activity-card-date">2026-11-19</div>
-        </div>
-      </article>
-
-      <!-- Topic: Seis verbos con ll -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="verbos ll llegar llevar llamar llenar llorar llover clase profesor universidad vocabulario gramatica" data-created="2026-11-18" onclick="openCard('topics/verbosconll', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/verbosconll/icon-verbosconll.jpg" alt="Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover" width="366" height="366" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/verbosconll/icon-verbosconll.jpg', 'Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/verbosconll">Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Explicación de un profesor universitario en clase sobre las diferencias de significado y uso cotidiano de seis verbos frecuentes que empiezan por «ll».
-        </p>
-          <div class="activity-card-date">2026-11-18</div>
-        </div>
-      </article>
-
-      <!-- Topic: Ser y estar -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="ser estar verbos gramatica diferencias reglas profesor estudiante contrastes espana latinoamerica adjetivos ubicacion identidad estado" data-created="2026-11-17" onclick="openCard('topics/seryestar', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/seryestar/icon-seryestar.jpg" alt="Ser y estar: Guía práctica y contrastes esenciales" width="406" height="406" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/seryestar/icon-seryestar.jpg', 'Ser y estar: Guía práctica y contrastes esenciales');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/seryestar">Ser y estar: Guía práctica y contrastes esenciales</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-        <p class="activity-desc">
-          Un profesor de lengua revela las claves prácticas y los contrastes regionales entre España e Hispanoamérica para dominar «ser» y «estar» sin tropezar en el intento.
-        </p>
-          <div class="activity-card-date">2026-11-17</div>
-        </div>
-      </article>
-
-      <!-- Topic: Cinco Aeropuertos de Sudamérica -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="aeropuertos martin bogota lima santiago buenos aires quito tech software vuelos conexiones aduana pasaporte equipaje" data-created="2026-11-16" onclick="openCard('topics/aeropuertos', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/aeropuertos/icon-aeropuertos.jpg" alt="Cinco Aeropuertos de Sudamérica: La Gira de Martín" width="401" height="401" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/aeropuertos/icon-aeropuertos.jpg', 'Cinco Aeropuertos de Sudamérica: La Gira de Martín');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/aeropuertos">Cinco Aeropuertos de Sudamérica: La Gira de Martín</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-          <p class="activity-desc">
-            Acompaña a Martín, un gestor de proyectos alemán, en su gira técnica por los aeropuertos más transitados de Bogotá, Lima, Santiago, Buenos Aires y Quito. Una práctica dinámica con vocabulario auténtico de aviación, trámites y tecnología.
-          </p>
-          <div class="activity-card-date">2026-11-16</div>
-        </div>
-      </article>
-
-      <!-- Topic: Quedar y quedarse -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="quedar quedarse verbos diferencias gramatica trucos ancla citas encuentros acordar tiempo ropa angloparlantes explicacion reglas matices" data-created="2026-11-15" onclick="openCard('topics/quedaryquedarse', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/quedaryquedarse/icon-quedaryquedarse.jpg" alt="Quedar y quedarse: Guía esencial de uso y matices" width="512" height="512" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/quedaryquedarse/icon-quedaryquedarse.jpg', 'Quedar y quedarse: Guía esencial de uso y matices');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/quedaryquedarse">Quedar y quedarse: Guía esencial de uso y matices</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Una explicación exhaustiva y amena para hispanohablantes en formación que aclara todas las diferencias, trucos y trampas entre ambos verbos con ejemplos de la vida diaria.
-        </p>
-          <div class="activity-card-date">2026-11-15</div>
-        </div>
-      </article>
-
-      <!-- Topic: La historia del desarrollo web -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="historia desarrollo web programacion programador tecnologia internet html css javascript php ajax jquery git github node react vue angular typescript ia inteligencia artificial computadoras" data-created="2026-11-14" onclick="openCard('topics/historiaweb', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/historiaweb/icon-historiaweb.jpg" alt="La historia del desarrollo web: 1996-2026" width="609" height="609" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/historiaweb/icon-historiaweb.jpg', 'La historia del desarrollo web: 1996-2026');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/historiaweb">La historia del desarrollo web: 1996-2026</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Un veterano programador repasa los diez hitos técnicos más trascendentales que transformaron la web: desde el nacimiento del HTML y las tablas hasta la revolución de Node.js, los frameworks modernos y la Inteligencia Artificial.
-          </p>
-          <div class="activity-card-date">2026-11-14</div>
-        </div>
-      </article>
-
-      <!-- Topic: Guía esencial del subjuntivo -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="subjuntivo modo subjuntivo gramatica guia profesor explicacion deseos dudas emociones reglas ejemplos contrastes" data-created="2026-11-13" onclick="openCard('topics/subjuntivo', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/subjuntivo/icon-subjuntivo.jpg" alt="Cuándo y cómo usar el subjuntivo: Guía esencial" width="512" height="512" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/subjuntivo/icon-subjuntivo.jpg', 'Cuándo y cómo usar el subjuntivo: Guía esencial');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/subjuntivo">Cuándo y cómo usar el subjuntivo: Guía esencial</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Una explicación clara y estructurada del profesor para dominar el subjuntivo en nivel B1: regla de oro, cambio de sujeto con «que», disparadores clave y contrastes con el indicativo.
-          </p>
-          <div class="activity-card-date">2026-11-13</div>
-        </div>
-      </article>
-
-      <!-- Topic 5: Un Café Entre Amigos en Ecuador -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="amigos ecuador zaruma ibarra puyo tigrillo tonga manabita ceviche chochos yamor rodeo montuvio bomba del chota cafeteria universidad" data-created="2026-11-12" onclick="openCard('topics/amigosecuador', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/amigosecuador/icon-amigosecuador.jpg" alt="Un Café Entre Amigos: Sabores y Tradiciones de Ecuador" width="512" height="512" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/amigosecuador/icon-amigosecuador.jpg', 'Un Café Entre Amigos: Sabores y Tradiciones de Ecuador');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-title">
-              <a href="topics/amigosecuador">Un Café Entre Amigos: Sabores y Tradiciones de Ecuador</a>
-            </h2>
-            <div class="activity-badges">
-              <span class="badge-lang lang-es">Español B1</span>
-            </div>
-          </div>
-
-          <p class="activity-desc">
-            Dos amigos se reencuentran para tomar un café y conversar sobre sus vidas, compartiendo anécdotas, sabores tradicionales y la riqueza cultural de Ecuador.
-          </p>
-          <div class="activity-card-date">2026-11-12</div>
-        </div>
-      </article>
-
-      <!-- Topic 4: Volcanes de Ecuador -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="volcanes ecuador andes cotopaxi chimborazo pichincha senderismo hiking montana jerga colombia jerga ecuador tungurahua quilotoa banos pastaza riobamba" data-created="2026-11-11" onclick="openCard('topics/volcanesecuador', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/volcanesecuador/icon-volcanesecuador.jpg" alt="Volcanes de Ecuador: Rutas, Cumbres y Jerga Andina" width="780" height="780" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/volcanesecuador/icon-volcanesecuador.jpg', 'Volcanes de Ecuador: Rutas, Cumbres y Jerga Andina');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/volcanesecuador">Volcanes de Ecuador: Rutas, Cumbres y Jerga Andina</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Dos amigos montañistas, uno ecuatoriano y otro colombiano, recorren la mítica Avenida de los Volcanes desde Pichincha y Cotopaxi hasta Baños, Quilotoa y Chimborazo mientras comparten consejos y jerga andina.
-        </p>
-          <div class="activity-card-date">2026-11-11</div>
-        </div>
-      </article>
-
-      <!-- Topic 3: Por y Para en Colombia -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="por y para gramatica cafe dudas reglas conversacion preposiciones" data-created="2026-11-10" onclick="openCard('topics/porypara', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/porypara/icon-porypara.jpg" alt="¿Por o para? El café de las dudas" width="743" height="743" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/porypara/icon-porypara.jpg', '¿Por o para? El café de las dudas');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/porypara">¿Por o para? El café de las dudas</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Una animada conversación en un café universitario donde dos compañeros aclaran sus dudas y desentrañan las diferencias esenciales entre «por» y «para».
-        </p>
-          <div class="activity-card-date">2026-11-10</div>
-        </div>
-      </article>
-
-      <!-- Topic 2: Colombia -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="colombia columbia eje cafetero cartagena medellin bogota cumbia vallenato" data-created="2026-11-09" onclick="openCard('topics/colombia', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/colombia/icon-colombia.jpg" alt="Colombia: Tierra de Café, Ritmos y Contrastes" width="473" height="473" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/colombia/icon-colombia.jpg', 'Colombia: Tierra de Café, Ritmos y Contrastes');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/colombia">Colombia: Tierra de Café, Ritmos y Contrastes</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Un recorrido por la geografía diversa de Colombia: las tres cordilleras andinas, la tradición artesanal del Eje Cafetero, la historia amurallada de Cartagena de Indias en el Caribe y la hospitalidad de su gente.
-        </p>
-          <div class="activity-card-date">2026-11-09</div>
-        </div>
-      </article>
-
-      <!-- Topic 1: Regions of Ecuador -->
-      <article class="activity-card has-icon" data-lang="es spanish español" data-level="B1" data-topic="regions of ecuador cuatro regiones costa sierra oriente galapagos" data-created="2026-11-08" onclick="openCard('topics/regionsofecuador', event)">
-        <div class="activity-card-icon-wrap">
-          <img src="topics/regionsofecuador/icon-regionsofecuador.jpg" alt="Las Cuatro Regiones de Ecuador" width="576" height="576" class="activity-card-icon" loading="lazy" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
-          <button type="button" class="profile-zoom-btn" onclick="event.stopPropagation(); openImageLightbox('topics/regionsofecuador/icon-regionsofecuador.jpg', 'Las Cuatro Regiones de Ecuador');" title="Enlarge image" aria-label="Enlarge image">
-            <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>
-          </button>
-        </div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-          <h2 class="activity-title">
-            <a href="topics/regionsofecuador">Las Cuatro Regiones de Ecuador</a>
-          </h2>
-          <div class="activity-badges">
-            <span class="badge-lang lang-es">Español B1</span>
-          </div>
-        </div>
-
-        <p class="activity-desc">
-          Explora la asombrosa diversidad geográfica y cultural de Ecuador a través de sus cuatro regiones naturales: la Costa tropical, los volcanes de la Sierra andina, la selva del Oriente amazónico y la fauna endémica de las Islas Galápagos.
-        </p>
-          <div class="activity-card-date">2026-11-08</div>
-        </div>
-      </article>
-
-    </section>
-    <script>(function(){document.querySelectorAll('.activity-card-icon').forEach(function(i){if(i.complete){if(i.naturalWidth>0)window.__markImgLoaded&&window.__markImgLoaded(i,true);else if(i.getAttribute('src'))window.__markImgError&&window.__markImgError(i);}});})();</script>
+    <section class="activities-list" id="activities-list"></section>
+    <script src="data/catalog.js"></script>
 
     <div id="no-results" style="display:none; text-align:center; padding: 24px; font-family:var(--font-typewriter); color:var(--ink-muted);">
       No activities match your filters.
@@ -3169,6 +1899,7 @@
 
     function resolveCatalogTargetUrl(url) {
       if (!url) return url;
+      if (/\.html?(?:[?#]|$)/i.test(url)) return url;
       if (window.location.protocol.startsWith('http')) {
         return url.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
       }
@@ -3208,10 +1939,11 @@
     function renderCatchupDots() {
       const el = document.getElementById('catchup-dots');
       if (!el) return;
-      const cards = Array.from(document.querySelectorAll('.activity-card[data-created]'));
+      const dates = Array.isArray(window.CATALOG_DATA) && window.CATALOG_DATA.length > 0
+        ? window.CATALOG_DATA.map(it => (it.created || '').trim())
+        : Array.from(document.querySelectorAll('.activity-card[data-created]')).map(c => (c.getAttribute('data-created') || '').trim());
       let latest = '';
-      for (const card of cards) {
-        const d = (card.getAttribute('data-created') || '').trim();
+      for (const d of dates) {
         if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > latest) {
           latest = d;
         }
@@ -3239,9 +1971,292 @@
       }
     }
 
+    function escapeAttr(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeText(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    const ZOOM_ICON_SVG = '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>';
+    const MAX_SEARCH_PILLS = 4;
+    const catalogSearchIndex = new Map();
+
+    function normalizeSearchText(str) {
+      return String(str == null ? '' : str)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function buildNormalizedMap(str) {
+      const text = String(str == null ? '' : str);
+      let norm = '';
+      const map = [];
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const stripped = ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        for (let j = 0; j < stripped.length; j++) {
+          norm += stripped[j];
+          map.push(i);
+        }
+      }
+      return { text, norm, map };
+    }
+
+    function highlightMatches(rawText, tokens) {
+      const str = String(rawText == null ? '' : rawText);
+      if (!str || !tokens || tokens.length === 0) return escapeText(str);
+      const { text, norm, map } = buildNormalizedMap(str);
+      const spans = [];
+      for (let t = 0; t < tokens.length; t++) {
+        const tok = tokens[t];
+        if (!tok) continue;
+        let pos = 0;
+        while ((pos = norm.indexOf(tok, pos)) !== -1) {
+          const origStart = map[pos];
+          const origEnd = map[pos + tok.length - 1] + 1;
+          spans.push([origStart, origEnd]);
+          pos += tok.length;
+        }
+      }
+      if (spans.length === 0) return escapeText(str);
+      spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+      const merged = [spans[0]];
+      for (let i = 1; i < spans.length; i++) {
+        const prev = merged[merged.length - 1];
+        if (spans[i][0] <= prev[1]) {
+          prev[1] = Math.max(prev[1], spans[i][1]);
+        } else {
+          merged.push(spans[i]);
+        }
+      }
+      let out = '';
+      let cursor = 0;
+      for (let i = 0; i < merged.length; i++) {
+        const [start, end] = merged[i];
+        if (start > cursor) out += escapeText(text.slice(cursor, start));
+        out += '<mark>' + escapeText(text.slice(start, end)) + '</mark>';
+        cursor = end;
+      }
+      if (cursor < text.length) out += escapeText(text.slice(cursor));
+      return out;
+    }
+
+    function buildSearchSnippet(rawText, tokens, maxLen) {
+      const text = String(rawText == null ? '' : rawText).trim();
+      if (text.length <= maxLen) return text;
+      const { norm, map } = buildNormalizedMap(text);
+      let firstIdx = -1;
+      for (let i = 0; i < tokens.length; i++) {
+        const pos = norm.indexOf(tokens[i]);
+        if (pos !== -1) {
+          const origPos = map[pos];
+          if (firstIdx === -1 || origPos < firstIdx) firstIdx = origPos;
+        }
+      }
+      if (firstIdx === -1) return text.slice(0, maxLen).trimEnd() + '…';
+      const start = Math.max(0, firstIdx - Math.floor(maxLen * 0.35));
+      const end = Math.min(text.length, start + maxLen);
+      const prefix = start > 0 ? '…' : '';
+      const suffix = end < text.length ? '…' : '';
+      return prefix + text.slice(start, end).trim() + suffix;
+    }
+
+    function collectCardSearchMatches(entry, tokens, fullQuery) {
+      const hits = [];
+      if (!entry || !tokens || tokens.length === 0) return hits;
+
+      function collectWith(matchFn) {
+        const res = [];
+        for (let i = 0; i < entry.terms.length; i++) {
+          const t = entry.terms[i];
+          const termHit = matchFn(t.normTerm);
+          const defHit = matchFn(t.normDef);
+          if (termHit || defHit) {
+            res.push({
+              kind: 'Term',
+              label: t.term,
+              def: t.definition ? buildSearchSnippet(t.definition, tokens, defHit && !termHit ? 62 : 48) : ''
+            });
+          }
+        }
+        for (let i = 0; i < entry.vocab.length; i++) {
+          const v = entry.vocab[i];
+          const wordHit = matchFn(v.normWord);
+          const defHit = matchFn(v.normDef);
+          if (wordHit || defHit) {
+            res.push({
+              kind: 'Vocab',
+              label: v.word,
+              def: defHit && !wordHit && v.def ? buildSearchSnippet(v.def, tokens, 58) : ''
+            });
+          }
+        }
+        for (let i = 0; i < entry.images.length; i++) {
+          const im = entry.images[i];
+          if (matchFn(im.normTitle)) {
+            res.push({
+              kind: 'Image',
+              label: im.title,
+              def: ''
+            });
+          }
+        }
+        return res;
+      }
+
+      if (tokens.length > 1 && fullQuery) {
+        const phraseHits = collectWith(hay => hay.includes(fullQuery));
+        if (phraseHits.length > 0) return phraseHits;
+
+        const allTokenHits = collectWith(hay => tokens.every(tok => hay.includes(tok)));
+        if (allTokenHits.length > 0) return allTokenHits;
+      }
+
+      return collectWith(hay => tokens.some(tok => hay.includes(tok)));
+    }
+
+    function renderCardSearchMatches(card, hits, tokens) {
+      const box = card.querySelector('.search-matches');
+      if (!box) return;
+      if (!hits || hits.length === 0 || !tokens || tokens.length === 0) {
+        box.innerHTML = '';
+        box.style.display = 'none';
+        return;
+      }
+      const visible = hits.slice(0, MAX_SEARCH_PILLS);
+      const extra = hits.length - visible.length;
+      const pillsHtml = visible.map(h => {
+        const labelHtml = highlightMatches(h.label, tokens);
+        const defHtml = h.def ? `<span class="search-match-def"> — ${highlightMatches(h.def, tokens)}</span>` : '';
+        return `<span class="search-match-pill"><span class="search-match-kind">${escapeText(h.kind)}:</span><span class="search-match-text">${labelHtml}${defHtml}</span></span>`;
+      });
+      if (extra > 0) {
+        pillsHtml.push(`<span class="search-match-more">+${extra} more</span>`);
+      }
+      box.innerHTML = pillsHtml.join('');
+      box.style.display = 'flex';
+    }
+
+    function renderCatalogCards() {
+      const list = document.getElementById('activities-list');
+      if (!list) return;
+      catalogSearchIndex.clear();
+      const items = Array.isArray(window.CATALOG_DATA) ? window.CATALOG_DATA : [];
+      const parts = items.map(item => {
+        const slug = String(item.slug || '').toLowerCase();
+        const lang = String(item.lang || '').toLowerCase();
+        const engName = (LANGUAGE_LABELS[lang] || '').toLowerCase();
+        const natName = (LANGUAGE_NATIVE_LABELS[lang] || '').toLowerCase();
+        const langTokens = [lang, engName, natName].filter(Boolean).join(' ');
+        const keywords = Array.isArray(item.searchKeywords) ? item.searchKeywords.join(' ') : '';
+        const vocabEntries = (Array.isArray(item.vocab) ? item.vocab : []).map(v => ({
+          word: String((v && v.word) || ''),
+          def: String((v && v.def) || ''),
+          normWord: normalizeSearchText((v && v.word) || ''),
+          normDef: normalizeSearchText((v && v.def) || '')
+        }));
+        const termEntries = (Array.isArray(item.terms) ? item.terms : []).map(t => ({
+          term: String((t && t.term) || ''),
+          definition: String((t && t.definition) || ''),
+          normTerm: normalizeSearchText((t && t.term) || ''),
+          normDef: normalizeSearchText((t && t.definition) || '')
+        }));
+        const imageEntries = (Array.isArray(item.images) ? item.images : []).map(title => ({
+          title: String(title || ''),
+          normTitle: normalizeSearchText(title || '')
+        }));
+        const allText = [
+          normalizeSearchText(item.title),
+          normalizeSearchText(item.subtitle),
+          normalizeSearchText(item.stamp),
+          normalizeSearchText(item.level),
+          normalizeSearchText(langTokens),
+          normalizeSearchText(keywords),
+          ...vocabEntries.map(v => v.normWord + ' ' + v.normDef),
+          ...termEntries.map(t => t.normTerm + ' ' + t.normDef),
+          ...imageEntries.map(im => im.normTitle)
+        ].join(' ');
+        catalogSearchIndex.set(slug, {
+          allText,
+          vocab: vocabEntries,
+          terms: termEntries,
+          images: imageEntries
+        });
+
+        const href = 'activity.html?activity=' + encodeURIComponent(slug);
+        const hasIcon = Boolean(item.icon && item.icon.file);
+        const iconSrc = hasIcon ? ('activities/' + slug + '/' + item.icon.file) : '';
+        const stampText = item.stamp || ((LANGUAGE_NATIVE_LABELS[lang] || lang.toUpperCase()) + (item.level ? ' ' + item.level : ''));
+
+        const iconHtml = hasIcon
+          ? `<div class="activity-card-icon-wrap">
+          <img src="${escapeAttr(iconSrc)}" alt="${escapeAttr(item.title)}"${item.icon.width ? ' width="' + item.icon.width + '"' : ''}${item.icon.height ? ' height="' + item.icon.height + '"' : ''} class="activity-card-icon" decoding="async" onload="window.__markImgLoaded&&window.__markImgLoaded(this,false)" onerror="window.__markImgError&&window.__markImgError(this)">
+          <button type="button" class="profile-zoom-btn" data-zoom-src="${escapeAttr(iconSrc)}" data-zoom-alt="${escapeAttr(item.title)}" title="Enlarge image" aria-label="Enlarge image">${ZOOM_ICON_SVG}</button>
+        </div>`
+          : '';
+
+        const userAttr = item.user ? ` data-user="${escapeAttr(String(item.user).toLowerCase())}"` : '';
+        return `      <article class="activity-card${hasIcon ? ' has-icon' : ''}" data-slug="${escapeAttr(slug)}" data-lang="${escapeAttr(langTokens)}" data-level="${escapeAttr(item.level || '')}" data-topic="${escapeAttr(keywords)}" data-created="${escapeAttr(item.created || '')}"${userAttr} data-href="${escapeAttr(href)}">
+        ${iconHtml}
+        <div class="activity-card-body">
+          <div class="activity-card-header">
+            <h2 class="activity-title">
+              <a href="${escapeAttr(href)}">${escapeText(item.title)}</a>
+            </h2>
+            <div class="activity-badges">
+              <span class="badge-lang lang-${escapeAttr(lang)}">${escapeText(stampText)}</span>
+            </div>
+          </div>
+          <p class="activity-desc">${escapeText(item.subtitle || '')}</p>
+          <div class="search-matches" aria-live="polite"></div>
+          ${item.created ? `<div class="activity-card-date">${escapeText(item.created)}</div>` : ''}
+        </div>
+      </article>`;
+      });
+
+      list.innerHTML = parts.join('\n');
+
+      // Wire card navigation, zoom buttons, and pointerdown prefetching (activity.html + data.js)
+      list.querySelectorAll('.activity-card').forEach(card => {
+        const slug = card.getAttribute('data-slug') || '';
+        const href = card.getAttribute('data-href') || ('activity.html?activity=' + encodeURIComponent(slug));
+        card.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('.profile-zoom-btn')) return;
+          openCard(href, e);
+        });
+        const doPrefetch = () => {
+          prefetchUrl(href);
+          if (slug) prefetchUrl('activities/' + slug + '/data.js');
+        };
+        card.addEventListener('pointerdown', doPrefetch, { passive: true });
+        card.addEventListener('touchstart', doPrefetch, { passive: true });
+      });
+
+      list.querySelectorAll('.profile-zoom-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openImageLightbox(btn.getAttribute('data-zoom-src') || '', btn.getAttribute('data-zoom-alt') || '');
+        });
+      });
+
+      syncCatalogIcons(true);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      syncCatalogIcons(false);
       renderCatchupDots();
+      renderCatalogCards();
+      syncCatalogIcons(true);
       buildFilterRadios();
       restoreSavedFilters();
       getPageStyles();
@@ -3526,34 +2541,47 @@
 
       const searchInput = document.getElementById('search-input');
       const rawSearch = searchInput.value;
-      const search = rawSearch.toLowerCase().trim();
+      const normSearch = normalizeSearchText(rawSearch).trim();
+      const searchTokens = normSearch ? normSearch.split(/\s+/).filter(Boolean) : [];
 
       const clearBtn = document.getElementById('search-clear-btn');
       if (clearBtn) {
         clearBtn.style.display = rawSearch.length > 0 ? 'inline-flex' : 'none';
       }
 
+      const urlUser = (new URLSearchParams(window.location.search).get('user') || '').trim().toLowerCase();
       let visibleCount = 0;
       const searchLangCounts = new Map();
 
       cards.forEach(card => {
+        const cardSlug = (card.getAttribute('data-slug') || '').toLowerCase();
         const cardLangTokens = (card.getAttribute('data-lang') || '').toLowerCase().split(/\s+/);
         const cardLangCode = cardLangTokens[0] || '';
-        const cardTopic = (card.getAttribute('data-topic') || '').toLowerCase();
-        const cardText = card.textContent.toLowerCase();
+        const cardUser = (card.getAttribute('data-user') || '').trim().toLowerCase();
+        const entry = catalogSearchIndex.get(cardSlug);
 
+        const matchesUser = (!urlUser || cardUser === urlUser);
         const matchesLang = (lang === 'all' || cardLangTokens.includes(lang));
-        const matchesSearch = (!search || cardTopic.includes(search) || cardText.includes(search));
+        let matchesSearch = true;
+        if (searchTokens.length > 0) {
+          const hay = entry
+            ? entry.allText
+            : normalizeSearchText((card.getAttribute('data-topic') || '') + ' ' + card.textContent);
+          matchesSearch = searchTokens.every(tok => hay.includes(tok));
+        }
 
         if (matchesSearch && cardLangCode) {
           searchLangCounts.set(cardLangCode, (searchLangCounts.get(cardLangCode) || 0) + 1);
         }
 
-        if (matchesLang && matchesSearch) {
+        if (matchesUser && matchesLang && matchesSearch) {
           card.style.display = '';
           visibleCount++;
+          const hits = (searchTokens.length > 0 && entry) ? collectCardSearchMatches(entry, searchTokens, normSearch) : [];
+          renderCardSearchMatches(card, hits, searchTokens);
         } else {
           card.style.display = 'none';
+          renderCardSearchMatches(card, [], []);
         }
       });
 

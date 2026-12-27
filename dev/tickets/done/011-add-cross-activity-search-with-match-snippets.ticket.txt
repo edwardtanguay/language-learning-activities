@@ -1,0 +1,81 @@
+TICKET: 011
+TITLE: Expand root index.html search across all data.js fields with compact match snippets
+PHASE: Phase 2 — Follow-Up Features Enabled by the Refactor
+DEPENDS ON: 010
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+Now that `npm run pd` builds `data/catalog.js` directly from every
+`activities/<slug>/data.js`, upgrade the search box (`#search-input`) on `/index.html` so
+it searches across everything inside the `data.js` files — including images, terms, and
+vocabulary words (plus titles, subtitles, and keywords) — and shows compact match
+pills/snippets on each matching card so learners immediately see why an activity matched.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Enrich `data/catalog.js` in `scripts/parse-data.js` (`npm run pd`):
+   - For each activity in `window.CATALOG_DATA`, include compact searchable metadata
+     extracted directly from `activities/<slug>/data.js`:
+     * `title`, `subtitle`, `stamp`, `level`, `lang`, `searchKeywords`
+     * `vocab`: array of `{ word, def }` (from `data.vocab`)
+     * `terms`: array of `{ term, definition }` (from `data.terms`)
+     * `images`: array of image titles (`data.images.map(img => img.title)`)
+   - Keep `data/catalog.js` lightweight (do NOT bloat it with full reading passages or
+     40 quiz explanations unless specifically needed).
+
+2. Upgrade search logic in root `/index.html`:
+   - Accent-insensitive and case-insensitive matching (`NFD` diacritic stripping, matching
+     how `normalize()` works in `parse-data.js`) so searching `aemet`, `plazo`, `travesia`,
+     or `El Gordo` finds exact matches regardless of accents or capitalization.
+   - Multi-word queries match when all query tokens appear in the activity's searchable
+     content.
+   - Combines cleanly with existing Language radio filters (`#lang-radio-group` / `?lang=`)
+     and clear button (`#search-clear-btn`).
+   - Collects typed match hits per card when a search query is active:
+     * Vocabulary matches (`vocab`: matching `word` or `def`)
+     * Term matches (`term`: matching `term` or `definition`)
+     * Image matches (`image`: matching image `title`)
+     * (Title/subtitle/keyword matches naturally match the card without needing redundant
+       pills if already obvious, or show a clean snippet if matched via hidden keyword.)
+
+3. Display compact match pills/snippets on matching cards in `/index.html`:
+   - When `#search-input` is empty: cards look 100% identical to before (zero clutter).
+   - When `#search-input` has a query and a card matched via `vocab`, `terms`, or `images`:
+     * Render a compact, subtle row of match pills/snippets at the bottom of the card
+       (e.g., `Vocab: plazo`, `Term: AEMET — La Agencia Estatal...`, `Image: Mapa...`)
+       highlighting the matched substring cleanly (`<mark>` styled gently in both light
+       and dark modes).
+     * Cap visible pills per card (e.g., up to 3–4 pills + `+N more` indicator) so cards
+       stay compact and scannable on both desktop and mobile.
+   - Update search input placeholder subtly if appropriate (e.g., mentioning activities,
+     vocabulary, terms, images) while keeping the minimalist 1970s handout aesthetic.
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Search must remain instantaneous (<16ms per keystroke) across 54+ activities on desktop
+  and mobile.
+- Works offline (`file:///`) and online (Vercel) with zero backend or external search
+  dependencies.
+- Escape all dynamic text before injecting `<mark>` highlights so no HTML injection is
+  possible.
+- Clearing search (`#search-clear-btn` or deleting text) cleanly removes all match pills
+  and restores the default catalog card layout.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `npm run pd` generates `data/catalog.js` containing `vocab`, `terms`, and `images`
+      searchable fields for all 54 activities.
+- [ ] Searching `AEMET` or `El Gordo` on `index.html` finds `borrascadiane` and displays
+      a compact Term match pill/snippet on the card.
+- [ ] Searching a vocabulary word (e.g. `plazo` or `travesia` without accent) finds
+      `islasallimite` and displays a compact Vocabulary match pill on the card.
+- [ ] Searching an image title phrase finds the corresponding activity and displays an
+      Image match pill on the card.
+- [ ] Combining search with a language filter (`Español`, `Italiano`, etc.) filters
+      correctly and shows `#no-results` when nothing matches.
+- [ ] Clearing search restores the exact default card appearance in both light and dark
+      mode on desktop and mobile.
