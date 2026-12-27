@@ -964,6 +964,62 @@
       opacity: 0.38;
     }
 
+    .search-matches {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .search-match-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      max-width: 100%;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--ink-border);
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .search-match-kind {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .search-match-text {
+      color: var(--ink-main);
+    }
+
+    .search-match-def {
+      color: var(--ink-muted);
+    }
+
+    .search-match-pill mark {
+      background-color: var(--highlight);
+      color: var(--ink-main);
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .search-match-more {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 2px 4px;
+    }
+
     /* Activity Cards with Topic Icon */
     .activity-card.has-icon {
       display: grid;
@@ -1648,7 +1704,7 @@
 
       <div class="filter-group filter-search-group">
         <div class="search-input-wrap">
-          <input type="text" id="search-input" class="search-input" placeholder="Search topics..." oninput="filterActivities()">
+          <input type="text" id="search-input" class="search-input" placeholder="Search activities, vocab, terms..." oninput="filterActivities()">
           <button type="button" class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" aria-label="Clear search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
@@ -1932,10 +1988,170 @@
     }
 
     const ZOOM_ICON_SVG = '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>';
+    const MAX_SEARCH_PILLS = 4;
+    const catalogSearchIndex = new Map();
+
+    function normalizeSearchText(str) {
+      return String(str == null ? '' : str)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function buildNormalizedMap(str) {
+      const text = String(str == null ? '' : str);
+      let norm = '';
+      const map = [];
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const stripped = ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        for (let j = 0; j < stripped.length; j++) {
+          norm += stripped[j];
+          map.push(i);
+        }
+      }
+      return { text, norm, map };
+    }
+
+    function highlightMatches(rawText, tokens) {
+      const str = String(rawText == null ? '' : rawText);
+      if (!str || !tokens || tokens.length === 0) return escapeText(str);
+      const { text, norm, map } = buildNormalizedMap(str);
+      const spans = [];
+      for (let t = 0; t < tokens.length; t++) {
+        const tok = tokens[t];
+        if (!tok) continue;
+        let pos = 0;
+        while ((pos = norm.indexOf(tok, pos)) !== -1) {
+          const origStart = map[pos];
+          const origEnd = map[pos + tok.length - 1] + 1;
+          spans.push([origStart, origEnd]);
+          pos += tok.length;
+        }
+      }
+      if (spans.length === 0) return escapeText(str);
+      spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+      const merged = [spans[0]];
+      for (let i = 1; i < spans.length; i++) {
+        const prev = merged[merged.length - 1];
+        if (spans[i][0] <= prev[1]) {
+          prev[1] = Math.max(prev[1], spans[i][1]);
+        } else {
+          merged.push(spans[i]);
+        }
+      }
+      let out = '';
+      let cursor = 0;
+      for (let i = 0; i < merged.length; i++) {
+        const [start, end] = merged[i];
+        if (start > cursor) out += escapeText(text.slice(cursor, start));
+        out += '<mark>' + escapeText(text.slice(start, end)) + '</mark>';
+        cursor = end;
+      }
+      if (cursor < text.length) out += escapeText(text.slice(cursor));
+      return out;
+    }
+
+    function buildSearchSnippet(rawText, tokens, maxLen) {
+      const text = String(rawText == null ? '' : rawText).trim();
+      if (text.length <= maxLen) return text;
+      const { norm, map } = buildNormalizedMap(text);
+      let firstIdx = -1;
+      for (let i = 0; i < tokens.length; i++) {
+        const pos = norm.indexOf(tokens[i]);
+        if (pos !== -1) {
+          const origPos = map[pos];
+          if (firstIdx === -1 || origPos < firstIdx) firstIdx = origPos;
+        }
+      }
+      if (firstIdx === -1) return text.slice(0, maxLen).trimEnd() + '…';
+      const start = Math.max(0, firstIdx - Math.floor(maxLen * 0.35));
+      const end = Math.min(text.length, start + maxLen);
+      const prefix = start > 0 ? '…' : '';
+      const suffix = end < text.length ? '…' : '';
+      return prefix + text.slice(start, end).trim() + suffix;
+    }
+
+    function collectCardSearchMatches(entry, tokens, fullQuery) {
+      const hits = [];
+      if (!entry || !tokens || tokens.length === 0) return hits;
+
+      function collectWith(matchFn) {
+        const res = [];
+        for (let i = 0; i < entry.terms.length; i++) {
+          const t = entry.terms[i];
+          const termHit = matchFn(t.normTerm);
+          const defHit = matchFn(t.normDef);
+          if (termHit || defHit) {
+            res.push({
+              kind: 'Term',
+              label: t.term,
+              def: t.definition ? buildSearchSnippet(t.definition, tokens, defHit && !termHit ? 62 : 48) : ''
+            });
+          }
+        }
+        for (let i = 0; i < entry.vocab.length; i++) {
+          const v = entry.vocab[i];
+          const wordHit = matchFn(v.normWord);
+          const defHit = matchFn(v.normDef);
+          if (wordHit || defHit) {
+            res.push({
+              kind: 'Vocab',
+              label: v.word,
+              def: defHit && !wordHit && v.def ? buildSearchSnippet(v.def, tokens, 58) : ''
+            });
+          }
+        }
+        for (let i = 0; i < entry.images.length; i++) {
+          const im = entry.images[i];
+          if (matchFn(im.normTitle)) {
+            res.push({
+              kind: 'Image',
+              label: im.title,
+              def: ''
+            });
+          }
+        }
+        return res;
+      }
+
+      if (tokens.length > 1 && fullQuery) {
+        const phraseHits = collectWith(hay => hay.includes(fullQuery));
+        if (phraseHits.length > 0) return phraseHits;
+
+        const allTokenHits = collectWith(hay => tokens.every(tok => hay.includes(tok)));
+        if (allTokenHits.length > 0) return allTokenHits;
+      }
+
+      return collectWith(hay => tokens.some(tok => hay.includes(tok)));
+    }
+
+    function renderCardSearchMatches(card, hits, tokens) {
+      const box = card.querySelector('.search-matches');
+      if (!box) return;
+      if (!hits || hits.length === 0 || !tokens || tokens.length === 0) {
+        box.innerHTML = '';
+        box.style.display = 'none';
+        return;
+      }
+      const visible = hits.slice(0, MAX_SEARCH_PILLS);
+      const extra = hits.length - visible.length;
+      const pillsHtml = visible.map(h => {
+        const labelHtml = highlightMatches(h.label, tokens);
+        const defHtml = h.def ? `<span class="search-match-def"> — ${highlightMatches(h.def, tokens)}</span>` : '';
+        return `<span class="search-match-pill"><span class="search-match-kind">${escapeText(h.kind)}:</span><span class="search-match-text">${labelHtml}${defHtml}</span></span>`;
+      });
+      if (extra > 0) {
+        pillsHtml.push(`<span class="search-match-more">+${extra} more</span>`);
+      }
+      box.innerHTML = pillsHtml.join('');
+      box.style.display = 'flex';
+    }
 
     function renderCatalogCards() {
       const list = document.getElementById('activities-list');
       if (!list) return;
+      catalogSearchIndex.clear();
       const items = Array.isArray(window.CATALOG_DATA) ? window.CATALOG_DATA : [];
       const parts = items.map(item => {
         const slug = String(item.slug || '').toLowerCase();
@@ -1944,6 +2160,40 @@
         const natName = (LANGUAGE_NATIVE_LABELS[lang] || '').toLowerCase();
         const langTokens = [lang, engName, natName].filter(Boolean).join(' ');
         const keywords = Array.isArray(item.searchKeywords) ? item.searchKeywords.join(' ') : '';
+        const vocabEntries = (Array.isArray(item.vocab) ? item.vocab : []).map(v => ({
+          word: String((v && v.word) || ''),
+          def: String((v && v.def) || ''),
+          normWord: normalizeSearchText((v && v.word) || ''),
+          normDef: normalizeSearchText((v && v.def) || '')
+        }));
+        const termEntries = (Array.isArray(item.terms) ? item.terms : []).map(t => ({
+          term: String((t && t.term) || ''),
+          definition: String((t && t.definition) || ''),
+          normTerm: normalizeSearchText((t && t.term) || ''),
+          normDef: normalizeSearchText((t && t.definition) || '')
+        }));
+        const imageEntries = (Array.isArray(item.images) ? item.images : []).map(title => ({
+          title: String(title || ''),
+          normTitle: normalizeSearchText(title || '')
+        }));
+        const allText = [
+          normalizeSearchText(item.title),
+          normalizeSearchText(item.subtitle),
+          normalizeSearchText(item.stamp),
+          normalizeSearchText(item.level),
+          normalizeSearchText(langTokens),
+          normalizeSearchText(keywords),
+          ...vocabEntries.map(v => v.normWord + ' ' + v.normDef),
+          ...termEntries.map(t => t.normTerm + ' ' + t.normDef),
+          ...imageEntries.map(im => im.normTitle)
+        ].join(' ');
+        catalogSearchIndex.set(slug, {
+          allText,
+          vocab: vocabEntries,
+          terms: termEntries,
+          images: imageEntries
+        });
+
         const href = 'activity.html?activity=' + encodeURIComponent(slug);
         const hasIcon = Boolean(item.icon && item.icon.file);
         const iconSrc = hasIcon ? ('activities/' + slug + '/' + item.icon.file) : '';
@@ -1969,6 +2219,7 @@
             </div>
           </div>
           <p class="activity-desc">${escapeText(item.subtitle || '')}</p>
+          <div class="search-matches" aria-live="polite"></div>
           ${item.created ? `<div class="activity-card-date">${escapeText(item.created)}</div>` : ''}
         </div>
       </article>`;
@@ -2290,27 +2541,34 @@
 
       const searchInput = document.getElementById('search-input');
       const rawSearch = searchInput.value;
-      const search = rawSearch.toLowerCase().trim();
+      const normSearch = normalizeSearchText(rawSearch).trim();
+      const searchTokens = normSearch ? normSearch.split(/\s+/).filter(Boolean) : [];
 
       const clearBtn = document.getElementById('search-clear-btn');
       if (clearBtn) {
         clearBtn.style.display = rawSearch.length > 0 ? 'inline-flex' : 'none';
       }
 
+      const urlUser = (new URLSearchParams(window.location.search).get('user') || '').trim().toLowerCase();
       let visibleCount = 0;
       const searchLangCounts = new Map();
 
       cards.forEach(card => {
+        const cardSlug = (card.getAttribute('data-slug') || '').toLowerCase();
         const cardLangTokens = (card.getAttribute('data-lang') || '').toLowerCase().split(/\s+/);
         const cardLangCode = cardLangTokens[0] || '';
-        const cardTopic = (card.getAttribute('data-topic') || '').toLowerCase();
-        const cardText = card.textContent.toLowerCase();
-
-        const urlUser = (new URLSearchParams(window.location.search).get('user') || '').trim().toLowerCase();
         const cardUser = (card.getAttribute('data-user') || '').trim().toLowerCase();
+        const entry = catalogSearchIndex.get(cardSlug);
+
         const matchesUser = (!urlUser || cardUser === urlUser);
         const matchesLang = (lang === 'all' || cardLangTokens.includes(lang));
-        const matchesSearch = (!search || cardTopic.includes(search) || cardText.includes(search));
+        let matchesSearch = true;
+        if (searchTokens.length > 0) {
+          const hay = entry
+            ? entry.allText
+            : normalizeSearchText((card.getAttribute('data-topic') || '') + ' ' + card.textContent);
+          matchesSearch = searchTokens.every(tok => hay.includes(tok));
+        }
 
         if (matchesSearch && cardLangCode) {
           searchLangCounts.set(cardLangCode, (searchLangCounts.get(cardLangCode) || 0) + 1);
@@ -2319,8 +2577,11 @@
         if (matchesUser && matchesLang && matchesSearch) {
           card.style.display = '';
           visibleCount++;
+          const hits = (searchTokens.length > 0 && entry) ? collectCardSearchMatches(entry, searchTokens, normSearch) : [];
+          renderCardSearchMatches(card, hits, searchTokens);
         } else {
           card.style.display = 'none';
+          renderCardSearchMatches(card, [], []);
         }
       });
 

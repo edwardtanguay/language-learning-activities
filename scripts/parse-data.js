@@ -915,7 +915,21 @@ function writeCatalogData(activities) {
       user: d.user || null,
       icon: d.icon || null,
       searchKeywords: Array.isArray(d.searchKeywords) ? d.searchKeywords : [],
-      terms: Array.isArray(d.terms) ? d.terms : []
+      vocab: Array.isArray(d.vocab)
+        ? d.vocab
+            .filter(v => v && (v.word || v.def))
+            .map(v => ({ word: String(v.word || '').trim(), def: String(v.def || '').trim() }))
+        : [],
+      terms: Array.isArray(d.terms)
+        ? d.terms
+            .filter(t => t && (t.term || t.definition))
+            .map(t => ({ term: String(t.term || '').trim(), definition: String(t.definition || '').trim() }))
+        : [],
+      images: Array.isArray(d.images)
+        ? d.images
+            .map(img => String((img && img.title) || '').trim())
+            .filter(Boolean)
+        : []
     };
   });
 
