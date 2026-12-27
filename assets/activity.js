@@ -793,6 +793,9 @@
     var lbCaption = document.getElementById('image-lightbox-caption');
     var lbQuestions = document.getElementById('image-lightbox-questions');
     var galleryImages = Array.isArray(data.images) ? data.images : [];
+    var LB_MAX_SCALE = 10;
+    var LB_DOUBLE_TAP_SCALE = 2.2;
+    var LB_DOUBLE_TAP_MS = 250;
     var lbIndex = -1;
     var lbScale = 1;
     var lbTx = 0;
@@ -801,19 +804,85 @@
     var lbMoved = false;
     var lbStartX = 0;
     var lbStartY = 0;
+    var lbPinchStartDist = 0;
+    var lbPinchStartScale = 1;
+    var lbPinchStartTx = 0;
+    var lbPinchStartTy = 0;
+    var lbPinchStartMidX = 0;
+    var lbPinchStartMidY = 0;
+    var lbTouchStartX = 0;
+    var lbTouchStartY = 0;
+    var lbLastTouchX = 0;
+    var lbLastTouchY = 0;
+    var lbGestureMoved = false;
+    var lbIgnoreNextClick = false;
+    var lbIgnoreClickTimer = null;
+    var lbLastTapTime = 0;
+    var lbLastTapX = 0;
+    var lbLastTapY = 0;
+    var lbPendingCloseTimer = null;
 
     function applyLbTransform() {
       lbImg.style.transform = lbScale === 1 && lbTx === 0 && lbTy === 0
         ? ''
-        : 'translate(' + lbTx + 'px,' + lbTy + 'px) scale(' + lbScale + ')';
+        : 'translate3d(' + lbTx + 'px,' + lbTy + 'px,0) scale(' + lbScale + ')';
+      lightbox.classList.toggle('is-zoomed', lbScale > 1.01);
     }
 
-    function openLightbox(src, title, questions, idx) {
-      lbIndex = typeof idx === 'number' ? idx : -1;
+    function getLbOriginCenter() {
+      var rect = lbImgWrap.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    }
+
+    function clearLbPendingClose() {
+      if (lbPendingCloseTimer) {
+        clearTimeout(lbPendingCloseTimer);
+        lbPendingCloseTimer = null;
+      }
+    }
+
+    function suppressLbClick() {
+      lbIgnoreNextClick = true;
+      if (lbIgnoreClickTimer) clearTimeout(lbIgnoreClickTimer);
+      lbIgnoreClickTimer = setTimeout(function () {
+        lbIgnoreNextClick = false;
+        lbIgnoreClickTimer = null;
+      }, 350);
+    }
+
+    function resetLbView() {
       lbScale = 1;
       lbTx = 0;
       lbTy = 0;
       applyLbTransform();
+    }
+
+    function toggleLbZoomAt(clientX, clientY) {
+      clearLbPendingClose();
+      if (lbScale > 1.05) {
+        resetLbView();
+        return;
+      }
+      var center = getLbOriginCenter();
+      var ox = clientX - center.x;
+      var oy = clientY - center.y;
+      var ratio = LB_DOUBLE_TAP_SCALE / lbScale;
+      lbTx = ox - (ox - lbTx) * ratio;
+      lbTy = oy - (oy - lbTy) * ratio;
+      lbScale = LB_DOUBLE_TAP_SCALE;
+      applyLbTransform();
+    }
+
+    function openLightbox(src, title, questions, idx) {
+      clearLbPendingClose();
+      lbIndex = typeof idx === 'number' ? idx : -1;
+      lbPinchStartDist = 0;
+      lbGestureMoved = false;
+      lbDragging = false;
+      lbMoved = false;
+      lbLastTapTime = 0;
+      lightbox.classList.remove('is-panning');
+      resetLbView();
       lbImgWrap.classList.remove('is-loaded', 'is-error', 'is-cached');
       lbImg.onload = function () { window.__markImgLoaded && window.__markImgLoaded(lbImg, false); };
       lbImg.onerror = function () { window.__markImgError && window.__markImgError(lbImg); };
@@ -836,11 +905,18 @@
     }
 
     function closeLightbox() {
-      lightbox.classList.remove('active');
+      clearLbPendingClose();
+      lbPinchStartDist = 0;
+      lbDragging = false;
+      lightbox.classList.remove('active', 'is-zoomed', 'is-panning');
       document.body.style.overflow = '';
     }
 
     lightbox.addEventListener('click', function (e) {
+      if (lbIgnoreNextClick) {
+        lbIgnoreNextClick = false;
+        return;
+      }
       if (e.target === lightbox || e.target.id === 'image-lightbox-stage') {
         closeLightbox();
         return;
@@ -852,29 +928,179 @@
       if (e.target.closest && e.target.closest('#image-lightbox-questions')) {
         return;
       }
-      if (lbScale <= 1 && (e.target === lbImg || e.target === lbImgWrap || e.target === lbCaption)) {
-        closeLightbox();
+      if (lbScale <= 1.01) {
+        if (e.target === lbCaption) {
+          closeLightbox();
+        } else if (e.target === lbImg || e.target === lbImgWrap) {
+          clearLbPendingClose();
+          lbPendingCloseTimer = setTimeout(function () {
+            lbPendingCloseTimer = null;
+            if (lbScale <= 1.01) closeLightbox();
+          }, LB_DOUBLE_TAP_MS);
+        }
       }
     });
 
-    lbImg.addEventListener('wheel', function (e) {
+    lightbox.addEventListener('wheel', function (e) {
       if (!lightbox.classList.contains('active')) return;
       e.preventDefault();
-      var delta = e.deltaY < 0 ? 0.25 : -0.25;
-      lbScale = Math.max(1, Math.min(4, lbScale + delta));
-      if (lbScale === 1) { lbTx = 0; lbTy = 0; }
-      applyLbTransform();
+      var zoomFactor = Math.exp(-e.deltaY * 0.0022);
+      var newScale = Math.min(Math.max(1, lbScale * zoomFactor), LB_MAX_SCALE);
+      if (newScale > 1.005) {
+        var center = getLbOriginCenter();
+        var ox = e.clientX - center.x;
+        var oy = e.clientY - center.y;
+        var ratio = newScale / lbScale;
+        lbTx = ox - (ox - lbTx) * ratio;
+        lbTy = oy - (oy - lbTy) * ratio;
+        lbScale = newScale;
+        applyLbTransform();
+      } else {
+        resetLbView();
+      }
     }, { passive: false });
 
+    lbImg.addEventListener('dblclick', function (e) {
+      if (!lightbox.classList.contains('active')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggleLbZoomAt(e.clientX, e.clientY);
+      suppressLbClick();
+    });
+
+    lightbox.addEventListener('touchstart', function (e) {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.target.closest && e.target.closest('#image-lightbox-questions')) return;
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        clearLbPendingClose();
+        lbGestureMoved = true;
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        lbPinchStartDist = Math.hypot(dx, dy);
+        lbPinchStartScale = lbScale;
+        lbPinchStartTx = lbTx;
+        lbPinchStartTy = lbTy;
+        lbPinchStartMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        lbPinchStartMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        lbLastTouchX = lbPinchStartMidX;
+        lbLastTouchY = lbPinchStartMidY;
+      } else if (e.touches.length === 1) {
+        lbTouchStartX = lbLastTouchX = e.touches[0].clientX;
+        lbTouchStartY = lbLastTouchY = e.touches[0].clientY;
+        lbGestureMoved = false;
+      }
+    }, { passive: false });
+
+    lightbox.addEventListener('touchmove', function (e) {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.touches.length === 2 && lbPinchStartDist > 0) {
+        e.preventDefault();
+        lbGestureMoved = true;
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        var dist = Math.hypot(dx, dy);
+        var nextScale = Math.min(Math.max(1, lbPinchStartScale * (dist / lbPinchStartDist)), LB_MAX_SCALE);
+        var curMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        var curMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        if (nextScale > 1.005) {
+          var center = getLbOriginCenter();
+          var startOx = lbPinchStartMidX - center.x;
+          var startOy = lbPinchStartMidY - center.y;
+          var curOx = curMidX - center.x;
+          var curOy = curMidY - center.y;
+          var ratio = nextScale / lbPinchStartScale;
+          lbTx = curOx - (startOx - lbPinchStartTx) * ratio;
+          lbTy = curOy - (startOy - lbPinchStartTy) * ratio;
+          lbScale = nextScale;
+          applyLbTransform();
+        } else {
+          resetLbView();
+        }
+        lbLastTouchX = curMidX;
+        lbLastTouchY = curMidY;
+      } else if (e.touches.length === 1) {
+        var curX = e.touches[0].clientX;
+        var curY = e.touches[0].clientY;
+        if (Math.hypot(curX - lbTouchStartX, curY - lbTouchStartY) > 8) {
+          lbGestureMoved = true;
+        }
+        if (lbScale > 1.01 && lbGestureMoved) {
+          e.preventDefault();
+          lbTx += (curX - lbLastTouchX);
+          lbTy += (curY - lbLastTouchY);
+          lbLastTouchX = curX;
+          lbLastTouchY = curY;
+          applyLbTransform();
+        }
+      }
+    }, { passive: false });
+
+    lightbox.addEventListener('touchend', function (e) {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.touches.length < 2) {
+        lbPinchStartDist = 0;
+      }
+      if (e.touches.length === 1) {
+        lbTouchStartX = lbLastTouchX = e.touches[0].clientX;
+        lbTouchStartY = lbLastTouchY = e.touches[0].clientY;
+        return;
+      }
+      if (e.touches.length === 0) {
+        if (lbScale <= 1.02) {
+          resetLbView();
+        }
+        if (lbGestureMoved) {
+          suppressLbClick();
+          return;
+        }
+        if (e.target.closest && e.target.closest('#image-lightbox-questions')) {
+          return;
+        }
+        suppressLbClick();
+        var touch = e.changedTouches && e.changedTouches[0];
+        if (!touch) return;
+        if (e.target === lbImg || e.target === lbImgWrap) {
+          var now = Date.now();
+          if (now - lbLastTapTime <= LB_DOUBLE_TAP_MS &&
+              Math.hypot(touch.clientX - lbLastTapX, touch.clientY - lbLastTapY) < 40) {
+            lbLastTapTime = 0;
+            toggleLbZoomAt(touch.clientX, touch.clientY);
+          } else {
+            lbLastTapTime = now;
+            lbLastTapX = touch.clientX;
+            lbLastTapY = touch.clientY;
+            if (lbScale <= 1.01) {
+              clearLbPendingClose();
+              lbPendingCloseTimer = setTimeout(function () {
+                lbPendingCloseTimer = null;
+                if (lbScale <= 1.01) closeLightbox();
+              }, LB_DOUBLE_TAP_MS);
+            }
+          }
+        } else if (lbScale <= 1.01 || e.target === lightbox || e.target.id === 'image-lightbox-stage') {
+          closeLightbox();
+        }
+      }
+    });
+
+    lightbox.addEventListener('touchcancel', function () {
+      lbPinchStartDist = 0;
+      lbGestureMoved = false;
+      if (lbScale <= 1.02) resetLbView();
+    });
+
     lbImg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
       lbMoved = false;
-      if (lbScale <= 1) return;
+      if (lbScale <= 1.01) return;
       lbDragging = true;
       lbStartX = e.clientX - lbTx;
       lbStartY = e.clientY - lbTy;
+      lightbox.classList.add('is-panning');
     });
     window.addEventListener('pointermove', function (e) {
-      if (!lbDragging) return;
+      if (e.pointerType === 'touch' || !lbDragging) return;
       var nx = e.clientX - lbStartX;
       var ny = e.clientY - lbStartY;
       if (Math.abs(nx - lbTx) > 3 || Math.abs(ny - lbTy) > 3) lbMoved = true;
@@ -882,7 +1108,13 @@
       lbTy = ny;
       applyLbTransform();
     });
-    window.addEventListener('pointerup', function () { lbDragging = false; });
+    window.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'touch') return;
+      if (lbDragging) {
+        lbDragging = false;
+        lightbox.classList.remove('is-panning');
+      }
+    });
 
     document.addEventListener('keydown', function (e) {
       if (!lightbox.classList.contains('active')) return;
