@@ -876,34 +876,38 @@
     }
 
     .vocab-completed-item {
-      display: grid;
-      grid-template-columns: minmax(110px, 190px) 1fr auto;
-      grid-template-areas: "word def actions";
-      align-items: center;
-      gap: 6px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       padding: 9px 10px;
       border-bottom: 1px solid var(--ink-rule);
       background: var(--paper-sheet);
     }
 
-    .vocab-completed-word {
-      grid-area: word;
-      font-family: var(--font-typewriter);
+    .vocab-completed-text {
+      flex: 1 1 auto;
+      min-width: 0;
       font-size: 14px;
+      line-height: 24px;
+      color: var(--ink-main);
+    }
+
+    .vocab-completed-word {
       font-weight: 700;
-      color: var(--lang-color);
-      word-break: break-word;
+      color: var(--ink-main);
+    }
+
+    .vocab-completed-pos {
+      font-style: italic;
+      color: var(--ink-main);
     }
 
     .vocab-completed-def {
-      grid-area: def;
-      font-size: 14px;
-      line-height: 1.4;
       color: var(--ink-main);
     }
 
     .vocab-completed-actions {
-      grid-area: actions;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -914,12 +918,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border: 1px solid var(--ink-rule);
       border-radius: 3px;
       background: var(--paper-sheet);
-      color: var(--stamp-blue);
+      color: var(--ink-main);
       text-decoration: none;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
@@ -932,20 +936,11 @@
 
     @media (max-width: 680px) {
       .vocab-completed-item {
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-          "word actions"
-          "def def";
-        align-items: start;
-        gap: 4px 10px;
+        gap: 10px;
         padding: 9px 8px;
       }
 
-      .vocab-completed-word {
-        align-self: center;
-      }
-
-      .vocab-completed-def {
+      .vocab-completed-text {
         font-size: 13.5px;
       }
     }

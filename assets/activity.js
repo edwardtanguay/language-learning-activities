@@ -134,7 +134,7 @@
     check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
     cross: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
     bulb: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>',
-    lookup: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+    lookup: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" fill="currentColor" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.5">Ex</text></svg>',
     translate: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6"></path><path d="M4 14l6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="M22 22l-5-10-5 10"></path><path d="M14 18h6"></path></svg>',
     zoom: '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><line x1="13" y1="13" x2="18" y2="18"></line><line x1="8.5" y1="6" x2="8.5" y2="11"></line><line x1="6" y1="8.5" x2="11" y2="8.5"></line></svg>',
     bookmark: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path></svg>',
@@ -1240,7 +1240,16 @@
         card.style.display = completedVocab.indexOf(key) === -1 ? '' : 'none';
       });
 
-      // Completed vocabulary list (word | definition | 3 examples + Google Translate)
+      function abbreviatePos(pos) {
+        var p = String(pos || '').trim().toLowerCase();
+        if (!p) return '';
+        if (/(^|[\s,(/])(adj|adjetivo|aggettivo|adjectif|bijvoeglijk)/.test(p)) return 'adj.';
+        if (/(^|[\s,(/])(v\.|verb|verbo|verbe|werkwoord)/.test(p)) return 'v.';
+        if (/(^|[\s,(/])(n\.|noun|sustantivo|sostantivo|nom|zelfstandig|m\.|f\.)/.test(p)) return 'n.';
+        return '';
+      }
+
+      // Completed vocabulary list ("word, n. definition..." | Google Translate + 3 examples)
       if (done.length > 0) {
         vocabCompletedArea.style.display = '';
         vocabCompletedPool.innerHTML = '';
@@ -1250,26 +1259,35 @@
           var itemRow = document.createElement('div');
           itemRow.className = 'vocab-completed-item';
 
-          var wordEl = document.createElement('span');
+          var textEl = document.createElement('div');
+          textEl.className = 'vocab-completed-text';
+
+          var wordEl = document.createElement('strong');
           wordEl.className = 'vocab-completed-word';
           wordEl.textContent = item.word;
+          textEl.appendChild(wordEl);
 
-          var defEl = document.createElement('span');
-          defEl.className = 'vocab-completed-def';
-          defEl.textContent = item.def || '';
+          var posAbbr = abbreviatePos(item.pos);
+          if (posAbbr) {
+            textEl.appendChild(document.createTextNode(', '));
+            var posEl = document.createElement('em');
+            posEl.className = 'vocab-completed-pos';
+            posEl.textContent = posAbbr;
+            textEl.appendChild(posEl);
+            if (item.def) textEl.appendChild(document.createTextNode(' '));
+          } else if (item.def) {
+            textEl.appendChild(document.createTextNode(' — '));
+          }
+
+          if (item.def) {
+            var defEl = document.createElement('span');
+            defEl.className = 'vocab-completed-def';
+            defEl.textContent = item.def;
+            textEl.appendChild(defEl);
+          }
 
           var actionsEl = document.createElement('span');
           actionsEl.className = 'vocab-completed-actions';
-
-          var examplesLabel = ui.vocabExamplesWord || ui.vocabLookupWord;
-          var examplesLink = document.createElement('a');
-          examplesLink.className = 'vocab-completed-btn';
-          examplesLink.href = buildVocabLookupUrl(item.word, i18n.name);
-          examplesLink.target = '_blank';
-          examplesLink.rel = 'noopener noreferrer';
-          examplesLink.title = examplesLabel;
-          examplesLink.setAttribute('aria-label', examplesLabel);
-          examplesLink.innerHTML = SVG.lookup;
 
           var translateLabel = ui.vocabTranslateWord || 'Google Translate';
           var translateLink = document.createElement('a');
@@ -1281,10 +1299,19 @@
           translateLink.setAttribute('aria-label', translateLabel);
           translateLink.innerHTML = SVG.translate;
 
-          actionsEl.appendChild(examplesLink);
+          var examplesLabel = ui.vocabExamplesWord || ui.vocabLookupWord;
+          var examplesLink = document.createElement('a');
+          examplesLink.className = 'vocab-completed-btn';
+          examplesLink.href = buildVocabLookupUrl(item.word, i18n.name);
+          examplesLink.target = '_blank';
+          examplesLink.rel = 'noopener noreferrer';
+          examplesLink.title = examplesLabel;
+          examplesLink.setAttribute('aria-label', examplesLabel);
+          examplesLink.innerHTML = SVG.lookup;
+
           actionsEl.appendChild(translateLink);
-          itemRow.appendChild(wordEl);
-          itemRow.appendChild(defEl);
+          actionsEl.appendChild(examplesLink);
+          itemRow.appendChild(textEl);
           itemRow.appendChild(actionsEl);
           completedList.appendChild(itemRow);
         });
