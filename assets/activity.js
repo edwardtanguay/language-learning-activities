@@ -1150,21 +1150,29 @@
 
     vocabOverlay.addEventListener('click', function () { closeActiveModal(); });
 
+    function buildVocabActionButtonsHtml(item) {
+      var translateUrl = buildVocabTranslateUrl(item.word, lang);
+      var translateLabel = ui.vocabTranslateWord || 'Google Translate';
+      var examplesUrl = buildVocabLookupUrl(item.word, i18n.name);
+      var examplesLabel = ui.vocabExamplesWord || ui.vocabLookupWord;
+      return '<span class="vocab-completed-actions">' +
+        '<a href="' + escapeHtml(translateUrl) + '" target="_blank" rel="noopener noreferrer" class="vocab-completed-btn" title="' + escapeHtml(translateLabel) + '" aria-label="' + escapeHtml(translateLabel) + '">' + SVG.translate + '</a>' +
+        '<a href="' + escapeHtml(examplesUrl) + '" target="_blank" rel="noopener noreferrer" class="vocab-completed-btn" title="' + escapeHtml(examplesLabel) + '" aria-label="' + escapeHtml(examplesLabel) + '">' + SVG.lookup + '</a>' +
+      '</span>';
+    }
+
     function openHintModal(item) {
       if (!item) return;
       if (activeModal) { activeModal.remove(); activeModal = null; }
-      var lookupUrl = buildVocabLookupUrl(item.word, i18n.name);
       var modal = document.createElement('div');
       modal.id = 'active-hint-modal';
       modal.className = 'vocab-hint-modal';
       modal.innerHTML =
-        '<div class="dict-header" style="border-bottom:1px solid var(--ink-rule);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">' +
-          '<div style="display:flex;align-items:center;gap:8px;">' +
-            '<span class="dict-word" style="color:var(--lang-color);font-size:19px;font-weight:700;">' + escapeHtml(item.word) + '</span>' +
-            '<a href="' + escapeHtml(lookupUrl) + '" target="_blank" rel="noopener noreferrer" class="lookup-btn" title="' + escapeHtml(ui.vocabLookupWord) + '" aria-label="' + escapeHtml(ui.vocabLookupWord) + '">' + SVG.lookup + '</a>' +
-          '</div>' +
+        '<div class="dict-header" style="border-bottom:1px solid var(--ink-rule);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
+          '<span class="dict-word" style="color:var(--ink-main);font-size:19px;font-weight:700;">' + escapeHtml(item.word) + '</span>' +
+          buildVocabActionButtonsHtml(item) +
         '</div>' +
-        '<div class="vocab-hint-row"><span class="vocab-hint-icon">' + SVG.bulb + '</span><span>' + escapeHtml(item.hint || '') + '</span></div>';
+        '<div class="vocab-hint-row" style="color:var(--ink-main);font-size:14.5px;line-height:1.48;"><span>' + escapeHtml(item.hint || '') + '</span></div>';
       modal.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
         closeActiveModal();
@@ -1177,17 +1185,18 @@
     function openDictModal(item, isCorrectFeedback) {
       if (!item) return;
       if (activeModal) { activeModal.remove(); activeModal = null; }
-      var lookupUrl = buildVocabLookupUrl(item.word, i18n.name);
       var modal = document.createElement('div');
       modal.className = 'vocab-dict-card vocab-modal-card ' + (isCorrectFeedback ? 'state-correct' : '');
       modal.innerHTML =
-        '<div class="dict-header">' +
-          '<span class="dict-word" style="color:var(--lang-color);font-size:19px;font-weight:700;">' + escapeHtml(item.word) + '</span>' +
-          '<span class="dict-pos">' + escapeHtml(item.pos || '') + '</span>' +
-          '<a href="' + escapeHtml(lookupUrl) + '" target="_blank" rel="noopener noreferrer" class="vocab-lookup-link" title="' + escapeHtml(ui.vocabLookupWord) + '" aria-label="' + escapeHtml(ui.vocabLookupWord) + '">' + SVG.lookup + '</a>' +
+        '<div class="dict-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
+          '<span style="display:inline-flex;align-items:baseline;gap:8px;min-width:0;">' +
+            '<span class="dict-word" style="color:var(--ink-main);font-size:19px;font-weight:700;">' + escapeHtml(item.word) + '</span>' +
+            (item.pos ? '<span class="dict-pos" style="color:var(--ink-main);">' + escapeHtml(item.pos) + '</span>' : '') +
+          '</span>' +
+          buildVocabActionButtonsHtml(item) +
         '</div>' +
-        '<div class="dict-def">' + (isCorrectFeedback ? '<span class="feedback-icon">' + SVG.check + '</span> ' : '') + escapeHtml(item.def || '') + '</div>' +
-        (item.sentence ? '<div class="dict-sentence">&ldquo;' + escapeHtml(item.sentence) + '&rdquo;</div>' : '');
+        '<div class="dict-def" style="color:var(--ink-main);">' + (isCorrectFeedback ? '<span class="feedback-icon">' + SVG.check + '</span> ' : '') + escapeHtml(item.def || '') + '</div>' +
+        (item.sentence ? '<div class="dict-sentence" style="color:var(--ink-main);">&ldquo;' + escapeHtml(item.sentence) + '&rdquo;</div>' : '');
       modal.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
         closeActiveModal();
@@ -1204,7 +1213,7 @@
       modal.innerHTML =
         '<div class="dict-header"><span class="feedback-icon">' + SVG.cross + '</span> <strong>' + escapeHtml(ui.vocabWrongFeedback) + '</strong></div>' +
         '<div class="dict-def">' + escapeHtml(item.word) + ' &ne; ' + escapeHtml(formatWrongDef(wrongTargetItem.def)) + '</div>' +
-        '<div class="vocab-hint-row"><span class="vocab-hint-icon">' + SVG.bulb + '</span><span>' + escapeHtml(item.hint || '') + '</span></div>';
+        '<div class="vocab-hint-row" style="font-size:14.5px;line-height:1.48;"><span>' + escapeHtml(item.hint || '') + '</span></div>';
       modal.addEventListener('click', function () { closeActiveModal(); });
       document.body.appendChild(modal);
       vocabOverlay.classList.add('active', 'show');
