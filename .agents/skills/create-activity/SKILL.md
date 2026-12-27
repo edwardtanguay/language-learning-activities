@@ -37,6 +37,7 @@ Whenever this skill runs, **always start with a `/grill-me` style interactive in
 - **No Unsolicited Images**: Do **not** generate images unless explicitly requested. Leave `images: []` so the shared engine shows the localized empty-state note (`Todavía no hay imágenes.`, `Non ci sono ancora immagini.`, `Pas encore d'images.`, `No images yet.`). When the user explicitly requests images (icon, maps, infographics), generate them via `image-generator` and save:
   - Icon: `activities/<slug>/icon-<slug>.<ext>`
   - Gallery images: `activities/<slug>/images/<lang>-<slug>-<imagename>.<ext>`
+  - **Contextual Cities on Maps**: When creating a map, include numerous major cities that do not have to do with the story to give the map geographic context so the reader knows where they are. Make these context cities noticeably less prominent than the main story locations (small subtle muted dots and smaller, lighter, unnumbered labels without bold crimson pins, route lines, or legend entries).
   Then run `npm run pd` to populate `data.icon` and `data.images` with EXIF-aware `width`, `height`, and hashes.
 - **Never Hardcode `created`**: Omit `created` (or leave it empty) so `npm run pd` assigns `latestExistingDate + 1 day`, guaranteeing uniqueness across all activities.
 - **Never Edit `index.html` Manually**: `npm run pd` regenerates `data/catalog.js`, which `index.html` renders dynamically.
