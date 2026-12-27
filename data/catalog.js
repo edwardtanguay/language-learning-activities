@@ -1,5 +1,100 @@
 window.CATALOG_DATA = [
   {
+    "slug": "rutacervantes",
+    "lang": "es",
+    "level": "B1",
+    "stamp": "Español B1",
+    "title": "El último ejemplar: ruta literaria por el Cervantes 2026",
+    "subtitle": "En diciembre de 2026, mientras las librerías españolas celebran el Premio Cervantes a Cristina Fernández Cubas y el Premio Planeta a Isabel Allende, una librera recorre cinco ciudades para encontrar un libro raro y dominar «quedar» y «quedarse».",
+    "created": "2027-01-01",
+    "user": null,
+    "icon": {
+      "file": "icon-rutacervantes.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "0969081c"
+    },
+    "searchKeywords": [
+      "espana",
+      "spain",
+      "literatura",
+      "libros",
+      "cristina fernandez cubas",
+      "premio cervantes",
+      "2026",
+      "isabel allende",
+      "premio planeta",
+      "la hora antes del alba",
+      "arenys de mar",
+      "barcelona",
+      "zaragoza",
+      "alcala de henares",
+      "madrid",
+      "barrio de las letras",
+      "quedar",
+      "quedarse",
+      "gramatica",
+      "relato breve",
+      "libreria",
+      "ejemplar",
+      "hallazgo",
+      "descatalogado",
+      "marcapaginas",
+      "tertulia",
+      "arcada",
+      "anochecer",
+      "penumbra",
+      "velada"
+    ],
+    "vocab": [
+      {
+        "word": "ejemplar",
+        "def": "Copia individual de un libro, revista o periódico dentro de una misma edición."
+      },
+      {
+        "word": "descatalogado",
+        "def": "Que ha dejado de imprimirse y ya no figura en el catálogo comercial de la editorial."
+      },
+      {
+        "word": "tertulia",
+        "def": "Reunión informal y periódica de personas para conversar sobre libros, arte o temas de interés."
+      },
+      {
+        "word": "marcapáginas",
+        "def": "Tira de papel, cartón u otro material que se coloca entre las hojas para señalar por dónde se va leyendo."
+      },
+      {
+        "word": "anochecer",
+        "def": "Momento del día en que oscurece y termina la tarde para dar paso a la noche."
+      },
+      {
+        "word": "arcada",
+        "def": "Serie o conjunto de arcos sostenidos por columnas o pilares en un edificio o plaza."
+      },
+      {
+        "word": "penumbra",
+        "def": "Sombra débil entre la luz y la oscuridad, donde apenas llega claridad suficiente."
+      },
+      {
+        "word": "hallazgo",
+        "def": "Acción y resultado de descubrir o encontrar algo valioso o difícil de localizar."
+      },
+      {
+        "word": "recado",
+        "def": "Mensaje breve que se deja o se envía a otra persona de palabra o por escrito."
+      },
+      {
+        "word": "velada",
+        "def": "Reunión nocturna de varias personas para conversar, leer, escuchar música o cenar juntas."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Ruta literaria: de Arenys de Mar a Madrid",
+      "«Quedar» frente a «quedarse»: guía visual"
+    ]
+  },
+  {
     "slug": "islasallimite",
     "lang": "es",
     "level": "B1",

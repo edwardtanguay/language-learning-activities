@@ -146,5 +146,6 @@ Generate `activities/<slug>/audio/lectura-<slug>.mp3` from the plain text of `re
 
 1. Run `node check-syntax.js` (confirms `activities/<slug>/data.js` has zero syntax errors).
 2. Run `npm run pd` (assigns unique `created` date, syncs `user` / icon / images / `import.dpod.txt`, and rebuilds `data/catalog.js`).
-3. Confirm `activities/<slug>/audio/lectura-<slug>.mp3` exists and plays.
-4. Open `activity.html?activity=<slug>` (and `index.html`) to verify layout, audio, quizzes, vocab drag-and-drop, and zero console errors.
+3. **Keep `git status` clean**: On Windows, `npm run pd` may rewrite untouched `activities/*/data.js` and `notes/` files with LF line endings instead of CRLF. Check `git diff --ignore-space-at-eol --stat` and restore any line-ending-only diffs on untouched files (e.g., `git checkout -- <unchanged-files>` or `activities/*/data.js notes/` when only your new activity changed).
+4. Confirm `activities/<slug>/audio/lectura-<slug>.mp3` exists and plays.
+5. Open `activity.html?activity=<slug>` (and `index.html`) to verify layout, audio, quizzes, vocab drag-and-drop, and zero console errors.
