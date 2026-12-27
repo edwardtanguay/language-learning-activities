@@ -492,5 +492,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Perché è importante studiare sia le figure maschili sia le pioniere femminili quando si racconta la storia moderna di un Paese?"
     }
-  ]
+  ],
+  "terms": []
 };

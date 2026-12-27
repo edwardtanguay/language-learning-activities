@@ -517,5 +517,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.nps.gov/romo/index.htm",
       "description": "Official National Park Service overview of alpine trails, Bear Lake, Emerald Lake, and high-altitude hiking in Colorado"
     }
-  ]
+  ],
+  "terms": []
 };

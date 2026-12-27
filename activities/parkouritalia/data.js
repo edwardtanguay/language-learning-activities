@@ -503,5 +503,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.chinesiologiasportiva.page/modelli-prestativi/parkour",
       "description": "Il parkour trae ispirazione dal metodo naturale di Georges Hébert, ufficiale di marina francese"
     }
-  ]
+  ],
+  "terms": []
 };

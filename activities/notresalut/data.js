@@ -470,5 +470,6 @@ window.ACTIVITY_DATA = {
       "sentence": "Le scénario met ainsi en lumière un profond aveuglement moral."
     }
   ],
-  "openQuestions": []
+  "openQuestions": [],
+  "terms": []
 };

@@ -488,5 +488,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Por qué es importante prestar atención a la entonación y a expresiones como «por favor» cuando usamos el imperativo en situaciones cotidianas como dar direcciones o pedir un favor?"
     }
-  ]
+  ],
+  "terms": []
 };

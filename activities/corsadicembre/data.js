@@ -817,5 +817,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/enciclopedia/cui_(La-grammatica-italiana)/",
       "description": "Spiegazione della grammatica italiana Treccani sugli usi del pronome relativo indiretto «cui» con le preposizioni"
     }
-  ]
+  ],
+  "terms": []
 };

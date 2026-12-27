@@ -77,6 +77,11 @@
      openQuestions     : Array<{
                            text: string      // Discussion question text
                          }>
+     terms             : Array<{           // Optional reference glossary terms (from data/terms.dpod.txt)
+                           term: string,
+                           definition: string,
+                           url?: string
+                         }>
      relatedLinks      : Array<{           // Optional external links section
                            title: string,
                            url: string,
@@ -102,6 +107,7 @@
         grammarQuiz: { title: 'Gramática', hint: 'opción múltiple', jump: 'Ir a Sección {N}: Gramática' },
         vocab: { title: 'Vocabulario', hint: 'arrastrar y soltar', jump: 'Ir a Sección {N}: Vocabulario' },
         openQuestions: { title: 'Preguntas de debate', shortTitle: 'Preguntas', mobileSuffix: ' de debate', hint: 'responder y debatir', jump: 'Ir a Sección {N}: Preguntas de debate' },
+        terms: { title: 'Términos', hint: 'glosario de referencia', jump: 'Ir a Sección {N}: Términos' },
         relatedLinks: { title: 'Enlaces relacionados', hint: 'abrir en nueva pestaña', jump: 'Ir a Sección {N}: Enlaces relacionados' }
       },
       ui: {
@@ -161,6 +167,7 @@
         grammarQuiz: { title: 'Grammar', hint: 'multiple choice', jump: 'Go to Section {N}: Grammar' },
         vocab: { title: 'Vocabulary', hint: 'drag and drop', jump: 'Go to Section {N}: Vocabulary' },
         openQuestions: { title: 'Discussion Questions', shortTitle: 'Questions', mobileSuffix: '', hint: 'answer and discuss', jump: 'Go to Section {N}: Discussion Questions' },
+        terms: { title: 'Terms', hint: 'reference glossary', jump: 'Go to Section {N}: Terms' },
         relatedLinks: { title: 'Related Links', hint: 'open in new tab', jump: 'Go to Section {N}: Related Links' }
       },
       ui: {
@@ -220,6 +227,7 @@
         grammarQuiz: { title: 'Grammatica', hint: 'scelta multipla', jump: 'Vai alla sezione {N}: Grammatica' },
         vocab: { title: 'Vocabolario', hint: 'trascina e rilascia', jump: 'Vai alla sezione {N}: Vocabolario' },
         openQuestions: { title: 'Domande di discussione', shortTitle: 'Domande', mobileSuffix: ' di discussione', hint: 'rispondi e discuti', jump: 'Vai alla sezione {N}: Domande di discussione' },
+        terms: { title: 'Termini', hint: 'glossario di riferimento', jump: 'Vai alla sezione {N}: Termini' },
         relatedLinks: { title: 'Link correlati', hint: 'apri in nuova scheda', jump: 'Vai alla sezione {N}: Link correlati' }
       },
       ui: {
@@ -279,6 +287,7 @@
         grammarQuiz: { title: 'Grammaire', hint: 'choix multiple', jump: 'Aller à la section {N} : Grammaire' },
         vocab: { title: 'Vocabulaire', hint: 'glisser-déposer', jump: 'Aller à la section {N} : Vocabulaire' },
         openQuestions: { title: 'Questions de discussion', shortTitle: 'Questions', mobileSuffix: ' de discussion', hint: 'répondre et discuter', jump: 'Aller à la section {N} : Questions de discussion' },
+        terms: { title: 'Termes', hint: 'glossaire de référence', jump: 'Aller à la section {N} : Termes' },
         relatedLinks: { title: 'Liens associés', hint: 'ouvrir dans un nouvel onglet', jump: 'Aller à la section {N} : Liens associés' }
       },
       ui: {
@@ -338,6 +347,7 @@
         grammarQuiz: { title: 'Grammatica', hint: 'meerkeuze', jump: 'Ga naar sectie {N}: Grammatica' },
         vocab: { title: 'Woordenschat', hint: 'slepen en neerzetten', jump: 'Ga naar sectie {N}: Woordenschat' },
         openQuestions: { title: 'Discussievragen', shortTitle: 'Vragen', mobileSuffix: '', hint: 'beantwoorden en bespreken', jump: 'Ga naar sectie {N}: Discussievragen' },
+        terms: { title: 'Termen', hint: 'naslagwoordenlijst', jump: 'Ga naar sectie {N}: Termen' },
         relatedLinks: { title: 'Gerelateerde links', hint: 'openen in nieuw tabblad', jump: 'Ga naar sectie {N}: Gerelateerde links' }
       },
       ui: {
@@ -397,6 +407,7 @@
         grammarQuiz: { title: 'Grammatik', hint: 'Multiple Choice', jump: 'Zu Abschnitt {N}: Grammatik' },
         vocab: { title: 'Wortschatz', hint: 'Ziehen und Ablegen', jump: 'Zu Abschnitt {N}: Wortschatz' },
         openQuestions: { title: 'Diskussionsfragen', shortTitle: 'Fragen', mobileSuffix: '', hint: 'beantworten und besprechen', jump: 'Zu Abschnitt {N}: Diskussionsfragen' },
+        terms: { title: 'Begriffe', hint: 'Referenzglossar', jump: 'Zu Abschnitt {N}: Begriffe' },
         relatedLinks: { title: 'Weiterführende Links', hint: 'in neuem Tab öffnen', jump: 'Zu Abschnitt {N}: Weiterführende Links' }
       },
       ui: {
@@ -456,6 +467,7 @@
         grammarQuiz: { title: 'Gramatyka', hint: 'wielokrotny wybór', jump: 'Przejdź do sekcji {N}: Gramatyka' },
         vocab: { title: 'Słownictwo', hint: 'przeciągnij i upuść', jump: 'Przejdź do sekcji {N}: Słownictwo' },
         openQuestions: { title: 'Pytania do dyskusji', shortTitle: 'Pytania', mobileSuffix: ' do dyskusji', hint: 'odpowiedz i przedyskutuj', jump: 'Przejdź do sekcji {N}: Pytania do dyskusji' },
+        terms: { title: 'Terminy', hint: 'słownik pojęć', jump: 'Przejdź do sekcji {N}: Terminy' },
         relatedLinks: { title: 'Powiązane linki', hint: 'otwórz w nowej karcie', jump: 'Przejdź do sekcji {N}: Powiązane linki' }
       },
       ui: {
@@ -515,6 +527,7 @@
         grammarQuiz: { title: 'Грамматика', hint: 'множественный выбор', jump: 'Перейти к разделу {N}: Грамматика' },
         vocab: { title: 'Словарь', hint: 'перетащите слова', jump: 'Перейти к разделу {N}: Словарь' },
         openQuestions: { title: 'Вопросы для обсуждения', shortTitle: 'Вопросы', mobileSuffix: ' для обсуждения', hint: 'ответить и обсудить', jump: 'Перейти к разделу {N}: Вопросы для обсуждения' },
+        terms: { title: 'Термины', hint: 'справочный глоссарий', jump: 'Перейти к разделу {N}: Термины' },
         relatedLinks: { title: 'Полезные ссылки', hint: 'открыть в новой вкладке', jump: 'Перейти к разделу {N}: Полезные ссылки' }
       },
       ui: {
@@ -574,6 +587,7 @@
         grammarQuiz: { title: 'Γραμματική', hint: 'πολλαπλής επιλογής', jump: 'Μετάβαση στην ενότητα {N}: Γραμματική' },
         vocab: { title: 'Λεξιλόγιο', hint: 'σύρετε και αποθέστε', jump: 'Μετάβαση στην ενότητα {N}: Λεξιλόγιο' },
         openQuestions: { title: 'Ερωτήσεις συζήτησης', shortTitle: 'Ερωτήσεις', mobileSuffix: ' συζήτησης', hint: 'απαντήστε και συζητήστε', jump: 'Μετάβαση στην ενότητα {N}: Ερωτήσεις συζήτησης' },
+        terms: { title: 'Όροι', hint: 'γλωσσάρι αναφοράς', jump: 'Μετάβαση στην ενότητα {N}: Όροι' },
         relatedLinks: { title: 'Σχετικοί σύνδεσμοι', hint: 'άνοιγμα σε νέα καρτέλα', jump: 'Μετάβαση στην ενότητα {N}: Σχετικοί σύνδεσμοι' }
       },
       ui: {
@@ -633,6 +647,7 @@
         grammarQuiz: { title: 'Málfræði', hint: 'krossaspurningar', jump: 'Fara í kafla {N}: Málfræði' },
         vocab: { title: 'Orðaforði', hint: 'draga og sleppa', jump: 'Fara í kafla {N}: Orðaforði' },
         openQuestions: { title: 'Umræðuspurningar', shortTitle: 'Spurningar', mobileSuffix: '', hint: 'svara og ræða', jump: 'Fara í kafla {N}: Umræðuspurningar' },
+        terms: { title: 'Hugtök', hint: 'orðasafn til viðmiðunar', jump: 'Fara í kafla {N}: Hugtök' },
         relatedLinks: { title: 'Tengdir hlekkir', hint: 'opna í nýjum flipa', jump: 'Fara í kafla {N}: Tengdir hlekkir' }
       },
       ui: {
@@ -692,6 +707,7 @@
         grammarQuiz: { title: 'Grammatik', hint: 'multiple choice', jump: 'Gå til afsnit {N}: Grammatik' },
         vocab: { title: 'Ordforråd', hint: 'træk og slip', jump: 'Gå til afsnit {N}: Ordforråd' },
         openQuestions: { title: 'Diskussionsspørgsmål', shortTitle: 'Spørgsmål', mobileSuffix: '', hint: 'svar og diskuter', jump: 'Gå til afsnit {N}: Diskussionsspørgsmål' },
+        terms: { title: 'Begreber', hint: 'referenceordliste', jump: 'Gå til afsnit {N}: Begreber' },
         relatedLinks: { title: 'Relaterede links', hint: 'åbn i ny fane', jump: 'Gå til afsnit {N}: Relaterede links' }
       },
       ui: {

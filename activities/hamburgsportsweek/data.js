@@ -845,5 +845,6 @@ window.ACTIVITY_DATA = {
       "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/present-continuous",
       "description": "Clear English grammar guide explaining how to form and use the progressive tense with examples"
     }
-  ]
+  ],
+  "terms": []
 };

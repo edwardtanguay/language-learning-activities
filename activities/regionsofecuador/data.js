@@ -592,5 +592,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Qué ciudad histórica o centro colonial conoces en tu país o en tus viajes que tenga un valor cultural similar al de Quito?"
     }
-  ]
+  ],
+  "terms": []
 };

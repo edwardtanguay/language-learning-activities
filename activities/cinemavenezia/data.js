@@ -989,5 +989,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/enciclopedia/essere-o-stare_(La-grammatica-italiana)/",
       "description": "Approfondimento della grammatica italiana Treccani sulle differenze tra «essere» e «stare» e sugli usi regionali"
     }
-  ]
+  ],
+  "terms": []
 };

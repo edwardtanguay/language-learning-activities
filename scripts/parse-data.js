@@ -23,6 +23,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const ACTIVITIES_DIR = path.join(ROOT_DIR, 'activities');
 const CATALOG_DATA_DIR = path.join(ROOT_DIR, 'data');
 const CATALOG_DATA_PATH = path.join(CATALOG_DATA_DIR, 'catalog.js');
+const TERMS_DPOD_PATH = path.join(CATALOG_DATA_DIR, 'terms.dpod.txt');
 const IMPORT_IMAGES_DIR = path.join(ROOT_DIR, 'import-images');
 const LEGACY_IMAGEPARSE_DIR = path.join(ROOT_DIR, 'imageparse');
 const IMPORT_TEXT_DIR = path.join(ROOT_DIR, 'import-text');
@@ -734,9 +735,68 @@ function matchQuestionsToImages(rawQuestions, imageFiles, activity) {
 }
 
 // ============================================================================
+// TERMS.DPOD.TXT PARSER
+// ============================================================================
+function parseTermsDpod(activities) {
+  const termsBySlug = new Map();
+  if (!fs.existsSync(TERMS_DPOD_PATH)) {
+    return termsBySlug;
+  }
+
+  const validSlugs = new Set(activities.map(a => a.folderName.toLowerCase()));
+  const content = fs.readFileSync(TERMS_DPOD_PATH, 'utf8');
+  let currentSlug = null;
+
+  for (const rawLine of content.split(/\r?\n/)) {
+    if (!rawLine || !rawLine.trim()) continue;
+
+    // Top-level bullet at column 0 selects activity slug
+    const topMatch = rawLine.match(/^-\s+(\S.*)$/);
+    if (topMatch) {
+      currentSlug = topMatch[1].trim().toLowerCase();
+      if (!validSlugs.has(currentSlug)) {
+        console.warn(`Warning: terms.dpod.txt references unknown activity slug "${currentSlug}".`);
+      }
+      if (!termsBySlug.has(currentSlug)) {
+        termsBySlug.set(currentSlug, []);
+      }
+      continue;
+    }
+
+    // Indented child bullet defines a term entry: - <term>;<definition>[;<url>]
+    const childMatch = rawLine.match(/^[ \t]+-\s+(.+)$/);
+    if (childMatch && currentSlug) {
+      const payload = childMatch[1].trim();
+      const firstSemi = payload.indexOf(';');
+      if (firstSemi === -1) {
+        console.warn(`Warning: skipping malformed term line under "${currentSlug}": ${payload}`);
+        continue;
+      }
+
+      const term = payload.slice(0, firstSemi).trim();
+      const rest = payload.slice(firstSemi + 1);
+
+      let definition = rest.trim();
+      let url = '';
+      const urlMatch = rest.match(/;\s*(https?:\/\/\S+)\s*$/i);
+      if (urlMatch) {
+        url = urlMatch[1].trim();
+        definition = rest.slice(0, urlMatch.index).trim();
+      }
+
+      if (term && definition) {
+        termsBySlug.get(currentSlug).push({ term, definition, url });
+      }
+    }
+  }
+
+  return termsBySlug;
+}
+
+// ============================================================================
 // SYNC SINGLE ACTIVITY DATA.JS
 // ============================================================================
-function syncActivityData(activity, rawLines, imageFiles) {
+function syncActivityData(activity, rawLines, imageFiles, parsedTerms = []) {
   const data = activity.data;
   data.slug = activity.folderName;
   data.created = activity.createdDate || data.created;
@@ -821,6 +881,9 @@ function syncActivityData(activity, rawLines, imageFiles) {
     delete data.relatedLinks;
   }
 
+  // Sync terms from data/terms.dpod.txt (empty array when not listed)
+  data.terms = Array.isArray(parsedTerms) ? parsedTerms : [];
+
   // Normalize spaced punctuation cleanly (safe for French & already-spaced text)
   if (typeof data.readingHtml === 'string') {
     data.readingHtml = normalizePunctuationSpacesInFragment(data.readingHtml);
@@ -851,7 +914,8 @@ function writeCatalogData(activities) {
       created: d.created || '',
       user: d.user || null,
       icon: d.icon || null,
-      searchKeywords: Array.isArray(d.searchKeywords) ? d.searchKeywords : []
+      searchKeywords: Array.isArray(d.searchKeywords) ? d.searchKeywords : [],
+      terms: Array.isArray(d.terms) ? d.terms : []
     };
   });
 
@@ -1143,12 +1207,14 @@ async function main() {
   processImportImagesFolder(activities);
 
   const topicLines = parseAndSyncImportTextDpod(activities);
+  const termsBySlug = parseTermsDpod(activities);
 
   let updatedDataCount = 0;
   for (const activity of activities) {
     const imageFiles = getActivityImageFiles(activity);
     const lines = topicLines[activity.folderName] || [];
-    if (syncActivityData(activity, lines, imageFiles)) updatedDataCount++;
+    const terms = termsBySlug.get(activity.folderName.toLowerCase()) || [];
+    if (syncActivityData(activity, lines, imageFiles, terms)) updatedDataCount++;
   }
   console.log(`Synced ${activities.length} activities (${updatedDataCount} updated).`);
 

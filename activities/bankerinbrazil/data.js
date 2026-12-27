@@ -791,5 +791,6 @@ window.ACTIVITY_DATA = {
       "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/modal-verbs",
       "description": "Clear grammar reference explaining how to use can, could, must, have to, should, might, and would with examples and exercises"
     }
-  ]
+  ],
+  "terms": []
 };

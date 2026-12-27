@@ -885,5 +885,6 @@ window.ACTIVITY_DATA = {
       "url": "https://learnenglish.britishcouncil.org/skills/speaking/beginner-a1/checking-understanding",
       "description": "Clear A1–A2 speaking lesson covering essential phrases for asking someone to repeat, slow down, or clarify"
     }
-  ]
+  ],
+  "terms": []
 };

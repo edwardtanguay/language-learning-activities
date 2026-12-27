@@ -641,5 +641,6 @@ window.ACTIVITY_DATA = {
       "url": "https://it.wikipedia.org/wiki/Cinema_francese",
       "description": "Storia, movimenti, generi e autori del cinema d'oltralpe dalle origini fino ai film contemporanei"
     }
-  ]
+  ],
+  "terms": []
 };

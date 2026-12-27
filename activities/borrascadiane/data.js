@@ -828,5 +828,22 @@ window.ACTIVITY_DATA = {
       "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/",
       "description": "Recursos didácticos y guías gramaticales del Instituto Cervantes sobre el contraste entre indefinido e imperfecto"
     }
+  ],
+  "terms": [
+    {
+      "term": "DGT",
+      "definition": "un organismo autónomo[3] del Gobierno de España dependiente del Ministerio del Interior responsable de la ejecución de la política vial en las vías de titularidad estatal de España",
+      "url": "https://es.wikipedia.org/wiki/Direcci%C3%B3n_General_de_Tr%C3%A1fico"
+    },
+    {
+      "term": "AEMET",
+      "definition": "La Agencia Estatal de Meteorología, un organismo público español cuyo objetivo básico es la prestación de servicios meteorológicos que sean competencia del Estado",
+      "url": "https://es.wikipedia.org/wiki/Agencia_Estatal_de_Meteorolog%C3%ADa"
+    },
+    {
+      "term": "El Gordo",
+      "definition": "significa “The Fat One” o “The Big One”, es uno de los sorteos de lotería más importantes y populares que se celebra en España cada 22 de diciembre",
+      "url": "https://es.wikipedia.org/wiki/Sorteo_Extraordinario_de_Navidad"
+    }
   ]
 };

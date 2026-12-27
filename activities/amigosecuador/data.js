@@ -571,5 +571,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Si pudieras organizar una ruta de viaje por Ecuador con una amistad cercana, ¿elegirías recorrer pueblos coloniales de montaña o navegar por ríos de la Amazonía, y por qué?"
     }
-  ]
+  ],
+  "terms": []
 };

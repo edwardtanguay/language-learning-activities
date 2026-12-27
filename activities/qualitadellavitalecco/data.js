@@ -1037,5 +1037,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/enciclopedia/verbi-irregolari_(La-grammatica-italiana)/",
       "description": "Approfondimento della grammatica italiana Treccani sui verbi irregolari, le alternanze della radice e i participi passati"
     }
-  ]
+  ],
+  "terms": []
 };

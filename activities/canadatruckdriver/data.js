@@ -923,5 +923,6 @@ window.ACTIVITY_DATA = {
       "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/present-perfect",
       "description": "Clear grammar guide comparing Simple Past and Present Perfect with examples and practice"
     }
-  ]
+  ],
+  "terms": []
 };

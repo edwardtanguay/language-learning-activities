@@ -687,5 +687,6 @@ window.ACTIVITY_DATA = {
       "url": "https://en.wikipedia.org/wiki/English_prepositions",
       "description": "Clear A1–A2 grammar guide and practice for English prepositions including in, on, and at"
     }
-  ]
+  ],
+  "terms": []
 };

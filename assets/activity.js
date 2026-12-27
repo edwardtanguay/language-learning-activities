@@ -330,6 +330,9 @@
     if (Array.isArray(data.openQuestions) && data.openQuestions.length > 0) {
       sectionDefs.push({ key: 'openQuestions', meta: secI18n.openQuestions });
     }
+    if (Array.isArray(data.terms) && data.terms.length > 0) {
+      sectionDefs.push({ key: 'terms', meta: secI18n.terms });
+    }
     if (Array.isArray(data.relatedLinks) && data.relatedLinks.length > 0) {
       sectionDefs.push({ key: 'relatedLinks', meta: secI18n.relatedLinks });
     }
@@ -538,6 +541,15 @@
             '</a></span></li>';
         }).join('');
         bodyParts.push('<section class="open-questions-section"><ol class="discussion-questions">' + oqHtml + '</ol></section>');
+      } else if (sec.key === 'terms') {
+        var termsHtml = data.terms.map(function (item) {
+          var termLabel = item.url
+            ? '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="term-link-anchor">' + escapeHtml(item.term) + '</a>'
+            : '<strong class="term-label">' + escapeHtml(item.term) + '</strong>';
+          var defText = item.definition ? ': ' + escapeHtml(item.definition) : '';
+          return '<li>' + termLabel + defText + '</li>';
+        }).join('');
+        bodyParts.push('<section class="terms-section" id="terms-section"><ul class="terms-list">' + termsHtml + '</ul></section>');
       } else if (sec.key === 'relatedLinks') {
         var rlHtml = data.relatedLinks.map(function (link) {
           var desc = link.description ? ' — ' + escapeHtml(link.description) : '';
@@ -1405,7 +1417,7 @@
     // =========================================================================
     var bookmarkWords = [];
     function indexBookmarkableWords() {
-      var containers = sheet.querySelectorAll('.reading-content, .question-text, .discussion-questions li');
+      var containers = sheet.querySelectorAll('.reading-content, .question-text, .discussion-questions li, .terms-list li');
       var idx = 0;
       containers.forEach(function (container) {
         var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);

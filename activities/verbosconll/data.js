@@ -528,5 +528,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Cómo cambia la forma de expresar el clima o el tiempo transcurrido en tu idioma materno en comparación con verbos españoles como «llover» o «llevar»?"
     }
-  ]
+  ],
+  "terms": []
 };

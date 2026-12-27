@@ -531,5 +531,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Perché può essere utile annotare in un quaderno i dubbi concreti che incontri nella lingua di ogni giorno invece di cercare di memorizzare tutte le regole insieme?"
     }
-  ]
+  ],
+  "terms": []
 };

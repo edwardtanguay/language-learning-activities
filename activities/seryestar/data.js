@@ -477,5 +477,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿De qué manera influye la estructura de tu propia lengua materna cuando debes elegir con rapidez entre «ser» y «estar» al hablar en vivo?"
     }
-  ]
+  ],
+  "terms": []
 };

@@ -583,5 +583,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Qué estrategia personal te ha servido mejor para aprender un tema gramatical complejo sin sentir que es un enredo insuperable?"
     }
-  ]
+  ],
+  "terms": []
 };

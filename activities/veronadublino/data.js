@@ -620,5 +620,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/vocabolario/riuscire/",
       "description": "Voce completa del Vocabolario Treccani con tutti i significati, le costruzioni e gli esempi d'uso del verbo riuscire"
     }
-  ]
+  ],
+  "terms": []
 };

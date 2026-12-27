@@ -506,5 +506,6 @@ window.ACTIVITY_DATA = {
       "url": "https://nl.wikipedia.org/wiki/Bijvoeglijk_naamwoord",
       "description": "Uitleg over attributief en predicatief gebruik en de verbuiging met of zonder -e in het Nederlands"
     }
-  ]
+  ],
+  "terms": []
 };

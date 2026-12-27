@@ -640,5 +640,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/enciclopedia/preposizioni-articolate_(La-grammatica-italiana)/",
       "description": "Guida completa della grammatica italiana Treccani alla formazione e all'uso di tutte le preposizioni articolate"
     }
-  ]
+  ],
+  "terms": []
 };

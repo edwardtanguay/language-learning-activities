@@ -460,5 +460,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Imagina que estás preparando una redacción o un mensaje formal: ¿qué estrategias utilizas con tu profesor o tandem para corregir tus descuidos gramaticales?"
     }
-  ]
+  ],
+  "terms": []
 };

@@ -773,5 +773,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/enciclopedia/relativi-pronomi_(La-grammatica-italiana)/",
       "description": "Approfondimento della grammatica italiana Treccani sull'uso di che, cui, il quale e chi"
     }
-  ]
+  ],
+  "terms": []
 };

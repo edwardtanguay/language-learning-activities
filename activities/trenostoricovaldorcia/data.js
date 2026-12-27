@@ -894,5 +894,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Quali falsi amici tra italiano e inglese (come contesto, attualmente, eventualmente, pretendere o camera) ti capita più spesso di confondere quando parli o scrivi?"
     }
-  ]
+  ],
+  "terms": []
 };

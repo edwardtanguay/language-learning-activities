@@ -494,5 +494,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Come fai di solito in una conversazione reale quando ti perdi a metà di una frase veloce e vuoi chiedere aiuto senza interrompere bruscamente chi ti sta parlando?"
     }
-  ]
+  ],
+  "terms": []
 };

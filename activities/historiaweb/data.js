@@ -560,5 +560,6 @@ window.ACTIVITY_DATA = {
       "sentence": "Aunque hoy en día el ecosistema nos bombardea con constantes novedades en librerías y utilidades, contar con un compilador estricto nos devolvió la confianza al refactorizar sistemas grandes."
     }
   ],
-  "openQuestions": []
+  "openQuestions": [],
+  "terms": []
 };

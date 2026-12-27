@@ -957,5 +957,6 @@ window.ACTIVITY_DATA = {
       "url": "https://espanol.lingolia.com/es/gramatica/preposiciones/por-para",
       "description": "Explicación clara y práctica sobre cuándo usar «por» y cuándo usar «para» en español"
     }
-  ]
+  ],
+  "terms": []
 };

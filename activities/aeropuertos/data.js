@@ -526,5 +526,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Qué país o ciudad de Sudamérica te gustaría visitar en el futuro por motivos profesionales o culturales, y qué aspectos te atraen de su región?"
     }
-  ]
+  ],
+  "terms": []
 };

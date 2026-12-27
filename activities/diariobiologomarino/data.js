@@ -524,5 +524,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Perché studiare capacità straordinarie degli animali, come la rigenerazione dell'axolotl o l'orientamento sonoro del delfino rosa, può essere utile anche alla medicina e alla tecnologia umana?"
     }
-  ]
+  ],
+  "terms": []
 };

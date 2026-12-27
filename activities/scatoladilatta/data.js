@@ -494,5 +494,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Perché oggetti quotidiani come un vecchio orologio o una busta scritta a mano riescono spesso a trasmettere emozioni familiari che i messaggi digitali di oggi faticano a conservare?"
     }
-  ]
+  ],
+  "terms": []
 };

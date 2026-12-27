@@ -570,5 +570,6 @@ window.ACTIVITY_DATA = {
       "sentence": "L'après-midi, ils marchent à travers un verger silencieux et des collines douces, heureux de ne manquer de rien malgré leurs sacs légers."
     }
   ],
-  "openQuestions": []
+  "openQuestions": [],
+  "terms": []
 };

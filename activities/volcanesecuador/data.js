@@ -592,5 +592,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Qué importancia tiene para ti el compañerismo y el trabajo en equipo cuando practicas deportes al aire libre o actividades que exigen gran esfuerzo?"
     }
-  ]
+  ],
+  "terms": []
 };

@@ -1052,5 +1052,6 @@ window.ACTIVITY_DATA = {
       "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/present-perfect",
       "description": "Clear B1–B2 grammar guide explaining how to choose between Present Perfect and Past Simple with examples and exercises"
     }
-  ]
+  ],
+  "terms": []
 };

@@ -515,5 +515,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Perché fare domande spontanee in classe, come Marta, Jonas e Yuki, rende più efficace imparare una lingua straniera?"
     }
-  ]
+  ],
+  "terms": []
 };

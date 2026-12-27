@@ -3298,6 +3298,46 @@
       opacity: 0.38;
     }
     /* =========================================================
+       TERMS (REFERENCE GLOSSARY)
+       ========================================================= */
+    .terms-section {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin-top: 18px;
+    }
+
+    .terms-list {
+      list-style-type: disc;
+      padding-left: 22px;
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--ink-main);
+    }
+
+    .terms-list li {
+      padding-left: 4px;
+      line-height: 1.55;
+    }
+
+    .term-link-anchor {
+      color: var(--ink-main);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .term-label {
+      color: var(--ink-main);
+      font-weight: 700;
+    }
+
+    /* =========================================================
        RELATED LINKS
        ========================================================= */
     .related-links-section {

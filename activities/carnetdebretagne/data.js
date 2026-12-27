@@ -897,5 +897,6 @@ window.ACTIVITY_DATA = {
       "url": "https://fr.wikipedia.org/wiki/Subjonctif_en_fran%C3%A7ais",
       "description": "Synthèse claire sur la formation et les emplois du subjonctif présent et passé ainsi que ses contrastes avec l'indicatif"
     }
-  ]
+  ],
+  "terms": []
 };

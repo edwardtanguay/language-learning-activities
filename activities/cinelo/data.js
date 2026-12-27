@@ -506,5 +506,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Come ti aiuta collegare lo studio di una lingua straniera a situazioni reali — come ordinare un caffè, pranzare in trattoria o viaggiare — invece di studiare solo sui libri?"
     }
-  ]
+  ],
+  "terms": []
 };

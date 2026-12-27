@@ -567,5 +567,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Conoces alguna obra del escritor colombiano Gabriel García Márquez o películas inspiradas en la cultura de Colombia, como Encanto? ¿Qué te llama más la atención de ese universo cultural?"
     }
-  ]
+  ],
+  "terms": []
 };

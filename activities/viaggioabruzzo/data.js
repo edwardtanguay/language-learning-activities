@@ -874,5 +874,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/enciclopedia/connettivi_(La-grammatica-italiana)/",
       "description": "Approfondimento della grammatica italiana Treccani sui connettivi, le congiunzioni e le particelle discorsive"
     }
-  ]
+  ],
+  "terms": []
 };

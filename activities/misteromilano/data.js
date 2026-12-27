@@ -635,5 +635,6 @@ window.ACTIVITY_DATA = {
       "url": "https://it.wikipedia.org/wiki/Darsena_(Milano)",
       "description": "Storia e trasformazione del bacino artificiale di Porta Ticinese, punto di incontro tra Naviglio Grande e Naviglio Pavese"
     }
-  ]
+  ],
+  "terms": []
 };

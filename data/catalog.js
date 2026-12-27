@@ -51,7 +51,8 @@ window.CATALOG_DATA = [
       "escasez",
       "presupuesto",
       "muelle"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "borrascadiane",
@@ -110,6 +111,23 @@ window.CATALOG_DATA = [
       "pasarela",
       "averia",
       "estruendo"
+    ],
+    "terms": [
+      {
+        "term": "DGT",
+        "definition": "un organismo autónomo[3] del Gobierno de España dependiente del Ministerio del Interior responsable de la ejecución de la política vial en las vías de titularidad estatal de España",
+        "url": "https://es.wikipedia.org/wiki/Direcci%C3%B3n_General_de_Tr%C3%A1fico"
+      },
+      {
+        "term": "AEMET",
+        "definition": "La Agencia Estatal de Meteorología, un organismo público español cuyo objetivo básico es la prestación de servicios meteorológicos que sean competencia del Estado",
+        "url": "https://es.wikipedia.org/wiki/Agencia_Estatal_de_Meteorolog%C3%ADa"
+      },
+      {
+        "term": "El Gordo",
+        "definition": "significa “The Fat One” o “The Big One”, es uno de los sorteos de lotería más importantes y populares que se celebra en España cada 22 de diciembre",
+        "url": "https://es.wikipedia.org/wiki/Sorteo_Extraordinario_de_Navidad"
+      }
     ]
   },
   {
@@ -166,7 +184,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "corsadicembre",
@@ -225,7 +244,8 @@ window.CATALOG_DATA = [
       "striscione",
       "dicembre",
       "2026"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "canadatruckdriver",
@@ -280,7 +300,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "salesweekgermany",
@@ -331,7 +352,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "londonmoneytrail",
@@ -388,7 +410,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "floridabooktrip",
@@ -457,7 +480,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "cronicatransicion",
@@ -513,7 +537,8 @@ window.CATALOG_DATA = [
       "sosiego",
       "arraigada",
       "alrededores"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "cinemavenezia",
@@ -583,7 +608,8 @@ window.CATALOG_DATA = [
       "crepa",
       "gabbia",
       "dialogo"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "marketingnorthernspain",
@@ -638,7 +664,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "trenostoricovaldorcia",
@@ -709,7 +736,8 @@ window.CATALOG_DATA = [
       "mappa",
       "infografica",
       "dialogo"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "qualitadellavitalecco",
@@ -777,7 +805,8 @@ window.CATALOG_DATA = [
       "mappa",
       "infografica",
       "dialogo"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "bankerinbrazil",
@@ -834,7 +863,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "carnetdebretagne",
@@ -888,7 +918,8 @@ window.CATALOG_DATA = [
       "grammaire",
       "infographie",
       "dialogue"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "viaggioabruzzo",
@@ -946,7 +977,8 @@ window.CATALOG_DATA = [
       "mappa",
       "infografica",
       "dialogo"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "weightlifterhalfmarathon",
@@ -1003,7 +1035,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "maratonaliguriaumbria",
@@ -1054,7 +1087,8 @@ window.CATALOG_DATA = [
       "mappa",
       "infografica",
       "dialogo"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "siliconvalleybug",
@@ -1107,7 +1141,8 @@ window.CATALOG_DATA = [
       "grammar",
       "map",
       "infographic"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "viaggiopuglia",
@@ -1152,7 +1187,8 @@ window.CATALOG_DATA = [
       "infografica",
       "viaggio",
       "storia"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "veronadublino",
@@ -1197,7 +1233,8 @@ window.CATALOG_DATA = [
       "verbi",
       "mappa",
       "storia"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "fratellitorino",
@@ -1242,7 +1279,8 @@ window.CATALOG_DATA = [
       "indovinelli",
       "mappa",
       "storia"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "dimanchesaparis",
@@ -1285,7 +1323,8 @@ window.CATALOG_DATA = [
       "de",
       "grammaire",
       "carte"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "palermonapoli",
@@ -1338,7 +1377,8 @@ window.CATALOG_DATA = [
       "dialogo",
       "viaggio",
       "mappa"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "newyorktodenver",
@@ -1394,7 +1434,8 @@ window.CATALOG_DATA = [
       "lake",
       "hiking",
       "map"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "misteromilano",
@@ -1454,7 +1495,8 @@ window.CATALOG_DATA = [
       "papiniano",
       "darsena",
       "mappa"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "cinemavalledaosta",
@@ -1513,7 +1555,8 @@ window.CATALOG_DATA = [
       "animazione",
       "mappa",
       "lessico"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "denhaag",
@@ -1558,7 +1601,8 @@ window.CATALOG_DATA = [
       "grammatica",
       "kaart",
       "infografiek"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "parkouritalia",
@@ -1605,7 +1649,8 @@ window.CATALOG_DATA = [
       "grammatica",
       "infografica",
       "mappa"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "voyageenbourgogne",
@@ -1659,7 +1704,8 @@ window.CATALOG_DATA = [
       "randonnee",
       "patrimoine",
       "carte"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "italianiinfluenti",
@@ -1715,7 +1761,8 @@ window.CATALOG_DATA = [
       "passato",
       "remoto",
       "imperfetto"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "cinelo",
@@ -1761,7 +1808,8 @@ window.CATALOG_DATA = [
       "convegno",
       "elena",
       "graziella"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "sardegnadieda",
@@ -1808,7 +1856,8 @@ window.CATALOG_DATA = [
       "pecorino",
       "famiglia",
       "ironia"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "diariobiologomarino",
@@ -1856,7 +1905,8 @@ window.CATALOG_DATA = [
       "imperfetto",
       "passato",
       "prossimo"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "scatoladilatta",
@@ -1906,7 +1956,8 @@ window.CATALOG_DATA = [
       "irregolari",
       "regola",
       "1-3-3"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "passatoremoto",
@@ -1963,7 +2014,8 @@ window.CATALOG_DATA = [
       "vacanza",
       "escursione",
       "ristorante"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "passeggiataancona",
@@ -2021,7 +2073,8 @@ window.CATALOG_DATA = [
       "dubbi",
       "imparare",
       "conversazione"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "dubbiabologna",
@@ -2071,7 +2124,8 @@ window.CATALOG_DATA = [
       "dubbi",
       "studente",
       "tedesco"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "verbiitaliani",
@@ -2121,7 +2175,8 @@ window.CATALOG_DATA = [
       "gerundio",
       "radice",
       "desinenza"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "regioniditalia",
@@ -2159,7 +2214,8 @@ window.CATALOG_DATA = [
       "bologna",
       "stereotipi",
       "carattere"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "imperativo",
@@ -2196,7 +2252,8 @@ window.CATALOG_DATA = [
       "trucos",
       "consejos",
       "instrucciones"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "presenteeimperfecto",
@@ -2231,7 +2288,8 @@ window.CATALOG_DATA = [
       "pudiera",
       "como",
       "conversacion"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "notresalut",
@@ -2263,7 +2321,8 @@ window.CATALOG_DATA = [
       "analyse",
       "universite",
       "professeur"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "verbosconll",
@@ -2294,7 +2353,8 @@ window.CATALOG_DATA = [
       "universidad",
       "vocabulario",
       "gramatica"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "seryestar",
@@ -2327,7 +2387,8 @@ window.CATALOG_DATA = [
       "ubicacion",
       "identidad",
       "estado"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "aeropuertos",
@@ -2360,7 +2421,8 @@ window.CATALOG_DATA = [
       "aduana",
       "pasaporte",
       "equipaje"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "quedaryquedarse",
@@ -2394,7 +2456,8 @@ window.CATALOG_DATA = [
       "explicacion",
       "reglas",
       "matices"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "historiaweb",
@@ -2436,7 +2499,8 @@ window.CATALOG_DATA = [
       "inteligencia",
       "artificial",
       "computadoras"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "subjuntivo",
@@ -2466,7 +2530,8 @@ window.CATALOG_DATA = [
       "reglas",
       "ejemplos",
       "contrastes"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "amigosecuador",
@@ -2502,7 +2567,8 @@ window.CATALOG_DATA = [
       "chota",
       "cafeteria",
       "universidad"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "volcanesecuador",
@@ -2536,7 +2602,8 @@ window.CATALOG_DATA = [
       "banos",
       "pastaza",
       "riobamba"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "porypara",
@@ -2563,7 +2630,8 @@ window.CATALOG_DATA = [
       "reglas",
       "conversacion",
       "preposiciones"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "colombia",
@@ -2590,7 +2658,8 @@ window.CATALOG_DATA = [
       "bogota",
       "cumbia",
       "vallenato"
-    ]
+    ],
+    "terms": []
   },
   {
     "slug": "regionsofecuador",
@@ -2617,6 +2686,7 @@ window.CATALOG_DATA = [
       "sierra",
       "oriente",
       "galapagos"
-    ]
+    ],
+    "terms": []
   }
 ];

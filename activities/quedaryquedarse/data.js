@@ -483,5 +483,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Para los hablantes de tu idioma materno, ¿cuál de todos los usos de «quedar» y «quedarse» resulta el más complicado de aprender, y por qué?"
     }
-  ]
+  ],
+  "terms": []
 };

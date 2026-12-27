@@ -767,5 +767,6 @@ window.ACTIVITY_DATA = {
       "url": "https://www.treccani.it/enciclopedia/personali-pronomi_(La-grammatica-italiana)/",
       "description": "Approfondimento della grammatica italiana Treccani sui pronomi personali atoni, le loro trasformazioni e i pronomi combinati"
     }
-  ]
+  ],
+  "terms": []
 };

@@ -930,5 +930,6 @@ window.ACTIVITY_DATA = {
       "url": "https://es.wikipedia.org/wiki/Verbo_copulativo",
       "description": "Explicación gramatical clara sobre los verbos ser y estar, sus diferencias de significado y sus usos principales en español"
     }
-  ]
+  ],
+  "terms": []
 };

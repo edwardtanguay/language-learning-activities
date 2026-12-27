@@ -521,5 +521,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Come organizzeresti un viaggio di due settimane in Italia per scoprire sia una regione molto famosa sia una regione meno conosciuta dell'entroterra, e perché sceglieresti proprio quelle mete?"
     }
-  ]
+  ],
+  "terms": []
 };

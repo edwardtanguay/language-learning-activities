@@ -492,5 +492,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "¿Cómo podrías practicar la correlación de tiempos con ejemplos de tu propia rutina para pasar con mayor naturalidad del presente al pasado en subjuntivo?"
     }
-  ]
+  ],
+  "terms": []
 };

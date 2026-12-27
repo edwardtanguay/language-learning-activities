@@ -493,5 +493,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Come organizzeresti tu lo studio del passato remoto per imparare a riconoscerlo subito nei libri e nei dialoghi senza lasciarti scoraggiare dalle forme irregolari?"
     }
-  ]
+  ],
+  "terms": []
 };

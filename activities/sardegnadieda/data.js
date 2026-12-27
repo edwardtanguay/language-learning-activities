@@ -547,5 +547,6 @@ window.ACTIVITY_DATA = {
     {
       "text": "Perché un itinerario che unisce coste turistiche come la Costa Smeralda e paesi di montagna come Orgosolo aiuta a capire meglio l'identità di una regione?"
     }
-  ]
+  ],
+  "terms": []
 };
