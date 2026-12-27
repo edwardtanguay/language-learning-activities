@@ -4,7 +4,7 @@ window.ACTIVITY_DATA = {
   "level": "B1",
   "stamp": "Español B1",
   "title": "Ser y estar: Guía práctica y contrastes esenciales",
-  "subtitle": "Un profesor de lengua revela las claves prácticas y los contrastes regionales entre España e Hispanoamérica para dominar «ser» y «estar» sin tropezar en el intento. 1 2 3 4 5 6 1 Imágenes clic para ampliar Resumen de «ser» (DOCTOR) y «estar» (PLACE) «Ser» y «estar»: regla DOCTOR y PLACE (function(){document.querySelectorAll('.topic-header-icon,.image-thumb').forEach(function(i){if(i.complete){if(i.naturalWidth>0)window.__markImgLoaded&&window.__markImgLoaded(i,true);else if(i.getAttribute('src'))window.__markImgError&&window.__markImgError(i);}});})(); 2 Lectura leer en voz alta 0:00 / 0:00 1× El gran enigma de dos verbos Comprender la frontera entre «ser» y «estar» suele convertirse en un dolor de cabeza para muchos estudiantes extranjeros. En mi clase siempre explico este dilema con sumo esmero, pues memorizar reglas rígidas suele causar más confusiones que soluciones. A menudo, los libros de texto afirman que «ser» expresa lo permanente y «estar» lo temporal. Sin embargo, esa fórmula falla de inmediato: decimos «está muerto», que es definitivo, y «es joven», que pasará pronto.",
+  "subtitle": "Un profesor de lengua revela las claves prácticas y los contrastes regionales entre España e Hispanoamérica para dominar «ser» y «estar» sin tropezar en el intento.",
   "created": "2026-11-17",
   "user": null,
   "icon": {

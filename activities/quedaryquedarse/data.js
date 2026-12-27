@@ -4,7 +4,7 @@ window.ACTIVITY_DATA = {
   "level": "B1",
   "stamp": "Español B1",
   "title": "Quedar y quedarse: Guía esencial de uso y matices",
-  "subtitle": "Una explicación exhaustiva y amena para hispanohablantes en formación que aclara todas las diferencias, trucos y trampas entre ambos verbos con ejemplos de la vida diaria. 1 2 3 4 5 6 1 Imágenes clic para ampliar «Quedar» frente a «quedarse»: ejemplos «Quedar», «quedarse» y «quedar en» «Quedarse» (permanecer) frente a «quedar» (reunirse) (function(){document.querySelectorAll('.topic-header-icon,.image-thumb').forEach(function(i){if(i.complete){if(i.naturalWidth>0)window.__markImgLoaded&&window.__markImgLoaded(i,true);else if(i.getAttribute('src'))window.__markImgError&&window.__markImgError(i);}});})(); 2 Lectura leer en voz alta 0:00 / 0:00 1× Para cualquier persona que aprende español desde el inglés, los verbos «quedar» y «quedarse» representan uno de los mayores desafíos comunicativos. Un primer despiste recurrente es relacionar este verbo con el inglés to quit, cuando en realidad abandonar un trabajo o un hábito se expresa con «dejar» o «renunciar». Para alcanzar verdadera soltura y precisión al hablar, es imprescindible descomponer sus múltiples funciones según la presencia o ausencia del pronombre reflexivo.",
+  "subtitle": "Una explicación exhaustiva y amena para hispanohablantes en formación que aclara todas las diferencias, trucos y trampas entre ambos verbos con ejemplos de la vida diaria.",
   "created": "2026-11-15",
   "user": null,
   "icon": {
