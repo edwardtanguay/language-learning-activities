@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Colombia: Tierra de Café, Ritmos y Contrastes",
   "subtitle": "Un recorrido por la geografía diversa, la tradición cafetera, la costa caribeña y la calidez humana de Colombia.",
   "created": "2026-11-09",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-colombia.jpg",
     "width": 473,

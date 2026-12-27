@@ -7,7 +7,7 @@ window.CATALOG_DATA = [
     "title": "El último ejemplar: ruta literaria por el Cervantes 2026",
     "subtitle": "En diciembre de 2026, mientras las librerías españolas celebran el Premio Cervantes a Cristina Fernández Cubas y el Premio Planeta a Isabel Allende, una librera recorre cinco ciudades para encontrar un libro raro y dominar «quedar» y «quedarse».",
     "created": "2027-01-01",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-rutacervantes.jpg",
       "width": 1024,
@@ -91,7 +91,13 @@ window.CATALOG_DATA = [
     "terms": [],
     "images": [
       "Ruta literaria: de Arenys de Mar a Madrid",
-      "«Quedar» frente a «quedarse»: guía visual"
+      "«Quedar» frente a «quedarse»: guía visual",
+      "Arenys de Mar",
+      "Alcalá de Henares",
+      "Barcelona",
+      "Madrid",
+      "Río Ebro",
+      "Zaragoza"
     ]
   },
   {
@@ -102,7 +108,7 @@ window.CATALOG_DATA = [
     "title": "Las islas al límite: once paradas entre el Mediterráneo y el Atlántico",
     "subtitle": "Durante una semana decisiva en 2026, dos periodistas recorren las once islas principales de España para documentar los cambios en turismo, vivienda y clima, practicando el contraste entre por y para.",
     "created": "2026-12-31",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-islasallimite.jpg",
       "width": 1024,
@@ -225,7 +231,7 @@ window.CATALOG_DATA = [
     "title": "La ruta de la borrasca Diane: seis paradas frente al Cantábrico",
     "subtitle": "Durante el temporal histórico de diciembre de 2026, dos compañeros recorren el norte de España desde A Coruña hasta San Sebastián para entregar registros reales de la borrasca, practicando el contraste entre pretérito indefinido y pretérito imperfecto.",
     "created": "2026-12-30",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-borrascadiane.jpg",
       "width": 1024,
@@ -993,7 +999,7 @@ window.CATALOG_DATA = [
     "title": "Crónica de una transición: cinco pueblos ante el cambio político",
     "subtitle": "Tras las elecciones generales anticipadas del 29 de noviembre de 2026, una periodista recorre cinco pueblos poco conocidos de España para escuchar qué cambia y qué permanece, mientras practica el contraste entre ser y estar.",
     "created": "2026-12-23",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-cronicatransicion.jpg",
       "width": 1024,
@@ -1696,7 +1702,7 @@ window.CATALOG_DATA = [
     "title": "Le carnet de Bretagne : la carte disparue",
     "subtitle": "À travers la Bretagne, de Dinan à la Pointe du Raz, un frère et une sœur suivent un carnet de bord de 1924 tout en pratiquant le subjonctif présent et passé.",
     "created": "2026-12-17",
-    "user": null,
+    "user": "edwardfr",
     "icon": {
       "file": "icon-carnetdebretagne.jpg",
       "width": 1024,
@@ -2538,7 +2544,7 @@ window.CATALOG_DATA = [
     "title": "Les dimanches aux lisières de Paris",
     "subtitle": "Deux vieux amis sexagénaires se retrouvent chaque dimanche sans téléphone aux confins de Paris, de la Mouzaïa à la Butte-du-Chapeau-Rouge. Au fil des saisons, leurs marches réveillent un silence de vingt ans tout en illustrant vingt verbes construits avec « à » ou « de ».",
     "created": "2026-12-09",
-    "user": null,
+    "user": "edwardfr",
     "icon": {
       "file": "icon-dimanchesaparis.jpg",
       "width": 1024,
@@ -3086,7 +3092,7 @@ window.CATALOG_DATA = [
     "title": "Drie dagen in Den Haag: het bijvoeglijk naamwoord",
     "subtitle": "Lukas reist vanuit Berlijn naar Den Haag voor een conferentie over AI in softwareontwikkeling en ontdekt daarna de stad en de kust — een verhaal vol duidelijke voorbeelden van het bijvoeglijk naamwoord met en zonder -e.",
     "created": "2026-12-04",
-    "user": null,
+    "user": "edwardnl",
     "icon": {
       "file": "icon-denhaag.jpg",
       "width": 1024,
@@ -3272,7 +3278,7 @@ window.CATALOG_DATA = [
     "title": "Deux semaines en Bourgogne : les prépositions en chemin",
     "subtitle": "Un récit de voyage de Toulouse à la Bourgogne en sept étapes, entre randonnées et patrimoine, pour maîtriser les prépositions françaises et leurs nuances.",
     "created": "2026-12-02",
-    "user": null,
+    "user": "edwardfr",
     "icon": {
       "file": "icon-voyageenbourgogne.jpg",
       "width": 1024,
@@ -4377,7 +4383,7 @@ window.CATALOG_DATA = [
     "title": "El imperativo en español: Formación, usos y trucos de conjugación",
     "subtitle": "Una clase universitaria sobre cómo formar el imperativo afirmativo y negativo en todas las personas, cuándo emplearlo con naturalidad y qué estrategias ayudan a conjugarlo sin dudas.",
     "created": "2026-11-21",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-imperativo.jpg",
       "width": 300,
@@ -4462,7 +4468,7 @@ window.CATALOG_DATA = [
     "title": "Presente e imperfecto de subjuntivo: Diferencias y usos cotidianos",
     "subtitle": "Clase universitaria sobre la estructura gramatical y el uso práctico del presente y el imperfecto de subjuntivo en conversaciones diarias.",
     "created": "2026-11-20",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-presenteeimperfecto.jpg",
       "width": 300,
@@ -4546,7 +4552,7 @@ window.CATALOG_DATA = [
     "title": "Comprendre « Notre Salut » d'Emmanuel Marre",
     "subtitle": "Guide d'analyse thématique et formelle rédigé par un professeur de cinéma pour accompagner la découverte du film.",
     "created": "2026-11-19",
-    "user": null,
+    "user": "edwardfr",
     "icon": {
       "file": "icon-notresalut.jpg",
       "width": 247,
@@ -4626,7 +4632,7 @@ window.CATALOG_DATA = [
     "title": "Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover",
     "subtitle": "Explicación de un profesor universitario sobre las diferencias de significado y uso cotidiano de seis verbos parecidos en su forma",
     "created": "2026-11-18",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-verbosconll.jpg",
       "width": 366,
@@ -4711,7 +4717,7 @@ window.CATALOG_DATA = [
     "title": "Ser y estar: Guía práctica y contrastes esenciales",
     "subtitle": "Un profesor de lengua revela las claves prácticas y los contrastes regionales entre España e Hispanoamérica para dominar «ser» y «estar» sin tropezar en el intento.",
     "created": "2026-11-17",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-seryestar.jpg",
       "width": 406,
@@ -4791,7 +4797,7 @@ window.CATALOG_DATA = [
     "title": "Cinco Aeropuertos de Sudamérica: La Gira de Martín",
     "subtitle": "Acompaña a Martín, un gestor de proyectos alemán, en su gira técnica por los aeropuertos más transitados de Bogotá, Lima, Santiago, Buenos Aires y Quito. Una práctica dinámica con vocabulario auténtico de aviación, trámites y tecnología.",
     "created": "2026-11-16",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-aeropuertos.jpg",
       "width": 401,
@@ -4875,7 +4881,7 @@ window.CATALOG_DATA = [
     "title": "Quedar y quedarse: Guía esencial de uso y matices",
     "subtitle": "Una explicación exhaustiva y amena para hispanohablantes en formación que aclara todas las diferencias, trucos y trampas entre ambos verbos con ejemplos de la vida diaria.",
     "created": "2026-11-15",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-quedaryquedarse.jpg",
       "width": 512,
@@ -4957,7 +4963,7 @@ window.CATALOG_DATA = [
     "title": "La historia del desarrollo web: 1996-2026",
     "subtitle": "Un recorrido en primera persona por los diez hitos técnicos que transformaron la web: desde las páginas estáticas hasta la Inteligencia Artificial",
     "created": "2026-11-14",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-historiaweb.jpg",
       "width": 609,
@@ -5054,7 +5060,7 @@ window.CATALOG_DATA = [
     "title": "Cuándo y cómo usar el subjuntivo: Guía esencial",
     "subtitle": "Explicación clara del profesor: regla de oro, disparadores principales y ejemplos prácticos para hablar con naturalidad",
     "created": "2026-11-13",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-subjuntivo.jpg",
       "width": 512,
@@ -5134,7 +5140,7 @@ window.CATALOG_DATA = [
     "title": "Un Café Entre Amigos: Sabores y Tradiciones de Ecuador",
     "subtitle": "Dos amigos universitarios se reencuentran en una cafetería del campus para conversar sobre sus vidas, compartiendo anécdotas, sabores tradicionales y la riqueza cultural de su país.",
     "created": "2026-11-12",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-amigosecuador.jpg",
       "width": 512,
@@ -5226,7 +5232,7 @@ window.CATALOG_DATA = [
     "title": "Volcanes de Ecuador: Rutas, Cumbres y Jerga Andina",
     "subtitle": "Dos amigos montañistas, uno ecuatoriano y otro colombiano, comparten consejos prácticos, anécdotas de altura y expresiones locales mientras exploran las cumbres de los Andes.",
     "created": "2026-11-11",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-volcanesecuador.jpg",
       "width": 780,
@@ -5318,7 +5324,7 @@ window.CATALOG_DATA = [
     "title": "¿Por o para? El café de las dudas",
     "subtitle": "Conversación práctica entre compañeros: contrastes causales, finales, temporales y de intercambio",
     "created": "2026-11-10",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-porypara.jpg",
       "width": 743,
@@ -5391,7 +5397,7 @@ window.CATALOG_DATA = [
     "title": "Colombia: Tierra de Café, Ritmos y Contrastes",
     "subtitle": "Un recorrido por la geografía diversa, la tradición cafetera, la costa caribeña y la calidez humana de Colombia.",
     "created": "2026-11-09",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-colombia.jpg",
       "width": 473,
@@ -5477,7 +5483,7 @@ window.CATALOG_DATA = [
     "title": "Las Cuatro Regiones de Ecuador",
     "subtitle": "Una exploración de la geografía, biodiversidad y riqueza cultural de la Costa, la Sierra, el Oriente y las Islas Galápagos.",
     "created": "2026-11-08",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-regionsofecuador.jpg",
       "width": 576,

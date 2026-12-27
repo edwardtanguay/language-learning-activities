@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Deux semaines en Bourgogne : les prépositions en chemin",
   "subtitle": "Un récit de voyage de Toulouse à la Bourgogne en sept étapes, entre randonnées et patrimoine, pour maîtriser les prépositions françaises et leurs nuances.",
   "created": "2026-12-02",
-  "user": null,
+  "user": "edwardfr",
   "icon": {
     "file": "icon-voyageenbourgogne.jpg",
     "width": 1024,

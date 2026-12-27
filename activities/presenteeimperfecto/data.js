@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Presente e imperfecto de subjuntivo: Diferencias y usos cotidianos",
   "subtitle": "Clase universitaria sobre la estructura gramatical y el uso práctico del presente y el imperfecto de subjuntivo en conversaciones diarias.",
   "created": "2026-11-20",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-presenteeimperfecto.jpg",
     "width": 300,

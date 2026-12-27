@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "La historia del desarrollo web: 1996-2026",
   "subtitle": "Un recorrido en primera persona por los diez hitos técnicos que transformaron la web: desde las páginas estáticas hasta la Inteligencia Artificial",
   "created": "2026-11-14",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-historiaweb.jpg",
     "width": 609,

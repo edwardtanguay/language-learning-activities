@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "¿Por o para? El café de las dudas",
   "subtitle": "Conversación práctica entre compañeros: contrastes causales, finales, temporales y de intercambio",
   "created": "2026-11-10",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-porypara.jpg",
     "width": 743,

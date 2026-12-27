@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "La ruta de la borrasca Diane: seis paradas frente al Cantábrico",
   "subtitle": "Durante el temporal histórico de diciembre de 2026, dos compañeros recorren el norte de España desde A Coruña hasta San Sebastián para entregar registros reales de la borrasca, practicando el contraste entre pretérito indefinido y pretérito imperfecto.",
   "created": "2026-12-30",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-borrascadiane.jpg",
     "width": 1024,

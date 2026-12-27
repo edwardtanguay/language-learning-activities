@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Las islas al límite: once paradas entre el Mediterráneo y el Atlántico",
   "subtitle": "Durante una semana decisiva en 2026, dos periodistas recorren las once islas principales de España para documentar los cambios en turismo, vivienda y clima, practicando el contraste entre por y para.",
   "created": "2026-12-31",
-  "user": null,
+  "user": "edwardes",
   "storageKey": "activity_islasallimite_v1",
   "icon": {
     "file": "icon-islasallimite.jpg",

@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Cuándo y cómo usar el subjuntivo: Guía esencial",
   "subtitle": "Explicación clara del profesor: regla de oro, disparadores principales y ejemplos prácticos para hablar con naturalidad",
   "created": "2026-11-13",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-subjuntivo.jpg",
     "width": 512,

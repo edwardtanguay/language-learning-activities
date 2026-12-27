@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Ser y estar: Guía práctica y contrastes esenciales",
   "subtitle": "Un profesor de lengua revela las claves prácticas y los contrastes regionales entre España e Hispanoamérica para dominar «ser» y «estar» sin tropezar en el intento.",
   "created": "2026-11-17",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-seryestar.jpg",
     "width": 406,

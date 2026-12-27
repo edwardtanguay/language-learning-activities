@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Un Café Entre Amigos: Sabores y Tradiciones de Ecuador",
   "subtitle": "Dos amigos universitarios se reencuentran en una cafetería del campus para conversar sobre sus vidas, compartiendo anécdotas, sabores tradicionales y la riqueza cultural de su país.",
   "created": "2026-11-12",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-amigosecuador.jpg",
     "width": 512,

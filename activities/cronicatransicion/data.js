@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Crónica de una transición: cinco pueblos ante el cambio político",
   "subtitle": "Tras las elecciones generales anticipadas del 29 de noviembre de 2026, una periodista recorre cinco pueblos poco conocidos de España para escuchar qué cambia y qué permanece, mientras practica el contraste entre ser y estar.",
   "created": "2026-12-23",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-cronicatransicion.jpg",
     "width": 1024,

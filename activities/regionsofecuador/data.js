@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Las Cuatro Regiones de Ecuador",
   "subtitle": "Una exploración de la geografía, biodiversidad y riqueza cultural de la Costa, la Sierra, el Oriente y las Islas Galápagos.",
   "created": "2026-11-08",
-  "user": null,
+  "user": "edwardes",
   "storageKey": "activity_regions-of-ecuador",
   "icon": {
     "file": "icon-regionsofecuador.jpg",

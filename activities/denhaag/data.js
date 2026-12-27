@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Drie dagen in Den Haag: het bijvoeglijk naamwoord",
   "subtitle": "Lukas reist vanuit Berlijn naar Den Haag voor een conferentie over AI in softwareontwikkeling en ontdekt daarna de stad en de kust — een verhaal vol duidelijke voorbeelden van het bijvoeglijk naamwoord met en zonder -e.",
   "created": "2026-12-04",
-  "user": null,
+  "user": "edwardnl",
   "icon": {
     "file": "icon-denhaag.jpg",
     "width": 1024,

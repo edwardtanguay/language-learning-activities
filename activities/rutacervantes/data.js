@@ -5,7 +5,7 @@ window.ACTIVITY_DATA = {
   "stamp": "Español B1",
   "title": "El último ejemplar: ruta literaria por el Cervantes 2026",
   "subtitle": "En diciembre de 2026, mientras las librerías españolas celebran el Premio Cervantes a Cristina Fernández Cubas y el Premio Planeta a Isabel Allende, una librera recorre cinco ciudades para encontrar un libro raro y dominar «quedar» y «quedarse».",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-rutacervantes.jpg",
     "width": 1024,
@@ -60,6 +60,54 @@ window.ACTIVITY_DATA = {
       "title": "«Quedar» frente a «quedarse»: guía visual",
       "width": 864,
       "height": 1152,
+      "questions": []
+    },
+    {
+      "id": "arenysdemar",
+      "file": "images/es-rutacervantes-arenysdemar.jpg",
+      "title": "Arenys de Mar",
+      "width": 984,
+      "height": 546,
+      "questions": []
+    },
+    {
+      "id": "alcaladehenares",
+      "file": "images/es-rutacervantes-alcaladehenares.jpg",
+      "title": "Alcalá de Henares",
+      "width": 1183,
+      "height": 785,
+      "questions": []
+    },
+    {
+      "id": "barcelona",
+      "file": "images/es-rutacervantes-barcelona.jpg",
+      "title": "Barcelona",
+      "width": 1838,
+      "height": 903,
+      "questions": []
+    },
+    {
+      "id": "madrid",
+      "file": "images/es-rutacervantes-madrid.jpg",
+      "title": "Madrid",
+      "width": 1212,
+      "height": 915,
+      "questions": []
+    },
+    {
+      "id": "rioebro",
+      "file": "images/es-rutacervantes-rioebro.jpg",
+      "title": "Río Ebro",
+      "width": 898,
+      "height": 632,
+      "questions": []
+    },
+    {
+      "id": "zaragoza",
+      "file": "images/es-rutacervantes-zaragoza.jpg",
+      "title": "Zaragoza",
+      "width": 896,
+      "height": 675,
       "questions": []
     }
   ],

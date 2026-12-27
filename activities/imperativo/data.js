@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "El imperativo en español: Formación, usos y trucos de conjugación",
   "subtitle": "Una clase universitaria sobre cómo formar el imperativo afirmativo y negativo en todas las personas, cuándo emplearlo con naturalidad y qué estrategias ayudan a conjugarlo sin dudas.",
   "created": "2026-11-21",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-imperativo.jpg",
     "width": 300,

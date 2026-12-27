@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Les dimanches aux lisières de Paris",
   "subtitle": "Deux vieux amis sexagénaires se retrouvent chaque dimanche sans téléphone aux confins de Paris, de la Mouzaïa à la Butte-du-Chapeau-Rouge. Au fil des saisons, leurs marches réveillent un silence de vingt ans tout en illustrant vingt verbes construits avec « à » ou « de ».",
   "created": "2026-12-09",
-  "user": null,
+  "user": "edwardfr",
   "icon": {
     "file": "icon-dimanchesaparis.jpg",
     "width": 1024,

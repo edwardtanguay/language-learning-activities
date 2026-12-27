@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Le carnet de Bretagne : la carte disparue",
   "subtitle": "À travers la Bretagne, de Dinan à la Pointe du Raz, un frère et une sœur suivent un carnet de bord de 1924 tout en pratiquant le subjonctif présent et passé.",
   "created": "2026-12-17",
-  "user": null,
+  "user": "edwardfr",
   "icon": {
     "file": "icon-carnetdebretagne.jpg",
     "width": 1024,

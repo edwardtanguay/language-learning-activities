@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Comprendre « Notre Salut » d'Emmanuel Marre",
   "subtitle": "Guide d'analyse thématique et formelle rédigé par un professeur de cinéma pour accompagner la découverte du film.",
   "created": "2026-11-19",
-  "user": null,
+  "user": "edwardfr",
   "icon": {
     "file": "icon-notresalut.jpg",
     "width": 247,

@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Cinco Aeropuertos de Sudamérica: La Gira de Martín",
   "subtitle": "Acompaña a Martín, un gestor de proyectos alemán, en su gira técnica por los aeropuertos más transitados de Bogotá, Lima, Santiago, Buenos Aires y Quito. Una práctica dinámica con vocabulario auténtico de aviación, trámites y tecnología.",
   "created": "2026-11-16",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-aeropuertos.jpg",
     "width": 401,

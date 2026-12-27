@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Volcanes de Ecuador: Rutas, Cumbres y Jerga Andina",
   "subtitle": "Dos amigos montañistas, uno ecuatoriano y otro colombiano, comparten consejos prácticos, anécdotas de altura y expresiones locales mientras exploran las cumbres de los Andes.",
   "created": "2026-11-11",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-volcanesecuador.jpg",
     "width": 780,

@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Quedar y quedarse: Guía esencial de uso y matices",
   "subtitle": "Una explicación exhaustiva y amena para hispanohablantes en formación que aclara todas las diferencias, trucos y trampas entre ambos verbos con ejemplos de la vida diaria.",
   "created": "2026-11-15",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-quedaryquedarse.jpg",
     "width": 512,

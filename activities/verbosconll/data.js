@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Seis verbos con «ll»: llegar, llevar, llamar, llenar, llorar y llover",
   "subtitle": "Explicación de un profesor universitario sobre las diferencias de significado y uso cotidiano de seis verbos parecidos en su forma",
   "created": "2026-11-18",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-verbosconll.jpg",
     "width": 366,
