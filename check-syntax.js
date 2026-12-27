@@ -13,9 +13,9 @@ for (const dir of ['assets', 'scripts']) {
 
 if (fs.existsSync('data/catalog.js')) targets.push('data/catalog.js');
 
-if (fs.existsSync('topics')) {
-  for (const slug of fs.readdirSync('topics').sort()) {
-    const dp = path.join('topics', slug, 'data.js');
+if (fs.existsSync('activities')) {
+  for (const slug of fs.readdirSync('activities').sort()) {
+    const dp = path.join('activities', slug, 'data.js');
     if (fs.existsSync(dp)) targets.push(dp);
   }
 }

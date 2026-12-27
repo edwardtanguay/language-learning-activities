@@ -59,7 +59,7 @@
     if (!relPath) return '';
     if (/^(https?:)?\/\//i.test(relPath) || /^data:/i.test(relPath)) return relPath;
     var clean = String(relPath).replace(/^\/+/, '');
-    return 'topics/' + slug + '/' + clean;
+    return 'activities/' + slug + '/' + clean;
   }
 
   function formatWrongDef(def) {
@@ -609,7 +609,7 @@
     var permalinkTimer = null;
     if (permalinkBtn) {
       permalinkBtn.addEventListener('click', function () {
-        var url = SITE_ORIGIN + '/activity.html?topic=' + encodeURIComponent(slug);
+        var url = SITE_ORIGIN + '/activity.html?activity=' + encodeURIComponent(slug);
         var textEl = permalinkBtn.querySelector('.activity-permalink-text');
         var done = function () {
           permalinkBtn.classList.add('is-copied');

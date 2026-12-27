@@ -8179,12 +8179,12 @@
         // User's linked activities (above search bar)
         function buildActivityHref(folderName) {
           if (isHttpProtocol()) {
-            return '/topics/' + encodeURIComponent(folderName);
+            return '/activity.html?activity=' + encodeURIComponent(folderName);
           }
           const rawBack = (backLink && backLink.getAttribute('href')) || '../';
           const rootRel = rawBack.replace(/index\.html$/i, '');
           const normalizedRoot = rootRel.endsWith('/') ? rootRel : (rootRel + '/');
-          return normalizedRoot + 'topics/' + encodeURIComponent(folderName) + '/index.html';
+          return normalizedRoot + 'activity.html?activity=' + encodeURIComponent(folderName);
         }
 
         const userActivities = Array.isArray(userObj.activities) ? userObj.activities : [];

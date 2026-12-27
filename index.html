@@ -1944,9 +1944,9 @@
         const natName = (LANGUAGE_NATIVE_LABELS[lang] || '').toLowerCase();
         const langTokens = [lang, engName, natName].filter(Boolean).join(' ');
         const keywords = Array.isArray(item.searchKeywords) ? item.searchKeywords.join(' ') : '';
-        const href = 'activity.html?topic=' + encodeURIComponent(slug);
+        const href = 'activity.html?activity=' + encodeURIComponent(slug);
         const hasIcon = Boolean(item.icon && item.icon.file);
-        const iconSrc = hasIcon ? ('topics/' + slug + '/' + item.icon.file) : '';
+        const iconSrc = hasIcon ? ('activities/' + slug + '/' + item.icon.file) : '';
         const stampText = item.stamp || ((LANGUAGE_NATIVE_LABELS[lang] || lang.toUpperCase()) + (item.level ? ' ' + item.level : ''));
 
         const iconHtml = hasIcon
@@ -1979,14 +1979,14 @@
       // Wire card navigation, zoom buttons, and pointerdown prefetching (activity.html + data.js)
       list.querySelectorAll('.activity-card').forEach(card => {
         const slug = card.getAttribute('data-slug') || '';
-        const href = card.getAttribute('data-href') || ('activity.html?topic=' + encodeURIComponent(slug));
+        const href = card.getAttribute('data-href') || ('activity.html?activity=' + encodeURIComponent(slug));
         card.addEventListener('click', (e) => {
           if (e.target && e.target.closest('.profile-zoom-btn')) return;
           openCard(href, e);
         });
         const doPrefetch = () => {
           prefetchUrl(href);
-          if (slug) prefetchUrl('topics/' + slug + '/data.js');
+          if (slug) prefetchUrl('activities/' + slug + '/data.js');
         };
         card.addEventListener('pointerdown', doPrefetch, { passive: true });
         card.addEventListener('touchstart', doPrefetch, { passive: true });

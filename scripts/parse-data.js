@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ==========================================================================
    ACTIVITY & NOTES DATA PIPELINE: scripts/parse-data.js (npm run pd)
-   - Operates directly on topics/<slug>/data.js via Node vm sandbox
+   - Operates directly on activities/<slug>/data.js via Node vm sandbox
    - Imports images & icons from import-images/ (or legacy imageparse/)
    - Syncs import-text/import.dpod.txt (teacher questions, image questions,
      and deduplicated related links)
@@ -20,7 +20,7 @@ const readline = require('readline');
 
 const SITE_ORIGIN = 'https://language-learning-activities.vercel.app';
 const ROOT_DIR = path.resolve(__dirname, '..');
-const TOPICS_DIR = path.join(ROOT_DIR, 'topics');
+const ACTIVITIES_DIR = path.join(ROOT_DIR, 'activities');
 const CATALOG_DATA_DIR = path.join(ROOT_DIR, 'data');
 const CATALOG_DATA_PATH = path.join(CATALOG_DATA_DIR, 'catalog.js');
 const IMPORT_IMAGES_DIR = path.join(ROOT_DIR, 'import-images');
@@ -218,19 +218,19 @@ function normalizePunctuationSpacesInText(text) {
 // DATA.JS READER / WRITER
 // ============================================================================
 function readActivityData(slug) {
-  const dataPath = path.join(TOPICS_DIR, slug, 'data.js');
+  const dataPath = path.join(ACTIVITIES_DIR, slug, 'data.js');
   if (!fs.existsSync(dataPath)) return null;
   const code = fs.readFileSync(dataPath, 'utf8');
   const ctx = { window: {} };
   vm.runInNewContext(code, ctx, { filename: dataPath });
   if (!ctx.window.ACTIVITY_DATA || typeof ctx.window.ACTIVITY_DATA !== 'object') {
-    throw new Error(`topics/${slug}/data.js did not assign window.ACTIVITY_DATA`);
+    throw new Error(`activities/${slug}/data.js did not assign window.ACTIVITY_DATA`);
   }
   return ctx.window.ACTIVITY_DATA;
 }
 
 function writeActivityData(slug, data) {
-  const dataPath = path.join(TOPICS_DIR, slug, 'data.js');
+  const dataPath = path.join(ACTIVITIES_DIR, slug, 'data.js');
   const content = 'window.ACTIVITY_DATA = ' + JSON.stringify(data, null, 2) + ';\n';
   return writeFileIfChanged(dataPath, content);
 }
@@ -238,13 +238,13 @@ function writeActivityData(slug, data) {
 // ============================================================================
 // DIRECTORY GUARDS & ACTIVITY LOADING
 // ============================================================================
-function ensureNoHyphenTopicDirs() {
-  if (!fs.existsSync(TOPICS_DIR)) return;
-  const bad = fs.readdirSync(TOPICS_DIR, { withFileTypes: true })
+function ensureNoHyphenActivityDirs() {
+  if (!fs.existsSync(ACTIVITIES_DIR)) return;
+  const bad = fs.readdirSync(ACTIVITIES_DIR, { withFileTypes: true })
     .filter(d => d.isDirectory() && d.name.includes('-'))
     .map(d => d.name);
   if (bad.length > 0) {
-    console.error(`Error: topic directory names must not contain hyphens: ${bad.join(', ')}`);
+    console.error(`Error: activity directory names must not contain hyphens: ${bad.join(', ')}`);
     process.exit(1);
   }
 }
@@ -269,9 +269,9 @@ function ensureImportImagesDir() {
 }
 
 function loadActivities() {
-  if (!fs.existsSync(TOPICS_DIR)) return [];
-  const dirs = fs.readdirSync(TOPICS_DIR, { withFileTypes: true })
-    .filter(d => d.isDirectory() && fs.existsSync(path.join(TOPICS_DIR, d.name, 'data.js')))
+  if (!fs.existsSync(ACTIVITIES_DIR)) return [];
+  const dirs = fs.readdirSync(ACTIVITIES_DIR, { withFileTypes: true })
+    .filter(d => d.isDirectory() && fs.existsSync(path.join(ACTIVITIES_DIR, d.name, 'data.js')))
     .map(d => d.name)
     .sort();
 
@@ -279,7 +279,7 @@ function loadActivities() {
   for (const folderName of dirs) {
     const data = readActivityData(folderName);
     if (!data) continue;
-    const folderPath = path.join(TOPICS_DIR, folderName);
+    const folderPath = path.join(ACTIVITIES_DIR, folderName);
     const recordedTitles = {};
     const imageQuestionsByFile = {};
     const recordedImageOrder = [];
@@ -379,9 +379,9 @@ function assignMissingActivityDates(activities) {
     if (!latestDate || assigned > latestDate) latestDate = assigned;
     seenDates.add(assigned);
     if (prevDate) {
-      console.log(`Reassigned duplicate creation date ${prevDate} -> ${assigned} for topics/${act.folderName}.`);
+      console.log(`Reassigned duplicate creation date ${prevDate} -> ${assigned} for activities/${act.folderName}.`);
     } else {
-      console.log(`Assigned creation date ${assigned} to topics/${act.folderName}.`);
+      console.log(`Assigned creation date ${assigned} to activities/${act.folderName}.`);
     }
   }
 }
@@ -401,7 +401,7 @@ async function assignMissingActivityUsers(activities, userConfigMap, cliUserOpts
     if (override) {
       act.assignedUser = override === 'none' ? null : override;
       act.data.user = act.assignedUser;
-      console.log(`Assigned user ${override} to topics/${act.folderName} (from --user).`);
+      console.log(`Assigned user ${override} to activities/${act.folderName} (from --user).`);
     }
   }
 
@@ -411,7 +411,7 @@ async function assignMissingActivityUsers(activities, userConfigMap, cliUserOpts
     if (cliUserOpts.defaultUser) {
       act.assignedUser = cliUserOpts.defaultUser === 'none' ? null : cliUserOpts.defaultUser;
       act.data.user = act.assignedUser;
-      console.log(`Assigned user ${cliUserOpts.defaultUser} to topics/${act.folderName} (from --user).`);
+      console.log(`Assigned user ${cliUserOpts.defaultUser} to activities/${act.folderName} (from --user).`);
       continue;
     }
     const candidates = usersByTargetLang.get(act.lang) || [];
@@ -420,7 +420,7 @@ async function assignMissingActivityUsers(activities, userConfigMap, cliUserOpts
       if (process.stdin.isTTY && process.stdout.isTTY) {
         act.assignedUser = candidates[0];
         act.data.user = candidates[0];
-        console.log(`Assigned user ${candidates[0]} to topics/${act.folderName}.`);
+        console.log(`Assigned user ${candidates[0]} to activities/${act.folderName}.`);
       }
     } else if (process.stdin.isTTY && process.stdout.isTTY) {
       needsPrompt.push({ act, targetLang: act.lang, candidates });
@@ -433,7 +433,7 @@ async function assignMissingActivityUsers(activities, userConfigMap, cliUserOpts
   try {
     for (const { act, targetLang, candidates } of needsPrompt) {
       const options = candidates.length > 0 ? candidates : allUsers;
-      console.log(`\nActivity "topics/${act.folderName}" ("${act.title}", lang: ${targetLang || 'unknown'}) needs a user:`);
+      console.log(`\nActivity "activities/${act.folderName}" ("${act.title}", lang: ${targetLang || 'unknown'}) needs a user:`);
       options.forEach((u, idx) => console.log(`  ${idx + 1}) ${u}`));
       console.log('  0) none');
       console.log('  Enter) skip');
@@ -533,7 +533,7 @@ function processImportImagesFolder(activities) {
       fs.unlinkSync(srcPath);
       matchedIconActivity.iconFile = destIconName;
       processedCount++;
-      console.log(`Parsed topic icon: ${fileName} -> topics/${matchedIconActivity.folderName}/${destIconName}`);
+      console.log(`Parsed activity icon: ${fileName} -> activities/${matchedIconActivity.folderName}/${destIconName}`);
       continue;
     }
 
@@ -569,7 +569,7 @@ function processImportImagesFolder(activities) {
     fs.unlinkSync(srcPath);
     matchedActivity.recordedTitles[newFileName] = recordedTitle;
     processedCount++;
-    console.log(`Parsed image: ${fileName} -> topics/${matchedActivity.folderName}/images/${newFileName}`);
+    console.log(`Parsed image: ${fileName} -> activities/${matchedActivity.folderName}/images/${newFileName}`);
   }
 
   if (processedCount === 0) {
@@ -592,7 +592,7 @@ function isMapImage(file, activity) {
   return false;
 }
 
-function getTopicImageFiles(activity) {
+function getActivityImageFiles(activity) {
   const imagesDir = path.join(activity.folderPath, 'images');
   if (!fs.existsSync(imagesDir)) return [];
 
@@ -614,7 +614,7 @@ function getTopicImageFiles(activity) {
   return imageFiles;
 }
 
-function findTopicIconFile(activity) {
+function findActivityIconFile(activity) {
   if (activity.iconFile && fs.existsSync(path.join(activity.folderPath, activity.iconFile))) {
     return activity.iconFile;
   }
@@ -655,7 +655,7 @@ function parseAndSyncImportTextDpod(activities) {
   }
   const newDpodContent = blocks.join('\n\n') + '\n';
   if (writeFileIfChanged(IMPORT_DPOD_PATH, newDpodContent)) {
-    console.log('Synced import-text/import.dpod.txt with all current topics.');
+    console.log('Synced import-text/import.dpod.txt with all current activities.');
   }
 
   return rawTopicLines;
@@ -745,7 +745,7 @@ function syncActivityData(activity, rawLines, imageFiles) {
   }
 
   // Sync icon metadata
-  const iconFile = findTopicIconFile(activity);
+  const iconFile = findActivityIconFile(activity);
   if (iconFile) {
     const iconPath = path.join(activity.folderPath, iconFile);
     const dims = getImageDimensions(iconPath);
@@ -1131,7 +1131,7 @@ function syncNotesPages(activities = []) {
 // MAIN
 // ============================================================================
 async function main() {
-  ensureNoHyphenTopicDirs();
+  ensureNoHyphenActivityDirs();
   ensureImportImagesDir();
 
   const cliUserOpts = parseUserCliArgs(process.argv.slice(2));
@@ -1146,7 +1146,7 @@ async function main() {
 
   let updatedDataCount = 0;
   for (const activity of activities) {
-    const imageFiles = getTopicImageFiles(activity);
+    const imageFiles = getActivityImageFiles(activity);
     const lines = topicLines[activity.folderName] || [];
     if (syncActivityData(activity, lines, imageFiles)) updatedDataCount++;
   }

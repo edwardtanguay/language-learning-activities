@@ -1,14 +1,14 @@
 ---
 name: create-activity
-description: Create a language learning activity as a clean topics/<slug>/data.js file + audio MP3 rendered by the shared activity.html engine (1970s school handout style).
+description: Create a language learning activity as a clean activities/<slug>/data.js file + audio MP3 rendered by the shared activity.html engine (1970s school handout style).
 ---
 
 # Create Language Learning Activity
 
 This skill creates a new language learning activity by generating **only**:
-1. `topics/<slug>/data.js` (`window.ACTIVITY_DATA = { ... };`)
-2. `topics/<slug>/audio/lectura-<slug>.mp3` (via `edge-tts`)
-3. Running `npm run pd` to assign its unique `created` date, `user`, icon/image dimensions, and rebuild `data/catalog.js` automatically (do **not** edit root `index.html` or create a standalone `topics/<slug>/index.html`!).
+1. `activities/<slug>/data.js` (`window.ACTIVITY_DATA = { ... };`)
+2. `activities/<slug>/audio/lectura-<slug>.mp3` (via `edge-tts`)
+3. Running `npm run pd` to assign its unique `created` date, `user`, icon/image dimensions, and rebuild `data/catalog.js` automatically (do **not** edit root `index.html` or create a standalone `activities/<slug>/index.html`!).
 
 All HTML, CSS, i18n strings, dark/light theme, audio player, lightbox, quiz UI, vocab drag-and-drop, bookmarks, and mobile whoosh transitions are handled automatically by the shared engine (`activity.html`, `assets/activity.css`, `assets/activity-i18n.js`, `assets/activity.js`).
 
@@ -32,18 +32,18 @@ Whenever this skill runs, **always start with a `/grill-me` style interactive in
 
 ## 2. Directory & File Conventions
 
-- Choose a URL-friendly, lowercase alphanumeric directory name **without hyphens** under `topics/` (e.g., `topics/regionsofecuador/`, `topics/colombia/`).
-- Create **only** `topics/<slug>/data.js` and `topics/<slug>/audio/lectura-<slug>.mp3`.
+- Choose a URL-friendly, lowercase alphanumeric directory name **without hyphens** under `topics/` (e.g., `activities/regionsofecuador/`, `activities/colombia/`).
+- Create **only** `activities/<slug>/data.js` and `activities/<slug>/audio/lectura-<slug>.mp3`.
 - **No Unsolicited Images**: Do **not** generate images unless explicitly requested. Leave `images: []` so the shared engine shows the localized empty-state note (`Todavía no hay imágenes.`, `Non ci sono ancora immagini.`, `Pas encore d'images.`, `No images yet.`). When the user explicitly requests images (icon, maps, infographics), generate them via `image-generator` and save:
-  - Icon: `topics/<slug>/icon-<slug>.<ext>`
-  - Gallery images: `topics/<slug>/images/<lang>-<slug>-<imagename>.<ext>`
+  - Icon: `activities/<slug>/icon-<slug>.<ext>`
+  - Gallery images: `activities/<slug>/images/<lang>-<slug>-<imagename>.<ext>`
   Then run `npm run pd` to populate `data.icon` and `data.images` with EXIF-aware `width`, `height`, and hashes.
 - **Never Hardcode `created`**: Omit `created` (or leave it empty) so `npm run pd` assigns `latestExistingDate + 1 day`, guaranteeing uniqueness across all activities.
 - **Never Edit `index.html` Manually**: `npm run pd` regenerates `data/catalog.js`, which `index.html` renders dynamically.
 
 ---
 
-## 3. Canonical `topics/<slug>/data.js` Template
+## 3. Canonical `activities/<slug>/data.js` Template
 
 Follow the schema documented at the top of `assets/activity-i18n.js`:
 
@@ -116,7 +116,7 @@ window.ACTIVITY_DATA = {
   - If the activity has a dedicated grammar focus, wrap target grammar occurrences in `<span class="grammar-in-text" data-gkey="<gkey>">...</span>` and supply matching entries in `grammarExamples`.
   - For French/spaced punctuation, use `&nbsp;` before `:`, `;`, `!`, `?`, `%`, `»` and after `«` in HTML text nodes (and `\u00a0` in plain text strings like `title` / `subtitle`).
 - **Vocabulary (`vocab`) — 10 Unique Non-Cognate Words**:
-  - Check uniqueness across existing `topics/*/data.js` files so words aren't unnecessarily repeated.
+  - Check uniqueness across existing `activities/*/data.js` files so words aren't unnecessarily repeated.
   - Prefer rich, non-obvious, non-cognate words or idioms useful at the target CEFR level.
   - Every `key` must match its `.vocab-in-text` `data-key` in `readingHtml`.
   - Keep `hint` concise without trailing punctuation.
@@ -131,7 +131,7 @@ window.ACTIVITY_DATA = {
 
 ## 5. Generate Reading Audio (`edge-tts`)
 
-Generate `topics/<slug>/audio/lectura-<slug>.mp3` from the plain text of `readingHtml` (strip HTML tags, preserve paragraph pauses) using `edge-tts` at `--rate=-5%` with a natural voice matching the target language/region:
+Generate `activities/<slug>/audio/lectura-<slug>.mp3` from the plain text of `readingHtml` (strip HTML tags, preserve paragraph pauses) using `edge-tts` at `--rate=-5%` with a natural voice matching the target language/region:
 - Spanish (Spain): `es-ES-AlvaroNeural` / `es-ES-ElviraNeural`
 - Spanish (Latin America): `es-EC-LuisNeural` / `es-MX-DaliaNeural` / `es-CO-GonzaloNeural`
 - Italian: `it-IT-DiegoNeural` / `it-IT-ElsaNeural`
@@ -144,7 +144,7 @@ Generate `topics/<slug>/audio/lectura-<slug>.mp3` from the plain text of `readin
 
 ## 6. Finalize & Verify Checklist
 
-1. Run `node check-syntax.js` (confirms `topics/<slug>/data.js` has zero syntax errors).
+1. Run `node check-syntax.js` (confirms `activities/<slug>/data.js` has zero syntax errors).
 2. Run `npm run pd` (assigns unique `created` date, syncs `user` / icon / images / `import.dpod.txt`, and rebuilds `data/catalog.js`).
-3. Confirm `topics/<slug>/audio/lectura-<slug>.mp3` exists and plays.
-4. Open `activity.html?topic=<slug>` (and `index.html`) to verify layout, audio, quizzes, vocab drag-and-drop, and zero console errors.
+3. Confirm `activities/<slug>/audio/lectura-<slug>.mp3` exists and plays.
+4. Open `activity.html?activity=<slug>` (and `index.html`) to verify layout, audio, quizzes, vocab drag-and-drop, and zero console errors.

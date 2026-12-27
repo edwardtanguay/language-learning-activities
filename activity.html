@@ -45,16 +45,26 @@
         }
       };
 
-      var rawTopic = '';
+      var rawSlug = '';
       try {
         var params = new URLSearchParams(window.location.search);
-        rawTopic = (params.get('topic') || '').trim();
+        rawSlug = (params.get('activity') || '').trim();
+        if (!rawSlug) {
+          var legacyTopic = (params.get('topic') || '').trim();
+          if (legacyTopic) {
+            rawSlug = legacyTopic;
+            params.delete('topic');
+            params.set('activity', legacyTopic.toLowerCase());
+            var q = params.toString();
+            try { window.history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash); } catch (he) {}
+          }
+        }
       } catch (e) {
-        var m = window.location.search.match(/[?&]topic=([^&]+)/);
-        rawTopic = m ? decodeURIComponent(m[1]).trim() : '';
+        var m = window.location.search.match(/[?&](?:activity|topic)=([^&]+)/);
+        rawSlug = m ? decodeURIComponent(m[1]).trim() : '';
       }
 
-      window.__ACTIVITY_SLUG = /^[a-z0-9]+$/i.test(rawTopic) ? rawTopic.toLowerCase() : '';
+      window.__ACTIVITY_SLUG = /^[a-z0-9]+$/i.test(rawSlug) ? rawSlug.toLowerCase() : '';
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,7 +106,7 @@
         return;
       }
       var dataScript = document.createElement('script');
-      dataScript.src = 'topics/' + slug + '/data.js';
+      dataScript.src = 'activities/' + slug + '/data.js';
       dataScript.async = false;
       dataScript.onload = function () {
         if (window.ACTIVITY_DATA && window.initActivityPage) {
