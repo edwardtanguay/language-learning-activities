@@ -1268,6 +1268,11 @@
           var itemRow = document.createElement('div');
           itemRow.className = 'vocab-completed-item';
 
+          var checkEl = document.createElement('span');
+          checkEl.className = 'vocab-completed-check';
+          checkEl.setAttribute('aria-hidden', 'true');
+          checkEl.innerHTML = SVG.check;
+
           var textEl = document.createElement('div');
           textEl.className = 'vocab-completed-text';
 
@@ -1320,6 +1325,7 @@
 
           actionsEl.appendChild(translateLink);
           actionsEl.appendChild(examplesLink);
+          itemRow.appendChild(checkEl);
           itemRow.appendChild(textEl);
           itemRow.appendChild(actionsEl);
           completedList.appendChild(itemRow);

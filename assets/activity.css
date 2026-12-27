@@ -803,6 +803,15 @@
       padding-bottom: 6px;
     }
 
+    .dict-header .feedback-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0;
+      position: relative;
+      top: 1px;
+    }
+
     .dict-word {
       font-family: var(--font-typewriter);
       font-size: 20px;
@@ -824,6 +833,24 @@
       letter-spacing: 0.01em;
       margin-bottom: 10px;
       color: var(--ink-main);
+    }
+
+    .dict-def .feedback-icon {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+      width: 15px;
+      height: 15px;
+      margin-top: 0;
+      margin-right: 2px;
+      color: var(--correct-green);
+    }
+
+    .dict-def .feedback-icon svg {
+      width: 15px;
+      height: 15px;
     }
 
     .dict-sentence {
@@ -880,10 +907,25 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 9px 10px;
       border-bottom: 1px solid var(--ink-rule);
       background: var(--paper-sheet);
+    }
+
+    .vocab-completed-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--correct-green);
+    }
+
+    .vocab-completed-check svg {
+      width: 15px;
+      height: 15px;
     }
 
     .vocab-completed-text {
