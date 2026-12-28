@@ -1,5 +1,94 @@
 window.CATALOG_DATA = [
   {
+    "slug": "maratonesespana",
+    "lang": "es",
+    "level": "B1",
+    "stamp": "Español B1",
+    "title": "Cinco maratones por España en 2027",
+    "subtitle": "Entrevista sobre un corredor que planea correr cinco maratones en 2027 para conocer cinco ciudades españolas.",
+    "created": "2027-01-02",
+    "user": null,
+    "icon": {
+      "file": "icon-maratonesespana.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "0dfa6942"
+    },
+    "searchKeywords": [
+      "maratones",
+      "espana",
+      "san sebastian",
+      "donostia",
+      "zaragoza",
+      "palma de mallorca",
+      "valencia",
+      "malaga",
+      "2027",
+      "2026",
+      "rebecca kangogo chesir",
+      "que vs cual",
+      "interrogativos",
+      "por que",
+      "porque",
+      "donde",
+      "adonde",
+      "quien",
+      "cuanto",
+      "cuando",
+      "como",
+      "gramatica",
+      "deporte",
+      "atletismo"
+    ],
+    "vocab": [
+      {
+        "word": "ráfaga",
+        "def": "Golpe violento y breve de viento."
+      },
+      {
+        "word": "tramo",
+        "def": "Parte o segmento concreto de un recorrido o camino."
+      },
+      {
+        "word": "bochorno",
+        "def": "Aire muy caliente y sofocante que resulta incómodo."
+      },
+      {
+        "word": "hito",
+        "def": "Acontecimiento muy importante que marca un punto de referencia."
+      },
+      {
+        "word": "estreno",
+        "def": "Primera vez que una persona realiza o participa en algo importante."
+      },
+      {
+        "word": "entrega",
+        "def": "Dedicación total y entusiasmo con que se hace algo."
+      },
+      {
+        "word": "zancada",
+        "def": "Paso largo que se da al caminar o correr deprisa."
+      },
+      {
+        "word": "dorsal",
+        "def": "Cartulina o papel con un número que lleva cada corredor en el pecho."
+      },
+      {
+        "word": "cifra",
+        "def": "Número o cantidad expresada en una estadística o noticia."
+      },
+      {
+        "word": "respaldo",
+        "def": "Apoyo o ayuda moral y solidaria que se ofrece a alguien."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Mapa general: cinco maratones de España (2027)",
+      "«Qué» vs. «cuál» y otras palabras difíciles"
+    ]
+  },
+  {
     "slug": "rutacervantes",
     "lang": "es",
     "level": "B1",
@@ -98,7 +187,8 @@ window.CATALOG_DATA = [
       "Madrid",
       "Río Ebro",
       "Zaragoza",
-      "Barrio Gótico"
+      "Barrio Gótico",
+      "Barrio de las Letras"
     ]
   },
   {
