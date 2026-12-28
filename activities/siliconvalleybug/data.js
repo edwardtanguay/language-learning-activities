@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "The Bug on the Train",
   "subtitle": "A junior software programmer rides the train through Silicon Valley from San Francisco to San Jose to fix a bug before his 5:00 PM team demo.",
   "created": "2026-12-13",
-  "user": null,
+  "user": "demario",
   "icon": {
     "file": "icon-siliconvalleybug.jpg",
     "width": 1024,

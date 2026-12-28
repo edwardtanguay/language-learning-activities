@@ -5,7 +5,7 @@ window.ACTIVITY_DATA = {
   "stamp": "English B2",
   "title": "Finding Uncle Martin: Five Stops in Jamaica",
   "subtitle": "A 19-year-old from Hamburg flies to Jamaica with an old postcard and a torn business card to track down his missing uncle — while practicing key General American pronunciation targets.",
-  "user": null,
+  "user": "demario",
   "icon": {
     "file": "icon-jamaicauncle.jpg",
     "width": 1024,
@@ -53,7 +53,72 @@ window.ACTIVITY_DATA = {
     "apart",
     "weathered"
   ],
-  "images": [],
+  "images": [
+    {
+      "id": "mapofthestory",
+      "file": "images/en-jamaicauncle-mapofthestory.jpg",
+      "title": "Map of the Story",
+      "width": 1262,
+      "height": 705,
+      "questions": []
+    },
+    {
+      "id": "pronunciationguide",
+      "file": "images/en-jamaicauncle-pronunciationguide.jpg",
+      "title": "Pronunciation Guide",
+      "width": 864,
+      "height": 1152,
+      "questions": []
+    },
+    {
+      "id": "bluemountains",
+      "file": "images/en-jamaicauncle-bluemountains.jpg",
+      "title": "Blue Mountains",
+      "width": 689,
+      "height": 488,
+      "questions": []
+    },
+    {
+      "id": "jamaicanparishes",
+      "file": "images/en-jamaicauncle-jamaicanparishes.jpg",
+      "title": "Jamaican Parishes",
+      "width": 1087,
+      "height": 511,
+      "questions": []
+    },
+    {
+      "id": "mavisbank",
+      "file": "images/en-jamaicauncle-mavisbank.jpg",
+      "title": "Mavis Bank",
+      "width": 679,
+      "height": 439,
+      "questions": []
+    },
+    {
+      "id": "portantonio",
+      "file": "images/en-jamaicauncle-portantonio.jpg",
+      "title": "Port Antonio",
+      "width": 942,
+      "height": 629,
+      "questions": []
+    },
+    {
+      "id": "ochorios",
+      "file": "images/en-jamaicauncle-ochorios.jpg",
+      "title": "Ocho Rios",
+      "width": 943,
+      "height": 622,
+      "questions": []
+    },
+    {
+      "id": "treasurebeach",
+      "file": "images/en-jamaicauncle-treasurebeach.jpg",
+      "title": "Treasure Beach",
+      "width": 936,
+      "height": 766,
+      "questions": []
+    }
+  ],
   "grammarSectionTitle": "Pronunciation: General American Targets",
   "readingHtml": "<h3>Kingston and the Blue Mountains</h3>\n      <p>After his grandfather died in Hamburg, nineteen-year-old Lukas found a faded 2016 postcard and a torn business <span class=\"grammar-in-text\" data-gkey=\"card\">card</span> inside a desk drawer. They belonged to his uncle Martin, who had moved to Jamaica years earlier without leaving a phone number or an email address. Lukas packed one small bag, printed an old photograph, and flew to Norman Manley International Airport in <strong>Kingston</strong>.</p>\n      <p>The address led to a <span class=\"vocab-in-text\" data-key=\"shuttered\">shuttered</span> import-export warehouse near Parade and Coronation Market. The air felt <span class=\"vocab-in-text\" data-key=\"humid\">humid</span> and <span class=\"grammar-in-text\" data-gkey=\"heavy\">heavy</span>. An older guard sitting on a <span class=\"grammar-in-text\" data-gkey=\"corner\">corner</span> bench studied the photo for an <span class=\"grammar-in-text\" data-gkey=\"hour\">hour</span>—or at least it felt that long—before nodding slowly. He remembered a tall German electrician who used to <span class=\"grammar-in-text\" data-gkey=\"repair\">repair</span> <span class=\"grammar-in-text\" data-gkey=\"solar\">solar</span> panels in the <span class=\"grammar-in-text\" data-gkey=\"hills\">hills</span> <span class=\"grammar-in-text\" data-gkey=\"north\">north</span> of the city.</p>\n      <p>The next morning, Lukas rode a local <span class=\"grammar-in-text\" data-gkey=\"route\">route</span> taxi up a steep, <span class=\"vocab-in-text\" data-key=\"winding\">winding</span> road into the <strong>Blue Mountains</strong>. In <strong>Mavis Bank</strong>, a coffee grower wiped grease off a <span class=\"vocab-in-text\" data-key=\"wrench\">wrench</span> and pointed at a metal <span class=\"vocab-in-text\" data-key=\"inverter\">inverter</span> on the wall. Martin had fixed it for him, then left after a <span class=\"grammar-in-text\" data-gkey=\"heavy\">heavy</span> storm in 2019 to help rebuild a guesthouse along the <span class=\"grammar-in-text\" data-gkey=\"coast\">coast</span>.</p>\n\n      <h3>Port Antonio and Ocho Rios</h3>\n      <p>From the mountains, Lukas crossed to <strong>Port Antonio</strong> in Portland Parish. Outside a <span class=\"grammar-in-text\" data-gkey=\"hardware\">hardware</span> store near the <span class=\"grammar-in-text\" data-gkey=\"harbor\">harbor</span>, the owner recognized Martin immediately. “He stayed for two <span class=\"grammar-in-text\" data-gkey=\"winter\">winters</span> wiring boats,” the man said, wiping <span class=\"grammar-in-text\" data-gkey=\"water\">water</span> from the counter. “Then he headed west along the <span class=\"grammar-in-text\" data-gkey=\"northern\">northern</span> <span class=\"grammar-in-text\" data-gkey=\"coast\">coast</span> looking for a steadier <span class=\"grammar-in-text\" data-gkey=\"schedule\">schedule</span>.”</p>\n      <p><span class=\"grammar-in-text\" data-gkey=\"three\">Three</span> days later, Lukas reached <strong>Ocho Rios</strong> in St. Ann Parish. At a crowded dive yard, an instructor told him Martin had trained a young <span class=\"vocab-in-text\" data-key=\"apprentice\">apprentice</span> before moving <span class=\"grammar-in-text\" data-gkey=\"through\">through</span> the interior toward the <span class=\"grammar-in-text\" data-gkey=\"southern\">southern</span> <span class=\"grammar-in-text\" data-gkey=\"island\">island</span>. Lukas almost gave up. He <span class=\"grammar-in-text\" data-gkey=\"thought\">thought</span> chasing one man across half the <span class=\"grammar-in-text\" data-gkey=\"world\">world</span> might not be <span class=\"grammar-in-text\" data-gkey=\"worth\">worth</span> the money, yet he bought one more bus ticket.</p>\n\n      <h3>At <span class=\"vocab-in-text\" data-key=\"dusk\">Dusk</span> in Treasure Beach</h3>\n      <p>By <span class=\"grammar-in-text\" data-gkey=\"dusk_time\">dusk</span> on the <span class=\"grammar-in-text\" data-gkey=\"third\">third</span> week of his trip, Lukas walked down a sandy <span class=\"grammar-in-text\" data-gkey=\"path\">path</span> in <strong>Treasure Beach</strong>, St. Elizabeth Parish. Near a <span class=\"grammar-in-text\" data-gkey=\"quiet\">quiet</span> cove, a <span class=\"vocab-in-text\" data-key=\"weathered\">weathered</span> man stepped out of a <span class=\"vocab-in-text\" data-key=\"shed\">shed</span> marked <em><span class=\"grammar-in-text\" data-gkey=\"battery\">Battery</span> &amp; <span class=\"grammar-in-text\" data-gkey=\"solar\">Solar</span> <span class=\"grammar-in-text\" data-gkey=\"repair\">Repair</span></em>. Neither of them shouted or cried. <span class=\"grammar-in-text\" data-gkey=\"although\">Although</span> Martin looked <span class=\"grammar-in-text\" data-gkey=\"thirty\">thirty</span> years older than in the photo, his <span class=\"grammar-in-text\" data-gkey=\"honest\">honest</span> eyes were the same.</p>\n      <p>Martin fetched two cold bottles of ginger beer and sat beside his nephew on the porch. A warm <span class=\"grammar-in-text\" data-gkey=\"wind\">wind</span> carried salt across the yard. He admitted he had not vanished out of anger; he had simply <span class=\"vocab-in-text\" data-key=\"drift_apart\">drifted apart</span> from his <span class=\"grammar-in-text\" data-gkey=\"brother\">brother</span> after old arguments and a lost phone. “I’m glad you found me,” Martin said softly. “It’s <span class=\"grammar-in-text\" data-gkey=\"better\">better</span> <span class=\"grammar-in-text\" data-gkey=\"later\">later</span> than never.” Before the <span class=\"grammar-in-text\" data-gkey=\"weather\">weather</span> turned dark, they traded numbers and stayed <span class=\"grammar-in-text\" data-gkey=\"together\">together</span> talking about Hamburg.</p>",
   "grammarExamples": {

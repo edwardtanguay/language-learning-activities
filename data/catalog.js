@@ -7,7 +7,7 @@ window.CATALOG_DATA = [
     "title": "Finding Uncle Martin: Five Stops in Jamaica",
     "subtitle": "A 19-year-old from Hamburg flies to Jamaica with an old postcard and a torn business card to track down his missing uncle — while practicing key General American pronunciation targets.",
     "created": "2027-01-03",
-    "user": null,
+    "user": "demario",
     "icon": {
       "file": "icon-jamaicauncle.jpg",
       "width": 1024,
@@ -97,7 +97,16 @@ window.CATALOG_DATA = [
       }
     ],
     "terms": [],
-    "images": []
+    "images": [
+      "Map of the Story",
+      "Pronunciation Guide",
+      "Blue Mountains",
+      "Jamaican Parishes",
+      "Mavis Bank",
+      "Port Antonio",
+      "Ocho Rios",
+      "Treasure Beach"
+    ]
   },
   {
     "slug": "maratonesespana",
@@ -107,7 +116,7 @@ window.CATALOG_DATA = [
     "title": "Cinco maratones por España en 2027",
     "subtitle": "Entrevista sobre un corredor que planea correr cinco maratones en 2027 para conocer cinco ciudades españolas.",
     "created": "2027-01-02",
-    "user": null,
+    "user": "edwardes",
     "icon": {
       "file": "icon-maratonesespana.jpg",
       "width": 1024,
@@ -2328,7 +2337,7 @@ window.CATALOG_DATA = [
     "title": "The Bug on the Train",
     "subtitle": "A junior software programmer rides the train through Silicon Valley from San Francisco to San Jose to fix a bug before his 5:00 PM team demo.",
     "created": "2026-12-13",
-    "user": null,
+    "user": "demario",
     "icon": {
       "file": "icon-siliconvalleybug.jpg",
       "width": 1024,

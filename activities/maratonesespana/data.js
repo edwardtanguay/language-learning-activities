@@ -6,7 +6,7 @@ window.ACTIVITY_DATA = {
   "title": "Cinco maratones por España en 2027",
   "subtitle": "Entrevista sobre un corredor que planea correr cinco maratones en 2027 para conocer cinco ciudades españolas.",
   "created": "2027-01-02",
-  "user": null,
+  "user": "edwardes",
   "icon": {
     "file": "icon-maratonesespana.jpg",
     "width": 1024,
