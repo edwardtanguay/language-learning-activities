@@ -1,5 +1,105 @@
 window.CATALOG_DATA = [
   {
+    "slug": "jamaicauncle",
+    "lang": "en",
+    "level": "B2",
+    "stamp": "English B2",
+    "title": "Finding Uncle Martin: Five Stops in Jamaica",
+    "subtitle": "A 19-year-old from Hamburg flies to Jamaica with an old postcard and a torn business card to track down his missing uncle — while practicing key General American pronunciation targets.",
+    "created": "2027-01-03",
+    "user": null,
+    "icon": {
+      "file": "icon-jamaicauncle.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "369c8847"
+    },
+    "searchKeywords": [
+      "jamaica",
+      "kingston",
+      "mavis",
+      "bank",
+      "blue",
+      "mountains",
+      "port",
+      "antonio",
+      "ocho",
+      "rios",
+      "treasure",
+      "beach",
+      "hamburg",
+      "germany",
+      "uncle",
+      "martin",
+      "lukas",
+      "american",
+      "pronunciation",
+      "rhotic",
+      "flap",
+      "th",
+      "sound",
+      "clusters",
+      "solar",
+      "electrician",
+      "battery",
+      "shuttered",
+      "wrench",
+      "inverter",
+      "shed",
+      "dusk",
+      "humid",
+      "winding",
+      "apprentice",
+      "drifted",
+      "apart",
+      "weathered"
+    ],
+    "vocab": [
+      {
+        "word": "shuttered",
+        "def": "closed up with panels or boards covering windows and doors, no longer open for business"
+      },
+      {
+        "word": "humid",
+        "def": "having a high amount of warm moisture or dampness in the air"
+      },
+      {
+        "word": "winding",
+        "def": "curving and turning repeatedly rather than running straight"
+      },
+      {
+        "word": "wrench",
+        "def": "a metal hand tool used to grip and turn nuts, bolts, or pipes"
+      },
+      {
+        "word": "inverter",
+        "def": "an electrical device that converts direct current from solar panels into standard household power"
+      },
+      {
+        "word": "apprentice",
+        "def": "a learner who trains in a skilled trade by working alongside an experienced specialist"
+      },
+      {
+        "word": "dusk",
+        "def": "the dim, quiet part of evening right after sunset and before night falls completely"
+      },
+      {
+        "word": "weathered",
+        "def": "lined, worn, or toughened by years of exposure to sun, wind, and outdoor air"
+      },
+      {
+        "word": "shed",
+        "def": "a small, simple single-story building used as a workshop or storage space"
+      },
+      {
+        "word": "drifted apart",
+        "def": "gradually lost closeness or regular contact over time without a single dramatic break"
+      }
+    ],
+    "terms": [],
+    "images": []
+  },
+  {
     "slug": "maratonesespana",
     "lang": "es",
     "level": "B1",

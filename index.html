@@ -2152,7 +2152,14 @@
       const list = document.getElementById('activities-list');
       if (!list) return;
       catalogSearchIndex.clear();
-      const items = Array.isArray(window.CATALOG_DATA) ? window.CATALOG_DATA : [];
+      const items = (Array.isArray(window.CATALOG_DATA) ? window.CATALOG_DATA : []).slice().sort((a, b) => {
+        const da = String((a && a.created) || '').trim();
+        const db = String((b && b.created) || '').trim();
+        if (da && db && da !== db) return db.localeCompare(da);
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        return String((a && a.slug) || '').localeCompare(String((b && b.slug) || ''));
+      });
       const parts = items.map(item => {
         const slug = String(item.slug || '').toLowerCase();
         const lang = String(item.lang || '').toLowerCase();

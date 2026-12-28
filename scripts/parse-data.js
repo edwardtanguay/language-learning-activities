@@ -385,6 +385,16 @@ function assignMissingActivityDates(activities) {
       console.log(`Assigned creation date ${assigned} to activities/${act.folderName}.`);
     }
   }
+
+  // Re-sort newest-first after assigning missing/duplicate dates so catalog.js stays in descending date order
+  activities.sort((a, b) => {
+    if (a.createdDate && b.createdDate && a.createdDate !== b.createdDate) {
+      return b.createdDate.localeCompare(a.createdDate);
+    }
+    if (a.createdDate && !b.createdDate) return -1;
+    if (!a.createdDate && b.createdDate) return 1;
+    return a.folderName.localeCompare(b.folderName);
+  });
 }
 
 async function assignMissingActivityUsers(activities, userConfigMap, cliUserOpts = { byFolder: new Map(), defaultUser: null }) {
@@ -902,7 +912,15 @@ function syncActivityData(activity, rawLines, imageFiles, parsedTerms = []) {
 // CATALOG MANIFEST GENERATION (data/catalog.js)
 // ============================================================================
 function writeCatalogData(activities) {
-  const catalog = activities.map(act => {
+  const sorted = [...activities].sort((a, b) => {
+    const da = String((a.data && a.data.created) || a.createdDate || '').trim();
+    const db = String((b.data && b.data.created) || b.createdDate || '').trim();
+    if (da && db && da !== db) return db.localeCompare(da);
+    if (da && !db) return -1;
+    if (!da && db) return 1;
+    return a.folderName.localeCompare(b.folderName);
+  });
+  const catalog = sorted.map(act => {
     const d = act.data;
     return {
       slug: act.folderName,
