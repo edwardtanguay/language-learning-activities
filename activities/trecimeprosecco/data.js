@@ -4,7 +4,7 @@ window.ACTIVITY_DATA = {
   "level": "B1",
   "stamp": "Italiano B1",
   "title": "Dalle colline del Prosecco alle Tre Cime",
-  "subtitle": "Chiara e Marco seguono un vecchio taccuino di famiglia tra Conegliano, Valdobbiadene, Belluno, Cortina d'Ampezzo e le Tre Cime di Lavaredo, scoprendo feste locali, storia e la forma passiva con essere e venire.",
+  "subtitle": "Chiara e Marco ripercorrono le tappe annotate in un vecchio taccuino di famiglia tra Conegliano, Valdobbiadene, Belluno, Cortina d'Ampezzo e le Tre Cime di Lavaredo, scoprendo feste locali, storia e la forma passiva con essere e venire.",
   "user": "edwardit",
   "icon": {
     "file": "icon-trecimeprosecco.jpg",
@@ -69,6 +69,38 @@ window.ACTIVITY_DATA = {
       "title": "La forma passiva con essere e venire",
       "width": 691,
       "height": 923,
+      "questions": []
+    },
+    {
+      "id": "belluno",
+      "file": "images/it-trecimeprosecco-belluno.jpg",
+      "title": "Belluno",
+      "width": 778,
+      "height": 503,
+      "questions": []
+    },
+    {
+      "id": "conegliano",
+      "file": "images/it-trecimeprosecco-conegliano.jpg",
+      "title": "Conegliano",
+      "width": 945,
+      "height": 638,
+      "questions": []
+    },
+    {
+      "id": "cortinadampezzo",
+      "file": "images/it-trecimeprosecco-cortinadampezzo.jpg",
+      "title": "Cortina d'Ampezzo",
+      "width": 939,
+      "height": 628,
+      "questions": []
+    },
+    {
+      "id": "valdobbiadene",
+      "file": "images/it-trecimeprosecco-valdobbiadene.jpg",
+      "title": "Valdobbiadene",
+      "width": 944,
+      "height": 544,
       "questions": []
     }
   ],

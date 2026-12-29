@@ -5,7 +5,7 @@ window.CATALOG_DATA = [
     "level": "B1",
     "stamp": "Italiano B1",
     "title": "Dalle colline del Prosecco alle Tre Cime",
-    "subtitle": "Chiara e Marco seguono un vecchio taccuino di famiglia tra Conegliano, Valdobbiadene, Belluno, Cortina d'Ampezzo e le Tre Cime di Lavaredo, scoprendo feste locali, storia e la forma passiva con essere e venire.",
+    "subtitle": "Chiara e Marco ripercorrono le tappe annotate in un vecchio taccuino di famiglia tra Conegliano, Valdobbiadene, Belluno, Cortina d'Ampezzo e le Tre Cime di Lavaredo, scoprendo feste locali, storia e la forma passiva con essere e venire.",
     "created": "2027-01-05",
     "user": "edwardit",
     "icon": {
@@ -100,7 +100,11 @@ window.CATALOG_DATA = [
     "terms": [],
     "images": [
       "Mappa",
-      "La forma passiva con essere e venire"
+      "La forma passiva con essere e venire",
+      "Belluno",
+      "Conegliano",
+      "Cortina d'Ampezzo",
+      "Valdobbiadene"
     ]
   },
   {
