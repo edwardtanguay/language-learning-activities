@@ -201,7 +201,12 @@ window.CATALOG_DATA = [
       "Cortina d'Ampezzo",
       "Valdobbiadene",
       "Rifugio Auronzo",
-      "Tre Cime di Lavaredo"
+      "Tre Cime di Lavaredo",
+      "Castello di Conegliano",
+      "La Sagra d’Autunno di Valdobbiadene",
+      "La valle del Piave",
+      "La gara delle Tre Cime di Lavaredo",
+      "Roccaforte Militare costruita nella Roccia"
     ]
   },
   {

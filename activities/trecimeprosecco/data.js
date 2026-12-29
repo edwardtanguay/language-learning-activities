@@ -118,6 +118,46 @@ window.ACTIVITY_DATA = {
       "width": 787,
       "height": 590,
       "questions": []
+    },
+    {
+      "id": "castellodiconegliano",
+      "file": "images/it-trecimeprosecco-castellodiconegliano.jpg",
+      "title": "Castello di Conegliano",
+      "width": 1177,
+      "height": 777,
+      "questions": []
+    },
+    {
+      "id": "lasagradautunnodivaldobbiadene",
+      "file": "images/it-trecimeprosecco-lasagradautunnodivaldobbiadene.jpg",
+      "title": "La Sagra d’Autunno di Valdobbiadene",
+      "width": 1378,
+      "height": 723,
+      "questions": []
+    },
+    {
+      "id": "lavalledelpiave",
+      "file": "images/it-trecimeprosecco-lavalledelpiave.jpg",
+      "title": "La valle del Piave",
+      "width": 1232,
+      "height": 892,
+      "questions": []
+    },
+    {
+      "id": "lagaradelletrecimedilavaredo",
+      "file": "images/it-trecimeprosecco-lagaradelletrecimedilavaredo.jpg",
+      "title": "La gara delle Tre Cime di Lavaredo",
+      "width": 671,
+      "height": 921,
+      "questions": []
+    },
+    {
+      "id": "roccafortemilitarecostruitanellaroccia",
+      "file": "images/it-trecimeprosecco-roccafortemilitarecostruitanellaroccia.jpg",
+      "title": "Roccaforte Militare costruita nella Roccia",
+      "width": 1178,
+      "height": 738,
+      "questions": []
     }
   ],
   "readingHtml": "<h3>Conegliano e Valdobbiadene: la Strada del Prosecco</h3>\n<p>— Siamo partiti di buon mattino da Conegliano, dove <span class=\"grammar-in-text\" data-gkey=\"essere_comp\">è stato costruito</span> il castello medievale con la sua antica <span class=\"vocab-in-text\" data-key=\"torretta\">torretta</span> in pietra. Per secoli questa terra <span class=\"grammar-in-text\" data-gkey=\"essere_comp\">è stata governata</span> dalla Repubblica di Venezia, che amava le colline fertili e il legno dei monti vicini. Oggi la Strada del Prosecco <span class=\"grammar-in-text\" data-gkey=\"venire_pres\">viene percorsa</span> da viaggiatori che arrivano da tutta Europa.</p>\n<p>— Appena arrivati a Valdobbiadene, il panorama cambia subito: ogni <span class=\"vocab-in-text\" data-key=\"vigneto\">vigneto</span> scende lungo pendii ripidi e curati a mano. Questa zona <span class=\"grammar-in-text\" data-gkey=\"essere_comp\">è stata riconosciuta</span> dall'UNESCO come patrimonio mondiale. In ottobre, dopo la <span class=\"vocab-in-text\" data-key=\"vendemmia\">vendemmia</span>, <span class=\"grammar-in-text\" data-gkey=\"venire_pres\">viene celebrata</span> la <span class=\"vocab-in-text\" data-key=\"sagra\">sagra</span> d'autunno: lungo i vicoli <span class=\"grammar-in-text\" data-gkey=\"venire_pres\">vengono serviti</span> piatti tipici e calici di vino frizzante, mentre la musica popolare scalda la piazza. Un anziano contadino ci ha mostrato un <span class=\"vocab-in-text\" data-key=\"filare\">filare</span> piantato dal bisnonno di Chiara.</p>\n<h3>Belluno e Cortina d'Ampezzo: storia e tradizioni</h3>\n<p>— Salendo lungo la valle del Piave siamo arrivati a Belluno, storica porta delle Dolomiti. Nel centro, la piazza principale <span class=\"grammar-in-text\" data-gkey=\"essere_semp\">era circondata</span> da palazzi veneziani e botteghe di montagna. Il mio bisnonno annotò sul taccuino che qui, durante la Prima guerra mondiale, il materiale <span class=\"grammar-in-text\" data-gkey=\"venire_impf\">veniva trasportato</span> verso il fronte su carri di legno lenti ma resistenti.</p>\n<p>— Più a nord, a Cortina d'Ampezzo, abbiamo incontrato Elena, una guida ladina che conosce ogni segreto delle vette. Ci ha raccontato che in paese le feste tradizionali <span class=\"grammar-in-text\" data-gkey=\"venire_pres\">vengono preparate</span> con grande cura dagli abitanti, che indossano ancora abiti storici. Oggi la conca ampezzana <span class=\"grammar-in-text\" data-gkey=\"venire_pres\">viene scelta</span> anche dagli atleti della celebre Lavaredo Ultra Trail, una gara di montagna che attira corridori da ogni continente.</p>\n<h3>Le Tre Cime di Lavaredo: l'anello tra le nuvole</h3>\n<p>— L'ultimo giorno siamo saliti al <span class=\"vocab-in-text\" data-key=\"rifugio\">rifugio</span> Auronzo, punto di partenza dell'anello intorno alle Tre Cime di Lavaredo. La biglietteria della strada panoramica <span class=\"grammar-in-text\" data-gkey=\"essere_semp\">era chiusa</span> per la neve prevista in serata, ma fortunatamente i sentieri <span class=\"grammar-in-text\" data-gkey=\"essere_semp\">erano aperti</span> ai piedi nudi della roccia.</p>\n<p>— Mentre correvamo sotto la <span class=\"vocab-in-text\" data-key=\"cresta\">cresta</span> principale, abbiamo attraversato una breve <span class=\"vocab-in-text\" data-key=\"passerella\">passerella</span> di legno e visto una vecchia <span class=\"vocab-in-text\" data-key=\"trincea\">trincea</span> accanto a una <span class=\"vocab-in-text\" data-key=\"galleria\">galleria</span> scavata nella pietra: queste difese <span class=\"grammar-in-text\" data-gkey=\"essere_comp\">sono state costruite</span> più di un secolo fa dai soldati di montagna. Quando siamo tornati al punto di partenza, il sole illuminava le pareti rosa delle cime. So già che domani il passo <span class=\"grammar-in-text\" data-gkey=\"venire_fut\">verrà chiuso</span> per l'inverno, ma il ricordo di questa corsa <span class=\"grammar-in-text\" data-gkey=\"essere_semp\">è inciso</span> per sempre nella memoria.</p>",
