@@ -1,5 +1,100 @@
 window.CATALOG_DATA = [
   {
+    "slug": "lukasinjapan",
+    "lang": "en",
+    "level": "B1",
+    "stamp": "English B1",
+    "title": "North to the East: Lukas’s Two Weeks in Japan",
+    "subtitle": "Follow Lukas from Hamburg across Tokyo, Kyoto, and Osaka — savoring ramen, tea ceremonies, river runs, and kendo — while mastering both English “th” sounds (/θ/ and /ð/).",
+    "created": "2027-01-06",
+    "user": "kathrin",
+    "icon": {
+      "file": "icon-lukasinjapan.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "3a92bc8c"
+    },
+    "searchKeywords": [
+      "japan",
+      "hamburg",
+      "lukas",
+      "tokyo",
+      "kyoto",
+      "osaka",
+      "yanaka",
+      "kamo",
+      "river",
+      "elbe",
+      "ramen",
+      "takoyaki",
+      "okonomiyaki",
+      "tea",
+      "ceremony",
+      "tatami",
+      "kendo",
+      "jogging",
+      "running",
+      "travel",
+      "culture",
+      "food",
+      "culinary",
+      "sports",
+      "pronunciation",
+      "th",
+      "voiced",
+      "unvoiced",
+      "phonetics",
+      "grammar"
+    ],
+    "vocab": [
+      {
+        "word": "broth",
+        "def": "a rich, flavorful liquid soup made by slowly cooking meat, bones, or vegetables in water"
+      },
+      {
+        "word": "wandered",
+        "def": "walked slowly around an area without a strict schedule or fixed destination"
+      },
+      {
+        "word": "refreshing",
+        "def": "pleasantly new, different, and energizing"
+      },
+      {
+        "word": "rhythm",
+        "def": "a steady, regular pattern of movement, sound, or activity"
+      },
+      {
+        "word": "ache",
+        "def": "to feel a continuous, dull pain after staying in one position too long"
+      },
+      {
+        "word": "misty",
+        "def": "filled with light fog or tiny water drops hanging softly in the air"
+      },
+      {
+        "word": "steep",
+        "def": "rising or falling sharply at a high angle"
+      },
+      {
+        "word": "armor",
+        "def": "protective metal, leather, or padded gear worn to protect the body during combat sports"
+      },
+      {
+        "word": "sizzling",
+        "def": "making a soft hissing sound while cooking on a very hot surface"
+      },
+      {
+        "word": "curiosity",
+        "def": "a strong desire to learn, explore, and understand new things or cultures"
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Map",
+      "Grammar"
+    ]
+  },
+  {
     "slug": "trecimeprosecco",
     "lang": "it",
     "level": "B1",
