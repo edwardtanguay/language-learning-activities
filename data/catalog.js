@@ -1,5 +1,106 @@
 window.CATALOG_DATA = [
   {
+    "slug": "munichtechwalk",
+    "lang": "en",
+    "level": "B1",
+    "stamp": "English B1",
+    "title": "From Gears to Git: A Munich Tech Walk",
+    "subtitle": "A mechanical engineering student walks across Munich with a software developer friend to learn practical AI-era skills—and practice voiced versus unvoiced final consonants and vowel linking.",
+    "created": "2027-01-04",
+    "user": "shuai",
+    "icon": {
+      "file": "icon-munichtechwalk.jpg",
+      "width": 917,
+      "height": 914,
+      "hash": "70e0dbb1"
+    },
+    "searchKeywords": [
+      "munich",
+      "germany",
+      "tum",
+      "konigsplatz",
+      "schwabing",
+      "leopoldstrasse",
+      "englischer",
+      "garten",
+      "eisbach",
+      "viktualienmarkt",
+      "marienplatz",
+      "software",
+      "developer",
+      "mechanical",
+      "engineering",
+      "ai",
+      "git",
+      "github",
+      "agents.md",
+      "skills",
+      "devops",
+      "workflows",
+      "courses",
+      "pronunciation",
+      "voiced",
+      "unvoiced",
+      "consonants",
+      "linking",
+      "lock",
+      "log",
+      "pick",
+      "pig",
+      "ice",
+      "eyes",
+      "price",
+      "prize"
+    ],
+    "vocab": [
+      {
+        "word": "prototype",
+        "def": "An early working model of a product used to test ideas before building the final version."
+      },
+      {
+        "word": "switch",
+        "def": "To change from one career, system, or tool to another."
+      },
+      {
+        "word": "guardrails",
+        "def": "Clear rules or boundaries that keep an automated system or AI tool safe and accurate."
+      },
+      {
+        "word": "deploy",
+        "def": "To release finished software so users can access and run it."
+      },
+      {
+        "word": "reusable",
+        "def": "Designed so it can be used again multiple times without rewriting from scratch."
+      },
+      {
+        "word": "napkin",
+        "def": "A small square of paper or cloth used at a table when eating or drinking."
+      },
+      {
+        "word": "roadmap",
+        "def": "A clear step-by-step plan showing the goals and stages ahead."
+      },
+      {
+        "word": "mishear",
+        "def": "To hear someone’s spoken words incorrectly."
+      },
+      {
+        "word": "hands-on",
+        "def": "Involving active, practical experience rather than only reading or listening."
+      },
+      {
+        "word": "habit",
+        "def": "A regular practice or routine that you repeat often until it feels automatic."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Munich Walking Route",
+      "Final Consonants"
+    ]
+  },
+  {
     "slug": "jamaicauncle",
     "lang": "en",
     "level": "B2",
