@@ -104,7 +104,9 @@ window.CATALOG_DATA = [
       "Belluno",
       "Conegliano",
       "Cortina d'Ampezzo",
-      "Valdobbiadene"
+      "Valdobbiadene",
+      "Rifugio Auronzo",
+      "Tre Cime di Lavaredo"
     ]
   },
   {
