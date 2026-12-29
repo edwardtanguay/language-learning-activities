@@ -67,8 +67,8 @@ window.ACTIVITY_DATA = {
       "id": "laformapassivaconessereevenire",
       "file": "images/it-trecimeprosecco-laformapassivaconessereevenire.jpg",
       "title": "La forma passiva con essere e venire",
-      "width": 691,
-      "height": 923,
+      "width": 864,
+      "height": 1152,
       "questions": []
     },
     {
