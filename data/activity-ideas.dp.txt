@@ -1,5 +1,6 @@
 - italian	
 	- grammar
+		- sia l'evento che (sia...che and others like it)
 		- stare vs essere
 		- different ways to say "to leave": partire, lasciare, uscire, andare via, etc.
 		- me vs mi
