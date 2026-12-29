@@ -1,5 +1,109 @@
 window.CATALOG_DATA = [
   {
+    "slug": "trecimeprosecco",
+    "lang": "it",
+    "level": "B1",
+    "stamp": "Italiano B1",
+    "title": "Dalle colline del Prosecco alle Tre Cime",
+    "subtitle": "Chiara e Marco seguono un vecchio taccuino di famiglia tra Conegliano, Valdobbiadene, Belluno, Cortina d'Ampezzo e le Tre Cime di Lavaredo, scoprendo feste locali, storia e la forma passiva con essere e venire.",
+    "created": "2027-01-05",
+    "user": "edwardit",
+    "icon": {
+      "file": "icon-trecimeprosecco.jpg",
+      "width": 917,
+      "height": 920,
+      "hash": "92826397"
+    },
+    "searchKeywords": [
+      "dolomiti",
+      "prosecchi",
+      "prosecco",
+      "conegliano",
+      "valdobbiadene",
+      "belluno",
+      "cortina",
+      "ampezzo",
+      "rifugio",
+      "auronzo",
+      "tre",
+      "cime",
+      "lavaredo",
+      "veneto",
+      "sagra",
+      "feste",
+      "locali",
+      "cultura",
+      "storia",
+      "prima",
+      "guerra",
+      "mondiale",
+      "repubblica",
+      "venezia",
+      "serenissima",
+      "corsa",
+      "montagna",
+      "passivo",
+      "essere",
+      "venire",
+      "grammatica",
+      "vendemmia",
+      "vigneto",
+      "filare",
+      "torretta",
+      "trincea",
+      "galleria",
+      "passerella",
+      "cresta"
+    ],
+    "vocab": [
+      {
+        "word": "torretta",
+        "def": "Piccola torre, spesso parte di un castello o di un edificio antico."
+      },
+      {
+        "word": "vigneto",
+        "def": "Terreno coltivato a viti per la produzione di uva e vino."
+      },
+      {
+        "word": "vendemmia",
+        "def": "La raccolta stagionale dell'uva matura per fare il vino."
+      },
+      {
+        "word": "sagra",
+        "def": "Festa popolare locale dedicata a tradizioni, cibo tipico o prodotti del territorio."
+      },
+      {
+        "word": "filare",
+        "def": "Lunga riga ordinata di piante, in particolare di viti o alberi da frutto."
+      },
+      {
+        "word": "rifugio",
+        "def": "Struttura di montagna dove escursionisti e alpinisti possono riposare, mangiare o dormire."
+      },
+      {
+        "word": "cresta",
+        "def": "La parte più alta e stretta di una catena montuosa o di una roccia."
+      },
+      {
+        "word": "passerella",
+        "def": "Ponte stretto, spesso di legno o metallo, riservato al passaggio a piedi."
+      },
+      {
+        "word": "trincea",
+        "def": "Lungo fosso scavato nel terreno o nella roccia per proteggere i soldati durante una guerra."
+      },
+      {
+        "word": "galleria",
+        "def": "Passaggio sotterraneo o scavato nella roccia che attraversa una montagna."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Mappa",
+      "La forma passiva con essere e venire"
+    ]
+  },
+  {
     "slug": "munichtechwalk",
     "lang": "en",
     "level": "B1",
