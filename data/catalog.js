@@ -1,5 +1,113 @@
 window.CATALOG_DATA = [
   {
+    "slug": "troislivresslowtravel",
+    "lang": "fr",
+    "level": "B2",
+    "stamp": "Français B2",
+    "title": "Trois livres à pied : du Velay aux Cévennes",
+    "subtitle": "De Lyon à Saint-Jean-du-Gard, Claire Delacroix teste sur le terrain trois ouvrages récents consacrés au voyage lent et à la randonnée, tout en maîtrisant le pronom « en » et ses difficultés.",
+    "created": "2027-01-07",
+    "user": "edwardfr",
+    "icon": {
+      "file": "icon-troislivresslowtravel.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "6121822a"
+    },
+    "searchKeywords": [
+      "france",
+      "lyon",
+      "croix-rousse",
+      "puy-en-velay",
+      "velay",
+      "langogne",
+      "lozere",
+      "florac",
+      "cevennes",
+      "saint-jean-du-gard",
+      "massif",
+      "central",
+      "slow",
+      "travel",
+      "voyage",
+      "lent",
+      "randonnee",
+      "marche",
+      "livres",
+      "librairie",
+      "train",
+      "regional",
+      "gite",
+      "causse",
+      "chataigneraie",
+      "balise",
+      "denivele",
+      "brouillard",
+      "hate",
+      "halte",
+      "veillee",
+      "pronom",
+      "en",
+      "y",
+      "grammaire",
+      "participe",
+      "passe"
+    ],
+    "vocab": [
+      {
+        "word": "randonnée",
+        "def": "Longue promenade ou excursion à pied, souvent dans la nature ou en montagne."
+      },
+      {
+        "word": "hâte",
+        "def": "Précipitation, besoin pressant de faire quelque chose très vite."
+      },
+      {
+        "word": "dénivelé",
+        "def": "Différence d'altitude entre le point le plus bas et le point le plus haut d'un parcours."
+      },
+      {
+        "word": "brouillard",
+        "def": "Nuage bas composé de fines gouttelettes d'eau qui réduit fortement la visibilité au sol."
+      },
+      {
+        "word": "balise",
+        "def": "Marque de peinture ou petit repère indiquant la direction à suivre sur un sentier."
+      },
+      {
+        "word": "gîte",
+        "def": "Hébergement rural simple et accueillant où les randonneurs peuvent dîner et passer la nuit."
+      },
+      {
+        "word": "châtaigneraie",
+        "def": "Terrain ou bois planté de châtaigniers, très caractéristique des vallées cévenoles."
+      },
+      {
+        "word": "causse",
+        "def": "Haut plateau calcaire aride et ouvert du sud du Massif central, entouré de gorges profondes."
+      },
+      {
+        "word": "halte",
+        "def": "Arrêt temporaire au cours d'un voyage ou d'une marche pour se reposer et observer les lieux."
+      },
+      {
+        "word": "veillée",
+        "def": "Réunion conviviale organisée en soirée pour discuter, lire ou partager des histoires."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Du Velay aux Cévennes : l'itinéraire",
+      "Le pronom « en » et ses pièges",
+      "Florac",
+      "Langogne",
+      "Le Puy en Velay",
+      "Lyon",
+      "Saint Jean du Gard",
+      "Parc national des Cévennes"
+    ]
+  },
+  {
     "slug": "lukasinjapan",
     "lang": "en",
     "level": "B1",

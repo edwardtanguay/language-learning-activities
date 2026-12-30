@@ -9,13 +9,17 @@
         base.setAttribute('href', '/notes/');
         document.head.appendChild(base);
 
-        var p = window.location.pathname;
-        var cleanP = p.replace(/\/index\.html$/i, '') || '/';
-        if (cleanP.length > 1) cleanP = cleanP.replace(/\/+$/, '') || '/';
-        if (p !== cleanP) {
-          try {
-            window.history.replaceState(null, '', cleanP + window.location.search + window.location.hash);
-          } catch (e) {}
+        var host = (window.location.hostname || '').toLowerCase();
+        var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '[::1]' || host === '::1' || /\.local$/.test(host);
+        if (!isLocal) {
+          var p = window.location.pathname;
+          var cleanP = p.replace(/\/index\.html$/i, '') || '/';
+          if (cleanP.length > 1) cleanP = cleanP.replace(/\/+$/, '') || '/';
+          if (p !== cleanP) {
+            try {
+              window.history.replaceState(null, '', cleanP + window.location.search + window.location.hash);
+            } catch (e) {}
+          }
         }
       }
       try {

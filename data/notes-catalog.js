@@ -16,6 +16,46 @@ window.NOTES_CATALOG = [
     ]
   },
   {
+    "user": "edwardfr",
+    "nativeLang": "en",
+    "targetLang": "fr",
+    "dates": [
+      "2026-12-30"
+    ],
+    "activities": [
+      {
+        "folderName": "troislivresslowtravel",
+        "title": "Trois livres à pied : du Velay aux Cévennes",
+        "createdDate": "2027-01-07",
+        "lang": "fr"
+      },
+      {
+        "folderName": "carnetdebretagne",
+        "title": "Le carnet de Bretagne : la carte disparue",
+        "createdDate": "2026-12-17",
+        "lang": "fr"
+      },
+      {
+        "folderName": "dimanchesaparis",
+        "title": "Les dimanches aux lisières de Paris",
+        "createdDate": "2026-12-09",
+        "lang": "fr"
+      },
+      {
+        "folderName": "voyageenbourgogne",
+        "title": "Deux semaines en Bourgogne : les prépositions en chemin",
+        "createdDate": "2026-12-02",
+        "lang": "fr"
+      },
+      {
+        "folderName": "notresalut",
+        "title": "Comprendre « Notre Salut » d'Emmanuel Marre",
+        "createdDate": "2026-11-19",
+        "lang": "fr"
+      }
+    ]
+  },
+  {
     "user": "edwardit",
     "nativeLang": "en",
     "targetLang": "it",

@@ -422,7 +422,11 @@
 
     var createdForHtml = '';
     if (data.user) {
-      var userHref = window.location.protocol === 'file:' ? 'notes/index.html?user=' + encodeURIComponent(data.user) : 'notes/' + encodeURIComponent(data.user);
+      var host = (window.location.hostname || '').toLowerCase();
+      var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '[::1]' || host === '::1' || /\.local$/.test(host);
+      var userHref = window.location.protocol === 'file:'
+        ? 'notes/index.html?user=' + encodeURIComponent(data.user)
+        : (isLocal ? 'notes/?user=' + encodeURIComponent(data.user) : 'notes/' + encodeURIComponent(data.user));
       createdForHtml = '<div class="activity-created-for">' + escapeHtml(ui.createdForPrefix) + ' <a href="' + escapeHtml(userHref) + '">' + escapeHtml(data.user) + '</a></div>';
     }
 

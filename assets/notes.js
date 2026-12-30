@@ -50,6 +50,19 @@
     function(phrase, targetLangName, nativeLangName) { return 'show me 3 practical example sentences with "' + phrase + '"' + buildExampleLangSuffix(targetLangName, nativeLangName); }
   ];
 
+  function isLocalHost() {
+    const host = (window.location.hostname || '').toLowerCase();
+    return host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '[::1]' || host === '::1' || host.endsWith('.local');
+  }
+
+  function isHttpProtocol() {
+    return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+  }
+
+  function useCleanPaths() {
+    return isHttpProtocol() && !isLocalHost();
+  }
+
   // Fix site nav links: root-relative on http(s) so SPA depth changes never break them, relative index.html on file:///
   const backLink = document.getElementById('back-link');
   const notesNavLink = document.getElementById('notes-nav-link');
@@ -58,7 +71,7 @@
     if (notesNavLink) notesNavLink.setAttribute('href', 'index.html');
   } else {
     if (backLink) backLink.setAttribute('href', '/');
-    if (notesNavLink) notesNavLink.setAttribute('href', '/notes');
+    if (notesNavLink) notesNavLink.setAttribute('href', useCleanPaths() ? '/notes' : '/notes/');
   }
 
   // Theme toggle (persisted in site_theme)
@@ -768,10 +781,6 @@
     };
   }
 
-  function isHttpProtocol() {
-    return window.location.protocol === 'http:' || window.location.protocol === 'https:';
-  }
-
   function buildQueryString(user, date) {
     const params = new URLSearchParams();
     if (user) params.set('user', user);
@@ -788,8 +797,11 @@
   }
 
   function buildHref(user, date) {
-    if (isHttpProtocol()) {
+    if (useCleanPaths()) {
       return '/notes' + buildPathSuffix(user, date);
+    }
+    if (isHttpProtocol()) {
+      return '/notes/' + buildQueryString(user, date);
     }
     return 'index.html' + buildQueryString(user, date);
   }
