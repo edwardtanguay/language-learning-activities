@@ -172,11 +172,18 @@ function getImageDimensions(filePath) {
 }
 
 function writeFileIfChanged(filePath, content) {
-  if (fs.existsSync(filePath) && fs.readFileSync(filePath, 'utf8') === content) {
-    return false;
+  let output = content;
+  if (fs.existsSync(filePath)) {
+    const existing = fs.readFileSync(filePath, 'utf8');
+    if (existing.replace(/\r\n/g, '\n') === content.replace(/\r\n/g, '\n')) {
+      return false;
+    }
+    if (existing.includes('\r\n') && !content.includes('\r\n')) {
+      output = content.replace(/\n/g, '\r\n');
+    }
   }
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, content, 'utf8');
+  fs.writeFileSync(filePath, output, 'utf8');
   return true;
 }
 
