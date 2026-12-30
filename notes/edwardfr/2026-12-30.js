@@ -2,7 +2,7 @@ window.NOTES_SESSION_DATA = window.NOTES_SESSION_DATA || {};
 window.NOTES_SESSION_DATA["edwardfr/2026-12-30"] = {
   "user": "edwardfr",
   "date": "2026-12-30",
-  "rawText": "==CORRECTIONS\n\nalors je dois commencer ici\nbon, il faut que je m'y mette\n\navec une bandage, il n'y a rien de chance de ripper la blessure\navec un pansement, il n’y a aucun risque que j’arrache la croûte maintenant\n\nje pense c'est presque le temps de partir\nje pense qu’il est grand temps de partir\n\nces trois livres, elle les glisse dans son sac\nthese three books, she slips them into her bag\n\n==VOCABULARY\n\neveryone has some more\nchacun en reprend\n\nI have dreamed of that\nj'en ai rêvé\n\ndes récits, elle en a lu des dizaines\nthe stories, she has read dozens of them\n\nn'en parle pas\ndon't talk about it\n\nimmediately\naussitôt\n\nupon his arrival\ndès son arrivée\n\nthick mist\nbrume épaisse\n\nshe realizes this:\nelle s'en rend compte:\n\nTER\nTransport Express Régional (regional train in France)\n\ngets by easily without a car\ns'en sort aisément sans voiture\n\ncrowded Alpine resorts\ndes stations alpines bondées\n\nwhere she finishes the third book\noù elle achève le troisième livre\n\nwhen evening comes, she attends a literary gathering\nle soir venu, elle assiste à une veillée littéraire\n\nthese five days were worth it\nces cinq jours en valaient la peine\n\n\n==PRONUNCIATION\n\nil est important \nt(in)-por\n\nmaison d'accueil \ndah-KÖH-yeh\n\ngîte \nzheet\n\ndu village \nvee-LAHZH\n\net elle en parlera\nay-ell\n\nles deux autres livres paraîtront\npah-ray-TR(ON)\n\n\n\n",
+  "rawText": "==CORRECTIONS\n\nalors je dois commencer ici\nbon, il faut que je m'y mette\n\navec une bandage, il n'y a rien de chance de ripper la blessure\navec un pansement, il n’y a aucun risque que j’arrache la croûte maintenant\n\nje pense c'est presque le temps de partir\nje pense qu’il est grand temps de partir\n\nces trois livres, elle les glisse dans son sac\nthese three books, she slips them into her bag\n\n==VOCABULARY\n\neveryone has some more\nchacun en reprend\n\nI have dreamed of that\nj'en ai rêvé\n\ndes récits, elle en a lu des dizaines\nthe stories, she has read dozens of them\n\nn'en parle pas\ndon't talk about it\n\nimmediately\naussitôt\n\nupon his arrival\ndès son arrivée\n\nthick mist\nbrume épaisse\n\nshe realizes this:\nelle s'en rend compte:\n\nTER\nTransport Express Régional (regional train in France)\n\ngets by easily without a car\ns'en sort aisément sans voiture\n\ncrowded Alpine resorts\ndes stations alpines bondées\n\nwhere she finishes the third book\noù elle achève le troisième livre\n\nwhen evening comes, she attends a literary gathering\nle soir venu, elle assiste à une veillée littéraire\n\nthese five days were worth it\nces cinq jours en valaient la peine\n\n\n==PRONUNCIATION\n\nil est important \nt(in)-por\n\nmaison d'accueil \ndah-KÖH-yeh\n\ngîte \nzheet\n\ndu village \nvee-LAHZH\n\net elle en parlera\nay-ell\n\nles deux autres livres paraîtront\npah-ray-TR(ON)\n\nsur les troncs et \ntr(on)-ay\n\nces cinq jours\ns(in)-zhur\n\net elle en parlera longtemps\nay-ell\n",
   "corrections": [
     {
       "front": "alors je dois commencer ici",
@@ -103,6 +103,18 @@ window.NOTES_SESSION_DATA["edwardfr/2026-12-30"] = {
     {
       "front": "les deux autres livres paraîtront",
       "back": "pah-ray-TR(ON)"
+    },
+    {
+      "front": "sur les troncs et",
+      "back": "tr(on)-ay"
+    },
+    {
+      "front": "ces cinq jours",
+      "back": "s(in)-zhur"
+    },
+    {
+      "front": "et elle en parlera longtemps",
+      "back": "ay-ell"
     }
   ]
 };
