@@ -422,7 +422,7 @@
 
     var createdForHtml = '';
     if (data.user) {
-      var userHref = window.location.protocol === 'file:' ? 'notes/' + encodeURIComponent(data.user) + '/index.html' : 'notes/' + encodeURIComponent(data.user);
+      var userHref = window.location.protocol === 'file:' ? 'notes/index.html?user=' + encodeURIComponent(data.user) : 'notes/' + encodeURIComponent(data.user);
       createdForHtml = '<div class="activity-created-for">' + escapeHtml(ui.createdForPrefix) + ' <a href="' + escapeHtml(userHref) + '">' + escapeHtml(data.user) + '</a></div>';
     }
 

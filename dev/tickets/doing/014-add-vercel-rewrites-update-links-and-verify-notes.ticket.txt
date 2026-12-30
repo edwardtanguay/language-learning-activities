@@ -1,0 +1,92 @@
+TICKET: 014
+TITLE: Add Vercel rewrites, update links/syntax checks/docs, and verify Notes end-to-end
+PHASE: Phase 1 — Notes Shared Engine Refactor (Zero External Behavior Change)
+DEPENDS ON: 013
+DESIGN SPEC: docs/superpowers/specs/2026-12-30-notes-shared-engine-refactor-design.md
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+With the shared Notes engine (Ticket 012) and per-date JS generator (Ticket 013) in
+place, wire up Vercel clean-URL rewrites and legacy redirects, update offline activity
+links and syntax validation, refresh repository docs, and perform full end-to-end
+verification across online HTTP and offline `file:///` flows.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Update `vercel.json`:
+   - Add `rewrites` so clean Notes URLs serve the single `notes/index.html` without ever
+     intercepting static `.js` data files:
+     * `{ "source": "/notes/:user([^/.]+)", "destination": "/notes/index.html" }`
+     * `{ "source": "/notes/:user([^/.]+)/:date(\\d{4}-\\d{2}-\\d{2})", "destination": "/notes/index.html" }`
+   - Add permanent `redirects` for bookmarked legacy `index.html` paths:
+     * `{ "source": "/notes/:user/index.html", "destination": "/notes/:user", "permanent": true }`
+     * `{ "source": "/notes/:user/:date/index.html", "destination": "/notes/:user/:date", "permanent": true }`
+   - Preserve all existing `/improve`, `/topics`, and `/activities` redirects and
+     `"trailingSlash": false` / `"outputDirectory": "."`.
+
+2. Update offline user link in `assets/activity.js`:
+   - Update the `"Created for <user>"` link on `file:` protocol from:
+     `notes/<user>/index.html`
+     to:
+     `notes/index.html?user=<user>`
+   - Keep `notes/<user>` unchanged on `http:` / `https:`.
+
+3. Extend `check-syntax.js`:
+   - Validate `data/notes-catalog.js`.
+   - Validate all `notes/<user>/*.js` files.
+   - Validate inline `<script>` tags in `notes/index.html` (in addition to `index.html`
+     and `activity.html`).
+   - Confirm `assets/notes.js` is already checked via the `assets/*.js` loop.
+
+4. Update documentation (`AGENTS.md` and `README.md`):
+   - Document the new Notes shared engine layout (`notes/index.html`, `assets/notes.css`,
+     `assets/notes.js`, `data/notes-catalog.js`, `notes/<user>/<date>.js`), `vercel.json`
+     rewrites, and what `npm run pd` generates when adding a new `.dpod.spc.txt` file.
+
+5. End-to-end verification:
+   - Run `node check-syntax.js` (0 errors).
+   - Run `npm run pd` twice (verify idempotency) and test adding/removing a temporary
+     sample `.dpod.spc.txt` file to confirm ONLY one new `notes/<user>/<date>.js` file
+     and a one-line `data/notes-catalog.js` change are produced (then clean up the
+     temporary file and re-run `npm run pd`).
+   - Verify in a real browser (using a local HTTP server honoring the `vercel.json`
+     rewrites AND via `file:///`):
+     * `/notes`: grouped users render, clicking a user navigates via SPA to `/notes/<user>`.
+     * `/notes/edwardit`: loads all `edwardit` session `.js` files, displays assigned
+       activities, phrase search with highlights & Google/Translate actions, per-date
+       progress badges, and Reinforce / Top Learned Phrases.
+     * `/notes/edwardit/2026-12-29` (direct reload): loads ONLY `notes/edwardit/2026-12-29.js`
+       (no 404s on CSS/JS/images), renders Corrections & Vocabulary flashcards, flipping,
+       Learned / Wait / Useful rank / Favorite / Hide actions, Raw Notes modal, Clear all /
+       Set all learned modals, permalink copy (`https://language-learning-activities.vercel.app/notes/edwardit/2026-12-29`),
+       and dark/light theme toggle.
+     * Browser Back/Forward (`popstate`) between `/notes`, `/notes/edwardit`, and
+       `/notes/edwardit/2026-12-29` works smoothly without stale renders.
+     * Invalid routes (`/notes/doesnotexist`, `/notes/edwardit/1999-01-01`) fall back
+       gracefully and normalize the URL.
+     * Existing `localStorage` progress keys read and persist identically.
+     * Clicking `"Created for edwardit"` on an activity page opens `edwardit`'s notes
+       cleanly both online and on `file:///`.
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- `vercel.json` must remain valid JSON and must NOT rewrite `/notes/<user>/<date>.js`
+  requests to `notes/index.html`.
+- Keep all existing root `index.html` and `activity.html` behavior untouched.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `vercel.json` validates as JSON and includes the Notes rewrites and legacy
+      `index.html` redirects without breaking static `.js` serving.
+- [ ] `assets/activity.js` links to `notes/index.html?user=<user>` on `file:///` and
+      `notes/<user>` on `http(s)`.
+- [ ] `node check-syntax.js` checks `assets/notes.js`, `data/notes-catalog.js`, all
+      `notes/*/*.js`, and `notes/index.html` inline scripts and passes with 0 errors.
+- [ ] `AGENTS.md` and `README.md` accurately reflect the refactored Notes architecture.
+- [ ] All browser checks (HTTP with rewrites + `file:///`, all 3 views, SPA nav,
+      `localStorage`, search, reinforce, flashcards, raw notes, theme toggle, zero console
+      or network errors) pass cleanly.

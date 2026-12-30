@@ -1,0 +1,104 @@
+TICKET: 012
+TITLE: Extract shared assets/notes.css, assets/notes.js, and thin notes/index.html shell
+PHASE: Phase 1 — Notes Shared Engine Refactor (Zero External Behavior Change)
+DEPENDS ON: None
+DESIGN SPEC: docs/superpowers/specs/2026-12-30-notes-shared-engine-refactor-design.md
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+`notes/index.html` is currently a monolithic ~6,645-line file (~210 KB) containing all
+CSS, HTML markup, and interactive JavaScript for Language Improvement Notes. Because
+`scripts/parse-data.js` clones this entire file into every `notes/<user>/index.html`
+and `notes/<user>/<date>/index.html`, adding a single day of notes duplicates thousands
+of lines of identical code.
+
+Extract the styling and interactive engine into shared assets (`assets/notes.css` and
+`assets/notes.js`) and slim `notes/index.html` down to a ~90-line static shell — matching
+the shared-engine architecture already used by `activity.html` + `assets/activity.{css,js}`.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Create `assets/notes.css`:
+   - Extract the entire `<style>` block from `notes/index.html` unchanged.
+   - Add minimal light/dark styles for the transient session loading state and load-error
+     fallback (Retry button + Back link) inside `#view-container`.
+
+2. Create `assets/notes.js`:
+   - Extract the interactive engine from `notes/index.html` as a classic `<script>` IIFE.
+   - Replace inline `NOTES_DATA` / `NOTES_SCOPE` dependencies with:
+     * `window.NOTES_CATALOG` (array of `{ user, nativeLang, targetLang, dates: [...], activities: [...] }`).
+     * `window.NOTES_SESSION_DATA` (map keyed by `"<user>/<YYYY-MM-DD>"` populated by
+       dynamically loaded `notes/<user>/<date>.js` files).
+   - Implement a classic-script session loader `loadSession(user, date)`:
+     * Returns `Promise.resolve(cached)` immediately if `window.NOTES_SESSION_DATA[key]`
+       is already loaded.
+     * Deduplicates concurrent in-flight loads via a `pendingSessionLoads` Map.
+     * Injects `<script src="<encodeURIComponent(user)>/<encodeURIComponent(date)>.js">`
+       (resolves to `/notes/<user>/<date>.js` on HTTP(S) via `<base href="/notes/">` and
+       to `file:///.../notes/<user>/<date>.js` offline).
+     * Resolves with the loaded session object on `onload`; cleans up the `<script>` tag
+       and pending map entry on `onerror` or missing key so retry works cleanly.
+   - Upgrade `renderRoute(route)` to async with an incrementing `activeRouteToken` race
+     guard so rapid clicks or `popstate` back/forward navigation never render stale views:
+     * Root (`/notes`): renders synchronously from `window.NOTES_CATALOG` (0 extra loads).
+     * Date view (`/notes/<user>/<date>`): loads ONLY `notes/<user>/<date>.js` and renders
+       Corrections / Vocabulary / Pronunciation flashcards + Raw Notes modal.
+     * User view (`/notes/<user>`): loads all `userCatalogObj.dates` in parallel via
+       `Promise.allSettled`, builds the user's loaded `dates` array in catalog order so
+       per-date progress %, cross-date phrase search, and Reinforce / Top Learned Phrases
+       work identically, and shows a non-blocking warning banner if any dates failed.
+     * Show a subtle inline loading message only when uncached; on date load failure,
+       render a clear error state with Retry and Back-to-user links.
+   - Update routing & URL helpers:
+     * HTTP(S): `/notes`, `/notes/<user>`, `/notes/<user>/<date>`, with
+       `shouldHandleSpaClick()` returning `isHttpProtocol()` for unmodified primary clicks
+       so all 3 views navigate via instant SPA `history.pushState`.
+     * Offline `file:///`: `index.html`, `index.html?user=<user>`,
+       `index.html?user=<user>&date=<date>` using standard `<a href>` navigation.
+     * `getRouteFromLocation()` parses pathname on HTTP(S) first, falling back to
+       `?user=&date=` query params; unknown `user` falls back to root and unknown `date`
+       falls back to the user view, normalizing invalid URLs via `history.replaceState`
+       on HTTP(S).
+     * Fix relative asset paths (`THINKING_ICON_SRC`, back/notes nav links, activity links)
+       so they work cleanly both online (at any URL depth) and offline via `file:///`.
+
+3. Slim down `notes/index.html` (~90 lines):
+   - Keep the pre-paint `<head>` boot script for HTTP(S) trailing-slash/`index.html` URL
+     cleanup and `site_theme` dark-mode initialization.
+   - In that same `<head>` script (before any `<link>`/`<script>` tags), inject
+     `<base href="/notes/">` (`document.createElement('base')`) ONLY when
+     `window.location.protocol === 'http:' || window.location.protocol === 'https:'` so
+     all relative asset paths work identically at `/notes`, `/notes/<user>`, and
+     `/notes/<user>/<date>` while remaining `file:///`-compatible offline.
+   - Keep generic static SEO/OpenGraph metadata (`Language Improvement Notes`) and
+     `<link rel="icon" type="image/svg+xml" href="../images/og-notes.svg">`.
+   - Reference `../assets/notes.css`, `../data/notes-catalog.js`, and `../assets/notes.js`.
+   - Keep the exact static DOM shell (`.utility-bar`, `.handout-sheet`, `#breadcrumb-bar`,
+     `#view-container`, `#handout-footer`, `#confirm-modal-overlay`,
+     `#raw-notes-modal-overlay`).
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Zero changes to any `localStorage` keys (`learned`, `testCounts`, `wait`, `hidden`,
+  `favorites`, `usefulRanks`, `openCards`, `site_theme`, `site_native_lang`,
+  `reinforce_mode`) so existing learner progress is 100% preserved.
+- Must work as classic `<script>` tags with zero build step and zero `fetch()` calls so
+  offline `file:///` works without CORS errors.
+- Avoid `<base>` injection on `file:///` (must only run on `http:` / `https:`).
+- Clicking any date pill from `/notes/<user>` after dates are loaded must hit the
+  in-memory `window.NOTES_SESSION_DATA` cache with zero loading flicker.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `assets/notes.css` contains all notes styles (plus minimal loading/error styles).
+- [ ] `assets/notes.js` passes `node --check assets/notes.js` with 0 errors.
+- [ ] `notes/index.html` is a clean ~90-line static shell with no embedded `NOTES_DATA`
+      block and no inline `<style>` or app logic.
+- [ ] All `localStorage` key helper functions in `assets/notes.js` are byte-for-byte
+      compatible with the pre-refactor keys.
+- [ ] Inline `<head>` script in `notes/index.html` parses cleanly and injects
+      `<base href="/notes/">` only on HTTP(S).

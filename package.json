@@ -4,7 +4,8 @@
   "private": true,
   "description": "Self-contained language learning activities and worksheets",
   "scripts": {
-    "pd": "node scripts/parse-data.js"
+    "pd": "node scripts/parse-data.js",
+    "nn": "node scripts/new-notes.js"
   }
 }
 
