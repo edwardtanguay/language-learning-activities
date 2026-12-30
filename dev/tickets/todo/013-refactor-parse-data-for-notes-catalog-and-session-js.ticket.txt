@@ -1,0 +1,102 @@
+TICKET: 013
+TITLE: Refactor scripts/parse-data.js to emit data/notes-catalog.js and notes/<user>/<date>.js
+PHASE: Phase 1 — Notes Shared Engine Refactor (Zero External Behavior Change)
+DEPENDS ON: 012
+DESIGN SPEC: docs/superpowers/specs/2026-12-30-notes-shared-engine-refactor-design.md
+
+================================================================================
+GOAL & CONTEXT
+================================================================================
+With the shared Notes engine extracted in Ticket 012, `scripts/parse-data.js` (`npm run pd`)
+still clones `notes/index.html` into every `notes/<user>/index.html` and
+`notes/<user>/<date>/index.html`.
+
+Refactor the Notes sync step in `scripts/parse-data.js` so that `npm run pd` generates
+ONLY pure JavaScript data files:
+- `data/notes-catalog.js` (`window.NOTES_CATALOG = [...]`)
+- `notes/<user>/<YYYY-MM-DD>.js` (`window.NOTES_SESSION_DATA["<user>/<date>"] = {...}`)
+and automatically removes all legacy per-user `index.html` files and per-date
+`notes/<user>/<date>/` subdirectories.
+
+================================================================================
+SCOPE & DELIVERABLES
+================================================================================
+1. Refactor Notes generation in `scripts/parse-data.js`:
+   - Keep `parseNotesConfig()`, `parseNotesFile()`, `parseNotesData()`, and
+     user-to-activities mapping logic 100% unchanged.
+   - Add `NOTES_CATALOG_PATH = path.join(ROOT_DIR, 'data', 'notes-catalog.js')`.
+   - Replace `syncNotesPages(activities)` with `syncNotesData(activities)` (called at the
+     end of `main()`):
+     * For each user in `data`:
+       - Ensure `notes/<user>/` directory exists.
+       - For each `dateObj` in `userObj.dates`, write `notes/<user>/<dateObj.date>.js` via
+         `writeFileIfChanged` with deterministic formatting:
+         ```js
+         window.NOTES_SESSION_DATA = window.NOTES_SESSION_DATA || {};
+         window.NOTES_SESSION_DATA["<user>/<date>"] = {
+           user: "<user>",
+           date: "<date>",
+           rawText: "...",
+           corrections: [...],
+           vocabulary: [...],
+           pronunciation: [...]
+         };
+         ```
+       - Clean up obsolete artifacts inside `notes/<user>/`:
+         * Delete legacy `index.html` if present.
+         * Delete legacy `<YYYY-MM-DD>/` subdirectories (or any unexpected subdirectories).
+         * Delete stale `<date>.js` files that are no longer in `expectedDateFiles`.
+     * Remove any stale user subdirectories under `notes/` no longer present in `data`
+       (never deleting `notes/index.html`).
+     * Write `data/notes-catalog.js` via `writeFileIfChanged`:
+       ```js
+       window.NOTES_CATALOG = [
+         {
+           user: "...",
+           nativeLang: "...",
+           targetLang: "...",
+           dates: ["YYYY-MM-DD", ...],
+           activities: [{ folderName, title, createdDate, lang }, ...]
+         }
+       ];
+       ```
+     * Do NOT read or modify `notes/index.html` (it remains a purely static shell).
+     * Log a clear summary of generated/updated session JS files and `data/notes-catalog.js`.
+   - Remove obsolete Notes HTML-cloning helpers no longer used anywhere in
+     `scripts/parse-data.js` (`buildNotesSeoMetaBlock`, `renderNotesHtmlVariant`,
+     `buildDateDescription`, and `NOTES_HTML_PATH` / `NOTES_LANG_NAMES` / `escapeHtmlAttr`
+     if unused elsewhere).
+
+2. Run `npm run pd` to migrate all existing notes in the repository:
+   - Verify all 10 existing users and all existing sessions in `data/notes/*.dpod.spc.txt`
+     produce clean `notes/<user>/<date>.js` files and `data/notes-catalog.js`.
+   - Verify all legacy `notes/<user>/index.html` files and `notes/<user>/<date>/` folders
+     are removed cleanly.
+   - Run `npm run pd` a second time and verify 0 files are updated (strict idempotency).
+
+================================================================================
+CONSTRAINTS & EDGE CASES
+================================================================================
+- Never overwrite or delete `notes/index.html`.
+- Preserve exact sorting order: users sorted alphabetically, each user's `dates` sorted
+  newest-first (`YYYY-MM-DD` descending), and each user's `activities` sorted by
+  `createdDate` descending then `title` ascending.
+- All generated `.js` files must use `JSON.stringify(..., null, 2)` and safely handle
+  special characters (quotes, newlines, Unicode, `</script>` if ever present).
+- Running `npm run pd` must remain 100% unchanged for all `activities/` syncing and
+  `data/catalog.js` generation.
+
+================================================================================
+ACCEPTANCE CRITERIA & VERIFICATION
+================================================================================
+- [ ] `npm run pd` exits with code 0 and logs the synced session `.js` files and
+      `data/notes-catalog.js`.
+- [ ] Running `npm run pd` a second time reports 0 updated notes files and produces zero
+      git diff (strictly idempotent).
+- [ ] Every `data/notes/<user>-<date>.dpod.spc.txt` has a matching
+      `notes/<user>/<date>.js` file containing its `rawText`, `corrections`, `vocabulary`,
+      and `pronunciation` arrays.
+- [ ] Zero `notes/<user>/index.html` files and zero `notes/<user>/<date>/` directories
+      remain in the repo.
+- [ ] `data/notes-catalog.js` and every `notes/*/*.js` file pass `node --check`.
+- [ ] `data/catalog.js` and `activities/*/data.js` are unaffected.

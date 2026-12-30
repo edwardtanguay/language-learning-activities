@@ -71,8 +71,10 @@ un corridore, due corridori
 a corridor, two corridors
 un corridoio, due corridoi
 
-cosa compri? 
+==VOCABULARY
+
 what are you buying
+cosa compri? 
 
 to whom should the pen be given?
 a chi si da la penna?
