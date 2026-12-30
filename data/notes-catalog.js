@@ -24,6 +24,12 @@ window.NOTES_CATALOG = [
     ],
     "activities": [
       {
+        "folderName": "plasticodysseydrom",
+        "title": "Plastic Odyssey : un navire dans les cinq DROM",
+        "createdDate": "2027-01-08",
+        "lang": "fr"
+      },
+      {
         "folderName": "troislivresslowtravel",
         "title": "Trois livres à pied : du Velay aux Cévennes",
         "createdDate": "2027-01-07",

@@ -1,5 +1,110 @@
 window.CATALOG_DATA = [
   {
+    "slug": "plasticodysseydrom",
+    "lang": "fr",
+    "level": "B1",
+    "stamp": "Français B1",
+    "title": "Plastic Odyssey : un navire dans les cinq DROM",
+    "subtitle": "De Marseille à Mayotte, l'officier de la marine marchande Simon Bernard mène un navire-laboratoire à travers les cinq départements d'outre-mer pour recycler le plastique, tout en maîtrisant « à » et « de ».",
+    "created": "2027-01-08",
+    "user": "edwardfr",
+    "icon": {
+      "file": "icon-plasticodysseydrom.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "31e9f84c"
+    },
+    "searchKeywords": [
+      "france",
+      "outre-mer",
+      "drom",
+      "plastic",
+      "odyssey",
+      "simon",
+      "bernard",
+      "marseille",
+      "guyane",
+      "cayenne",
+      "degrad-des-cannes",
+      "saint-laurent-du-maroni",
+      "guadeloupe",
+      "pointe-a-pitre",
+      "martinique",
+      "fort-de-france",
+      "reunion",
+      "le port",
+      "mayotte",
+      "longoni",
+      "exploi",
+      "acted",
+      "chido",
+      "recyclage",
+      "plastique",
+      "ocean",
+      "escale",
+      "dechet",
+      "broyeur",
+      "periple",
+      "quai",
+      "enjeu",
+      "atelier",
+      "tri",
+      "filiere",
+      "littoral",
+      "grammaire",
+      "prepositions",
+      "de",
+      "a"
+    ],
+    "vocab": [
+      {
+        "word": "périple",
+        "def": "Long voyage comportant de nombreuses étapes sur une grande distance."
+      },
+      {
+        "word": "déchet",
+        "def": "Objet ou matière que l'on jette parce qu'il n'a plus d'utilité."
+      },
+      {
+        "word": "escale",
+        "def": "Arrêt temporaire d'un navire ou d'un avion dans un port ou un aéroport au cours d'un trajet."
+      },
+      {
+        "word": "broyeur",
+        "def": "Appareil qui découpe ou écrase une matière solide en tout petits fragments."
+      },
+      {
+        "word": "littoral",
+        "def": "Zone où la terre rencontre la mer ou l'océan, incluant les côtes, les plages et les ports."
+      },
+      {
+        "word": "quai",
+        "def": "Bord aménagé d'un port où les navires s'amarrent pour embarquer ou accueillir du public."
+      },
+      {
+        "word": "atelier",
+        "def": "Espace équipé d'outils ou de machines pour fabriquer, réparer ou former des participants."
+      },
+      {
+        "word": "filière",
+        "def": "Ensemble organisé d'acteurs et d'étapes qui collectent, transforment et valorisent une même ressource."
+      },
+      {
+        "word": "enjeu",
+        "def": "Question essentielle ou défi majeur dont dépend la réussite d'une action."
+      },
+      {
+        "word": "tri",
+        "def": "Action de séparer des objets ou des matières selon leur catégorie avant de les recycler."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "L'itinéraire de Plastic Odyssey dans les cinq DROM",
+      "Grammaire B1 : « à » ou « de » ?"
+    ]
+  },
+  {
     "slug": "troislivresslowtravel",
     "lang": "fr",
     "level": "B2",
