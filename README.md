@@ -20,6 +20,16 @@ Worksheets created with AI for self-study, tandem meetups, and online language c
 ## Editing an Activity
 To edit reading text, quizzes, vocabulary, or links, edit only **`activities/<slug>/data.js`**. To add images, icons, teacher questions, or related links, drop assets into `import-images/` or `import-text/import.dpod.txt` and run `npm run pd`.
 
+## Creating a New Notes File (`npm run nn`)
+Use `npm run nn` to scaffold a new Language Improvement Notes file in `data/notes/<user>-<YYYY-MM-DD>.dpod.spc.txt` with the three category headers (`==CORRECTIONS`, `==VOCABULARY`, `==PRONUNCIATION`) and space between them:
+
+- `npm run nn` — creates today's notes file for the default user (`edwardit`).
+- `npm run nn kathrin` — creates today's notes file for `kathrin` (any user listed in `data/notes/_config.txt`, matched case-insensitively).
+- `npm run nn 2026-12-31` — creates a notes file for `edwardit` on a specific date.
+- `npm run nn kathrin 2026-12-31` — creates a notes file for `kathrin` on a specific date.
+
+Existing files are never overwritten. After filling in your notes, run `npm run pd` to generate `notes/<user>/<date>.js` and update `data/notes-catalog.js`.
+
 ## Made by
 The project was created by Edward Tanguay. See more projects by [Edward](https://tanguay.info).
 
