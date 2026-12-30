@@ -585,6 +585,11 @@ html[data-theme="dark"] .breadcrumb-progress.is-complete {
   opacity: 1;
 }
 
+.breadcrumb-progress-compact {
+  display: none;
+  font-variant-numeric: tabular-nums;
+}
+
 .breadcrumb-back-indicator {
   display: none;
   position: absolute;
@@ -975,6 +980,10 @@ html[data-theme="dark"] .nav-pill-date.is-most-recent.is-complete:hover {
   color: var(--ink-muted);
 }
 
+.nav-pill-date.is-most-recent .nav-pill-date-full-mobile {
+  display: none;
+}
+
 .nav-pill-date.is-most-recent.is-complete .nav-pill-date-full {
   color: var(--correct-green);
   opacity: 0.9;
@@ -1025,6 +1034,27 @@ html[data-theme="dark"] .nav-pill-date.is-most-recent.is-complete:hover {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+}
+
+.nav-pill-date-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.nav-pill-date-count {
+  font-family: var(--font-typewriter);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--recent-progress-yellow);
+}
+
+.nav-pill-date-count.is-complete,
+.nav-pill-date.is-complete .nav-pill-date-count {
+  color: var(--correct-green);
 }
 
 .nav-pill-wait-countdown {
@@ -1340,7 +1370,7 @@ html[data-theme="dark"] .user-search-hl {
 
 .top-learned-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
@@ -1354,6 +1384,71 @@ html[data-theme="dark"] .user-search-hl {
   text-transform: uppercase;
   color: var(--ink-main);
   margin-bottom: 0;
+}
+
+.top-learned-heading-mobile {
+  display: none;
+}
+
+.top-learned-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.top-learned-reload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--action-neutral-bg);
+  border: 1px solid var(--action-neutral-border);
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.top-learned-reload-btn:hover,
+.top-learned-reload-btn:focus-visible {
+  background-color: var(--paper-sheet);
+  border-color: var(--ink-border);
+  color: var(--ink-main);
+}
+
+.top-learned-reload-btn:focus-visible {
+  outline: 2px solid var(--stamp-blue);
+  outline-offset: 2px;
+}
+
+.top-learned-reload-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+@keyframes topLearnedReloadSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.top-learned-reload-btn.is-spinning svg {
+  animation: topLearnedReloadSpin 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-learned-reload-btn.is-spinning svg {
+    animation: none;
+  }
 }
 
 .top-learned-header-links {
@@ -1413,10 +1508,14 @@ html[data-theme="dark"] .user-search-hl {
 
 .top-learned-card {
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   background-color: var(--card-bg);
   border: 1.5px solid var(--item-lang-color, var(--ink-border));
   border-radius: 4px;
-  padding: 10px 14px;
+  padding: 10px 10px 10px 14px;
   cursor: pointer;
   text-align: left;
   font-family: var(--font-ui);
@@ -1426,6 +1525,58 @@ html[data-theme="dark"] .user-search-hl {
   color: var(--correct-green);
   transition: background-color 0.14s ease, border-color 0.14s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.top-learned-phrase-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.top-learned-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.top-learned-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted);
+  opacity: 0.52;
+  cursor: pointer;
+  transition: opacity 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.top-learned-action-btn:hover,
+.top-learned-action-btn:focus-visible {
+  opacity: 1;
+  color: var(--ink-main);
+  background-color: var(--pill-bg);
+}
+
+.top-learned-action-btn.is-delete:hover,
+.top-learned-action-btn.is-delete:focus-visible {
+  color: var(--wrong-red);
+}
+
+.top-learned-action-btn:focus-visible {
+  outline: 2px solid var(--stamp-blue);
+  outline-offset: 1px;
+}
+
+.top-learned-action-btn svg {
+  width: 14.5px;
+  height: 14.5px;
+  display: block;
 }
 
 .top-learned-card:hover {
@@ -3267,6 +3418,18 @@ html[data-theme="dark"] .raw-notes-paper-btn:hover {
     font-size: 13px;
   }
 
+  .breadcrumb-progress.is-date-view {
+    gap: 3px;
+  }
+
+  .breadcrumb-progress.is-date-view .breadcrumb-progress-text {
+    display: none;
+  }
+
+  .breadcrumb-progress.is-date-view .breadcrumb-progress-compact {
+    display: inline;
+  }
+
   .breadcrumb-progress.is-complete,
   html[data-theme="dark"] .breadcrumb-progress.is-complete {
     font-size: 15.5px;
@@ -3276,6 +3439,10 @@ html[data-theme="dark"] .raw-notes-paper-btn:hover {
     width: 28px;
     height: 28px;
     margin-right: -3px;
+  }
+
+  .breadcrumb-progress.is-date-view.is-complete .breadcrumb-medal {
+    margin-right: 1px;
   }
 
   .breadcrumb-medal .status-icon-medal {
@@ -3334,6 +3501,37 @@ html[data-theme="dark"] .raw-notes-paper-btn:hover {
 
   .nav-pill-date.is-most-recent .nav-pill-date-full {
     font-size: 13.5px;
+  }
+
+  .nav-pill-date.is-most-recent .nav-pill-date-full-desktop {
+    display: none;
+  }
+
+  .nav-pill-date.is-most-recent .nav-pill-date-full-mobile {
+    display: block;
+  }
+
+  .nav-pill-date-count {
+    font-size: 11.5px;
+  }
+
+  .top-learned-heading-desktop {
+    display: none;
+  }
+
+  .top-learned-heading-mobile {
+    display: inline;
+  }
+
+  .top-learned-card {
+    padding: 10px 8px 10px 12px;
+    gap: 6px;
+  }
+
+  .top-learned-action-btn {
+    width: 28px;
+    height: 28px;
+    opacity: 0.65;
   }
 
   .nav-pill-progress-pct {

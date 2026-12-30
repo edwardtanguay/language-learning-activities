@@ -15,7 +15,8 @@
   const CLOSE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
   const WRONG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
   const RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-  const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>';
+  const EXAMPLES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>';
+  const RELOAD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>';
   const GOOGLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>';
   const THINKING_ICON_SRC = (window.location.protocol === 'file:') ? '../images/icon-thinking.png' : '/images/icon-thinking.png';
   const THINKING_SVG = '<img class="status-icon-thinking" src="' + THINKING_ICON_SRC + '" alt="" aria-hidden="true">';
@@ -957,14 +958,14 @@
     return span;
   }
 
-  function makeBreadcrumbTrack(progress, targetLang) {
+  function makeBreadcrumbTrack(progress, targetLang, isDateView) {
     const track = document.createElement('span');
     track.className = 'breadcrumb-track';
     applyLangStyle(track, targetLang, 'has-lang');
     breadcrumbTrackEl = track;
     if (progress && typeof progress.total === 'number') {
       const pctEl = document.createElement('span');
-      pctEl.className = 'breadcrumb-progress';
+      pctEl.className = 'breadcrumb-progress' + (isDateView ? ' is-date-view' : '');
       breadcrumbProgressEl = pctEl;
       updateBreadcrumbProgress(progress.learned, progress.total, { isWaiting: Boolean(progress.isWaiting) });
       track.appendChild(pctEl);
@@ -984,6 +985,7 @@
     if (!breadcrumbProgressEl) return;
     const safeTotal = total > 0 ? total : 0;
     const safeLearned = learned > 0 ? Math.min(learned, safeTotal) : 0;
+    const remaining = Math.max(0, safeTotal - safeLearned);
     const pct = safeTotal > 0 ? Math.round((safeLearned / safeTotal) * 100) : 0;
     const summary = safeLearned + ' of ' + safeTotal + ' learned';
     const isComplete = safeTotal > 0 && safeLearned === safeTotal;
@@ -995,14 +997,19 @@
     const isRamping = !showCompleteUi && greenRatio > 0;
     if (showCompleteUi) {
       const medalClass = celebrateMedal ? 'breadcrumb-medal is-celebrating' : 'breadcrumb-medal';
-      breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="' + medalClass + '" aria-hidden="true">' + MEDAL_SVG + '</span>';
-    } else if (isWaiting) {
-      breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="breadcrumb-waiting" aria-hidden="true">' + CLOCK_WAIT_SVG + '</span>';
+      breadcrumbProgressEl.innerHTML =
+        '<span class="breadcrumb-progress-text">' + safeLearned + ' learned</span>' +
+        '<span class="' + medalClass + '" aria-hidden="true">' + MEDAL_SVG + '</span>' +
+        '<span class="breadcrumb-progress-compact">' + safeLearned + '</span>';
     } else {
-      breadcrumbProgressEl.innerHTML = '<span>' + pct + '%</span><span class="breadcrumb-working" aria-hidden="true">' + HAMMER_SVG + '</span>';
+      breadcrumbProgressEl.innerHTML =
+        '<span class="breadcrumb-progress-text">' + remaining + ' to go</span>' +
+        '<span class="breadcrumb-working" aria-hidden="true">' + HAMMER_SVG + '</span>' +
+        '<span class="breadcrumb-progress-compact">' + remaining + '</span>';
     }
+    const statusLabel = showCompleteUi ? (safeLearned + ' learned') : (remaining + ' to go');
     breadcrumbProgressEl.title = summary;
-    breadcrumbProgressEl.setAttribute('aria-label', pct + '% (' + summary + ')');
+    breadcrumbProgressEl.setAttribute('aria-label', statusLabel + ' (' + summary + ')');
     breadcrumbProgressEl.classList.toggle('is-complete', showCompleteUi);
     breadcrumbProgressEl.classList.toggle('is-ramping', isRamping);
     if (isRamping) {
@@ -1058,7 +1065,7 @@
     breadcrumbEl.appendChild(usersCrumb);
     if (!dateObj) {
       breadcrumbEl.appendChild(makeBreadcrumbCurrent(userObj.user, userObj.targetLang));
-      breadcrumbEl.appendChild(makeBreadcrumbTrack(getUserProgress(userObj), userObj.targetLang));
+      breadcrumbEl.appendChild(makeBreadcrumbTrack(getUserProgress(userObj), userObj.targetLang, false));
       return;
     }
     const userCrumb = makeBreadcrumbLink(userObj.user, userObj.user, null, userObj.targetLang);
@@ -1072,7 +1079,7 @@
     const dateCrumb = makeBreadcrumbCurrent(dateObj.date, userObj.targetLang, 'breadcrumb-date');
     breadcrumbDateEl = dateCrumb;
     breadcrumbEl.appendChild(dateCrumb);
-    breadcrumbEl.appendChild(makeBreadcrumbTrack(getDateProgress(userObj.user, dateObj), userObj.targetLang));
+    breadcrumbEl.appendChild(makeBreadcrumbTrack(getDateProgress(userObj.user, dateObj), userObj.targetLang, true));
   }
 
   function renderUsersView() {
@@ -1195,6 +1202,18 @@
     }
   }
 
+  function formatShortEnglishDate(isoDate) {
+    const m = String(isoDate || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return '';
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(d.getTime())) return '';
+    try {
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(/,/g, '');
+    } catch (e) {
+      return '';
+    }
+  }
+
   function normalizeSearchText(str) {
     try {
       return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -1284,14 +1303,19 @@
     return out;
   }
 
-  function createTopLearnedPhraseCard(entry, targetLang) {
+  function createTopLearnedPhraseCard(entry, userObj) {
     const phrase = String(entry.correctText || '').trim();
+    const targetLang = userObj && userObj.targetLang;
     const card = document.createElement('div');
     card.className = 'top-learned-card';
     applyLangStyle(card, targetLang, 'has-lang');
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-pressed', 'false');
+
+    const textWrap = document.createElement('span');
+    textWrap.className = 'top-learned-phrase-text';
+    card.appendChild(textWrap);
 
     const wordMatches = [];
     let wordRegex;
@@ -1306,19 +1330,119 @@
     }
 
     let blankEl = null;
-    if (wordMatches.length > 0) {
-      const picked = wordMatches[Math.floor(Math.random() * wordMatches.length)];
-      const before = phrase.slice(0, picked.start);
-      const after = phrase.slice(picked.end);
-      if (before) card.appendChild(document.createTextNode(before));
-      blankEl = document.createElement('span');
-      blankEl.className = 'top-learned-blank';
-      blankEl.textContent = picked.text;
-      card.appendChild(blankEl);
-      if (after) card.appendChild(document.createTextNode(after));
-    } else {
-      card.textContent = phrase;
+    let currentBlankIdx = -1;
+
+    function renderBlank(excludeCurrent) {
+      textWrap.innerHTML = '';
+      blankEl = null;
+      card.classList.remove('is-revealed');
+      card.setAttribute('aria-pressed', 'false');
+      if (wordMatches.length > 0) {
+        let nextIdx;
+        if (excludeCurrent && wordMatches.length > 1 && currentBlankIdx >= 0) {
+          nextIdx = (currentBlankIdx + 1 + Math.floor(Math.random() * (wordMatches.length - 1))) % wordMatches.length;
+        } else {
+          nextIdx = Math.floor(Math.random() * wordMatches.length);
+        }
+        currentBlankIdx = nextIdx;
+        const picked = wordMatches[nextIdx];
+        const before = phrase.slice(0, picked.start);
+        const after = phrase.slice(picked.end);
+        if (before) textWrap.appendChild(document.createTextNode(before));
+        blankEl = document.createElement('span');
+        blankEl.className = 'top-learned-blank';
+        blankEl.textContent = picked.text;
+        textWrap.appendChild(blankEl);
+        if (after) textWrap.appendChild(document.createTextNode(after));
+      } else {
+        textWrap.textContent = phrase;
+      }
     }
+
+    renderBlank(false);
+    card._reblank = function() {
+      renderBlank(true);
+    };
+
+    const targetLangCode = targetLang ? String(targetLang).trim().toLowerCase() : '';
+    const nativeLangCodeRaw = (userObj && userObj.nativeLang) ? String(userObj.nativeLang).trim().toLowerCase() : '';
+    const nativeLangCode = nativeLangCodeRaw || 'en';
+    const targetLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, targetLangCode) ? LANG_NAMES[targetLangCode] : '';
+    const nativeLangName = Object.prototype.hasOwnProperty.call(LANG_NAMES, nativeLangCodeRaw) ? LANG_NAMES[nativeLangCodeRaw] : '';
+
+    const actionsWrap = document.createElement('span');
+    actionsWrap.className = 'top-learned-card-actions';
+
+    const examplesBtn = document.createElement('button');
+    examplesBtn.type = 'button';
+    examplesBtn.className = 'top-learned-action-btn';
+    examplesBtn.title = '3 examples on Google';
+    examplesBtn.setAttribute('aria-label', '3 examples on Google');
+    examplesBtn.innerHTML = EXAMPLES_SVG;
+    let lastPromptIdx = -1;
+    examplesBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      let idx = Math.floor(Math.random() * EXAMPLE_PROMPT_BUILDERS.length);
+      if (idx === lastPromptIdx && EXAMPLE_PROMPT_BUILDERS.length > 1) {
+        idx = (idx + 1 + Math.floor(Math.random() * (EXAMPLE_PROMPT_BUILDERS.length - 1))) % EXAMPLE_PROMPT_BUILDERS.length;
+      }
+      lastPromptIdx = idx;
+      const prompt = EXAMPLE_PROMPT_BUILDERS[idx](phrase, targetLangName, nativeLangName);
+      window.open('https://www.google.com/search?q=' + encodeURIComponent(prompt), '_blank', 'noopener,noreferrer');
+    });
+
+    const translateBtn = document.createElement('button');
+    translateBtn.type = 'button';
+    translateBtn.className = 'top-learned-action-btn';
+    translateBtn.title = 'Open in Google Translate';
+    translateBtn.setAttribute('aria-label', 'Open in Google Translate');
+    translateBtn.innerHTML = GOOGLE_SVG;
+    translateBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const sl = targetLangCode || 'auto';
+      const tl = nativeLangCode || 'en';
+      const translateUrl = 'https://translate.google.com/?sl=' + encodeURIComponent(sl) +
+        '&tl=' + encodeURIComponent(tl) +
+        '&text=' + encodeURIComponent(phrase) +
+        '&op=translate';
+      window.open(translateUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'top-learned-action-btn is-delete';
+    deleteBtn.title = 'Delete flashcard';
+    deleteBtn.setAttribute('aria-label', 'Delete flashcard');
+    deleteBtn.innerHTML = TRASH_SVG;
+    deleteBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openConfirmModal({
+        title: 'Delete flashcard?',
+        message: 'Hide this flashcard from your progress, counts, search, and Reinforce list? Clicking "Clear all" will restore hidden cards.',
+        confirmLabel: 'Delete',
+        confirmVariant: 'danger'
+      }, function() {
+        const hiddenSet = loadHiddenSet(userObj.user, entry.date);
+        hiddenSet.add(entry.itemId);
+        saveHiddenSet(userObj.user, entry.date, hiddenSet);
+        const learnedSet = loadLearnedSet(userObj.user, entry.date);
+        if (learnedSet.has(entry.itemId)) {
+          learnedSet.delete(entry.itemId);
+          saveLearnedSet(userObj.user, entry.date, learnedSet);
+        }
+        const waitMap = loadWaitMap(userObj.user, entry.date);
+        if (waitMap[entry.itemId]) {
+          delete waitMap[entry.itemId];
+          saveWaitMap(userObj.user, entry.date, waitMap);
+        }
+        renderRoute({ user: userObj.user, date: null });
+      }, e);
+    });
+
+    actionsWrap.appendChild(examplesBtn);
+    actionsWrap.appendChild(translateBtn);
+    actionsWrap.appendChild(deleteBtn);
+    card.appendChild(actionsWrap);
 
     function toggleBlank() {
       if (!blankEl) return;
@@ -1327,13 +1451,15 @@
       card.setAttribute('aria-pressed', revealed ? 'true' : 'false');
     }
 
-    card.addEventListener('click', function() {
+    card.addEventListener('click', function(e) {
+      if (e.target && e.target.closest && e.target.closest('.top-learned-card-actions')) return;
       const selection = window.getSelection && window.getSelection().toString();
       if (selection && selection.length > 0) return;
       toggleBlank();
     });
 
     card.addEventListener('keydown', function(e) {
+      if (e.target && e.target.closest && e.target.closest('.top-learned-card-actions')) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         toggleBlank();
@@ -1517,6 +1643,7 @@
     userObj.dates.forEach(function(dateObj) {
       const progress = getDateProgress(userObj.user, dateObj);
       const pct = progress.total > 0 ? Math.round((progress.learned / progress.total) * 100) : 0;
+      const remaining = Math.max(0, progress.total - progress.learned);
       const isComplete = progress.total > 0 && progress.learned === progress.total;
       const isWaiting = progress.isWaiting;
       const trimmedDate = String(dateObj.date || '').trim();
@@ -1551,9 +1678,16 @@
         const fullDateText = formatFullEnglishDate(trimmedDate);
         if (fullDateText) {
           const fullSpan = document.createElement('span');
-          fullSpan.className = 'nav-pill-date-full';
+          fullSpan.className = 'nav-pill-date-full nav-pill-date-full-desktop';
           fullSpan.textContent = fullDateText;
           label.appendChild(fullSpan);
+        }
+        const shortDateText = formatShortEnglishDate(trimmedDate);
+        if (shortDateText) {
+          const shortSpan = document.createElement('span');
+          shortSpan.className = 'nav-pill-date-full nav-pill-date-full-mobile';
+          shortSpan.textContent = shortDateText;
+          label.appendChild(shortSpan);
         }
       }
 
@@ -1578,11 +1712,11 @@
 
         const pctSpan = document.createElement('span');
         pctSpan.className = 'nav-pill-progress-pct';
-        pctSpan.textContent = pct + '%';
+        pctSpan.textContent = isComplete ? String(progress.learned) : String(remaining);
 
         const captionSpan = document.createElement('span');
         captionSpan.className = 'nav-pill-progress-caption';
-        captionSpan.textContent = 'completed';
+        captionSpan.textContent = isComplete ? 'learned' : 'to go';
 
         stat.appendChild(pctSpan);
         stat.appendChild(captionSpan);
@@ -1599,7 +1733,7 @@
 
         const recentIcon = document.createElement('span');
         recentIcon.className = 'nav-pill-recent-icon';
-        recentIcon.innerHTML = isComplete ? MEDAL_SVG : (isWaiting ? CLOCK_WAIT_SVG : HAMMER_SVG);
+        recentIcon.innerHTML = isComplete ? MEDAL_SVG : HAMMER_SVG;
         iconEl = recentIcon;
         recentRight.appendChild(recentIcon);
 
@@ -1618,12 +1752,23 @@
         }
         dateRight.appendChild(waitCountdownEl);
 
+        const dateStatus = document.createElement('span');
+        dateStatus.className = 'nav-pill-date-status';
+
         const dateIcon = document.createElement('span');
         dateIcon.className = 'nav-pill-date-icon';
-        dateIcon.innerHTML = isComplete ? MEDAL_SVG : (isWaiting ? CLOCK_WAIT_SVG : HAMMER_SVG);
+        dateIcon.innerHTML = isComplete ? MEDAL_SVG : HAMMER_SVG;
         iconEl = dateIcon;
-        dateRight.appendChild(dateIcon);
+        dateStatus.appendChild(dateIcon);
 
+        if (progress.total > 0) {
+          const countSpan = document.createElement('span');
+          countSpan.className = 'nav-pill-date-count' + (isComplete ? ' is-complete' : '');
+          countSpan.textContent = isComplete ? String(progress.learned) : String(remaining);
+          dateStatus.appendChild(countSpan);
+        }
+
+        dateRight.appendChild(dateStatus);
         link.appendChild(dateRight);
       }
 
@@ -1799,10 +1944,24 @@
 
       const heading = document.createElement('h2');
       heading.className = 'top-learned-heading';
-      heading.textContent = 'Reinforce learned phrases';
+      heading.innerHTML =
+        '<span class="top-learned-heading-desktop">Reinforce learned phrases</span>' +
+        '<span class="top-learned-heading-mobile">Reinforce</span>';
       headerRow.appendChild(heading);
 
+      let reloadBtn = null;
       if (hasBest || hasShuffle) {
+        const controlsWrap = document.createElement('div');
+        controlsWrap.className = 'top-learned-controls';
+
+        reloadBtn = document.createElement('button');
+        reloadBtn.type = 'button';
+        reloadBtn.className = 'top-learned-reload-btn';
+        reloadBtn.title = 'Hide different words';
+        reloadBtn.setAttribute('aria-label', 'Hide different words');
+        reloadBtn.innerHTML = RELOAD_SVG;
+        controlsWrap.appendChild(reloadBtn);
+
         const headerLinks = document.createElement('div');
         headerLinks.className = 'top-learned-header-links';
         headerLinks.setAttribute('role', 'group');
@@ -1856,7 +2015,8 @@
         }
 
         syncReinforceToggle();
-        headerRow.appendChild(headerLinks);
+        controlsWrap.appendChild(headerLinks);
+        headerRow.appendChild(controlsWrap);
       }
 
       topSection.appendChild(headerRow);
@@ -1872,7 +2032,7 @@
           ? topLearnedEntries.length
           : Math.min(topLearnedEntries.length, TOP_LEARNED_VISIBLE_COUNT);
         for (let i = 0; i < count; i++) {
-          const card = createTopLearnedPhraseCard(topLearnedEntries[i], userObj.targetLang);
+          const card = createTopLearnedPhraseCard(topLearnedEntries[i], userObj);
           if (animate) {
             card.style.setProperty('--shuffle-i', String(i));
             card.style.setProperty('--shuffle-x', i % 2 === 0 ? '-6px' : '6px');
@@ -1880,6 +2040,20 @@
           }
           topList.appendChild(card);
         }
+      }
+
+      if (reloadBtn) {
+        reloadBtn.addEventListener('click', function() {
+          const cards = topList.querySelectorAll('.top-learned-card');
+          cards.forEach(function(card) {
+            if (typeof card._reblank === 'function') {
+              card._reblank();
+            }
+          });
+          reloadBtn.classList.remove('is-spinning');
+          void reloadBtn.offsetWidth;
+          reloadBtn.classList.add('is-spinning');
+        });
       }
 
       renderTopLearnedBatch(false);
