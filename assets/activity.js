@@ -125,6 +125,30 @@
     return false;
   }
 
+  function shuffleVocabTargets(items) {
+    var list = (items || []).slice();
+    if (list.length <= 1) return list;
+    for (var attempt = 0; attempt < 30; attempt++) {
+      list = items.slice();
+      for (var i = list.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      var hasFixedPoint = false;
+      for (var k = 0; k < list.length; k++) {
+        if (list[k].key === items[k].key) {
+          hasFixedPoint = true;
+          break;
+        }
+      }
+      if (!hasFixedPoint) return list;
+    }
+    var shift = 1 + Math.floor(Math.random() * (items.length - 1));
+    return items.slice(shift).concat(items.slice(0, shift));
+  }
+
   // SVG icons used across UI
   var SVG = {
     backArrow: '<svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>',
@@ -543,7 +567,7 @@
         }).join('');
         bodyParts.push('<div class="quiz-container" id="' + containerId + '">' + dqHtml + '</div>');
       } else if (sec.key === 'vocab') {
-        var targetsHtml = data.vocab.map(function (item) {
+        var targetsHtml = shuffleVocabTargets(data.vocab).map(function (item) {
           return '<div class="vocab-target-card" data-target-key="' + escapeHtml(item.key) + '">' +
             '<div class="vocab-target-def">' + escapeHtml(item.def) + '</div>' +
           '</div>';

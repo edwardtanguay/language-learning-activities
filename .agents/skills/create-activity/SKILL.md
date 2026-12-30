@@ -121,6 +121,7 @@ window.ACTIVITY_DATA = {
   - Prefer rich, non-obvious, non-cognate words or idioms useful at the target CEFR level.
   - Every `key` must match its `.vocab-in-text` `data-key` in `readingHtml`.
   - Keep `hint` concise without trailing punctuation.
+  - **Randomized Meaning Order**: The vocabulary definition target cards (`.vocab-targets`) must always be presented in randomized order (never 1-to-1 with the word chips in `.vocab-pool`) so matching is a genuine test. The shared engine (`assets/activity.js` via `shuffleVocabTargets`) automatically shuffles the meanings as a random derangement on every page load for all activities; never bypass or disable this randomization.
 - **Quizzes**:
   - `quickQuiz`: **20** crisp factual questions, each with all 4 options (`A`–`D`), valid `correct`, and a concise 1-line `quote`.
   - `deepQuiz`: **4–6** analytical comprehension questions, each with all 4 options (`A`–`D`), valid `correct`, and informative `explanations` for **every** option (`A`–`D`).
