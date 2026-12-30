@@ -18,11 +18,11 @@ const vm = require('vm');
 const crypto = require('crypto');
 const readline = require('readline');
 
-const SITE_ORIGIN = 'https://language-learning-activities.vercel.app';
 const ROOT_DIR = path.resolve(__dirname, '..');
 const ACTIVITIES_DIR = path.join(ROOT_DIR, 'activities');
 const CATALOG_DATA_DIR = path.join(ROOT_DIR, 'data');
 const CATALOG_DATA_PATH = path.join(CATALOG_DATA_DIR, 'catalog.js');
+const NOTES_CATALOG_PATH = path.join(CATALOG_DATA_DIR, 'notes-catalog.js');
 const TERMS_DPOD_PATH = path.join(CATALOG_DATA_DIR, 'terms.dpod.txt');
 const IMPORT_IMAGES_DIR = path.join(ROOT_DIR, 'import-images');
 const LEGACY_IMAGEPARSE_DIR = path.join(ROOT_DIR, 'imageparse');
@@ -30,24 +30,9 @@ const IMPORT_TEXT_DIR = path.join(ROOT_DIR, 'import-text');
 const IMPORT_DPOD_PATH = path.join(IMPORT_TEXT_DIR, 'import.dpod.txt');
 const NOTES_DATA_DIR = path.join(ROOT_DIR, 'data', 'notes');
 const NOTES_DIR = path.join(ROOT_DIR, 'notes');
-const NOTES_HTML_PATH = path.join(NOTES_DIR, 'index.html');
 const SUPPORTED_EXTS = new Set(['.jpg', '.png', '.gif']);
 
 const RELATED_LINK_LINE_REGEX = /^\[([^\]]+)\]\((https?:\/\/\S+)\)\s+-\s+(.+)$/;
-
-const NOTES_LANG_NAMES = {
-  en: 'English',
-  de: 'German',
-  fr: 'French',
-  es: 'Spanish',
-  it: 'Italian',
-  nl: 'Dutch',
-  pl: 'Polish',
-  ru: 'Russian',
-  el: 'Greek',
-  is: 'Icelandic',
-  da: 'Danish'
-};
 
 // ============================================================================
 // GENERAL HELPERS
@@ -1059,81 +1044,11 @@ function parseNotesData() {
     });
 }
 
-function escapeHtmlAttr(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+function serializeSafeJson(value) {
+  return JSON.stringify(value, null, 2).replace(/<\/script>/gi, '<\\/script>');
 }
 
-function buildNotesSeoMetaBlock({ title, ogTitle, description, canonicalUrl, ogImageUrl, rootRel }) {
-  const safeTitle = escapeHtmlAttr(title);
-  const safeOgTitle = escapeHtmlAttr(ogTitle || title);
-  const safeDesc = escapeHtmlAttr(description);
-  const safeUrl = escapeHtmlAttr(canonicalUrl);
-  const safeImg = escapeHtmlAttr(ogImageUrl);
-  const safeFavicon = escapeHtmlAttr(`${rootRel}images/og-notes.svg`);
-
-  return [
-    '  <!-- BEGIN NOTES_SEO_META -->',
-    `  <title>${safeTitle}</title>`,
-    `  <meta name="description" content="${safeDesc}">`,
-    '  <meta name="robots" content="noindex, nofollow">',
-    `  <link rel="canonical" href="${safeUrl}">`,
-    `  <link rel="icon" type="image/svg+xml" href="${safeFavicon}">`,
-    '  <meta property="og:type" content="website">',
-    '  <meta property="og:site_name" content="Language Learning Activities">',
-    `  <meta property="og:title" content="${safeOgTitle}">`,
-    `  <meta property="og:description" content="${safeDesc}">`,
-    `  <meta property="og:url" content="${safeUrl}">`,
-    `  <meta property="og:image" content="${safeImg}">`,
-    `  <meta property="og:image:secure_url" content="${safeImg}">`,
-    '  <meta property="og:image:type" content="image/jpeg">',
-    '  <meta property="og:image:width" content="256">',
-    '  <meta property="og:image:height" content="256">',
-    `  <meta property="og:image:alt" content="${safeOgTitle}">`,
-    '  <meta name="twitter:card" content="summary">',
-    `  <meta name="twitter:title" content="${safeOgTitle}">`,
-    `  <meta name="twitter:description" content="${safeDesc}">`,
-    `  <meta name="twitter:image" content="${safeImg}">`,
-    '  <!-- END NOTES_SEO_META -->'
-  ].join('\n');
-}
-
-function renderNotesHtmlVariant(masterHtml, seoOpts, scopedData, scopeMeta) {
-  const seoRegex = /[ \t]*<!-- BEGIN NOTES_SEO_META -->[\s\S]*?<!-- END NOTES_SEO_META -->/;
-  let out = masterHtml.replace(seoRegex, buildNotesSeoMetaBlock(seoOpts));
-  out = out.replace(/(<a\s+href=")[^"]*("\s+id="back-link")/, `$1${seoOpts.rootRel}$2`);
-  out = out.replace(/(<a\s+href=")[^"]*("\s+id="notes-nav-link")/, `$1${seoOpts.rootRel}notes$2`);
-  if (scopedData !== undefined && scopeMeta !== undefined) {
-    const markerRegex = /(\/\/\s*BEGIN NOTES_DATA[^\r\n]*\r?\n)([\s\S]*?)(\r?\n[ \t]*\/\/\s*END NOTES_DATA)/;
-    const serializedData = JSON.stringify(scopedData, null, 2).replace(/<\/script>/gi, '<\\/script>');
-    const serializedScope = JSON.stringify(scopeMeta).replace(/<\/script>/gi, '<\\/script>');
-    out = out.replace(
-      markerRegex,
-      `$1    const NOTES_DATA = ${serializedData};\n    const NOTES_SCOPE = ${serializedScope};$3`
-    );
-  }
-  return out;
-}
-
-function buildDateDescription(userObj, dateObj) {
-  const parts = [];
-  const c = (dateObj.corrections || []).length;
-  const v = (dateObj.vocabulary || []).length;
-  const p = (dateObj.pronunciation || []).length;
-  if (c > 0) parts.push(`${c} ${c === 1 ? 'correction' : 'corrections'}`);
-  if (v > 0) parts.push(`${v} vocabulary ${v === 1 ? 'item' : 'items'}`);
-  if (p > 0) parts.push(`${p} pronunciation ${p === 1 ? 'note' : 'notes'}`);
-  const langName = userObj.targetLang && NOTES_LANG_NAMES[userObj.targetLang] ? ` (${NOTES_LANG_NAMES[userObj.targetLang]})` : '';
-  if (parts.length === 0) return `Language improvement notes for ${userObj.user}${langName} on ${dateObj.date}.`;
-  return `${parts.join(', ')} — review and practice notes for ${userObj.user}${langName} on ${dateObj.date}.`;
-}
-
-function syncNotesPages(activities = []) {
-  if (!fs.existsSync(NOTES_HTML_PATH)) return;
-
+function syncNotesData(activities = []) {
   const data = parseNotesData();
   const userActivitiesMap = new Map();
   for (const act of activities) {
@@ -1151,99 +1066,77 @@ function syncNotesPages(activities = []) {
   for (const list of userActivitiesMap.values()) {
     list.sort((a, b) => (b.createdDate !== a.createdDate ? b.createdDate.localeCompare(a.createdDate) : a.title.localeCompare(b.title)));
   }
-  for (const userObj of data) {
-    userObj.activities = userActivitiesMap.get(userObj.user) || [];
-  }
 
-  const originalHtml = fs.readFileSync(NOTES_HTML_PATH, 'utf8');
-  const markerRegex = /(\/\/\s*BEGIN NOTES_DATA[^\r\n]*\r?\n)([\s\S]*?)(\r?\n[ \t]*\/\/\s*END NOTES_DATA)/;
-  if (!markerRegex.test(originalHtml)) {
-    console.warn('Could not find NOTES_DATA markers in notes/index.html.');
-    return;
-  }
-
-  const ogNotesPath = path.join(ROOT_DIR, 'images', 'og-notes.jpg');
-  const ogHash = fs.existsSync(ogNotesPath) ? getFileShortHash(ogNotesPath) : '';
-  const ogNotesUrl = `${SITE_ORIGIN}/images/og-notes.jpg${ogHash ? `?v=${ogHash}` : ''}`;
-
-  const rootData = data.map(userObj => ({
-    user: userObj.user,
-    nativeLang: userObj.nativeLang,
-    targetLang: userObj.targetLang,
-    activities: [],
-    dates: []
-  }));
-  const rootHtml = renderNotesHtmlVariant(originalHtml, {
-    title: 'Language Improvement Notes',
-    ogTitle: 'Language Improvement Notes',
-    description: 'Notes taken during language tandems and classes to capture corrections, vocabulary, and pronunciation mistakes so you can review and learn from them here.',
-    canonicalUrl: `${SITE_ORIGIN}/notes`,
-    ogImageUrl: ogNotesUrl,
-    rootRel: '../'
-  }, rootData, { rootRel: '../', level: 'root', user: null, date: null });
-
-  let generatedPages = 1;
-  let updatedPages = writeFileIfChanged(NOTES_HTML_PATH, rootHtml) ? 1 : 0;
+  fs.mkdirSync(NOTES_DIR, { recursive: true });
 
   const expectedUsers = new Set();
+  const catalogEntries = [];
+  let generatedSessionFiles = 0;
+  let updatedSessionFiles = 0;
+  let removedLegacyItems = 0;
 
   for (const userObj of data) {
     expectedUsers.add(userObj.user);
     const userDir = path.join(NOTES_DIR, userObj.user);
     fs.mkdirSync(userDir, { recursive: true });
-    const langName = userObj.targetLang && NOTES_LANG_NAMES[userObj.targetLang] ? ` (${NOTES_LANG_NAMES[userObj.targetLang]})` : '';
-    const sessionCount = userObj.dates.length;
 
-    const userHtml = renderNotesHtmlVariant(originalHtml, {
-      title: `${userObj.user} — Language Improvement Notes`,
-      ogTitle: `Language improvement notes for ${userObj.user}`,
-      description: `Review ${sessionCount} ${sessionCount === 1 ? 'session' : 'sessions'} of language improvement notes for ${userObj.user}${langName}.`,
-      canonicalUrl: `${SITE_ORIGIN}/notes/${encodeURIComponent(userObj.user)}`,
-      ogImageUrl: ogNotesUrl,
-      rootRel: '../../'
-    }, [userObj], { rootRel: '../../', level: 'user', user: userObj.user, date: null });
-    if (writeFileIfChanged(path.join(userDir, 'index.html'), userHtml)) updatedPages++;
-    generatedPages++;
-
-    const expectedDates = new Set();
+    const expectedDateFiles = new Set();
     for (const dateObj of userObj.dates) {
-      expectedDates.add(dateObj.date);
-      const dateDir = path.join(userDir, dateObj.date);
-      fs.mkdirSync(dateDir, { recursive: true });
-      const dateScopedUser = {
+      const fileName = `${dateObj.date}.js`;
+      expectedDateFiles.add(fileName);
+      const sessionKey = `${userObj.user}/${dateObj.date}`;
+      const sessionPayload = {
         user: userObj.user,
-        nativeLang: userObj.nativeLang,
-        targetLang: userObj.targetLang,
-        activities: [],
-        dates: [dateObj]
+        date: dateObj.date,
+        rawText: dateObj.rawText,
+        corrections: dateObj.corrections,
+        vocabulary: dateObj.vocabulary,
+        pronunciation: dateObj.pronunciation
       };
-      const dateHtml = renderNotesHtmlVariant(originalHtml, {
-        title: `${dateObj.date} · ${userObj.user} — Language Improvement Notes`,
-        ogTitle: `Language improvement notes for ${userObj.user} on ${dateObj.date}`,
-        description: buildDateDescription(userObj, dateObj),
-        canonicalUrl: `${SITE_ORIGIN}/notes/${encodeURIComponent(userObj.user)}/${encodeURIComponent(dateObj.date)}`,
-        ogImageUrl: ogNotesUrl,
-        rootRel: '../../../'
-      }, [dateScopedUser], { rootRel: '../../../', level: 'date', user: userObj.user, date: dateObj.date });
-      if (writeFileIfChanged(path.join(dateDir, 'index.html'), dateHtml)) updatedPages++;
-      generatedPages++;
+      const sessionContent =
+        'window.NOTES_SESSION_DATA = window.NOTES_SESSION_DATA || {};\n' +
+        `window.NOTES_SESSION_DATA[${JSON.stringify(sessionKey)}] = ${serializeSafeJson(sessionPayload)};\n`;
+      if (writeFileIfChanged(path.join(userDir, fileName), sessionContent)) {
+        updatedSessionFiles++;
+      }
+      generatedSessionFiles++;
     }
 
     for (const entry of fs.readdirSync(userDir, { withFileTypes: true })) {
-      if (entry.isDirectory() && !expectedDates.has(entry.name)) {
-        fs.rmSync(path.join(userDir, entry.name), { recursive: true, force: true });
+      const entryPath = path.join(userDir, entry.name);
+      if (entry.isDirectory()) {
+        fs.rmSync(entryPath, { recursive: true, force: true });
+        removedLegacyItems++;
+      } else if (entry.name === 'index.html' || (entry.name.endsWith('.js') && !expectedDateFiles.has(entry.name))) {
+        fs.unlinkSync(entryPath);
+        removedLegacyItems++;
       }
     }
+
+    catalogEntries.push({
+      user: userObj.user,
+      nativeLang: userObj.nativeLang,
+      targetLang: userObj.targetLang,
+      dates: userObj.dates.map(d => d.date),
+      activities: userActivitiesMap.get(userObj.user) || []
+    });
   }
 
   for (const entry of fs.readdirSync(NOTES_DIR, { withFileTypes: true })) {
     if (entry.isDirectory() && !expectedUsers.has(entry.name)) {
       fs.rmSync(path.join(NOTES_DIR, entry.name), { recursive: true, force: true });
+      removedLegacyItems++;
     }
   }
 
-  const sessionCount = data.reduce((sum, u) => sum + u.dates.length, 0);
-  console.log(`Synced notes pages (${generatedPages} HTML files, ${updatedPages} updated) for ${data.length} user(s) and ${sessionCount} session(s).`);
+  const catalogContent = `window.NOTES_CATALOG = ${serializeSafeJson(catalogEntries)};\n`;
+  const catalogChanged = writeFileIfChanged(NOTES_CATALOG_PATH, catalogContent);
+
+  const removedNote = removedLegacyItems > 0 ? `, ${removedLegacyItems} legacy item(s) removed` : '';
+  console.log(
+    `Synced notes data (${generatedSessionFiles} session JS files, ${updatedSessionFiles} updated${removedNote}) for ${data.length} user(s).`
+  );
+  console.log(`${catalogChanged ? 'Generated' : 'Unchanged'} data/notes-catalog.js (${catalogEntries.length} users).`);
 }
 
 // ============================================================================
@@ -1274,7 +1167,7 @@ async function main() {
   console.log(`Synced ${activities.length} activities (${updatedDataCount} updated).`);
 
   writeCatalogData(activities);
-  syncNotesPages(activities);
+  syncNotesData(activities);
 }
 
 main().catch(err => {
