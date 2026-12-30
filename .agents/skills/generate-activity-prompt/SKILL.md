@@ -16,11 +16,13 @@ This skill creates a detailed, engaging prompt designed to be fed into the `crea
   - `/generate-activity-prompt B2 Spanish`
 - If the user omits either the level or the target language, **ask for the missing parameter(s)** before generating the prompt.
 
-## 2. Choose a Fresh Topic (No Grammar History Check Required)
+## 2. Research a Real, Recent News Story (Default) & Choose a Fresh Topic
 
-Before inventing the story and grammar focus:
-1. You may briefly scan existing activities for that target language (e.g., `index.html` cards or `topics/` folders) to pick a fresh geographical region/route if helpful.
-2. **You do not have to check whether a certain grammar topic has already been done** in existing activities — repeating or revisiting a grammar concept is completely fine.
+Before building the story and grammar focus:
+1. **Default to Real Recent News (`search_web`)**: Unless the user explicitly asks for fiction, **always search the web for a real, recent news story, cultural event, book release, exhibition, festival, scientific discovery, travel/infrastructure project, or regional initiative** from a country or region where the target language is spoken.
+2. **Real People, Places, Books & Facts Only**: Ground the activity in **verifiable real-world details** — real places, real people (authors, artists, researchers, journalists, organizers, historical or public figures), real books/films/exhibitions, real dates, and real institutions. Do **not** invent fictional protagonists, made-up book titles, or fabricated events unless the user explicitly requests fiction.
+3. You may briefly scan existing activities for that target language (e.g., `index.html` cards or `activities/` folders) to pick a fresh region or topic if helpful.
+4. **You do not have to check whether a certain grammar topic has already been done** in existing activities — repeating or revisiting a grammar concept is completely fine.
 
 ## 3. Build an Interesting Prompt for `create-activity`
 
@@ -28,14 +30,10 @@ Compose a clear, well-structured prompt for `/create-activity` that includes **a
 
 1. **Level, Target Language & Regional Variety**:
    - Explicitly specify the CEFR level, target language, and a natural regional variety matching the setting.
-2. **Geographical Story Plot**:
-   - Invent an engaging, concrete story in which one or more characters travel or move through a real geographical space within a country where the target language is spoken, visiting **4–6 specific, real, named places** in a logical route so the journey feels vivid and mappable.
-   - Examples of the kind of geographical movement to aim for:
-     - **French**: traveling across the South of France (e.g., Marseille → Aix-en-Provence → Avignon → Arles → Nice)
-     - **Italian**: hopping between 5 Italian islands (e.g., Ischia → Procida → Capri → Ponza → Ventotene, or Sicily's Aeolian Islands)
-     - **Spanish**: an adventure in and around Madrid (e.g., Retiro → Lavapiés → Toledo → Segovia → Aranjuez)
-     - **German**: a train/bike journey along the Rhine or through Bavaria, etc.
-   - Give the character(s) a fun, memorable goal, mystery, or small challenge that ties the stops together naturally within ~400 words.
+2. **Real-World Story Grounded in Recent News & Geography**:
+   - Base the ~400-word reading passage on **real events found online in recent news**, naming **real places, real people, real books/works, real organizations, and verifiable facts** (never invented characters or fabricated titles unless the user explicitly asks for fiction).
+   - Anchor the real event in a vivid, mappable geographical space within a country or region where the target language is spoken — ideally connecting **4–6 specific, real, named places** (e.g., cities, regions, landmarks, venues, or stops along a real tour, exhibition circuit, rail line, or news event).
+   - Include the key real facts (who, what, when, where) and the verified source URL(s) in the prompt so `create-activity` can stay accurate and populate `relatedLinks`.
 3. **Level-Appropriate Grammar Concept & Exercises**:
    - Select a concrete, high-impact grammar concept suited to the requested CEFR level and language (for example: all 35 Italian articulated prepositions for A2–B1 Italian; present or imperfect subjunctive for B1–B2 Spanish/French/Italian; two-way prepositions or Konjunktiv II for German; etc.).
    - Include explicit instructions in the generated prompt to:

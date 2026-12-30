@@ -19,7 +19,7 @@ All HTML, CSS, i18n strings, dark/light theme, audio player, lightbox, quiz UI, 
 Whenever this skill runs, **always start with a `/grill-me` style interactive interview** before generating the activity:
 - Ask questions using `ask_question` with your recommended answer first, prefixed with `(Recommended)`.
 - Resolve any missing parameters:
-  1. **Topic & Specific Subtopics/Focus**: The theme, route, or story and which aspects to highlight.
+  1. **Topic & Specific Subtopics/Focus**: By default, base the story on **real events found online in recent news** (using real places, real people, real books/works, and verifiable facts researched via `search_web`), unless the user explicitly asks for fiction.
   2. **Target Language**: `es`, `it`, `en`, `fr`, `nl`, `de`, `pl`, `ru`, `el`, `is`, `da`.
   3. **Regional Dialect / Style**: e.g., Latin American Spanish, Peninsular Spanish, Standard German, Swiss German.
   4. **Proficiency Level**:
@@ -111,6 +111,7 @@ window.ACTIVITY_DATA = {
 
 - **Target Language Exclusivity**: Every title, subtitle, reading paragraph, quiz question, explanation, vocab definition/hint, and discussion question must be in the target language.
 - **Reading Passage (`readingHtml`)**:
+  - **Real Events & Verified Details by Default**: Unless the user explicitly requests a fictional story, always research recent online news (`search_web`) and base the passage on **real, recent events** using **real places, real people, real books/films/works, real organizations, and verifiable facts** (never invent fictional protagonists, made-up books, or fabricated events). Include verified source URLs in `relatedLinks` when appropriate.
   - ~400 words, engaging and level-appropriate, divided into logical paragraphs/subsections (`<h3>`, `<p>`, optional `<table class="lecture-table">`).
   - Do **not** include word count badges/labels anywhere.
   - Wrap each of the 10 target vocabulary words in `<span class="vocab-in-text" data-key="<key>">...</span>`.
