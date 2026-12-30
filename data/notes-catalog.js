@@ -20,6 +20,7 @@ window.NOTES_CATALOG = [
     "nativeLang": "en",
     "targetLang": "it",
     "dates": [
+      "2026-12-30",
       "2026-12-29",
       "2026-12-22",
       "2026-12-18",
