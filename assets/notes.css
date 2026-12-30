@@ -2712,6 +2712,10 @@ html[data-theme="dark"] .note-favorite-badge {
 
 .note-card.is-pronunciation .pronun-nasal {
   font-style: italic;
+  background-color: color-mix(in srgb, var(--correct-green) 12%, transparent);
+  padding: 0 1.5px 0 0;
+  margin: 0 -1.5px 0 0;
+  border-radius: 2px;
 }
 
 .correction-mark {
