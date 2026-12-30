@@ -12,11 +12,22 @@ for (const dir of ['assets', 'scripts']) {
 }
 
 if (fs.existsSync('data/catalog.js')) targets.push('data/catalog.js');
+if (fs.existsSync('data/notes-catalog.js')) targets.push('data/notes-catalog.js');
 
 if (fs.existsSync('activities')) {
   for (const slug of fs.readdirSync('activities').sort()) {
     const dp = path.join('activities', slug, 'data.js');
     if (fs.existsSync(dp)) targets.push(dp);
+  }
+}
+
+if (fs.existsSync('notes')) {
+  for (const entry of fs.readdirSync('notes', { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!entry.isDirectory()) continue;
+    const userDir = path.join('notes', entry.name);
+    for (const f of fs.readdirSync(userDir).sort()) {
+      if (f.endsWith('.js')) targets.push(path.join(userDir, f));
+    }
   }
 }
 
@@ -30,7 +41,7 @@ for (const file of targets) {
   }
 }
 
-for (const htmlFile of ['index.html', 'activity.html']) {
+for (const htmlFile of ['index.html', 'activity.html', 'notes/index.html']) {
   if (!fs.existsSync(htmlFile)) continue;
   const html = fs.readFileSync(htmlFile, 'utf8');
   const matches = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
@@ -46,5 +57,5 @@ for (const htmlFile of ['index.html', 'activity.html']) {
   });
 }
 
-console.log(`Checked ${targets.length} JS files + index.html/activity.html inline scripts: ${errors} error(s).`);
+console.log(`Checked ${targets.length} JS files + index.html/activity.html/notes/index.html inline scripts: ${errors} error(s).`);
 if (errors > 0) process.exit(1);

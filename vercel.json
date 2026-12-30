@@ -1,6 +1,16 @@
 {
   "trailingSlash": false,
   "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/notes/:user([^/.]+)",
+      "destination": "/notes/index.html"
+    },
+    {
+      "source": "/notes/:user([^/.]+)/:date(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/notes/index.html"
+    }
+  ],
   "redirects": [
     {
       "source": "/improve",
@@ -10,6 +20,16 @@
     {
       "source": "/improve/:path*",
       "destination": "/notes",
+      "permanent": true
+    },
+    {
+      "source": "/notes/:user/index.html",
+      "destination": "/notes/:user",
+      "permanent": true
+    },
+    {
+      "source": "/notes/:user/:date/index.html",
+      "destination": "/notes/:user/:date",
       "permanent": true
     },
     {

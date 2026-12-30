@@ -5,7 +5,8 @@ Worksheets created with AI for self-study, tandem meetups, and online language c
 ## How It Works
 - **`index.html`** renders the activity catalog dynamically from **`data/catalog.js`**.
 - **`activity.html?activity=<slug>`** loads the shared engine (`assets/activity.css`, `assets/activity-i18n.js`, `assets/activity.js`) and renders any activity from **`activities/<slug>/data.js`**.
-- **`npm run pd`** (`scripts/parse-data.js`) imports images/icons from `import-images/`, syncs `import-text/import.dpod.txt`, assigns unique creation dates, updates each `activities/<slug>/data.js`, regenerates `data/catalog.js`, and rebuilds `notes/`.
+- **`notes/index.html`** loads the shared Notes engine (`assets/notes.css`, `assets/notes.js`) and renders Language Improvement Notes from **`data/notes-catalog.js`** and per-session **`notes/<user>/<date>.js`** files. Online, `vercel.json` rewrites clean URLs (`/notes/<user>`, `/notes/<user>/<date>`) to `notes/index.html` without intercepting `.js` files; offline via `file:///`, links use `notes/index.html?user=<user>` and `notes/index.html?user=<user>&date=<date>`.
+- **`npm run pd`** (`scripts/parse-data.js`) imports images/icons from `import-images/`, syncs `import-text/import.dpod.txt`, assigns unique creation dates, updates each `activities/<slug>/data.js`, regenerates `data/catalog.js`, and parses `.dpod.spc.txt` session files into **`notes/<user>/<date>.js`** plus **`data/notes-catalog.js`** (adding a new `.dpod.spc.txt` file produces one new `notes/<user>/<date>.js` file and updates `data/notes-catalog.js`).
 
 ## How to Use
 1. Use an AI coding tool with your own AI account (e.g., Claude Code, Cursor, GitHub Copilot, or Google Antigravity — I use Google Antigravity with the **"Google AI Pro"** account for 22 euros per month).
