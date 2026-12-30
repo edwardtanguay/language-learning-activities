@@ -81,6 +81,15 @@ function cleanImageSlug(rawName) {
   return normalize(rawName).replace(/[_\s,()'’‘`´"]+/g, '');
 }
 
+function cleanImageFileSlug(rawName) {
+  return String(rawName || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 function getFileShortHash(filePath) {
   try {
     const buf = fs.readFileSync(filePath);
@@ -562,9 +571,9 @@ function processImportImagesFolder(activities) {
       continue;
     }
 
-    const slug = cleanImageSlug(imageNameWithoutId);
+    const fileSlug = cleanImageFileSlug(imageNameWithoutId) || cleanImageSlug(imageNameWithoutId);
     const recordedTitle = formatImageTitle(imageNameWithoutId);
-    const newFileName = `${matchedActivity.lang}-${matchedActivity.folderName}-${slug}${ext}`.toLowerCase();
+    const newFileName = `${matchedActivity.lang}-${matchedActivity.folderName}-${fileSlug}${ext}`.toLowerCase();
     const targetImagesDir = path.join(matchedActivity.folderPath, 'images');
     fs.mkdirSync(targetImagesDir, { recursive: true });
     const destPath = path.join(targetImagesDir, newFileName);

@@ -101,7 +101,7 @@ window.ACTIVITY_DATA = {
     {
       "id": "lepuyenvelay",
       "file": "images/fr-troislivresslowtravel-lepuyenvelay.jpg",
-      "title": "Lepuyenvelay",
+      "title": "Le Puy-en-Velay",
       "width": 786,
       "height": 509,
       "questions": []
@@ -117,7 +117,7 @@ window.ACTIVITY_DATA = {
     {
       "id": "parcnationaldescevennes",
       "file": "images/fr-troislivresslowtravel-parcnationaldescevennes.jpg",
-      "title": "Parcnationaldescevennes",
+      "title": "Parc national des Cévennes",
       "width": 1359,
       "height": 915,
       "questions": []
@@ -125,7 +125,7 @@ window.ACTIVITY_DATA = {
     {
       "id": "saintjeandugard",
       "file": "images/fr-troislivresslowtravel-saintjeandugard.jpg",
-      "title": "Saintjeandugard",
+      "title": "Saint-Jean-du-Gard",
       "width": 933,
       "height": 515,
       "questions": []
