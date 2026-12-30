@@ -103,26 +103,35 @@
       .replace(/"/g, '&quot;');
   }
 
-  function formatTaggedLine(line) {
+  function formatPronunciationText(text) {
+    const raw = String(text || '');
+    const wrapped = /[\[\]]/.test(raw) ? raw : '[' + raw + ']';
+    return escapeHtml(wrapped)
+      .replace(/\((in|en|an|on)\)/gi, '<em class="pronun-nasal">$1</em>')
+      .replace(/([\[\]])/g, '<span class="pronun-bracket">$1</span>');
+  }
+
+  function formatTaggedLine(line, isPronunciation) {
     const prefixMatch = line.match(/^(NOTE|BETTER|HIGHER REGISTER):\s*(.*)$/i);
     if (prefixMatch) {
+      const bodyHtml = isPronunciation ? formatPronunciationText(prefixMatch[2]) : escapeHtml(prefixMatch[2]);
       return (
         '<span class="note-tagged-row">' +
           '<span class="note-tag">' + escapeHtml(prefixMatch[1].toUpperCase()) + ':</span>' +
-          '<span class="note-tagged-text">' + escapeHtml(prefixMatch[2]) + '</span>' +
+          '<span class="note-tagged-text">' + bodyHtml + '</span>' +
         '</span>'
       );
     }
-    return escapeHtml(line);
+    return isPronunciation ? formatPronunciationText(line) : escapeHtml(line);
   }
 
-  function formatBackHtml(backText, isCorrection) {
+  function formatBackHtml(backText, isCorrection, isPronunciation) {
     const lines = String(backText || '').split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
     if (lines.length === 0) return '';
     let html = '';
-    html += '<div class="note-back-main"><span class="correction-mark correction-mark-right" aria-label="Correct" title="Correct">' + RIGHT_SVG + '</span><span class="correction-text">' + formatTaggedLine(lines[0]) + '</span></div>';
+    html += '<div class="note-back-main"><span class="correction-mark correction-mark-right" aria-label="Correct" title="Correct">' + RIGHT_SVG + '</span><span class="correction-text">' + formatTaggedLine(lines[0], isPronunciation) + '</span></div>';
     for (let i = 1; i < lines.length; i++) {
-      html += '<div class="note-back-extra">' + formatTaggedLine(lines[i]) + '</div>';
+      html += '<div class="note-back-extra">' + formatTaggedLine(lines[i], isPronunciation) + '</div>';
     }
     return html;
   }
@@ -979,7 +988,10 @@
       const pctEl = document.createElement('span');
       pctEl.className = 'breadcrumb-progress' + (isDateView ? ' is-date-view' : '');
       breadcrumbProgressEl = pctEl;
-      updateBreadcrumbProgress(progress.learned, progress.total, { isWaiting: Boolean(progress.isWaiting) });
+      updateBreadcrumbProgress(progress.learned, progress.total, {
+        isWaiting: Boolean(progress.isWaiting),
+        minWaitRemainingMs: Number(progress.minWaitRemainingMs) || 0
+      });
       track.appendChild(pctEl);
     } else {
       track.setAttribute('aria-hidden', 'true');
@@ -1005,24 +1017,48 @@
     const celebrateMedal = Boolean(options && options.celebrateMedal);
     const showCompleteUi = isComplete && !deferCompletion;
     const isWaiting = Boolean(!showCompleteUi && options && options.isWaiting);
+    const minWaitRemainingMs = Number(options && options.minWaitRemainingMs) || 0;
+    const showWaitCountdown = isWaiting && minWaitRemainingMs > 0;
     const greenRatio = showCompleteUi ? 1 : getGreenRampRatio(pct);
     const isRamping = !showCompleteUi && greenRatio > 0;
-    if (showCompleteUi) {
-      const medalClass = celebrateMedal ? 'breadcrumb-medal is-celebrating' : 'breadcrumb-medal';
-      breadcrumbProgressEl.innerHTML =
-        '<span class="breadcrumb-progress-text">' + safeLearned + ' learned</span>' +
-        '<span class="' + medalClass + '" aria-hidden="true">' + MEDAL_SVG + '</span>' +
-        '<span class="breadcrumb-progress-compact">' + safeLearned + '</span>';
-    } else {
-      breadcrumbProgressEl.innerHTML =
-        '<span class="breadcrumb-progress-text">' + remaining + ' to go</span>' +
-        '<span class="breadcrumb-working" aria-hidden="true">' + HAMMER_SVG + '</span>' +
-        '<span class="breadcrumb-progress-compact">' + remaining + '</span>';
+    const waitText = showWaitCountdown ? formatWaitCountdown(minWaitRemainingMs) : '';
+    const renderKey = showCompleteUi
+      ? 'complete:' + safeLearned + ':' + (celebrateMedal ? '1' : '0')
+      : showWaitCountdown
+        ? 'wait:' + remaining + ':' + waitText
+        : 'active:' + remaining;
+    if (breadcrumbProgressEl.dataset.renderKey !== renderKey) {
+      breadcrumbProgressEl.dataset.renderKey = renderKey;
+      if (showCompleteUi) {
+        const medalClass = celebrateMedal ? 'breadcrumb-medal is-celebrating' : 'breadcrumb-medal';
+        breadcrumbProgressEl.innerHTML =
+          '<span class="breadcrumb-progress-text">' + safeLearned + ' learned</span>' +
+          '<span class="' + medalClass + '" aria-hidden="true">' + MEDAL_SVG + '</span>' +
+          '<span class="breadcrumb-progress-compact">' + safeLearned + '</span>';
+      } else if (showWaitCountdown) {
+        breadcrumbProgressEl.innerHTML =
+          '<span class="breadcrumb-progress-text is-dimmed">' + remaining + ' to go</span>' +
+          '<span class="breadcrumb-progress-compact is-dimmed">' + remaining + '</span>' +
+          '<span class="breadcrumb-wait-group" aria-label="Next testable in ' + waitText + '">' +
+            '<span class="breadcrumb-waiting" aria-hidden="true">' + CLOCK_WAIT_SVG + '</span>' +
+            '<span class="breadcrumb-wait-countdown">' + waitText + '</span>' +
+          '</span>';
+      } else {
+        breadcrumbProgressEl.innerHTML =
+          '<span class="breadcrumb-progress-text">' + remaining + ' to go</span>' +
+          '<span class="breadcrumb-working" aria-hidden="true">' + HAMMER_SVG + '</span>' +
+          '<span class="breadcrumb-progress-compact">' + remaining + '</span>';
+      }
     }
-    const statusLabel = showCompleteUi ? (safeLearned + ' learned') : (remaining + ' to go');
+    const statusLabel = showCompleteUi
+      ? (safeLearned + ' learned')
+      : showWaitCountdown
+        ? (remaining + ' to go, wait ' + waitText)
+        : (remaining + ' to go');
     breadcrumbProgressEl.title = summary;
     breadcrumbProgressEl.setAttribute('aria-label', statusLabel + ' (' + summary + ')');
     breadcrumbProgressEl.classList.toggle('is-complete', showCompleteUi);
+    breadcrumbProgressEl.classList.toggle('is-waiting', showWaitCountdown);
     breadcrumbProgressEl.classList.toggle('is-ramping', isRamping);
     if (isRamping) {
       breadcrumbProgressEl.style.setProperty('--green-text-pct', Math.round(greenRatio * 90) + '%');
@@ -1044,14 +1080,30 @@
   function getUserProgress(userObj) {
     let learned = 0;
     let total = 0;
+    let waitingCount = 0;
+    let testableCount = 0;
+    let minWaitRemainingMs = Infinity;
     if (userObj && Array.isArray(userObj.dates)) {
       userObj.dates.forEach(function(dateObj) {
         const p = getDateProgress(userObj.user, dateObj);
         learned += p.learned;
         total += p.total;
+        waitingCount += p.waitingCount;
+        testableCount += p.testableCount;
+        if (p.waitingCount > 0 && p.minWaitRemainingMs > 0 && p.minWaitRemainingMs < minWaitRemainingMs) {
+          minWaitRemainingMs = p.minWaitRemainingMs;
+        }
       });
     }
-    return { learned: learned, total: total };
+    const isWaiting = total > 0 && learned < total && testableCount === 0 && waitingCount > 0;
+    return {
+      learned: learned,
+      total: total,
+      waitingCount: waitingCount,
+      testableCount: testableCount,
+      isWaiting: isWaiting,
+      minWaitRemainingMs: isWaiting && Number.isFinite(minWaitRemainingMs) ? minWaitRemainingMs : 0
+    };
   }
 
   function renderBreadcrumb(userObj, dateObj) {
@@ -1198,7 +1250,7 @@
       waitingCount: waitingCount,
       testableCount: testableCount,
       isWaiting: isWaiting,
-      minWaitRemainingMs: isWaiting ? minWaitRemainingMs : 0
+      minWaitRemainingMs: waitingCount > 0 && Number.isFinite(minWaitRemainingMs) ? minWaitRemainingMs : 0
     };
   }
 
@@ -1841,10 +1893,11 @@
       activitiesWrap.appendChild(primaryRow);
 
       if (userActivities.length > 1) {
+        const moreLabel = 'show ' + (userActivities.length - 1) + ' more';
         const toggleBtn = document.createElement('button');
         toggleBtn.type = 'button';
         toggleBtn.className = 'user-activities-toggle';
-        toggleBtn.textContent = 'show all';
+        toggleBtn.textContent = moreLabel;
         toggleBtn.setAttribute('aria-expanded', 'false');
         primaryRow.appendChild(toggleBtn);
 
@@ -1864,7 +1917,7 @@
 
         toggleBtn.addEventListener('click', function() {
           const isOpen = extraList.classList.toggle('is-open');
-          toggleBtn.textContent = isOpen ? 'hide' : 'show all';
+          toggleBtn.textContent = isOpen ? 'hide' : moreLabel;
           toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
       }
@@ -1880,6 +1933,11 @@
         let stillWaiting = false;
         waitingPillUpdaters.forEach(function(fn) {
           if (fn()) stillWaiting = true;
+        });
+        const userProg = getUserProgress(userObj);
+        updateBreadcrumbProgress(userProg.learned, userProg.total, {
+          isWaiting: userProg.isWaiting,
+          minWaitRemainingMs: userProg.minWaitRemainingMs
         });
         if (!stillWaiting) {
           clearActiveWaitInterval();
@@ -2292,6 +2350,8 @@
         saveWaitMap(userObj.user, dateObj.date, waitMap);
         updateDateBreadcrumbProgress();
         updateResetButtonVisibility();
+      } else if (anyActive) {
+        updateDateBreadcrumbProgress();
       }
       if (!anyActive) {
         clearActiveWaitInterval();
@@ -2318,19 +2378,31 @@
     }
 
     function updateDateBreadcrumbProgress(options) {
+      const now = Date.now();
       let learnedCount = 0;
       let waitingCount = 0;
+      let minWaitRemainingMs = Infinity;
       for (let i = 0; i < allItemIds.length; i++) {
         const id = allItemIds[i];
         if (learnedSet.has(id)) {
           learnedCount++;
-        } else if (isCardWaiting(id)) {
-          waitingCount++;
+        } else {
+          const expiresAt = Number(waitMap[id]);
+          if (Number.isFinite(expiresAt) && expiresAt > now) {
+            waitingCount++;
+            const rem = expiresAt - now;
+            if (rem < minWaitRemainingMs) {
+              minWaitRemainingMs = rem;
+            }
+          }
         }
       }
       const testableCount = Math.max(0, totalItems - learnedCount - waitingCount);
       const isWaiting = totalItems > 0 && learnedCount < totalItems && testableCount === 0 && waitingCount > 0;
-      const mergedOptions = Object.assign({}, options || {}, { isWaiting: isWaiting });
+      const mergedOptions = Object.assign({}, options || {}, {
+        isWaiting: isWaiting,
+        minWaitRemainingMs: isWaiting && Number.isFinite(minWaitRemainingMs) ? minWaitRemainingMs : 0
+      });
       updateBreadcrumbProgress(learnedCount, totalItems, mergedOptions);
     }
 
@@ -2669,6 +2741,10 @@
         }
 
         const isCorrection = cat.key === 'corrections';
+        const isPronunciation = cat.key === 'pronunciation';
+        if (isPronunciation) {
+          card.classList.add('is-pronunciation');
+        }
         const frontMarkHtml =
           '<span class="note-front-mark" aria-hidden="true">' +
             '<span class="note-front-mark-think">' + THINKING_SVG + '</span>' +
@@ -2689,7 +2765,7 @@
         card.innerHTML =
           '<div class="note-front has-front-mark">' + frontHtml + '</div>' +
           '<span class="note-wait-inline-countdown" aria-hidden="true">05:00</span>' +
-          '<div class="note-back">' + formatBackHtml(item.back, isCorrection) + '</div>' +
+          '<div class="note-back">' + formatBackHtml(item.back, isCorrection, isPronunciation) + '</div>' +
           '<div class="note-actions">' +
             '<div class="note-actions-group note-actions-study">' +
               '<button type="button" class="note-action-btn note-examples-btn" aria-label="Examples on Google">' +

@@ -952,7 +952,18 @@ function writeCatalogData(activities) {
 // NOTES SYNCING (PRESERVED 100% UNCHANGED)
 // ============================================================================
 function parseNotesFile(filePath) {
-  const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const originalRaw = fs.readFileSync(filePath, 'utf8');
+  const eol = originalRaw.includes('\r\n') ? '\r\n' : '\n';
+  const normalizedFileContent = originalRaw
+    .replace(/\u2019/g, "'")
+    .split(/\r\n?|\n/)
+    .map(line => line.trimEnd())
+    .join(eol);
+  if (normalizedFileContent !== originalRaw) {
+    fs.writeFileSync(filePath, normalizedFileContent, 'utf8');
+  }
+
+  const raw = normalizedFileContent.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const lines = raw.split('\n');
   const sections = { corrections: [], vocabulary: [], pronunciation: [] };
   let currentSection = null;

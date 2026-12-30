@@ -590,6 +590,24 @@ html[data-theme="dark"] .breadcrumb-progress.is-complete {
   font-variant-numeric: tabular-nums;
 }
 
+.breadcrumb-progress.is-waiting .breadcrumb-progress-text.is-dimmed,
+.breadcrumb-progress.is-waiting .breadcrumb-progress-compact.is-dimmed {
+  opacity: 0.42;
+}
+
+.breadcrumb-wait-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--recent-progress-yellow);
+  opacity: 1;
+}
+
+.breadcrumb-wait-countdown {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 .breadcrumb-back-indicator {
   display: none;
   position: absolute;
@@ -2681,6 +2699,21 @@ html[data-theme="dark"] .note-favorite-badge {
   padding-left: 26px;
 }
 
+.note-card.is-pronunciation .note-back,
+.note-card.is-pronunciation .note-back-main,
+.note-card.is-pronunciation .note-back-extra {
+  font-family: "Courier New", Courier, monospace;
+  color: var(--correct-green);
+}
+
+.note-card.is-pronunciation .pronun-bracket {
+  opacity: 0.48;
+}
+
+.note-card.is-pronunciation .pronun-nasal {
+  font-style: italic;
+}
+
 .correction-mark {
   flex-shrink: 0;
   width: 19px;
@@ -3455,6 +3488,15 @@ html[data-theme="dark"] .raw-notes-paper-btn:hover {
   .breadcrumb-working .status-icon-hammer {
     width: 18px;
     height: 18px;
+  }
+
+  .breadcrumb-waiting .status-icon-clock-wait {
+    width: 17px;
+    height: 17px;
+  }
+
+  .breadcrumb-wait-group {
+    gap: 3px;
   }
 
   .breadcrumb-back-indicator {

@@ -1392,8 +1392,8 @@
       var examplesUrl = buildVocabLookupUrl(item.word, i18n.name);
       var examplesLabel = ui.vocabExamplesWord || ui.vocabLookupWord;
       return '<span class="vocab-completed-actions">' +
-        '<a href="' + escapeHtml(translateUrl) + '" target="_blank" rel="noopener noreferrer" class="vocab-completed-btn" title="' + escapeHtml(translateLabel) + '" aria-label="' + escapeHtml(translateLabel) + '">' + SVG.translate + '</a>' +
         '<a href="' + escapeHtml(examplesUrl) + '" target="_blank" rel="noopener noreferrer" class="vocab-completed-btn" title="' + escapeHtml(examplesLabel) + '" aria-label="' + escapeHtml(examplesLabel) + '">' + SVG.lookup + '</a>' +
+        '<a href="' + escapeHtml(translateUrl) + '" target="_blank" rel="noopener noreferrer" class="vocab-completed-btn" title="' + escapeHtml(translateLabel) + '" aria-label="' + escapeHtml(translateLabel) + '">' + SVG.translate + '</a>' +
       '</span>';
     }
 

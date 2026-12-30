@@ -22,7 +22,7 @@ quanti duranti il tragitto
 quanto dura il tragitto
 
 sopreso
-sorpreso 
+sorpreso
 
 naggiare
 nuotare
@@ -52,7 +52,7 @@ encreible
 incredibile
 
 sogno di me
-il mio sogno 
+il mio sogno
 
 i dinosauri sono pericoloso
 i dinosauri sono pericolosi
@@ -70,7 +70,7 @@ una idea / due idee
 
 == PRONUNCIATION
 
-ho bisogno 
+ho bisogno
 [bee] not [beh]
 
 esercizio

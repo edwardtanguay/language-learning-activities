@@ -2,7 +2,7 @@ window.NOTES_SESSION_DATA = window.NOTES_SESSION_DATA || {};
 window.NOTES_SESSION_DATA["khe/2026-12-02"] = {
   "user": "khe",
   "date": "2026-12-02",
-  "rawText": "== CORRECTIONS\n\nthey received a little bit money \nthey received a little bit of money \n\nthe twenty of July\nthe twentieth of July\n\nthe opponents of the Nazi regime\nthe opposition of the Nazi regime\n\nit's a problem of finance\nit's a financial problem\n\nthere's a piece of channel\nthere's an area of the canal\n\nif you make larger the plan\nif you enlarge the map\n\n== VOCABULARY\n\nder Kanal, der Kanal\ncanal, channel\n\nFeuerwehr\nfire department\n\ndie Pfütze\nthe puddle\n\nBahnstrecke\nrailway line\n\n== PRONUNCIATION\n\nswamp\n[swahmp] rhymes with \"romp\", not [swamp] rhymes with \"camp\"\n\nbombers\n[BAHM-ers] not [BAHM-bers]\n\n",
+  "rawText": "== CORRECTIONS\n\nthey received a little bit money\nthey received a little bit of money\n\nthe twenty of July\nthe twentieth of July\n\nthe opponents of the Nazi regime\nthe opposition of the Nazi regime\n\nit's a problem of finance\nit's a financial problem\n\nthere's a piece of channel\nthere's an area of the canal\n\nif you make larger the plan\nif you enlarge the map\n\n== VOCABULARY\n\nder Kanal, der Kanal\ncanal, channel\n\nFeuerwehr\nfire department\n\ndie Pfütze\nthe puddle\n\nBahnstrecke\nrailway line\n\n== PRONUNCIATION\n\nswamp\n[swahmp] rhymes with \"romp\", not [swamp] rhymes with \"camp\"\n\nbombers\n[BAHM-ers] not [BAHM-bers]\n\n",
   "corrections": [
     {
       "front": "they received a little bit money",
