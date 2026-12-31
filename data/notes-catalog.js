@@ -66,6 +66,7 @@ window.NOTES_CATALOG = [
     "nativeLang": "en",
     "targetLang": "it",
     "dates": [
+      "2026-12-31",
       "2026-12-30",
       "2026-12-29",
       "2026-12-22",
@@ -81,6 +82,12 @@ window.NOTES_CATALOG = [
       "2026-12-05"
     ],
     "activities": [
+      {
+        "folderName": "orologiobasilicata",
+        "title": "L'orologio fermo: un mistero in Basilicata",
+        "createdDate": "2027-01-09",
+        "lang": "it"
+      },
       {
         "folderName": "trecimeprosecco",
         "title": "Dalle colline del Prosecco alle Tre Cime",

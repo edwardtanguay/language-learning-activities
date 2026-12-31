@@ -1,5 +1,106 @@
 window.CATALOG_DATA = [
   {
+    "slug": "orologiobasilicata",
+    "lang": "it",
+    "level": "B1",
+    "stamp": "Italiano B1",
+    "title": "L'orologio fermo: un mistero in Basilicata",
+    "subtitle": "Da Matera a Maratea, l'orologiaio Matteo Ferri segue le tracce di un antico orologio da tasca tra Craco, Castelmezzano e Potenza, scoprendo tutti i modi per dire «to leave» in italiano.",
+    "created": "2027-01-09",
+    "user": "edwardit",
+    "icon": {
+      "file": "icon-orologiobasilicata.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "342a99b7"
+    },
+    "searchKeywords": [
+      "basilicata",
+      "matera",
+      "sassi",
+      "craco",
+      "castelmezzano",
+      "dolomiti lucane",
+      "potenza",
+      "maratea",
+      "mistero",
+      "orologio",
+      "orologiaio",
+      "lancetta",
+      "quadrante",
+      "ottone",
+      "incisione",
+      "frana",
+      "custode",
+      "casella",
+      "scomparto",
+      "sollievo",
+      "partire",
+      "lasciare",
+      "uscire",
+      "andare via",
+      "andarsene",
+      "abbandonare",
+      "allontanarsi",
+      "to leave",
+      "grammatica"
+    ],
+    "vocab": [
+      {
+        "word": "orologiaio",
+        "def": "Artigiano specializzato nel costruire, riparare o restaurare orologi."
+      },
+      {
+        "word": "lancetta",
+        "def": "Piccola asticella sottile che indica le ore, i minuti o i secondi su un orologio."
+      },
+      {
+        "word": "quadrante",
+        "def": "La superficie circolare di un orologio su cui sono segnati i numeri delle ore."
+      },
+      {
+        "word": "ottone",
+        "def": "Lega metallica di colore giallo dorato usata spesso per chiavi, serrature e strumenti antichi."
+      },
+      {
+        "word": "incisione",
+        "def": "Scritta, data o disegno tracciato con uno strumento appuntito su metallo, legno o pietra."
+      },
+      {
+        "word": "frana",
+        "def": "Scivolamento improvviso di terra, fango o rocce lungo il pendio di una collina o di una montagna."
+      },
+      {
+        "word": "custode",
+        "def": "Persona incaricata di sorvegliare, aprire e proteggere un edificio o un luogo storico."
+      },
+      {
+        "word": "casella",
+        "def": "Piccolo scomparto chiuso a chiave, per esempio in una stazione o alle poste, dove si deposita la posta."
+      },
+      {
+        "word": "scomparto",
+        "def": "Piccola sezione interna separata dentro una scatola, un mobile o un meccanismo."
+      },
+      {
+        "word": "sollievo",
+        "def": "Sensazione piacevole di calma e leggerezza quando finisce una paura o una preoccupazione."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Mappa",
+      "Grammatica",
+      "Basilicata",
+      "Castelmezzano",
+      "Craco",
+      "Maratea",
+      "Matera e Potenza",
+      "Matera",
+      "Potenza"
+    ]
+  },
+  {
     "slug": "plasticodysseydrom",
     "lang": "fr",
     "level": "B1",
