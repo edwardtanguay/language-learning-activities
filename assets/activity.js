@@ -1410,6 +1410,7 @@
     // 12. VOCABULARY DRAG-AND-DROP & MODALS
     // =========================================================================
     var vocabOverlay = document.getElementById('vocab-overlay');
+    var vocabContainer = document.getElementById('vocab-container');
     var vocabPool = document.getElementById('vocab-pool');
     var vocabTargets = document.getElementById('vocab-targets');
     var vocabCompletedArea = document.getElementById('vocab-completed-area');
@@ -1521,6 +1522,10 @@
       var items = data.vocab || [];
       var waiting = items.filter(function (it) { return completedVocab.indexOf(it.key) === -1; });
       var done = items.filter(function (it) { return completedVocab.indexOf(it.key) !== -1; });
+      var allCompleted = waiting.length === 0 && done.length > 0;
+      if (vocabContainer) {
+        vocabContainer.classList.toggle('is-all-completed', allCompleted);
+      }
 
       // Balance waiting chips into clean row(s)
       vocabPool.innerHTML = '';
@@ -1581,9 +1586,13 @@
           }
 
           if (item.def) {
+            var defText = String(item.def).trim().replace(/\.+$/, '');
+            if (defText) {
+              defText = defText.charAt(0).toLowerCase() + defText.slice(1);
+            }
             var defEl = document.createElement('span');
             defEl.className = 'vocab-completed-def';
-            defEl.textContent = item.def;
+            defEl.textContent = defText;
             textEl.appendChild(defEl);
           }
 

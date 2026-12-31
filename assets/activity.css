@@ -903,6 +903,32 @@
       border-top: 1px solid var(--ink-rule);
     }
 
+    .vocab-container.is-all-completed {
+      margin-top: 0;
+    }
+
+    .vocab-container.is-all-completed .vocab-pool,
+    .vocab-container.is-all-completed .vocab-targets {
+      display: none;
+    }
+
+    .vocab-container.is-all-completed .vocab-completed-area {
+      margin-top: 0;
+    }
+
+    .vocab-container.is-all-completed .vocab-completed-list {
+      border-top: none;
+    }
+
+    .vocab-container.is-all-completed .vocab-completed-item:first-child {
+      padding-top: 0;
+    }
+
+    .vocab-container.is-all-completed .vocab-completed-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
     .vocab-completed-item {
       display: flex;
       align-items: flex-start;
