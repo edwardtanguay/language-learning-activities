@@ -61,13 +61,13 @@ Each activity is defined in `activities/<slug>/data.js` and rendered by `activit
     - **Canonical Section Order** (every title exclusively in the target language):
       1. **Images** (`Imágenes` / `Immagini` / `Images`, `clic para ampliar` / `clicca per ingrandire` / `cliquer pour agrandir` / `click to enlarge`) — **always displayed**; if no images exist yet, displays a subtle localized `"no images yet"` note (`Todavía no hay imágenes.`, `Non ci sono ancora immagini.`, `Pas encore d'images.`, `No images yet.`).
       2. *(Optional, only if teacher questions exist)* **Questions for the Teacher** (`Preguntas para el profesor`, `revisar en clase`).
-      3. **Reading** (`Lectura` / `Lettura` / `Lecture`, `leer en voz alta`).
-      4. **Rapid Comprehension** (`Comprensión rápida` / `Comprensione rapida` / `Compréhension rapide`, `opción múltiple` — 20 rapid-fire fact questions in a compact 2×2 grid).
-      5. **Deep Comprehension** (`Comprensión profunda` / `Comprensione approfondita` / `Compréhension approfondie`, `opción múltiple` — 4–6 analytical comprehension questions).
-      6. **Vocabulary** (`Vocabulario` / `Vocabolario` / `Vocabulaire`, `arrastrar y soltar`).
+      3. **Vocabulary** (`Vocabulario` / `Vocabolario` / `Vocabulaire`, `arrastrar y soltar`).
+      4. **Reading** (`Lectura` / `Lettura` / `Lecture`, `leer en voz alta`).
+      5. **Rapid Comprehension** (`Comprensión rápida` / `Comprensione rapida` / `Compréhension rapide`, `opción múltiple` — 20 rapid-fire fact questions in a compact 2×2 grid).
+      6. **Deep Comprehension** (`Comprensión profunda` / `Comprensione approfondita` / `Compréhension approfondie`, `opción múltiple` — 4–6 analytical comprehension questions).
       7. **Discussion Questions** (`Preguntas de debate` / `Domande di discussione` / `Questions de discussion`, `responder y debatir`; on mobile hides the modifier so it displays just `Preguntas` / `Domande` / `Questions`).
-    - **Standard 6-section numbering (when no teacher questions exist)**: `1` Images, `2` Reading, `3` Rapid Comprehension, `4` Deep Comprehension, `5` Vocabulary, `6` Discussion Questions.
-    - **7-section numbering (when teacher questions exist)**: `1` Images, `2` Questions for the Teacher, `3` Reading, `4` Rapid Comprehension, `5` Deep Comprehension, `6` Vocabulary, `7` Discussion Questions.
+    - **Standard 6-section numbering (when no teacher questions exist)**: `1` Images, `2` Vocabulary, `3` Reading, `4` Rapid Comprehension, `5` Deep Comprehension, `6` Discussion Questions.
+    - **7-section numbering (when teacher questions exist)**: `1` Images, `2` Questions for the Teacher, `3` Vocabulary, `4` Reading, `5` Rapid Comprehension, `6` Deep Comprehension, `7` Discussion Questions.
   - Circular badge is styled cleanly (~32px diameter, background `#e6e0d2`, dark charcoal number centered). Questions nested inside the comprehension quiz are clearly numbered 1, 2, 3... without ambiguity.
   - **Title Link Back to Top**: The section title and number are wrapped in `<a href="#top" class="section-title-link" onclick="scrollToTop(event)" title="Volver al inicio">`, allowing learners to click any section header to smoothly scroll all the way back to the very top (pixel 0) of the page without adding `#top` to the URL bar.
   - **No Section Instruction Boxes**: Do not include `.section-instructions-box` blocks below section headers.

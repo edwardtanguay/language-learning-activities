@@ -364,6 +364,9 @@
     if (Array.isArray(data.teacherQuestions) && data.teacherQuestions.length > 0) {
       sectionDefs.push({ key: 'teacherQuestions', meta: secI18n.teacherQuestions });
     }
+    if (Array.isArray(data.vocab) && data.vocab.length > 0) {
+      sectionDefs.push({ key: 'vocab', meta: secI18n.vocab });
+    }
     sectionDefs.push({ key: 'reading', meta: secI18n.reading });
     if (Array.isArray(data.quickQuiz) && data.quickQuiz.length > 0) {
       sectionDefs.push({ key: 'quickQuiz', meta: secI18n.quickQuiz });
@@ -379,9 +382,6 @@
           })
         : secI18n.grammarQuiz;
       sectionDefs.push({ key: 'grammarQuiz', meta: grammarMeta });
-    }
-    if (Array.isArray(data.vocab) && data.vocab.length > 0) {
-      sectionDefs.push({ key: 'vocab', meta: secI18n.vocab });
     }
     if (Array.isArray(data.openQuestions) && data.openQuestions.length > 0) {
       sectionDefs.push({ key: 'openQuestions', meta: secI18n.openQuestions });
