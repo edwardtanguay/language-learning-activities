@@ -101,7 +101,25 @@ window.CATALOG_DATA = [
     "terms": [],
     "images": [
       "L'itinéraire de Plastic Odyssey dans les cinq DROM",
-      "Grammaire B1 : « à » ou « de » ?"
+      "Grammaire B1 : « à » ou « de » ?",
+      "Carte de Guadeloupe",
+      "Carte de La Réunion",
+      "Carte de Mayotte",
+      "Antilles",
+      "Cayenne",
+      "Dégrad des Cannes",
+      "Fort de France",
+      "Guadeloupe",
+      "Guyane",
+      "La Réunion",
+      "Longoni",
+      "Marseille",
+      "Martinique",
+      "Mayotte",
+      "Pointe à Pitre",
+      "Saint Laurent du Maroni",
+      "Plastic Odyssey",
+      "Simon Bernard"
     ]
   },
   {

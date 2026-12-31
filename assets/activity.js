@@ -121,7 +121,9 @@
     var lb = document.getElementById('image-lightbox');
     if (lb && lb.classList.contains('active')) return true;
     if (document.getElementById('active-hint-modal')) return true;
-    if (document.querySelector('.vocab-modal-overlay')) return true;
+    var vo = document.getElementById('vocab-overlay');
+    if (vo && vo.classList.contains('active')) return true;
+    if (document.querySelector('.vocab-modal-card, .vocab-modal-overlay')) return true;
     return false;
   }
 
@@ -1146,7 +1148,8 @@
 
     document.addEventListener('keydown', function (e) {
       if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        e.preventDefault();
         closeLightbox();
       } else if (e.key === 'ArrowRight' && lbIndex >= 0 && galleryImages.length > 1) {
         var next = (lbIndex + 1) % galleryImages.length;
@@ -1399,8 +1402,8 @@
     var vocabCompletedPool = document.getElementById('vocab-completed-pool');
     var activeModal = null;
 
-    function closeActiveModal() {
-      if (hasActiveSelection()) return;
+    function closeActiveModal(force) {
+      if (!force && hasActiveSelection()) return;
       if (activeModal) {
         activeModal.remove();
         activeModal = null;
@@ -1409,6 +1412,13 @@
     }
 
     vocabOverlay.addEventListener('click', function () { closeActiveModal(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      if (!activeModal && !vocabOverlay.classList.contains('active')) return;
+      e.preventDefault();
+      closeActiveModal(true);
+    });
 
     function buildVocabActionButtonsHtml(item) {
       var translateUrl = buildVocabTranslateUrl(item.word, lang);

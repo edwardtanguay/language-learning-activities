@@ -71,6 +71,150 @@ window.ACTIVITY_DATA = {
       "width": 1152,
       "height": 864,
       "questions": []
+    },
+    {
+      "id": "cartedeguadeloupe",
+      "file": "images/fr-plasticodysseydrom-carte-de-guadeloupe.jpg",
+      "title": "Carte de Guadeloupe",
+      "width": 781,
+      "height": 810,
+      "questions": []
+    },
+    {
+      "id": "cartedelareunion",
+      "file": "images/fr-plasticodysseydrom-carte-de-la-reunion.jpg",
+      "title": "Carte de La Réunion",
+      "width": 577,
+      "height": 574,
+      "questions": []
+    },
+    {
+      "id": "cartedemayotte",
+      "file": "images/fr-plasticodysseydrom-carte-de-mayotte.jpg",
+      "title": "Carte de Mayotte",
+      "width": 755,
+      "height": 921,
+      "questions": []
+    },
+    {
+      "id": "antilles",
+      "file": "images/fr-plasticodysseydrom-antilles.jpg",
+      "title": "Antilles",
+      "width": 1270,
+      "height": 795,
+      "questions": []
+    },
+    {
+      "id": "cayenne",
+      "file": "images/fr-plasticodysseydrom-cayenne.jpg",
+      "title": "Cayenne",
+      "width": 889,
+      "height": 541,
+      "questions": []
+    },
+    {
+      "id": "degraddescannes",
+      "file": "images/fr-plasticodysseydrom-degrad-des-cannes.jpg",
+      "title": "Dégrad des Cannes",
+      "width": 1572,
+      "height": 743,
+      "questions": []
+    },
+    {
+      "id": "fortdefrance",
+      "file": "images/fr-plasticodysseydrom-fort-de-france.jpg",
+      "title": "Fort de France",
+      "width": 1213,
+      "height": 913,
+      "questions": []
+    },
+    {
+      "id": "guadeloupe",
+      "file": "images/fr-plasticodysseydrom-guadeloupe.jpg",
+      "title": "Guadeloupe",
+      "width": 1009,
+      "height": 753,
+      "questions": []
+    },
+    {
+      "id": "guyane",
+      "file": "images/fr-plasticodysseydrom-guyane.jpg",
+      "title": "Guyane",
+      "width": 701,
+      "height": 854,
+      "questions": []
+    },
+    {
+      "id": "lareunion",
+      "file": "images/fr-plasticodysseydrom-la-reunion.jpg",
+      "title": "La Réunion",
+      "width": 948,
+      "height": 710,
+      "questions": []
+    },
+    {
+      "id": "longoni",
+      "file": "images/fr-plasticodysseydrom-longoni.jpg",
+      "title": "Longoni",
+      "width": 879,
+      "height": 654,
+      "questions": []
+    },
+    {
+      "id": "marseille",
+      "file": "images/fr-plasticodysseydrom-marseille.jpg",
+      "title": "Marseille",
+      "width": 986,
+      "height": 657,
+      "questions": []
+    },
+    {
+      "id": "martinique",
+      "file": "images/fr-plasticodysseydrom-martinique.jpg",
+      "title": "Martinique",
+      "width": 799,
+      "height": 925,
+      "questions": []
+    },
+    {
+      "id": "mayotte",
+      "file": "images/fr-plasticodysseydrom-mayotte.jpg",
+      "title": "Mayotte",
+      "width": 903,
+      "height": 676,
+      "questions": []
+    },
+    {
+      "id": "pointeapitre",
+      "file": "images/fr-plasticodysseydrom-pointe-a-pitre.jpg",
+      "title": "Pointe à Pitre",
+      "width": 1089,
+      "height": 606,
+      "questions": []
+    },
+    {
+      "id": "saintlaurentdumaroni",
+      "file": "images/fr-plasticodysseydrom-saint-laurent-du-maroni.jpg",
+      "title": "Saint Laurent du Maroni",
+      "width": 1241,
+      "height": 844,
+      "questions": []
+    },
+    {
+      "id": "plasticodyssey",
+      "file": "images/fr-plasticodysseydrom-plastic-odyssey.jpg",
+      "title": "Plastic Odyssey",
+      "width": 1068,
+      "height": 600,
+      "questions": []
+    },
+    {
+      "id": "simonbernard",
+      "file": "images/fr-plasticodysseydrom-simon-bernard.jpg",
+      "title": "Simon Bernard",
+      "width": 807,
+      "height": 528,
+      "questions": []
     }
   ],
   "readingHtml": "<h3><span class=\"grammar-in-text\" data-gkey=\"origine_de\">De Marseille</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">aux Antilles</span>-Guyane&nbsp;: un navire pas comme les autres</h3>\n      <p>Le 1er octobre 2022, l'officier <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de la marine marchande</span> et ingénieur <strong>Simon Bernard</strong> <span class=\"grammar-in-text\" data-gkey=\"verbe_de_inf\">décide de quitter</span> <strong>Marseille</strong> <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à bord</span> <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de</span> <em>Plastic Odyssey</em>. Ce navire-laboratoire <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de quarante mètres</span>, né <span class=\"grammar-in-text\" data-gkey=\"origine_de\">d'une idée simple</span>, embarque des <span class=\"grammar-in-text\" data-gkey=\"usage_a\">machines à recycler</span> compactes et libres <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">d'accès</span>. Avant ce long <span class=\"vocab-in-text\" data-key=\"périple\">périple</span>, Simon <span class=\"grammar-in-text\" data-gkey=\"verbe_de_inf\">rêve de prouver</span> qu'on peut transformer chaque <span class=\"vocab-in-text\" data-key=\"déchet\">déchet</span> plastique en objet utile avant qu'il n'atteigne la mer.</p>\n      <p>En juin 2023, le bateau fait sa première <span class=\"vocab-in-text\" data-key=\"escale\">escale</span> ultramarine en <strong>Guyane</strong>, <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au port</span> <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de</span> <strong>Dégrad-des-Cannes</strong>, près <span class=\"grammar-in-text\" data-gkey=\"origine_de\">de</span> <strong>Cayenne</strong>, puis <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à</span> <strong>Saint-Laurent-du-Maroni</strong>. Sur place, son équipe <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de techniciens</span> <span class=\"grammar-in-text\" data-gkey=\"verbe_a_inf\">commence à former</span> des entrepreneurs locaux. <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">À l'aide</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">d'un</span> <span class=\"vocab-in-text\" data-key=\"broyeur\">broyeur</span> simple, ils <span class=\"grammar-in-text\" data-gkey=\"verbe_a_inf\">apprennent à fabriquer</span> des pavés et des plaques <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de plastique recyclé</span>. L'équipe <span class=\"grammar-in-text\" data-gkey=\"verbe_de_nom\">profite de</span> cette étape pour <span class=\"grammar-in-text\" data-gkey=\"verbe_a_nom\">s'intéresser aux défis</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">du</span> <span class=\"vocab-in-text\" data-key=\"littoral\">littoral</span> amazonien, puis <span class=\"grammar-in-text\" data-gkey=\"origine_de\">repart de Guyane</span> vers les Caraïbes.</p>\n\n      <h3><span class=\"grammar-in-text\" data-gkey=\"origine_de\">De la Guadeloupe</span> <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à la Martinique</span>&nbsp;: partager les solutions</h3>\n      <p><span class=\"grammar-in-text\" data-gkey=\"contraction_de\">Du 7</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au 20 juillet</span> 2023, <em>Plastic Odyssey</em> s'amarre <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à</span> <strong>Pointe-à-Pitre</strong>, <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au Grand Port maritime</span> <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de Guadeloupe</span>. Sur le <span class=\"vocab-in-text\" data-key=\"quai\">quai</span>, un <span class=\"vocab-in-text\" data-key=\"atelier\">atelier</span> ouvert <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au public</span> permet <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">aux visiteurs</span> <span class=\"grammar-in-text\" data-gkey=\"verbe_de_inf\">de découvrir</span> comment le plastique broyé devient mobilier urbain. Les îles <span class=\"grammar-in-text\" data-gkey=\"verbe_de_nom\">ont besoin de</span> solutions concrètes, car leurs territoires <span class=\"grammar-in-text\" data-gkey=\"verbe_de_nom\">dépendent de</span> l'importation et <span class=\"grammar-in-text\" data-gkey=\"verbe_a_inf\">peinent à traiter</span> leurs rebuts.</p>\n      <p>Quatre jours plus tard, <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">du 24 juillet</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au 18 août</span> 2023, le navire accoste <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à</span> <strong>Fort-de-France</strong>, en <strong>Martinique</strong>, <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au quai</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">des Tourelles</span>. Là encore, Simon Bernard et ses collègues <span class=\"grammar-in-text\" data-gkey=\"verbe_a_inf\">cherchent à créer</span> une <span class=\"vocab-in-text\" data-key=\"filière\">filière</span> locale durable. Ils <span class=\"grammar-in-text\" data-gkey=\"verbe_a_inf\">réussissent à convaincre</span> plusieurs jeunes porteurs <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de projets</span> <span class=\"grammar-in-text\" data-gkey=\"verbe_de_inf\">de monter</span> leurs propres micro-usines sans attendre <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">d'aide extérieure</span>.</p>\n\n      <h3>L'océan Indien&nbsp;: <span class=\"grammar-in-text\" data-gkey=\"origine_de\">de La Réunion</span> <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à Mayotte</span></h3>\n      <p>Après avoir traversé <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">d'autres continents</span>, l'expédition arrive <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à</span> <strong>La Réunion</strong>, <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au</span> <strong>Port</strong>, <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">du 6</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au 12 avril</span> 2025. Cette étape lance officiellement la mission régionale <strong>ExPLOI</strong>, portée par la Commission <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de l'océan Indien</span> avec le soutien <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de l'AFD</span> et <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">du FFEM</span>. Simon <span class=\"grammar-in-text\" data-gkey=\"verbe_a_nom\">participe à</span> des rencontres avec des chercheurs qui <span class=\"grammar-in-text\" data-gkey=\"verbe_de_nom\">s'occupent de mesurer</span> la pollution marine.</p>\n      <p>Enfin, <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">du 15 juillet</span> <span class=\"grammar-in-text\" data-gkey=\"contraction_a\">au 5 août</span> 2025, le navire passe trois semaines <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à</span> <strong>Longoni</strong>, <span class=\"grammar-in-text\" data-gkey=\"lieu_a\">à</span> <strong>Mayotte</strong>. L'île <span class=\"grammar-in-text\" data-gkey=\"verbe_de_inf\">vient de subir</span> le passage dévastateur <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">du cyclone Chido</span> en décembre 2024, et l'<span class=\"vocab-in-text\" data-key=\"enjeu\">enjeu</span> est immense. Pour <span class=\"grammar-in-text\" data-gkey=\"verbe_a_nom\">faire face à</span> l'accumulation <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">de plastique</span>, l'équipe collabore avec l'ONG <strong>Acted</strong> et des associations locales pour organiser le <span class=\"vocab-in-text\" data-key=\"tri\">tri</span> et le recyclage. En achevant cette tournée <span class=\"grammar-in-text\" data-gkey=\"contraction_de\">des cinq départements</span> <span class=\"grammar-in-text\" data-gkey=\"matiere_de\">d'outre-mer</span>, Simon Bernard <span class=\"grammar-in-text\" data-gkey=\"verbe_de_inf\">choisit de continuer</span> <span class=\"grammar-in-text\" data-gkey=\"verbe_a_inf\">à diffuser</span> ces outils partout où la mer <span class=\"grammar-in-text\" data-gkey=\"verbe_de_nom\">a besoin de</span> protection.</p>",
