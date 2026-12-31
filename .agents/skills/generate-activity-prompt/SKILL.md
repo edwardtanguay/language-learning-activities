@@ -33,7 +33,7 @@ Compose a clear, well-structured prompt for `/create-activity` that includes **a
 2. **Real-World Story Grounded in Recent News & Geography**:
    - Base the ~400-word reading passage on **real events found online in recent news**, naming **real places, real people, real books/works, real organizations, and verifiable facts** (never invented characters or fabricated titles unless the user explicitly asks for fiction).
    - Anchor the real event in a vivid, mappable geographical space within a country or region where the target language is spoken — ideally connecting **4–6 specific, real, named places** (e.g., cities, regions, landmarks, venues, or stops along a real tour, exhibition circuit, rail line, or news event).
-   - Include the key real facts (who, what, when, where) and the verified source URL(s) in the prompt so `create-activity` can stay accurate and populate `relatedLinks`.
+   - Include the key real facts (who, what, when, where) and the verified source URL(s) in the prompt so `create-activity` can stay accurate and **always** populate the required `relatedLinks` ("Further Links") section with 3–6 verified target-language links.
 3. **Level-Appropriate Grammar Concept & Exercises**:
    - Select a concrete, high-impact grammar concept suited to the requested CEFR level and language (for example: all 35 Italian articulated prepositions for A2–B1 Italian; present or imperfect subjunctive for B1–B2 Spanish/French/Italian; two-way prepositions or Konjunktiv II for German; etc.).
    - Include explicit instructions in the generated prompt to:

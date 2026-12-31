@@ -99,9 +99,9 @@ window.ACTIVITY_DATA = {
   openQuestions: [                 // 5 discussion questions (plain text; NO Google lookup <a> tags!)
     { text: "..." }
   ],
-  // relatedLinks: [               // optional external links (or add under ## <slug> in import-text/import.dpod.txt)
-  //   { title: "...", url: "https://...", description: "..." }
-  // ]
+  relatedLinks: [                  // REQUIRED: 3–6 verified target-language links for the Further Links section
+    { title: "...", url: "https://...", description: "..." }
+  ]
 };
 ```
 
@@ -129,6 +129,10 @@ window.ACTIVITY_DATA = {
   - `grammarQuiz` (optional): **10** targeted grammar questions using the same item shape as `deepQuiz`.
 - **Discussion Questions (`openQuestions`)**:
   - Provide plain text only (`{ text: "..." }`). Do **not** hardcode Google lookup `<a>` tags — `assets/activity.js` generates them automatically (assuming reader persona from Germany).
+- **Further Links (`relatedLinks`) — Always Required**:
+  - **Always** include a non-empty `relatedLinks` array (**3–6** curated, verified external links) in every activity so the "Further Links" section (`Enlaces relacionados` / `Collegamenti utili` / `Liens utiles` / `Weiterführende Links` / `Further Links`, etc.) is always rendered.
+  - Link to real, verified target-language pages relevant to the reading (e.g., target-language Wikipedia articles for the key places, people, works, or historical/cultural topics mentioned, plus verified news or official source URLs when based on recent news). Never invent or guess unverified URLs.
+  - Write every `title` and concise `description` exclusively in the target language.
 
 ---
 
@@ -147,7 +151,7 @@ Generate `activities/<slug>/audio/lectura-<slug>.mp3` from the plain text of `re
 
 ## 6. Finalize & Verify Checklist
 
-1. Run `node check-syntax.js` (confirms `activities/<slug>/data.js` has zero syntax errors).
+1. Confirm `activities/<slug>/data.js` includes a non-empty `relatedLinks` array (3–6 verified target-language links) and run `node check-syntax.js` (confirms zero syntax errors).
 2. Run `npm run pd` (assigns unique `created` date, syncs `user` / icon / images / `import.dpod.txt`, and rebuilds `data/catalog.js`).
 3. **Confirm descending date order on the menu page**: Verify that `data/catalog.js` is sorted newest-first (`created` date descending, so your new activity appears at the top of `index.html`). Never leave newly assigned activities appended at the bottom.
 4. **Keep `git status` clean**: On Windows, `npm run pd` may rewrite untouched `activities/*/data.js` and `notes/` files with LF line endings instead of CRLF. Check `git diff --ignore-space-at-eol --stat` and restore any line-ending-only diffs on untouched files (e.g., `git checkout -- <unchanged-files>` or `activities/*/data.js notes/` when only your new activity changed).

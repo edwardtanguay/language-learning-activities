@@ -776,5 +776,37 @@ window.ACTIVITY_DATA = {
     }
   ],
   "created": "2027-01-09",
+  "relatedLinks": [
+    {
+      "title": "Basilicata (Wikipedia)",
+      "url": "https://it.wikipedia.org/wiki/Basilicata",
+      "description": "Panoramica geografica, storica e culturale della Basilicata, tra i Sassi di Matera, le Dolomiti Lucane e la costa tirrenica"
+    },
+    {
+      "title": "Sassi di Matera (Wikipedia)",
+      "url": "https://it.wikipedia.org/wiki/Sassi_di_Matera",
+      "description": "Storia e architettura degli antichi quartieri scavati nella roccia a Matera, Patrimonio dell'umanità UNESCO"
+    },
+    {
+      "title": "Craco (Wikipedia)",
+      "url": "https://it.wikipedia.org/wiki/Craco",
+      "description": "Il borgo collinare della Basilicata abbandonato dopo la grande frana del 1963, oggi celebre paese fantasma e set cinematografico"
+    },
+    {
+      "title": "Castelmezzano (Wikipedia)",
+      "url": "https://it.wikipedia.org/wiki/Castelmezzano",
+      "description": "Il borgo scolpito tra le guglie delle Dolomiti Lucane, annoverato tra i borghi più belli d'Italia"
+    },
+    {
+      "title": "Potenza (Wikipedia)",
+      "url": "https://it.wikipedia.org/wiki/Potenza_(Italia)",
+      "description": "Il capoluogo della Basilicata, il capoluogo di regione più alto d'Italia, snodo ferroviario nel cuore dell'Appennino lucano"
+    },
+    {
+      "title": "Maratea (Wikipedia)",
+      "url": "https://it.wikipedia.org/wiki/Maratea",
+      "description": "La località costiera tirrenica della Basilicata, celebre per il suo porto, le calette e la statua del Cristo Redentore"
+    }
+  ],
   "terms": []
 };
