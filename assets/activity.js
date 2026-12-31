@@ -86,6 +86,16 @@
     return text.charAt(0).toLowerCase() + text.slice(1);
   }
 
+  function abbreviatePos(pos) {
+    var p = String(pos || '').trim().toLowerCase();
+    if (!p) return '';
+    if (/(^|[\s,(/])(adv|adverb|adverbio|avverbio|adverbe|bijwoord)/.test(p)) return 'adv.';
+    if (/(^|[\s,(/])(adj|adjetivo|aggettivo|adjectif|bijvoeglijk)/.test(p)) return 'adj.';
+    if (/(^|[\s,(/])(v\.|verb|verbo|verbe|werkwoord)/.test(p)) return 'v.';
+    if (/(^|[\s,(/])(n\.|noun|sustantivo|sostantivo|nom|zelfstandig|m\.|f\.)/.test(p)) return 'n.';
+    return '';
+  }
+
   function hasActiveSelection() {
     try {
       var sel = window.getSelection();
@@ -955,13 +965,14 @@
         lbMoved = false;
         return;
       }
-      if (e.target.closest && e.target.closest('#image-lightbox-questions')) {
+      if (e.target.closest && e.target.closest('#image-lightbox-questions, #image-lightbox-caption')) {
+        return;
+      }
+      if (hasActiveSelection()) {
         return;
       }
       if (lbScale <= 1.01) {
-        if (e.target === lbCaption) {
-          closeLightbox();
-        } else if (e.target === lbImg || e.target === lbImgWrap) {
+        if (e.target === lbImg || e.target === lbImgWrap) {
           clearLbPendingClose();
           lbPendingCloseTimer = setTimeout(function () {
             lbPendingCloseTimer = null;
@@ -1000,7 +1011,7 @@
 
     lightbox.addEventListener('touchstart', function (e) {
       if (!lightbox.classList.contains('active')) return;
-      if (e.target.closest && e.target.closest('#image-lightbox-questions')) return;
+      if (e.target.closest && e.target.closest('#image-lightbox-questions, #image-lightbox-caption')) return;
       if (e.touches.length === 2) {
         e.preventDefault();
         clearLbPendingClose();
@@ -1024,6 +1035,7 @@
 
     lightbox.addEventListener('touchmove', function (e) {
       if (!lightbox.classList.contains('active')) return;
+      if (e.target.closest && e.target.closest('#image-lightbox-questions, #image-lightbox-caption')) return;
       if (e.touches.length === 2 && lbPinchStartDist > 0) {
         e.preventDefault();
         lbGestureMoved = true;
@@ -1084,7 +1096,7 @@
           suppressLbClick();
           return;
         }
-        if (e.target.closest && e.target.closest('#image-lightbox-questions')) {
+        if (e.target.closest && e.target.closest('#image-lightbox-questions, #image-lightbox-caption')) {
           return;
         }
         suppressLbClick();
@@ -1163,7 +1175,9 @@
     });
 
     sheet.querySelectorAll('.image-thumb-wrap').forEach(function (card) {
-      card.addEventListener('click', function () {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.image-thumb-title')) return;
+        if (hasActiveSelection()) return;
         var idx = Number(card.getAttribute('data-image-index'));
         var im = galleryImages[idx];
         if (im) openLightbox(resolveMediaPath(slug, im.file), im.title, im.questions, idx);
@@ -1434,6 +1448,12 @@
     function openHintModal(item) {
       if (!item) return;
       if (activeModal) { activeModal.remove(); activeModal = null; }
+      var posAbbr = abbreviatePos(item.pos);
+      var hintText = String(item.hint || '').trim();
+      if (posAbbr && hintText) {
+        hintText = hintText.charAt(0).toLowerCase() + hintText.slice(1);
+      }
+      var hintHtml = (posAbbr ? '<em class="vocab-hint-pos">' + escapeHtml(posAbbr) + '</em> ' : '') + escapeHtml(hintText);
       var modal = document.createElement('div');
       modal.id = 'active-hint-modal';
       modal.className = 'vocab-hint-modal';
@@ -1442,7 +1462,7 @@
           '<span class="dict-word" style="color:var(--ink-main);font-size:19px;font-weight:700;">' + escapeHtml(item.word) + '</span>' +
           buildVocabActionButtonsHtml(item) +
         '</div>' +
-        '<div class="vocab-hint-row" style="color:var(--ink-main);font-size:14.5px;line-height:1.48;"><span>' + escapeHtml(item.hint || '') + '</span></div>';
+        '<div class="vocab-hint-row" style="color:var(--ink-main);font-size:14.5px;line-height:1.48;"><span>' + hintHtml + '</span></div>';
       modal.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
         closeActiveModal();
@@ -1455,6 +1475,12 @@
     function openDictModal(item, isCorrectFeedback) {
       if (!item) return;
       if (activeModal) { activeModal.remove(); activeModal = null; }
+      var posAbbr = abbreviatePos(item.pos);
+      var defText = String(item.def || '').trim();
+      if (posAbbr && defText) {
+        defText = defText.charAt(0).toLowerCase() + defText.slice(1);
+      }
+      var defHtml = (posAbbr ? '<em class="vocab-hint-pos">' + escapeHtml(posAbbr) + '</em> ' : '') + escapeHtml(defText);
       var modal = document.createElement('div');
       modal.className = 'vocab-dict-card vocab-modal-card ' + (isCorrectFeedback ? 'state-correct' : '');
       modal.innerHTML =
@@ -1465,7 +1491,7 @@
           '</span>' +
           buildVocabActionButtonsHtml(item) +
         '</div>' +
-        '<div class="dict-def" style="color:var(--ink-main);">' + (isCorrectFeedback ? '<span class="feedback-icon">' + SVG.check + '</span> ' : '') + escapeHtml(item.def || '') + '</div>' +
+        '<div class="dict-def" style="color:var(--ink-main);">' + defHtml + '</div>' +
         (item.sentence ? '<div class="dict-sentence" style="color:var(--ink-main);">&ldquo;' + escapeHtml(item.sentence) + '&rdquo;</div>' : '');
       modal.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
@@ -1518,15 +1544,6 @@
         var key = card.getAttribute('data-target-key');
         card.style.display = completedVocab.indexOf(key) === -1 ? '' : 'none';
       });
-
-      function abbreviatePos(pos) {
-        var p = String(pos || '').trim().toLowerCase();
-        if (!p) return '';
-        if (/(^|[\s,(/])(adj|adjetivo|aggettivo|adjectif|bijvoeglijk)/.test(p)) return 'adj.';
-        if (/(^|[\s,(/])(v\.|verb|verbo|verbe|werkwoord)/.test(p)) return 'v.';
-        if (/(^|[\s,(/])(n\.|noun|sustantivo|sostantivo|nom|zelfstandig|m\.|f\.)/.test(p)) return 'n.';
-        return '';
-      }
 
       // Completed vocabulary list ("word, n. definition..." | Google Translate + 3 examples)
       if (done.length > 0) {
