@@ -1736,16 +1736,23 @@
     renderVocabPools();
 
     // Clickable inline .vocab-in-text spans
-    sheet.querySelectorAll('.vocab-in-text').forEach(function (span) {
+    var vocabSpans = sheet.querySelectorAll('.vocab-in-text');
+    var vocabKeyCounts = {};
+    vocabSpans.forEach(function (span) {
+      var k = span.getAttribute('data-key');
+      if (k) vocabKeyCounts[k] = (vocabKeyCounts[k] || 0) + 1;
+    });
+    vocabSpans.forEach(function (span, idx) {
       var key = span.getAttribute('data-key');
-      if (key && (visitedVocab[key] || completedVocab.indexOf(key) !== -1)) {
+      var visitId = key ? (key + '#' + idx) : '';
+      if (key && (visitedVocab[visitId] || (vocabKeyCounts[key] === 1 && visitedVocab[key]) || completedVocab.indexOf(key) !== -1)) {
         span.classList.add('is-visited');
       }
       span.addEventListener('click', function (e) {
         if (e.shiftKey || hasActiveSelection()) return;
         var item = vocabData[key];
         if (!item) return;
-        visitedVocab[key] = true;
+        visitedVocab[visitId] = true;
         span.classList.add('is-visited');
         saveState();
         if (completedVocab.indexOf(key) !== -1) openDictModal(item, false);
@@ -1754,14 +1761,15 @@
     });
 
     // Clickable inline .grammar-in-text spans
-    sheet.querySelectorAll('.grammar-in-text').forEach(function (span) {
+    sheet.querySelectorAll('.grammar-in-text').forEach(function (span, idx) {
       var gkey = span.getAttribute('data-gkey');
-      if (gkey && visitedGrammar[gkey]) span.classList.add('is-visited');
+      var visitId = gkey ? (gkey + '#' + idx) : '';
+      if (gkey && visitedGrammar[visitId]) span.classList.add('is-visited');
       span.addEventListener('click', function (e) {
         if (e.shiftKey || hasActiveSelection()) return;
         var ex = grammarExamples[gkey];
         if (!ex) return;
-        visitedGrammar[gkey] = true;
+        visitedGrammar[visitId] = true;
         span.classList.add('is-visited');
         saveState();
         if (activeModal) { activeModal.remove(); activeModal = null; }
