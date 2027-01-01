@@ -1,5 +1,92 @@
 window.CATALOG_DATA = [
   {
+    "slug": "amsterdammarathon",
+    "lang": "nl",
+    "level": "B1",
+    "stamp": "Nederlands B1",
+    "title": "Marathon in Amsterdam: de vier functies van «er»",
+    "subtitle": "Een gezin uit Berlijn reist in oktober 2027 met de trein naar Amsterdam voor de TCS Amsterdam Marathon, de 7,5 kilometerloop en een fietstocht door de stad — vol voorbeelden van «er» in alle vier de functies.",
+    "created": "2027-01-10",
+    "user": "edwardnl",
+    "icon": {
+      "file": "icon-amsterdammarathon.jpg",
+      "width": 1024,
+      "height": 1024,
+      "hash": "fdf25cf7"
+    },
+    "searchKeywords": [
+      "amsterdam",
+      "marathon",
+      "tcs",
+      "berlijn",
+      "trein",
+      "olympisch",
+      "stadion",
+      "vondelpark",
+      "rijksmuseum",
+      "amstel",
+      "jordaan",
+      "ndsm",
+      "fietstocht",
+      "hardlopen",
+      "er",
+      "grammatica",
+      "locatief",
+      "kwantitatief",
+      "voorzetsel",
+      "bestaan",
+      "kaart",
+      "infografiek"
+    ],
+    "vocab": [
+      {
+        "word": "verblijf",
+        "def": "De periode waarin iemand tijdelijk op een bepaalde plaats of in een hotel logeert."
+      },
+      {
+        "word": "gids",
+        "def": "Iemand die bezoekers rondleidt door een stad of museum en onderweg uitleg geeft."
+      },
+      {
+        "word": "grachtengordel",
+        "def": "De historische ring van halve cirkels met waterwegen en grachtenpanden rond het oude centrum van Amsterdam."
+      },
+      {
+        "word": "veerpont",
+        "def": "Een boot die regelmatig heen en weer vaart om voetgangers, fietsers of auto’s over een rivier of water te brengen."
+      },
+      {
+        "word": "scheepswerf",
+        "def": "Een groot terrein aan het water waar vroeger of nu schepen worden gebouwd en gerepareerd."
+      },
+      {
+        "word": "aanmoediging",
+        "def": "Woorden, gejuich of gebaren waarmee je iemand extra moed en energie geeft tijdens een prestatie."
+      },
+      {
+        "word": "voorbereiding",
+        "def": "Alles wat je van tevoren traint, plant of regelt om klaar te zijn voor een belangrijke gebeurtenis."
+      },
+      {
+        "word": "tegenwind",
+        "def": "Wind die recht van voren waait, waardoor lopen of fietsen extra zwaar wordt."
+      },
+      {
+        "word": "uithoudingsvermogen",
+        "def": "Het lichamelijke en mentale vermogen om een zware inspanning heel lang vol te houden."
+      },
+      {
+        "word": "voldoening",
+        "def": "Een diep gevoel van trots en tevredenheid nadat je een moeilijk doel hebt bereikt."
+      }
+    ],
+    "terms": [],
+    "images": [
+      "Kaart van Amsterdam: marathon en fietstocht",
+      "Infografiek: de vier functies van «er»"
+    ]
+  },
+  {
     "slug": "orologiobasilicata",
     "lang": "it",
     "level": "B1",

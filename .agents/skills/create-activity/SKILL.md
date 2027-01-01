@@ -39,6 +39,7 @@ Whenever this skill runs, **always start with a `/grill-me` style interactive in
   - Gallery images: `activities/<slug>/images/<lang>-<slug>-<imagename>.<ext>`
   - **Contextual Cities on Maps**: When creating a map, include numerous major cities that do not have to do with the story to give the map geographic context so the reader knows where they are. Make these context cities noticeably less prominent than the main story locations (small subtle muted dots and smaller, lighter, unnumbered labels without bold crimson pins, route lines, or legend entries).
   Then run `npm run pd` to populate `data.icon` and `data.images` with EXIF-aware `width`, `height`, and hashes.
+- **Always Link to an Obvious User**: Before writing `activities/<slug>/data.js`, check `data/notes/_config.txt` (format: `<user>: <native>-><target>`). If there is a single obvious user whose target language matches the activity's `lang` (for example, `edwardnl` is the only user with target language `nl`, `edwardit` for `it`, `edwardes` for `es`, `edwardfr` for `fr`), automatically set `"user"` to that user. Only leave `"user": null` when multiple users share that target language (e.g., `en`) and none was specified, or when no user exists for that language.
 - **Never Hardcode `created`**: Omit `created` (or leave it empty) so `npm run pd` assigns `latestExistingDate + 1 day`, guaranteeing uniqueness across all activities.
 - **Never Edit `index.html` Manually**: `npm run pd` regenerates `data/catalog.js`, which `index.html` renders dynamically.
 
@@ -56,7 +57,7 @@ window.ACTIVITY_DATA = {
   stamp: "Español B1",             // badge text
   title: "...",                    // concise activity title (use \u00a0 for French spaced punctuation)
   subtitle: "...",                 // 1–2 sentence overview in the target language
-  user: null,                      // optional learner profile slug (or set via `npm run pd -- --user <slug>=<user>`)
+  user: "edwardes",                // auto-link if a single user in data/notes/_config.txt matches `lang`, else null (or set via `npm run pd -- --user <slug>=<user>`)
   icon: null,                      // populated automatically by `npm run pd`
   audio: "audio/lectura-<slug>.mp3",
   searchKeywords: ["..."],         // lowercase search keywords (no accents preferred)

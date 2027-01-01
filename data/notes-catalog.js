@@ -243,6 +243,12 @@ window.NOTES_CATALOG = [
     ],
     "activities": [
       {
+        "folderName": "amsterdammarathon",
+        "title": "Marathon in Amsterdam: de vier functies van «er»",
+        "createdDate": "2027-01-10",
+        "lang": "nl"
+      },
+      {
         "folderName": "denhaag",
         "title": "Drie dagen in Den Haag: het bijvoeglijk naamwoord",
         "createdDate": "2026-12-04",
