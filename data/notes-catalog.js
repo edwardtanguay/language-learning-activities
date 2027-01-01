@@ -383,3 +383,65 @@ window.NOTES_CATALOG = [
     ]
   }
 ];
+window.NOTES_USER_CONFIG = {
+  "anita": {
+    "nativeLang": "pl",
+    "targetLang": "en"
+  },
+  "demario": {
+    "nativeLang": "en",
+    "targetLang": "en"
+  },
+  "edwardes": {
+    "nativeLang": "en",
+    "targetLang": "es"
+  },
+  "edwardfr": {
+    "nativeLang": "en",
+    "targetLang": "fr"
+  },
+  "edwardit": {
+    "nativeLang": "en",
+    "targetLang": "it"
+  },
+  "edwardnl": {
+    "nativeLang": "en",
+    "targetLang": "nl"
+  },
+  "esteban": {
+    "nativeLang": "es",
+    "targetLang": "en"
+  },
+  "kathrin": {
+    "nativeLang": "de",
+    "targetLang": "en"
+  },
+  "khe": {
+    "nativeLang": "de",
+    "targetLang": "en"
+  },
+  "laura": {
+    "nativeLang": "es",
+    "targetLang": "en"
+  },
+  "marco": {
+    "nativeLang": "de",
+    "targetLang": "en"
+  },
+  "salem": {
+    "nativeLang": "ar",
+    "targetLang": "en"
+  },
+  "shuai": {
+    "nativeLang": "zh",
+    "targetLang": "en"
+  },
+  "thalles": {
+    "nativeLang": "pt",
+    "targetLang": "en"
+  },
+  "torsten": {
+    "nativeLang": "de",
+    "targetLang": "en"
+  }
+};

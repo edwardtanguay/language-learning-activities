@@ -11,11 +11,64 @@
   var SITE_ORIGIN = 'https://language-learning-activities.vercel.app';
   var THEME_KEY = 'site_theme';
   var MOBILE_BP = 680;
+  var currentActivityUser = '';
+
+  var LANG_NAMES = {
+    en: 'English',
+    de: 'German',
+    fr: 'French',
+    es: 'Spanish',
+    it: 'Italian',
+    pt: 'Portuguese',
+    nl: 'Dutch',
+    pl: 'Polish',
+    ru: 'Russian',
+    el: 'Greek',
+    is: 'Icelandic',
+    da: 'Danish',
+    sv: 'Swedish',
+    no: 'Norwegian',
+    fi: 'Finnish',
+    cs: 'Czech',
+    ro: 'Romanian',
+    hu: 'Hungarian',
+    uk: 'Ukrainian',
+    tr: 'Turkish',
+    ja: 'Japanese',
+    zh: 'Chinese',
+    ko: 'Korean',
+    ar: 'Arabic'
+  };
 
   // =========================================================================
   // 1. CENTRALIZED EXTERNAL LINK BUILDERS (SINGLE SOURCE OF TRUTH)
   // =========================================================================
-  function getNativeLangCode() {
+  function getUserNativeLangCode(activityUser) {
+    var user = String(activityUser || currentActivityUser || '').trim().toLowerCase();
+    if (!user || user === 'none') return '';
+    try {
+      var cfgMap = window.NOTES_USER_CONFIG;
+      if (cfgMap && Object.prototype.hasOwnProperty.call(cfgMap, user) && cfgMap[user] && cfgMap[user].nativeLang) {
+        var cfgCode = String(cfgMap[user].nativeLang).trim().toLowerCase();
+        if (/^[a-z]{2,3}$/.test(cfgCode)) return cfgCode;
+      }
+      var catalog = window.NOTES_CATALOG;
+      if (Array.isArray(catalog)) {
+        for (var i = 0; i < catalog.length; i++) {
+          var entry = catalog[i];
+          if (entry && String(entry.user || '').trim().toLowerCase() === user && entry.nativeLang) {
+            var catCode = String(entry.nativeLang).trim().toLowerCase();
+            if (/^[a-z]{2,3}$/.test(catCode)) return catCode;
+          }
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function getNativeLangCode(activityUser) {
+    var userCode = getUserNativeLangCode(activityUser);
+    if (userCode) return userCode;
     try {
       var code = (localStorage.getItem('site_native_lang') || '').trim().toLowerCase();
       if (!code && typeof navigator !== 'undefined') {
@@ -26,14 +79,21 @@
     return 'en';
   }
 
-  function buildVocabLookupUrl(word, langName) {
-    var targetLang = langName || 'English';
-    var sourceLang = 'English';
+  function getLangDisplayName(code) {
+    var norm = String(code || '').trim().toLowerCase();
+    if (!norm) return '';
+    if (Object.prototype.hasOwnProperty.call(LANG_NAMES, norm)) return LANG_NAMES[norm];
     try {
-      var code = getNativeLangCode();
       var i18nMap = window.ACTIVITY_I18N || {};
-      if (code && i18nMap[code] && i18nMap[code].name) sourceLang = i18nMap[code].name;
+      if (i18nMap[norm] && i18nMap[norm].name) return i18nMap[norm].name;
     } catch (e) {}
+    return '';
+  }
+
+  function buildVocabLookupUrl(word, langName, activityUser) {
+    var targetLang = langName || 'English';
+    var code = getNativeLangCode(activityUser);
+    var sourceLang = getLangDisplayName(code) || 'English';
 
     var query = (sourceLang && sourceLang !== targetLang)
       ? 'give me 3 example sentences with "' + word + '", for each example, once in ' + targetLang + ' and once in ' + sourceLang
@@ -41,9 +101,9 @@
     return 'https://www.google.com/search?q=' + encodeURIComponent(query);
   }
 
-  function buildVocabTranslateUrl(word, targetLangCode) {
+  function buildVocabTranslateUrl(word, targetLangCode, activityUser) {
     var sl = (targetLangCode || 'auto').trim().toLowerCase();
-    var tl = getNativeLangCode();
+    var tl = getNativeLangCode(activityUser);
     return 'https://translate.google.com/?sl=' + encodeURIComponent(sl) +
       '&tl=' + encodeURIComponent(tl) +
       '&text=' + encodeURIComponent(word || '') +
@@ -280,6 +340,7 @@
 
     var slug = String(data.slug).toLowerCase();
     var lang = String(data.lang || 'en').toLowerCase();
+    currentActivityUser = String(data.user || '').trim().toLowerCase();
     var i18n = window.ACTIVITY_I18N[lang] || window.ACTIVITY_I18N.en;
     var secI18n = i18n.sections;
     var ui = i18n.ui;

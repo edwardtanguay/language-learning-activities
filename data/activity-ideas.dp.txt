@@ -45,3 +45,19 @@
 		- Belgium marathons
 	- grammar
 		- ne explétif: It is not a real negation: Avant que tu ne juges trop vite
+- dutch
+	- story
+		- Spring Cycling Classics (Flanders & Limburg): An amateur cyclist rides We Ride Flanders (Ronde van Vlaanderen: Bruges → Oude Kwaremont → Paterberg → Oudenaarde) and heads to Limburg for the Amstel Gold Race sportive.
+		- BRUSK in Bruges (Art, Slow Travel & Cozy Mystery): A slow-travel train trip from Ghent along the Leie River to Bruges for the opening of the new BRUSK museum hall and Refik Anadol's digital data installation, sparked by a historical clue from Bruges's medieval archives.
+		- EuroCity Direct Tech & Rail Corridor (Amsterdam ↔ Leuven): A software engineer rides the EuroCity Direct from Amsterdam (TechEx Europe at RAI) via Rotterdam and Antwerp to Leuven (imec ITF World semiconductor & AI summit), exploring cross-border green rail and Dutch vs. Flemish work culture.
+	- grammar
+		- er (all 4 functions — locative, existential, quantitative, prepositional): Ik heb er twee; We praten erover; Er staat een fiets buiten.
+		- modal particles (wel, toch, even, maar, eens, gewoon, hoor): Kom maar even binnen; Dat klopt toch wel?
+		- position verbs (staan, liggen, zitten, hangen) + continuous zit/staat/ligt te: De sleutel ligt op tafel; Ik zit een boek te lezen.
+		- aan het + infinitief progressive vs simple present: Ik ben aan het koken terwijl jij werkt.
+		- zouden / zou (polite requests, hypotheticals, reported hearsay — vs German sollen/würden): Het zou morgen regenen; Zou je even kunnen helpen?
+		- (om) ... te + infinitief vs bare te vs no te: Ik probeer (om) vroeg te vertrekken; Ik blijf wachten.
+		- subclause verb clusters & IPP (green/red order): ...dat ik het heb gezien / gezien heb; ...dat ik heb moeten werken.
+		- conjunction traps (toen vs als vs wanneer; want vs omdat vs doordat): Toen ik in Gent woonde; Het regent, want ik zie paraplu's.
+		- niet hoeven te vs niet moeten (vs German nicht müssen): Je hoeft morgen niet te komen; Je moet dat niet vergeten.
+		- gaan + infinitief vs zullen for future (zullen is rarer than German werden): Het gaat straks regenen; Ik zal je morgen bellen.

@@ -1075,7 +1075,7 @@ function serializeSafeJson(value) {
   return JSON.stringify(value, null, 2).replace(/<\/script>/gi, '<\\/script>');
 }
 
-function syncNotesData(activities = []) {
+function syncNotesData(activities = [], userConfigMap = parseNotesConfig()) {
   const data = parseNotesData();
   const userActivitiesMap = new Map();
   for (const act of activities) {
@@ -1156,7 +1156,17 @@ function syncNotesData(activities = []) {
     }
   }
 
-  const catalogContent = `window.NOTES_CATALOG = ${serializeSafeJson(catalogEntries)};\n`;
+  const userConfigObj = {};
+  for (const [userKey, cfg] of Array.from(userConfigMap.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
+    userConfigObj[userKey] = {
+      nativeLang: cfg.nativeLang,
+      targetLang: cfg.targetLang
+    };
+  }
+
+  const catalogContent =
+    `window.NOTES_CATALOG = ${serializeSafeJson(catalogEntries)};\n` +
+    `window.NOTES_USER_CONFIG = ${serializeSafeJson(userConfigObj)};\n`;
   const catalogChanged = writeFileIfChanged(NOTES_CATALOG_PATH, catalogContent);
 
   const removedNote = removedLegacyItems > 0 ? `, ${removedLegacyItems} legacy item(s) removed` : '';
@@ -1194,7 +1204,7 @@ async function main() {
   console.log(`Synced ${activities.length} activities (${updatedDataCount} updated).`);
 
   writeCatalogData(activities);
-  syncNotesData(activities);
+  syncNotesData(activities, userConfigMap);
 }
 
 main().catch(err => {
