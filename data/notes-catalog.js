@@ -235,6 +235,22 @@ window.NOTES_CATALOG = [
     ]
   },
   {
+    "user": "edwardnl",
+    "nativeLang": "en",
+    "targetLang": "nl",
+    "dates": [
+      "2027-01-01"
+    ],
+    "activities": [
+      {
+        "folderName": "denhaag",
+        "title": "Drie dagen in Den Haag: het bijvoeglijk naamwoord",
+        "createdDate": "2026-12-04",
+        "lang": "nl"
+      }
+    ]
+  },
+  {
     "user": "esteban",
     "nativeLang": "es",
     "targetLang": "en",
