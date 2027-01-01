@@ -338,6 +338,7 @@ window.NOTES_CATALOG = [
     "nativeLang": "ar",
     "targetLang": "en",
     "dates": [
+      "2027-01-01",
       "2026-12-20"
     ],
     "activities": [
